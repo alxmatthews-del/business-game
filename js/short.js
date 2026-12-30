@@ -24,8 +24,6 @@
   /* links [[role, hint, mark, right, why right, wrong, why wrong], …]  write [role, prompt, start, model, [ticks]] */
   K.chain = (cmd, marks, q, pic, links, write, o) => A({ type: 'chain', cmd, marks, q, pic, links: links.map(l => ({ role: l[0], hint: l[1], mark: l[2], opts: [{ t: l[3], ok: 1, why: l[4] }, { t: l[5], why: l[6] }].concat(l[7] ? [{ t: l[7], why: l[8] }] : []) })), write: write && A({ role: write[0], prompt: write[1], start: write[2], model: write[3], check: write[4] }, write[5]) }, o);
   K.write = (cmd, marks, q, pic, prompt, start, model, check, o) => A({ type: 'write', cmd, marks, q, pic, prompt, start, model, check }, o);
-  /* a whole answer: plan is a sort (which side does each fact help?), parts [[role, prompt, start, [[job, example], …], side of the plan], …] */
-  K.essay = (cmd, marks, q, pic, plan, parts, o) => A({ type: 'essay', cmd, marks, q, pic, plan, parts: parts.map(p => ({ role: p[0], prompt: p[1], start: p[2], check: p[3], side: p[4] })) }, o);
   /* another way to explain: skills it helps, then [picture, words, sum] screens */
   K.way = (skills, ...s) => ({ for: skills.split(' '), s: s.map(q => ({ pic: q[0], say: q[1], sum: q[2] })) });
   /* a small case study to read: text is words, or [words, card, why], or [words, 0, why it does not help] */

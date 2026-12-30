@@ -101,9 +101,34 @@
     async sim(s) { const best = []; let win = 0, all = 0; const go = (i, m, path) => { if (i === s.events.length) { all++; if (s.win(m)) { win++; if (!best.length) best.push(path); } return; } s.events[i].opts.forEach((o, k) => { const n = Object.assign({}, m); Object.keys(o.d || {}).forEach(x => { const q = s.meters.find(z => z.id === x); n[x] = Math.max(q.min === undefined ? 0 : q.min, Math.min(q.max, n[x] + o.d[x])); }); go(i + 1, n, path.concat(k)); }); }; go(0, Object.fromEntries(s.meters.map(m => [m.id, m.start])), []); bot.log.push(`sim: ${win} of ${all} ways win`); if (!best.length) { fail('sim cannot be won'); return; }
       const run = async path => { for (let i = 0; i < path.length; i++) { await press($(`.opt[data-i="${path[i]}"]`, app()), 'choice'); await next(); } }; if (s.say) await next(); const lose = s.events.map(e => { const w = e.opts.findIndex(o => o.good === false); return w < 0 ? 0 : w; }); const lm = Object.fromEntries(s.meters.map(m => [m.id, m.start])); await run(lose); if (main().textContent === 'Run it again') { await next(); await run(best[0]); } },
     async read(s) { const bits = s.text.filter(x => typeof x === 'object'); for (let i = 0; i < bits.length; i++) await press($(`.ev[data-i="${i}"]`, app()), 'evidence'); await next(); },
-    async essay(s, bad) { await P.sort(s.plan, bad); await next(); if (bad) { await press($('.paperb', app()), 'use paper'); if ($('textarea', app())) fail('still a typing box in paper mode'); await press($('.paperb', app()), 'type it'); }
-      for (let i = 0; i < s.parts.length; i++) { const ta = $('textarea', app()); if (!ta) { fail('no box for part ' + (i + 1)); return; } if (!main().disabled) fail('can check an empty part'); await press($('.altb', app()), 'show me one'); $('#pop .btn').click(); ta.value = 'With a loan Amara keeps all of the business, so she keeps all the profit too.'; ta.dispatchEvent(new Event('input', { bubbles: true })); await look('typed part'); await next();
-        if (i === 0) { await press($('.altb', app()), 'go back'); if ($('textarea', app()).value.length < 20) fail('my words were lost'); await next(); } if (!bad || i < 2) for (const b of $$('.check', app()).slice(0, bad ? 1 : 9)) await press(b, 'tick'); await next(); } await press($('.altb', app()), 'full answer'); $('#pop .btn').click(); await next(); },
+    /* written answers: order it, or finish it, or write it, then compare and tick */
+    async answer(s, bad) {
+      const n = s.paras.reduce((a, p) => a + p.length, 0), lvs = $$('.lvls button:not(:disabled)', app());
+      if (lvs.length > 1 && bot.screens % 2) await press(lvs[bot.screens % 4 === 1 ? 0 : lvs.length - 1], 'level');
+      const on = $('.lvls .on', app()), chosen = on && +on.dataset.lv; if (on) await next();
+      if ($('.stb', app())) { await press($('.stb', app()), 'the story'); if (!$('.pop', document)) fail('the story did not open'); G.unpop(); }
+      if ($('.qb', app())) { await press($('.qb', app()), 'the question'); G.unpop(); }
+      const level = chosen || (G.now.ctx.sub ? G.now.ctx.sub.lv : $('.opt[data-i="0"]', app()) ? 1 : G.levelOpen(s.cmd));
+      if (level === 1 && s.cmd === 'State') { if (bad) await press($('.opt[data-i="1"]', app()), 'weak answer'); await press($('.opt[data-i="0"]', app()), 'good answer'); }
+      else if (level === 1) {
+        let miss = bad ? Math.floor(n / 2) + 2 : 0; const from = (G.now.ctx.sub && G.now.ctx.sub.i) || 0;
+        for (let i = from; i < n; i++) { while (miss > 0) { const w = $$('.card', app()).find(c => usable(c) && +c.dataset.i !== i); if (!w) break; miss--; await press(w, 'wrong sentence'); } await press(card(i), 'sentence ' + i); if (main() && $('.fb.yes', app())) await next(); }
+        if (!$('.ansm', app())) fail('the whole answer was not shown');
+      } else {
+        const type = async v => { const ta = $('textarea', app()); if (!ta) { fail('nowhere to type'); throw new Error('nowhere to type'); } ta.value = v; ta.dispatchEvent(new Event('input', { bubbles: true })); await look('typed'); };
+        const from = (G.now.ctx.sub && G.now.ctx.sub.i) || 0;
+        if (level === 2) for (let i = from; i < n; i++) { await type('the shop loses money and closes'); await next(); }
+        else {
+          await press($$('.qrow .btn', app())[0], 'I am stuck'); G.unpop();
+          await type(bad ? 'It is good. It also helps or not.' : s.paras.map(p => p.map(G.plainAnswer).join(' ')).join('\n\n'));
+          if (!bad && G.spotted($('textarea', app()).value) < G.countAnswer(s).all) fail(`the game spots ${G.spotted($('textarea', app()).value)} connectives, the model has ${G.countAnswer(s).all}`);
+          await next();
+        }
+        for (let i = 0; i < s.paras.length; i++) await next(); if (!bad) for (const c of $$('.check', app())) await press(c, 'tick'); await next();
+      }
+    },
+    async model(s) { for (let i = 0; i < s.paras.length; i++) await next(); },
+    async weak(s) { await press($('.opt[data-i="1"]', app()), 'wrong fix'); await press($('.opt[data-i="0"]', app()), 'right fix'); await next(); },
     async versus(s) { await press($(`.opt[data-i="${bot.screens % 2}"]`, app()), 'answer'); await next(); }
   };
 

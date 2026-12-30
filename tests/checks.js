@@ -25,6 +25,7 @@ const LONG = {
   'c21-cost': d => get(d, /packets/) / (1 / get(d, /extra/)),
   't1-profit': d => { const n = get(d, /cleaned/); return add(times(get(d, /price/), n), -times(get(d, /products/), n), -get(d, /fixed/)); },
   't1-be': d => { const left = add(get(d, /price/), -get(d, /products/)); let n = 0; while (n * left < get(d, /rent/)) n++; return n; },
+  'x-dpcalc': d => { const a = get(d, /last year/), ch = get(d, /this year/) - a; let left = ch * 100, whole = 0, out = 0; while (left >= a) { left -= a; whole++; } out = whole; for (const p of [.1, .01]) { left *= 10; let n = 0; while (left >= a) { left -= a; n++; } out += n * p; } return Math.round(out * 100) / 100; },
   'liab-calc': d => add(get(d, /owes/), -get(d, /left in the business/)),
   'fran-royalty': d => { const penny = Math.round(get(d, /sales/) * 100), pc = get(d, /royalty/); let n = 0; for (let i = 0; i < pc; i++) n += penny; return n / 10000; },
   'plan-calc': d => add(times(get(d, /^price$/), get(d, /expects to sell/)), -get(d, /total costs/)),
@@ -66,7 +67,7 @@ module.exports = { LONG, add, times, get };
   if (part('save')) {
   const c2 = await b.newContext(); let p = await open(c2);
   const nights = await p.evaluate(() => [].concat(...G.TOPICS.filter(t => G.topics[t.id]).map(t => G.nightsOf(t.id).map(n => n.id))));
-  const some = nights.filter((_, i) => i % Math.max(1, Math.floor(nights.length / 8)) === 0).slice(0, 9); let same = 0;
+  const some = nights.filter((_, i) => i % Math.max(1, Math.floor(nights.length / 8)) === 0).slice(0, 9).concat('x-discuss1', 'x-justify2', 'x-evaluate2'); let same = 0;
   const now = q => q.evaluate(() => JSON.stringify([G.S.cur && G.S.cur.at, G.now && G.now.s, document.querySelector('.in').innerText]));
   const halfway = async (id, c) => {
     let p = c === c2 ? p0 : await open(c);

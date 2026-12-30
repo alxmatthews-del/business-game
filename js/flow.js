@@ -193,9 +193,9 @@
       else G.S.lastVisit = G.day();
       G.save();
     }
-    app.innerHTML = `<div class="scr play">${hud('Payday', 1)}<section class="stage clear"></section><section class="panel"><div class="in">${G.sayHTML(typeof pay.up === 'function' ? pay.up() : pay.up)}<div class="slate" style="background:#FFF6D8;box-shadow:inset 0 0 0 3px #E0A114"><p class="kicker">Remember this</p>${G.sayHTML(pay.line, 'big')}</div>${G.sayHTML(`{g:+${gbp(c.earned)}|into your savings|You earn money by understanding things. New ideas and old ones you remember pay the most.}`, 'center')}</div><div class="foot"><button type="button" class="btn" data-a="stop">Stop here</button><div class="r"><button type="button" class="btn main" data-a="more">One more</button></div></div></section></div>`;
+    app.innerHTML = `<div class="scr play">${hud('Payday', 1)}<section class="stage clear"></section><section class="panel"><div class="in">${G.sayHTML(typeof pay.up === 'function' ? pay.up() : pay.up)}<div class="slate" style="background:#FFF6D8;box-shadow:inset 0 0 0 3px #E0A114"><p class="kicker">Remember this</p>${G.sayHTML(pay.line, 'big')}</div>${G.sayHTML(`{g:+${gbp(c.earned)}|into your savings|You earn money by understanding things. New ideas and old ones you remember pay the most.}`, 'center')}</div><div class="foot"><button type="button" class="btn" data-a="stop">Stop here</button><div class="r"><button type="button" class="btn main" data-a="more">${n && n.training ? 'More training' : 'One more'}</button></div></div></section></div>`;
     $('[data-a=home]', app).onclick = $('[data-a=stop]', app).onclick = () => { G.S.cur = null; G.save(); G.home(); };
-    $('[data-a=more]', app).onclick = () => { G.S.cur = null; G.save(); G.play(); };
+    $('[data-a=more]', app).onclick = () => { G.S.cur = null; G.save(); if (n && n.training) G.examMenu(); else G.play(); };
     $('[data-a=snd]', app).onclick = () => { G.setSound(!G.S.set.sound); $('[data-a=snd]', app).innerHTML = G.S.set.sound ? G.ICON.on : G.ICON.off; };
     G.world.refresh(); const st = $('.stage', app); G.world.view('step', st.getBoundingClientRect().bottom - 24, camTo(n), 0); observe({ stage: st, panel: $('.panel', app) }); G.snd('win'); setTimeout(() => G.world.party(), G.calm() ? 0 : 350);
   }
@@ -219,13 +219,15 @@
   G.relayout = () => { if ($('.home', app)) G.world.view('home', innerHeight * .74, 0, 0); else if (G.S.cur && $('.play', app) && !$('textarea', app)) G.run(); };
 
   /* ---------------- topic map ---------------- */
+  G.open = id => { const c = G.S.cur; if (c && c.n === id && !c.paid) { fixCur(); G.run(); } else G.start(id); };
   const sheet = (title, body) => { app.innerHTML = `<div class="scr"><div class="sheet"><header><h2>${title}</h2><button type="button" class="btn" data-a="x" style="padding:9px 18px 11px;min-height:46px">Back</button></header><div class="body">${body}</div></div></div>`; $('[data-a=x]', app).onclick = G.home; };
   const sw = (id, isOn, name) => `<button type="button" class="sw" role="switch" aria-checked="${!!isOn}" data-sw="${id}" aria-label="${name}"><span>${name}</span><i></i></button>`;
   const flip = (b, fn) => b.onclick = () => { const v = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', v); G.snd('tick'); fn(v); G.save(); };
   G.map = function () {
-    sheet('Topics', built().map(t => { const ns = nightsOf(t.id); return `<div class="tcard"><div class="h"><b>${t.id.length > 3 ? '' : t.id + ' '}${t.name}</b>${sw(t.id, G.S.mock[t.id], 'On my mock')}</div>${ns.map(n => `<button type="button" class="nbtn" data-n="${n.id}"><span>${label(n)}: ${n.title}</span>${G.S.done[n.id] ? '<span class="d">Done</span>' : (G.S.cur && G.S.cur.n === n.id) || (G.S.parked && G.S.parked[n.id]) ? '<span class="d" style="background:#B65F00">Halfway</span>' : ''}</button>`).join('')}</div>`; }).join(''));
+    sheet('Topics', `<button type="button" class="btn main xtr" data-a="exam">Exam training</button>` + built().map(t => { const ns = nightsOf(t.id); return `<div class="tcard"><div class="h"><b>${t.id.length > 3 ? '' : t.id + ' '}${t.name}</b>${sw(t.id, G.S.mock[t.id], 'On my mock')}</div>${ns.map(n => `<button type="button" class="nbtn" data-n="${n.id}"><span>${label(n)}: ${n.title}</span>${G.S.done[n.id] ? '<span class="d">Done</span>' : (G.S.cur && G.S.cur.n === n.id) || (G.S.parked && G.S.parked[n.id]) ? '<span class="d" style="background:#B65F00">Halfway</span>' : ''}</button>`).join('')}</div>`; }).join(''));
+    $('[data-a=exam]', app).onclick = G.examMenu;
     $$('[data-sw]', app).forEach(b => flip(b, v => { G.S.mock[b.dataset.sw] = v; }));
-    $$('[data-n]', app).forEach(b => b.onclick = () => { const c = G.S.cur; if (c && c.n === b.dataset.n && !c.paid) { fixCur(); G.run(); } else G.start(b.dataset.n); });
+    $$('[data-n]', app).forEach(b => b.onclick = () => G.open(b.dataset.n));
   };
 
   /* ---------------- settings ---------------- */

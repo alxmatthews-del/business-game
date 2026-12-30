@@ -7,7 +7,7 @@ const SIZE = { phone: [390, 664], tall: [390, 844], small: [375, 553], ipad: [82
 (async () => {
   const [, , size = 'phone', mode = 'right', ...want] = process.argv, [w, h] = SIZE[size], root = path.join(__dirname, '..');
   const b = await chromium.launch(), p0 = await b.newPage(); await p0.goto('file://' + root + '/index.html');
-  const ids = await p0.evaluate(() => ['intro'].concat([].concat(...G.TOPICS.filter(t => G.topics[t.id]).map(t => G.nightsOf(t.id).map(n => n.id)))));
+  const ids = await p0.evaluate(() => ['intro'].concat([].concat(...G.TOPICS.filter(t => G.topics[t.id]).map(t => G.nightsOf(t.id).map(n => n.id)), G.nightsOf('exam').map(n => n.id))));
   await p0.close();
   const list = ids.filter(i => !want.length || want.some(x => i.startsWith(x))), found = [], notes = []; let bad = 0, screens = 0;
   const one = async id => {
