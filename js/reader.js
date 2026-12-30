@@ -41,8 +41,9 @@
   const paras = L => { const out = []; let last = null; L.forEach(l => { const gap = last && l.p === last.p ? l.y - last.y : 99, fresh = !last || (l.p === last.p ? gap > 18.5 : !/[a-z,]$/.test(last.s)) || /^(Option \d|•)/.test(l.s) || (/^•/.test(last.s) && l.s.length < 3); if (fresh && !(last && last.s === '•')) out.push(l.s); else out[out.length - 1] += ' ' + l.s; last = l; }); return out.map(s => tidy(s.replace(/^•\s*/, ''))).filter(Boolean); };
   G.parasOf = paras;
   G.sentences = t => (t.match(/[^.!?]+(?:[.!?]+(?=[^\s’'”])[^.!?]*)*[.!?]*[’'”]?\s*/g) || [t]).map(s => s.trim()).filter(Boolean);
-  const NOISE = /^(\(Source|\(Sources|© |Source:|Figure \d+:? ?$|Extract [AB]$)/;
-  G.cutCase = (pages, w) => paras(inside(pages, w).filter(l => !NOISE.test(l.s)));
+  const NOISE = /^(\(Source|\(Sources|© |Source:|Figure \d+:? ?$|Extract [AB]$|c$)/;
+  /* a small raised c (as in the start of some surnames) sits on a line of its own: put it back */
+  G.cutCase = (pages, w) => paras(inside(pages, w).filter(l => !NOISE.test(l.s))).map(t => t.replace(/\bM (?=[A-Z][a-z]+’s)/g, 'Mc'));
   G.cutQuestion = function (pages, q) {
     const out = { stem: paras(inside(pages, q.s)).map(s => s.replace(/^[1-9]\s+(?=[A-Z])/, '')) };
     const L = inside(pages, q.q).map(l => Object.assign({}, l, { s: l.c.filter(c => !/^\(\d{1,2}\)$/.test(c.s)).map(c => c.s).join(' ') })).filter(l => l.s && !/^Select (one|two) answers?[.:]?$/.test(l.s));
@@ -59,11 +60,11 @@
     const cut = L.findIndex(l => /^Level(\s|$)/.test(l.s)), body = cut < 0 ? L : L.slice(0, cut), all = body.map(l => l.s).join(' ');
     const out = { text: paras(body.map(l => Object.assign({}, l, { s: l.s.replace(/\s+/g, ' ') }))) };
     if (kind === 'mc') { const t = all.split(/[A-E] is not correct/)[0], m = t.match(/(?:^|[\s(])([A-E])\s*[–-]\s/g) || (t.match(/^\s*[A-E](\s*,\s*[A-E])*\b/) || [''])[0].match(/[A-E]/g) || []; out.ans = Array.from(new Set(m.map(x => x.replace(/[^A-E]/g, '')))); }
-    if (kind === 'num') { const m = all.match(/Answer:\s*([^()]*)/); if (m) out.ans = num(m[1]); }
+    if (kind === 'num') { const m = all.match(/Answer:\s*([^()]*)/); const e = m ? null : (all.match(/=\s*[£$]?\s*\d[\d ,]*(?:\.\d+)?/g) || []).pop(); if (m) out.ans = num(m[1]); else if (e) out.ans = num(e); }
     if (kind === 'num' || kind === 'two') {
       /* sums sit in one column and notes to the examiner in another, so read one column at a time */
       const note = [].concat(...body.map(l => l.c)).find(c => /^(Award full|Do not accept)/.test(c.s)), edge = note ? note.x - 4 : 1e9, side = [], sums = [];
-      body.forEach(l => { let a = l.c.filter(c => c.x < edge).map(c => c.s).join(' ').replace(/^\d\s?\(\s?[a-h]\s?\)\s*/, '').trim(), b = l.c.filter(c => c.x >= edge).map(c => c.s).join(' ').replace(/\s*\(2\)\s*$/, '').trim(), p = sums[sums.length - 1] || ''; if (/ answer without$/.test(a) || / answer without /.test(a)) { a = a.replace(/ answer without/, ''); side.push('answer without'); } if (b && !side.includes(b)) side.push(b); if (!a || (/^Answer/.test(a) && sums.some(x => /^Answer/.test(x)))) return; if (p && (/[x×÷+–−-]$/.test(p) || (p.match(/\(/g) || []).length > (p.match(/\)/g) || []).length || /^[x×÷+–−-]\s/.test(a))) sums[sums.length - 1] += ' ' + a; else sums.push(a); });
+      body.forEach(l => { let a = l.c.filter(c => c.x < edge).map(c => c.s).join(' ').replace(/^\d\s?\(\s?[a-h]\s?\)\s*/, '').trim(), b = l.c.filter(c => c.x >= edge).map(c => c.s).join(' ').replace(/\s*\(2\)\s*$/, '').replace(/\s*\bAO\d[ab]?\b/g, '').trim(), p = sums[sums.length - 1] || ''; if (/ answer without$/.test(a) || / answer without /.test(a)) { a = a.replace(/ answer without/, ''); side.push('answer without'); } if (b && !side.includes(b)) side.push(b); if (!a || (/^Answer/.test(a) && sums.some(x => /^Answer/.test(x)))) return; if (p && (/[x×÷+–−-]$/.test(p) || (p.match(/\(/g) || []).length > (p.match(/\)/g) || []).length || /^[x×÷+–−-]\s/.test(a))) sums[sums.length - 1] += ' ' + a; else sums.push(a); });
       out.text = sums.concat(side.length ? side.join(' ') : []).map(tidy);
     }
     if (kind === 'two') out.ans = body.map(l => l.s.match(/^\s*(\d[\d ,]*)(\s|$)/)).filter(Boolean).map(m => num(m[1]));

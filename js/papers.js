@@ -2,7 +2,7 @@
    The PDF reader (pdf.js, in lib/) only loads when it is needed. */
 (function () {
   const G = window.G, { h, $, $$ } = G, app = document.getElementById('app');
-  const DB = 'rainy-day-papers', CUT = 3; /* change CUT when the index changes: papers already added are then sorted again */
+  const DB = 'rainy-day-papers', CUT = 4; /* change CUT when the index changes: papers already added are then sorted again */
   const P = G.papers = { files: {}, cuts: {}, other: [], ok: true };
 
   /* ---------------- keeping them on the device ---------------- */
@@ -14,15 +14,19 @@
   const all = store => tx(store, 'readonly', s => s.getAll()).then(a => a || Array.from(mem[store].values())).catch(() => Array.from(mem[store].values()));
   const del = (store, id) => { mem[store].delete(id); return tx(store, 'readwrite', s => s.delete(id)).catch(() => 0); };
 
+  const keepList = () => put('cuts', { id: 'list', files: P.files, other: P.other });
   /* what is on this device: only names and cut-up questions are read here, so it is quick */
   let loading = null;
   P.load = () => loading || (loading = (async () => {
     const cuts = await all('cuts'); cuts.forEach(c => { if (c.id === 'list') { P.files = c.files; P.other = c.other || []; } else P.cuts[c.id] = c; });
+    /* the game may have learnt about a paper since it was added, or may now use a better copy */
+    let moved = 0; for (const o of P.other.slice()) { const key = Object.keys(G.PFILES).find(k => 'x-' + G.PFILES[k].fp === o.id); if (!key) continue; if (!P.files[key]) { const f = await get('files', o.id); if (!f) continue; await put('files', Object.assign({}, f, { id: key })); P.files[key] = { n: o.n }; } await del('files', o.id); P.other = P.other.filter(x => x !== o); moved = 1; }
+    Object.keys(P.files).filter(k => !G.PFILES[k]).forEach(k => { P.other.push({ id: k, name: k.replace(/\.pdf$/i, ''), n: P.files[k].n, ok: true }); delete P.files[k]; moved = 1; });
+    if (moved) await keepList();
     const old = Object.keys(G.PWHERE).filter(id => P.files[G.PWHERE[id].q] && (!P.cuts[id] || P.cuts[id].v !== CUT || (P.files[G.PWHERE[id].a] && !P.cuts[id].a)));
     if (old.length) { P.stale = old; }
     return P;
   })());
-  const keepList = () => put('cuts', { id: 'list', files: P.files, other: P.other });
   P.has = id => !!(P.cuts[id] && P.cuts[id].v === CUT);
   P.count = () => Object.keys(G.PWHERE).filter(P.has).length;
 

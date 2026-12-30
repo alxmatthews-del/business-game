@@ -25,7 +25,7 @@ Averages are practised in Topic Practice.
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
 | Risk: business failure | “Is it worth the risk?” (1.1.2) step 3 | Risk or reward (1.1.2 step 8); Name the risk or reward (1.1.2 step 10) |
-| Risk: losing money | “Is it worth the risk?” (1.1.2) step 2, 3, 7 | Risk or reward (1.1.2 step 8); Name the risk or reward (1.1.2 step 10); Explain: one risk (1.1.2 step 13); Case: state one risk (case study step 5) |
+| Risk: losing money | “Is it worth the risk?” (1.1.2) step 2, 3, 7 | Risk or reward (1.1.2 step 8); Name the risk or reward (1.1.2 step 10); Explain: losing money (1.1.2 step 13); Case: state one risk (case study step 5) |
 | Risk: lack of security | “Is it worth the risk?” (1.1.2) step 3, 4 | Risk or reward (1.1.2 step 8); Name the risk or reward (1.1.2 step 10) |
 | Reward: success | “Is it worth the risk?” (1.1.2) step 5 | Risk or reward (1.1.2 step 8); Name the risk or reward (1.1.2 step 10) |
 | Reward: profit | “Is it worth the risk?” (1.1.2) step 5, 7 | Risk or reward (1.1.2 step 8); Name the risk or reward (1.1.2 step 10); Two rewards (1.1.2 step 11) |
@@ -577,14 +577,14 @@ New questions written for this game, by topic and marks. Graph questions make ne
 
 | Topic | 1 mark | 2 marks | 3 marks | 6 marks | 9 marks | 12 marks | Graphs | Calculations | Averages | Define, Give, Identify | Real, from your papers |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1.1 | 11 | 9 | 4 | 3 | 1 | 1 | 2 | 5 | 1 | 4 | 22 |
-| 1.2 | 20 | 11 | 6 | 6 | 1 | 1 | 4 | 4 | 1 | 4 | 38 |
-| 1.3 | 17 | 29 | 6 | 2 | 1 | 4 | 5 | 25 | 1 | 5 | 40 |
-| 1.4 | 16 | 13 | 4 | 4 | 5 | 2 | 2 | 8 | 1 | 4 | 27 |
-| 1.5 | 22 | 16 | 7 | 3 | 1 | 1 | 5 | 11 | 1 | 4 | 30 |
-| 2.1 | 18 | 11 | 3 | 3 | 3 | 1 | 3 | 8 | 1 | 4 | 26 |
-| 2.2 | 22 | 14 | 4 | 5 | 1 | 3 | 4 | 10 | 1 | 4 | 34 |
-| 2.3 | 18 | 13 | 4 | 2 | 1 | 1 | 3 | 10 | 1 | 4 | 40 |
+| 1.1 | 11 | 9 | 4 | 3 | 1 | 1 | 2 | 5 | 1 | 4 | 31 |
+| 1.2 | 20 | 11 | 6 | 6 | 1 | 1 | 4 | 4 | 1 | 4 | 51 |
+| 1.3 | 17 | 29 | 6 | 2 | 1 | 4 | 5 | 25 | 1 | 5 | 69 |
+| 1.4 | 16 | 13 | 4 | 4 | 5 | 2 | 2 | 8 | 1 | 4 | 44 |
+| 1.5 | 22 | 16 | 7 | 3 | 1 | 1 | 5 | 11 | 1 | 4 | 49 |
+| 2.1 | 18 | 11 | 3 | 3 | 3 | 1 | 3 | 8 | 1 | 4 | 42 |
+| 2.2 | 22 | 14 | 4 | 5 | 1 | 3 | 4 | 10 | 1 | 4 | 49 |
+| 2.3 | 18 | 13 | 4 | 2 | 1 | 1 | 3 | 10 | 1 | 4 | 56 |
 
 | Graph or table the game draws | Topics |
 |---|---|
@@ -603,7 +603,7 @@ New questions written for this game, by topic and marks. Graph questions make ne
 
 ## Past Papers
 
-Whole papers that look like the real exam: white page, no hints, marking at the end. Real papers only appear from PDFs added on your own device. The game knows 11 of them by page number and position only.
+Whole papers that look like the real exam: white page, no hints, marking at the end. Real papers only appear from PDFs added on your own device. The game knows 16 of them by page number and position only.
 
 ### Practice Paper 1, written for this game
 

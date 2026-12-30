@@ -53,7 +53,7 @@
       Object.assign(q, { name: `${paperName(m.p)}, question ${m.n[0]}(${m.n.slice(1)})`, stem: c.stem, q: c.q, opts: c.opts, ms: c.ms, af: c.af && cut.figs[c.af], figs: (c.f || []).map((k, i) => Object.assign({ hi: i ? null : w.h }, cut.figs[k])), ask: hp[1], start: hp[2], sent: hp[3] || [], where: hp[4], g: !!w.g });
       if (cs) q.cs = { title: 'The case study', paras: cs.t, figs: cs.f.map(k => cut.figs[k]) };
       q.kind = c.opts && Array.isArray(c.ans) && c.ans.length === m.m ? 'mc' : m.c === 'C' && typeof c.ans === 'number' ? 'num' : m.c === 'T' && Array.isArray(c.ans) && c.ans.length === 2 ? 'two' : 'write'; q.ans = c.ans;
-      if (q.kind === 'num') { const a = c.ms.join(' | ').match(/Answer:\s*[^\d£$€]*([£$€]?)\s*[\d ,.]+\s*(%|[a-z]+)?/) || []; q.pre = a[1] || ''; q.unit = a[2] === '%' || (!a[1] && !a[2] && /percentage|per cent/i.test(c.q)) ? '%' : /^(or|of|for)$/.test(a[2] || '') ? '' : a[2] || ''; }
+      if (q.kind === 'num') { const ms = c.ms.join(' | '), a = ms.match(/Answer:\s*[^\d£$€]*([£$€]?)\s*[\d ,.]+\s*(%|[a-z]+)?/) || (/Answer:/.test(ms) ? [] : (ms.match(/=\s*[£$€]?\s*\d[\d ,.]*\s[A-Za-z]+/g) || []).slice(-1).map(x => ['', (x.match(/[£$€]/) || [''])[0], x.match(/[A-Za-z]+$/)[0].toLowerCase()])[0]) || []; q.pre = a[1] || ''; q.unit = a[2] === '%' || (!a[1] && !a[2] && /percentage|per cent/i.test(c.q)) ? '%' : /^(or|of|for)$/.test(a[2] || '') ? '' : a[2] || ''; if (/(without|include|omit)\s+(the\s+)?000/i.test(ms) && q.ans % 1000 === 0) q.alt = q.ans / 1000; }
       q.odd = c.q.length < 12 || /[\uFFFD\uE000-\uF8FF]/.test(c.q);
     } else if (kind === 'b') {
       const b = G.bank[key]; Object.assign(q, { name: 'New question', q: `${b.cmd} ${b.q}`, kind: 'write', bank: b, ask: (G.PASK[key] || [''])[0], start: G.starterOf({ t: b.paras[0][0], k: 0, p: 0 }) + '…', model: b.paras });
@@ -187,7 +187,7 @@
 
   const parse = s => { const t = String(s).replace(/[£$€%,\s]/g, '').replace(/[−–]/g, '-').replace(/[a-z]+$/i, ''); return /^\(?-?\d*\.?\d+\)?$/.test(t) ? (/^\(/.test(t) ? -1 : 1) * parseFloat(t.replace(/[()]/g, '')) : null; };
   G.parseNum = parse;
-  G.numRight = (v, a, q) => v !== null && Math.abs((q && q.real && q.unit === '%' ? Math.abs(v) : v) - a) <= Math.max(q && q.tol && !q.dp ? q.tol : .0051, 1e-9);
+  G.numRight = (v, a, q) => v !== null && (Math.abs((q && q.real && q.unit === '%' ? Math.abs(v) : v) - a) <= Math.max(q && q.tol && !q.dp ? q.tol : .0051, 1e-9) || !!(q && q.alt && Math.abs(v - q.alt) < .0051));
   function askView() {
     const c = cur(); c.ph = 'ask'; frame(null, true); scene(); const q = Q;
     const show = q.odd ? `<div class="ppic xodd">Opening your paper…</div>` : words(q);
