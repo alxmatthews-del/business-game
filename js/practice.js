@@ -41,7 +41,7 @@
   const storyKey = id => id === 't1-justify' || id === 't1-evaluate' ? 't2' : id.split('-')[0];
   const story = id => { const k = storyKey(id), q = G.PSTORY[k]; if (!q || !/^(State|Outline|Analyse|Justify|Evaluate)$/.test((G.bank[id] || {}).cmd || 'State')) return null; const p = []; q.n.forEach(n => G.nights[n].steps.filter(s => s.type === 'read').forEach(s => s.text.map(x => typeof x === 'string' ? x : x.t).join('').split('\n').forEach(x => x.trim() && p.push(G.plain(x.trim()))))); (q.x || []).forEach(x => p.push(x)); return { title: q.t, paras: p, figs: [], info: G.skills[id] && G.skills[id].make(G.rng(3), {}).info || (q.info ? G.skills[q.info].make(G.rng(3), {}).info : null) }; };
 
-  const secOf = n => +n[0] >= 6 ? 'C' : +n[0] >= 4 ? 'B' : 'A';
+  const secOf = n => +n[0] >= 7 ? 'C' : +n[0] >= 4 ? 'B' : 'A';
   const paperName = p => P.name(p);
   /* seed only matters for questions with new numbers or shuffled options */
   const SUMQ = { 'fx-calc': 'Calculate the cost of the handles in pounds (£).', 'c15-fx': 'Calculate the cost of the boards in pounds (£).', 'wage-calc': 'Calculate the extra cost of wages each week.', 'fran-royalty': 'Calculate the royalty Rory must pay.', 'liab-calc': 'Calculate how much Hattie must pay from her own savings.', 'c22-profit': 'Calculate how much money is left from the pots each month, after paying to make them.', 'c23-left': 'Calculate how much money is left from the slippers each month, after paying to make them.', 'place-calc': 'Calculate how much money is left in total, after making and posting them.', 'c12-pct': 'Calculate the percentage of people who would come every week.' };

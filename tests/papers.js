@@ -1,5 +1,6 @@
 /* Adds a folder of PDFs the way a person would, then checks they stay, sort themselves, and play.
-   The PDFs are never part of this project. Usage: node tests/papers.js <folder of PDFs> [phone|ipad|laptop] [part/parts] */
+   The PDFs are never part of this project. Usage: node tests/papers.js <folder of PDFs> [phone|ipad|laptop] [part/parts]
+   A part of 99/100 only checks the adding, not the playing. */
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), os = require('os');
 const SIZE = { small: [360, 560], phone: [390, 664], ipad: [820, 1106], laptop: [1366, 700] };
 const [,, dir, size = 'phone', part = '0/6'] = process.argv, [w, h] = SIZE[size], [pi, pn] = part.split('/').map(Number);
@@ -36,6 +37,9 @@ function inspect() {
     await p.evaluate(async () => { const id = Object.keys(G.papers.cuts)[0], db = await new Promise(r => { const q = indexedDB.open('rainy-day-papers'); q.onsuccess = () => r(q.result); }); const c = Object.assign({}, G.papers.cuts[id], { v: 0 }); await new Promise(r => { const x = db.transaction('cuts', 'readwrite'); x.objectStore('cuts').put(c); x.oncomplete = r; }); });
     await p.reload(); await p.evaluate(() => G.practice()); await p.waitForSelector('[data-a=add]', { timeout: 30000 }); say(await p.evaluate(() => G.papers.count()) === all, 'sorted again by itself after an update');
   }
+  /* every question in sections B and C shows the story it belongs to: the names in the question are in that story */
+  const cs = await p.evaluate(() => { const o = { n: 0, bad: [], thin: [] }; G.prac.allIds().filter(i => i[0] === 'r' && G.prac.ready(i)).forEach(id => { const n = +id.split(':')[2][0], q = G.question(id, 1); if (n < 4) { if (q.cs) o.bad.push(id + ' has a story'); return; } o.n++; if (!q.cs) { if (Object.keys(G.PWHERE[id.split(':')[1]].cs).length) o.bad.push(id + ' has no story'); else o.none = (o.none || 0) + 1; return; } const paper = G.papers.cuts[id.split(':')[1]].cs, names = ((q.q + ' ' + q.stem.join(' ')).match(/[A-Z][A-Za-zé]{2,}/g) || []).filter(w => !/^(State|Outline|Analyse|Justify|Evaluate|Calculate|Explain|Give|Identify|Option|Figure|Extract|Using|The|You|Which|Table|Discuss|Look|Show|Define|Complete|Source|Booklet|Ltd|Section|Question)$/.test(w)), hit = t => names.filter(w => t.includes(w)).length, b = hit(paper.B.t.join(' ')), c = hit(paper.C.t.join(' ')), mine = hit(q.cs.paras.join(' ')); if (mine < Math.max(b, c)) o.bad.push(id + ' story'); if (!mine) o.thin.push(id); const last = [].concat(...q.cs.paras.map(G.sentences)).length; if (q.sent.some(i => i >= last)) o.bad.push(id + ' coloured sentence'); }); return o; });
+  say(!cs.bad.length, `${cs.n} questions in sections B and C show the right story${cs.none ? `, ${cs.none} have no booklet to show` : ''}${cs.thin.length ? `, ${cs.thin.length} name nobody` : ''}${cs.bad.length ? ': ' + cs.bad.join(', ') : ''}`);
   /* play real questions, with every hint */
   const ids = (await p.evaluate(() => G.prac.allIds().filter(i => i[0] === 'r' && G.prac.ready(i)))).filter((_, i) => i % pn === pi); let done = 0;
   const main = () => p.click('.foot .r .btn', { timeout: 3000 }), label = () => p.textContent('.foot .r .btn'), look = async tag => (await p.evaluate(inspect)).forEach(x => bad.push(at + ' [' + tag + '] ' + x));
