@@ -3,7 +3,7 @@
 This list is made by `node tests/coverage.js`. It checks that every place below really exists in the game.
 Questions also come back later as “regular customers”, after 1, 3 and 7 days.
 
-**Not built yet:** 2.3 Making and selling, 2.4 Finance, 2.5 Hiring a team.
+**Not built yet:** 2.4 Finance, 2.5 Hiring a team.
 
 ## 1.1 The idea
 
@@ -373,52 +373,21 @@ Questions also come back later as “regular customers”, after 1, 3 and 7 days
 | Building a competitive advantage | “All four Ps at once” (2.2.5) step 4, 5, 7 | The whole mix (2.2.5 step 9); Where’s the advantage? (2.2.5 step 6); Discuss: winning with the mix (2.2.5 step 13) |
 | Making decisions with the whole mix | “All four Ps at once” (2.2.5) step 2, 7 | One P changes another (2.2.5 step 3); Discuss: winning with the mix (2.2.5 step 13); Case: evaluate (case study step 13) |
 
-## 2.3 Making and selling (not built yet)
+## 2.3 Making and selling
 
 ### 2.3.1 Business operations
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| What operations is for | – | – |
-| Job production | – | – |
-| Batch production | – | – |
-| Flow production | – | – |
-| Technology: cost | – | – |
-| Technology: productivity | – | – |
-| Technology: quality | – | – |
-| Technology: flexibility | – | – |
-
-### 2.3.2 Working with suppliers
-
-| What you need to know | Where it’s taught | Where it’s tested |
-|---|---|---|
-| Reading bar gate stock graphs | – | – |
-| Just in time | – | – |
-| Procurement: quality | – | – |
-| Procurement: delivery | – | – |
-| Procurement: availability | – | – |
-| Procurement: cost | – | – |
-| Procurement: trust | – | – |
-| Effects on costs, reputation and customer satisfaction | – | – |
-
-### 2.3.3 Managing quality
-
-| What you need to know | Where it’s taught | Where it’s tested |
-|---|---|---|
-| Quality control | – | – |
-| Quality assurance | – | – |
-| Effect on cost and competitive advantage | – | – |
-
-### 2.3.4 The sales process
-
-| What you need to know | Where it’s taught | Where it’s tested |
-|---|---|---|
-| Product knowledge | – | – |
-| Speed and efficiency | – | – |
-| Customer engagement | – | – |
-| Responding to feedback | – | – |
-| After-sales service | – | – |
-| Why good service matters | – | – |
+| What operations is for | “Ten thousand umbrellas” (2.3.1 part 1) step 2, 3 | Making things (2.3.1a step 12) |
+| Job production | “Ten thousand umbrellas” (2.3.1 part 1) step 4, 6, 7, 10 | Job, batch or flow? (2.3.1a step 5); Good and bad points (2.3.1a step 13); Making things (2.3.1a step 12) |
+| Batch production | “Ten thousand umbrellas” (2.3.1 part 1) step 4, 6, 7, 10 | Job, batch or flow? (2.3.1a step 5); Good and bad points (2.3.1a step 13); Making things (2.3.1a step 12) |
+| Flow production | “Ten thousand umbrellas” (2.3.1 part 1) step 4, 6, 7, 10 | Job, batch or flow? (2.3.1a step 5); Good and bad points (2.3.1a step 13); Making things (2.3.1a step 12); Explain: flow production (2.3.1a step 16) |
+| Effect on productivity, costs and prices | “Ten thousand umbrellas” (2.3.1 part 1) step 8, 9 | Making things (2.3.1a step 12); Explain: flow production (2.3.1a step 16) |
+| Technology: cost | “The robot arm” (2.3.1 part 2) step 2, 6, 8 | What did it change? (2.3.1b step 3); Does the machine help? (2.3.1b step 7); What the machine saves (2.3.1b step 10); Technology in the workshop (2.3.1b step 12) |
+| Technology: productivity | “The robot arm” (2.3.1 part 2) step 2, 6, 8 | What did it change? (2.3.1b step 3); Does the machine help? (2.3.1b step 7); Discuss: using robots (2.3.1b step 14) |
+| Technology: quality | “The robot arm” (2.3.1 part 2) step 2, 8 | What did it change? (2.3.1b step 3); Does the machine help? (2.3.1b step 7); Technology in the workshop (2.3.1b step 12) |
+| Technology: flexibility | “The robot arm” (2.3.1 part 2) step 2, 6, 8 | What did it change? (2.3.1b step 3); Does the machine help? (2.3.1b step 7); Technology in the workshop (2.3.1b step 12); Discuss: using robots (2.3.1b step 14) |
 
 ## 2.4 Finance (not built yet)
 
@@ -525,14 +494,14 @@ Each one is built from pieces, watched line by line, done with help, then done a
 
 | Type | Where you practise it |
 |---|---|
-| Multiple choice | “Where do ideas come from?” (1.1.1); “Why would anyone pay that?” (1.1.3); “The jeans rescue” (case study); “What do customers want?” (1.2.1); “Ask before you make” (1.2.2 part 1); “Can you trust it?” (1.2.2 part 2) and 39 more |
+| Multiple choice | “Where do ideas come from?” (1.1.1); “Why would anyone pay that?” (1.1.3); “The jeans rescue” (case study); “What do customers want?” (1.2.1); “Ask before you make” (1.2.2 part 1); “Can you trust it?” (1.2.2 part 2) and 41 more |
 | Define | “Where do ideas come from?” (1.1.1); “Short and quick” (case study) |
 | State | “The jeans rescue” (case study); “Silver Steps” (case study); “Cat’s Cradle” (case study); “Wobbly Board” (case study); “Squeaky Soles” (case study); “Big Crunch” (case study) and 3 more |
 | Complete the table | “Will the cash last?” (1.3.3 part 2); “Short and quick” (case study); “Squeaky Soles” (case study) |
-| Calculate | “The jeans rescue” (case study); “Silver Steps” (case study); “Did we make money?” (1.3.2 part 1); “How many must I sell?” (1.3.2 part 2); “How safe is my stall?” (1.3.2 part 3); “What does borrowing cost?” (1.3.2 part 4) and 25 more |
+| Calculate | “The jeans rescue” (case study); “Silver Steps” (case study); “Did we make money?” (1.3.2 part 1); “How many must I sell?” (1.3.2 part 2); “How safe is my stall?” (1.3.2 part 3); “What does borrowing cost?” (1.3.2 part 4) and 26 more |
 | Outline | “The jeans rescue” (case study); “Silver Steps” (case study); “The toastie van” (case study); “Cat’s Cradle” (case study); “Wobbly Board” (case study); “Squeaky Soles” (case study) and 4 more |
-| Explain | “Where do ideas come from?” (1.1.1); “Is it worth the risk?” (1.1.2); “Why would anyone pay that?” (1.1.3); “What do customers want?” (1.2.1); “Ask before you make” (1.2.2 part 1); “Who is it for?” (1.2.3) and 22 more |
-| Discuss | “Can you trust it?” (1.2.2 part 2); “Money for something big” (1.3.4 part 2); “Somebody else’s sign” (1.4.1 part 2); “Mr Croke wants a plan” (1.4.4); “Sorry, cash only” (1.5.2); “The pound has the wobbles” (1.5.4 part 2) and 9 more |
+| Explain | “Where do ideas come from?” (1.1.1); “Is it worth the risk?” (1.1.2); “Why would anyone pay that?” (1.1.3); “What do customers want?” (1.2.1); “Ask before you make” (1.2.2 part 1); “Who is it for?” (1.2.3) and 23 more |
+| Discuss | “Can you trust it?” (1.2.2 part 2); “Money for something big” (1.3.4 part 2); “Somebody else’s sign” (1.4.1 part 2); “Mr Croke wants a plan” (1.4.4); “Sorry, cash only” (1.5.2); “The pound has the wobbles” (1.5.4 part 2) and 10 more |
 | Analyse | “The jeans rescue” (case study); “Silver Steps” (case study); “Squeaky Soles” (case study); “Analyse” (case study); “Analyse practice” (case study) |
 | Justify | “The toastie van” (case study); “Cat’s Cradle” (case study); “Amara’s big decision” (case study); “Big Crunch” (case study); “Justify” (case study); “Justify practice” (case study) and 1 more |
 | Evaluate | “Wobbly Board” (case study); “Amara’s big decision” (case study); “Wibble” (case study); “Evaluate” (case study); “Evaluate practice” (case study) |

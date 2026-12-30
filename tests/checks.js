@@ -20,6 +20,7 @@ const LONG = {
   'eth-calc': d => times(Math.round(get(d, /extra/) * 100), get(d, /sold/)) / 100,
   'price-calc': d => { const sum = (p, q) => { let t = 0; for (let i = 0; i < p; i++) t += q; return t; }; return sum(get(d, /price now/), get(d, /sold a week now/)) - sum(get(d, /^new price/), get(d, /would sell/)); },
   'promo-calc': d => { let m = -get(d, /cost of the advert/); for (let i = 0; i < get(d, /extra umbrellas/); i++) m += get(d, /profit on each/); return m; },
+  'robo-calc': d => { const n = get(d, /made a month/); return times(get(d, /by hand/), n) - times(get(d, /with the robot/), n); },
   'place-calc': d => { const n = get(d, /sold online/); return times(get(d, /^price$/), n) - times(get(d, /make one/), n) - times(get(d, /post one/), n); },
   'c22-profit': d => { const n = get(d, /pots a month/); return Math.round(n * get(d, /new price/) - n * get(d, /make a pot/)); },
   'c21-cost': d => get(d, /packets/) / (1 / get(d, /extra/)),
@@ -116,8 +117,10 @@ module.exports = { LONG, add, times, get };
     });
     Object.keys(G.topics).forEach(t => G.topics[t].rounds.forEach(r => { const w = [].concat(...(r.nights || [r]).map(n => n.ways || [])); if (w.length < 2) out.push(`${r.id}: only ${w.length} other explanations`); }));
     const used = new Set(); ALL.forEach(n => { n.steps.forEach(s => { if (s.q && !s.type) used.add(s.q); }); (n.recall || []).forEach(k => used.add(k)); }); Object.keys(G.skills).forEach(k => { const id = G.skills[k].as || k; if (!ALL.some(n => n.topic === G.skills[id].topic && (n.ways || []).some(w => (w.for || []).includes(id)))) out.push(`skill ${k} has no other explanation`); if (!used.has(k)) out.push(`skill ${k} is never asked`); });
+    (G.clash || []).forEach(k => out.push(`two topics both have a skill called ${k}`));
     return out;
   });
+  { const ids = (require('fs').readFileSync(require('path').join(__dirname, '../content/answers.js'), 'utf8').match(/^    '[a-z0-9-]+':/gm) || []); ids.filter((x, i) => ids.indexOf(x) !== i).forEach(x => shape.push('two answers are both called ' + x.trim())); }
   shape.forEach(x => say(false, x)); say(!shape.length, 'every round has a problem, short steps, a game, questions, other explanations and a payday');
 
   /* 4. words before they are explained */
