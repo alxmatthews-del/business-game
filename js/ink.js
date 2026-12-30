@@ -111,12 +111,14 @@
       if (palm(e) || (cur && cur.pen) || (dev.pen && performance.now() - penAt < 500)) return;
       if (finger && !T.size && !cur) { start(e); cur.touch = 1; cur.at = performance.now(); T.set(e.pointerId, { x: e.clientX, y: e.clientY, at: performance.now(), was: { x, y, z } }); return; }
       if (cur && !cur.touch) return; if (cur) end(performance.now() - cur.at < 350);
-      stop(); T.set(e.pointerId, { x: e.clientX, y: e.clientY, at: performance.now(), was: { x, y, z } }); mv = []; grip();
+      stop(); T.set(e.pointerId, { x: e.clientX, y: e.clientY, ox: e.clientX, oy: e.clientY, at: performance.now(), was: { x, y, z } }); mv = []; grip();
     };
     const move = e => {
       if (cur && e.pointerId === cur.id) { e.preventDefault(); if (e.pointerType === 'pen') penAt = performance.now(); const L = e.getCoalescedEvents ? e.getCoalescedEvents() : []; (L.length ? L : [e]).forEach(add); const f = T.get(e.pointerId); if (f) { f.x = e.clientX; f.y = e.clientY; } return; }
       const t = T.get(e.pointerId); if (!t) return; if (palm(e)) { T.delete(e.pointerId); ({ x, y, z } = t.was); paint(); grip(); return; }
-      t.x = e.clientX; t.y = e.clientY; if (!g0) return; const m = mid(), nz = g0.d && m.d ? Math.max(1, Math.min(4, g0.z * m.d / g0.d)) : g0.z, r = rect || host.getBoundingClientRect(), fx = g0.cx - r.left, fy = g0.cy - r.top;
+      t.x = e.clientX; t.y = e.clientY; if (!g0) return;
+      if (!t.go) { /* a hand resting on the page wobbles a little: that must not move it */ if (Math.hypot(t.x - t.ox, t.y - t.oy) < 8) return; t.go = 1; grip(); return; }
+      const m = mid(), nz = g0.d && m.d ? Math.max(1, Math.min(4, g0.z * m.d / g0.d)) : g0.z, r = rect || host.getBoundingClientRect(), fx = g0.cx - r.left, fy = g0.cy - r.top;
       z = nz; x = m.cx - r.left - (fx - g0.x) * nz / g0.z; y = m.cy - r.top - (fy - g0.y) * nz / g0.z; paint(1); mv.push([performance.now(), m.cx, m.cy]); if (mv.length > 6) mv.shift();
     };
     const up = e => {

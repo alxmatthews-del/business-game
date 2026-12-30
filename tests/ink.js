@@ -28,6 +28,7 @@ const bad = [], say = (ok, t) => { console.log((ok ? 'ok   ' : 'BAD  ') + t); if
     if (touchy) {
       await wait(600); const c0 = await cam(), m = [b.x + b.w / 2, b.y + b.h * .8]; await drag(m, 0, -90); const c1 = await cam(); say(c0 !== c1 && await stored(doc) === n0 + 4, `${name}: a finger moves the page and leaves no ink`);
       await touch('touchStart', [[m[0] - 40, m[1] - 60, 0], [m[0] + 40, m[1] - 60, 1]]); for (let i = 1; i < 7; i++) await touch('touchMove', [[m[0] - 40 - i * 9, m[1] - 60, 0], [m[0] + 40 + i * 9, m[1] - 60, 1]]); await touch('touchEnd', []); await wait(500); const c2 = await cam(); say(+c2.match(/scale\(([\d.]+)/)[1] > 1.5, `${name}: two fingers zoom`);
+      await wait(200); const c3 = await cam(); await drag([m[0], m[1] - 40], 4, 5); say(await cam() === c3, `${name}: a hand resting and wobbling doesn’t move the page`);
       await drag(m, 0, -80, 48); say(await cam() === c2, `${name}: a palm does nothing`);
       await ev('mousePressed', X, Y + 20); await ev('mouseMoved', X + 9, Y + 22); await touch('touchStart', [[m[0], m[1]]]); await touch('touchMove', [[m[0], m[1] - 60]]); await ev('mouseMoved', X + 20, Y + 22); await touch('touchEnd', []); await ev('mouseReleased', X + 20, Y + 22, 0); say(await cam() === c2 && await stored(doc) === n0 + 5, `${name}: touching the page while the Pencil writes does nothing`);
       await drag(m, 0, -60); say(await cam() === c2, `${name}: a hand landing just after the Pencil lifts does nothing`);
