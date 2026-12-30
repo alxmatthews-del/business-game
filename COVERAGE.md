@@ -3,6 +3,9 @@
 This list is made by `node tests/coverage.js`. It checks that every place below really exists in the game.
 Questions also come back later as “regular customers”, after 1, 3 and 7 days.
 
+The topics and formulas below were checked against Pearson’s 1BS0 specification, Issue 2 (July 2022), on 30 December 2026.
+One maths skill on that list, averages, has no practice yet. It belongs with 2.4.
+
 **Not built yet:** 2.4 Finance, 2.5 Hiring a team.
 
 ## 1.1 The idea
