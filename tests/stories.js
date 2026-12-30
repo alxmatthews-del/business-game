@@ -79,7 +79,7 @@ function look(o) {
         }
         await shut(); if (await got() !== a0) add('after closing', ['my answer changed']);
         /* "I don't get it": the useful parts show on the whole case study and stay there */
-        await p.click('[data-a=help]'); let lit = 0; for (let k = 0; k < 8; k++) { if (await p.$('[data-a=lit]')) { lit = 1; break; } const t = await p.textContent('.foot .r .btn'); if (/try now/.test(t)) break; await p.click('.foot .r .btn'); }
+        await p.click('[data-a=help]'); let lit = 0; for (let k = 0; k < 8; k++) { if (await p.$('[data-a=lit]')) { lit = 1; break; } const t = await p.textContent('.foot .r .btn'); if (/Try the question/.test(t)) break; await p.click('.foot .r .btn'); }
         if (q.sent.length && !lit) add('help', ['no useful parts step']);
         if (lit) {
           await p.click('[data-a=lit]'); await wait(30); const u = await p.evaluate(() => { const T = document.querySelector('.bkt').getBoundingClientRect(), L = Array.from(document.querySelectorAll('.sen.use')), r = L[0] && L[0].getClientRects()[0]; return [L.map(x => +x.dataset.s).join(), !!r && r.top >= T.top - 2 && r.top < T.bottom - 10]; });
