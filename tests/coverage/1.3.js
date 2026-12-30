@@ -1,0 +1,42 @@
+module.exports = { id: '1.3', name: 'Money', rounds: [
+  ['1.3.1 Business aims and objectives', [
+    ['What aims and objectives are', ['1.3.1/learn1', '1.3.1/learn2'], ['objective']],
+    ['Financial: survival', ['1.3.1/learn3', '1.3.1/learn4'], ['aims-sort', 'aims-owner', 'aims-explain']],
+    ['Financial: profit', ['1.3.1/learn3'], ['aims-sort']],
+    ['Financial: sales', ['1.3.1/learn3'], ['aims-sort']],
+    ['Financial: market share', ['1.3.1/learn3', '1.3.1/play1'], ['aims-sort', 'aims-owner']],
+    ['Financial: financial security', ['1.3.1/learn3'], ['aims-sort', 'aims-owner']],
+    ['Non-financial: social objectives', ['1.3.1/learn5', '1.3.1/play1'], ['aims-sort', 'aims-owner']],
+    ['Non-financial: personal satisfaction', ['1.3.1/learn5'], ['aims-sort']],
+    ['Non-financial: challenge', ['1.3.1/learn5'], ['aims-sort', 'aims-owner']],
+    ['Non-financial: independence and control', ['1.3.1/learn5'], ['aims-sort', 'aims-owner', 'c13-aim']],
+    ['Why aims differ between businesses', ['1.3.1/learn6'], ['aims-differ']]]],
+  ['1.3.2 Business revenues, costs and profits', [
+    ['Revenue', ['1.3.2a/learn1', '1.3.2a/learn2'], ['revenue', 'profit-spot']],
+    ['Fixed costs', ['1.3.2a/learn3'], ['costs-sort']],
+    ['Variable costs', ['1.3.2a/learn4'], ['costs-sort']],
+    ['Total costs', ['1.3.2a/learn5', '1.3.2a/learn6'], ['total-cost']],
+    ['Profit and loss', ['1.3.2a/learn6', '1.3.2a/learn7', '1.3.2a/play1'], ['profit', 'profit-exam', 'f-profit']],
+    ['Interest', ['1.3.2d/learn1', '1.3.2d/learn3', '1.3.2d/learn4', '1.3.2d/learn6'], ['interest-mean', 'interest', 'interest-spot', 'interest-exam']],
+    ['Break-even level of output', ['1.3.2b/learn1', '1.3.2b/learn3', '1.3.2b/learn4', '1.3.2b/learn5', '1.3.2b/play1'], ['be-round', 'be-units', 'be-spot', 'be-exam', 'c13-be']],
+    ['Margin of safety', ['1.3.2c/learn6', '1.3.2c/learn7'], ['mos', 'c13-mos']],
+    ['Reading break-even charts', ['1.3.2c/learn1', '1.3.2c/learn2', '1.3.2c/learn3', '1.3.2c/learn4', '1.3.2c/learn5'], ['chart-tap', 'chart-read']],
+    ['What changes in price, cost and sales do to the chart', ['1.3.2c/play1'], ['chart-shift']]]],
+  ['1.3.3 Cash and cash flow', [
+    ['Why cash matters: paying suppliers, overheads and staff', ['1.3.3a/learn1', '1.3.3a/learn3', '1.3.3a/play1'], ['cash-explain', 'cash-sort']],
+    ['Why cash matters: avoiding insolvency', ['1.3.3a/learn4'], ['insolvent']],
+    ['The difference between cash and profit', ['1.3.3a/problem1', '1.3.3a/learn2'], ['cash-profit', 'cash-sort']],
+    ['Cash inflows, outflows and net cash flow', ['1.3.3b/learn2', '1.3.3b/learn3'], ['net-cash', 'cf-table']],
+    ['Opening and closing balances', ['1.3.3b/learn2', '1.3.3b/learn5'], ['closing', 'cf-table']],
+    ['Reading and fixing a cash-flow forecast', ['1.3.3b/learn1', '1.3.3b/play1'], ['cf-spot', 'cf-fix', 'cf-explain']]]],
+  ['1.3.4 Sources of business finance', [
+    ['Short-term: overdraft', ['1.3.4a/learn2', '1.3.4a/learn4', '1.3.4a/play1'], ['short-which', 'short-define', 'overdraft-calc', 'short-explain']],
+    ['Short-term: trade credit', ['1.3.4a/learn3', '1.3.4a/learn4', '1.3.4a/play1'], ['short-which', 'short-define']],
+    ['Long-term: personal savings', ['1.3.4b/learn1'], ['long-match', 'finance-all']],
+    ['Long-term: venture capital', ['1.3.4b/learn3'], ['long-match', 'finance-all', 'finance-best']],
+    ['Long-term: share capital', ['1.3.4b/learn2', '1.3.4b/learn3'], ['long-match', 'loan-share', 'c13-justify']],
+    ['Long-term: loan', ['1.3.4b/learn1'], ['long-match', 'loan-share', 'c13-justify']],
+    ['Long-term: retained profit', ['1.3.4b/learn1'], ['long-match', 'finance-all', 'finance-best']],
+    ['Long-term: crowdfunding', ['1.3.4b/learn3'], ['long-match', 'finance-discuss']],
+    ['Short-term or long-term?', ['1.3.4a/learn1', '1.3.4b/learn4'], ['finance-sort', 'finance-all']]]]
+] };

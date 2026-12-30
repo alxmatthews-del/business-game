@@ -1,0 +1,558 @@
+# What the game covers
+
+This list is made by `node tests/coverage.js`. It checks that every place below really exists in the game.
+Questions also come back later as “regular customers”, after 1, 3 and 7 days.
+
+**Not built yet:** 1.1 The idea, 1.2 Finding customers, 1.4 Opening properly, 1.5 The outside world, 2.1 Growing and going global, 2.2 Marketing, 2.3 Making and selling, 2.4 Finance, 2.5 Hiring a team.
+
+## 1.1 The idea (not built yet)
+
+### 1.1.1 Dynamic nature of business
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| Why new ideas appear: new technology | – | – |
+| Why new ideas appear: what people want changes | – | – |
+| Why new ideas appear: products go out of date | – | – |
+| Original ideas | – | – |
+| Adapting ideas that already exist | – | – |
+
+### 1.1.2 Risk and reward
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| Risk: business failure | – | – |
+| Risk: losing money | – | – |
+| Risk: lack of security | – | – |
+| Reward: success | – | – |
+| Reward: profit | – | – |
+| Reward: independence | – | – |
+
+### 1.1.3 The role of business enterprise
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| Making goods and services | – | – |
+| Meeting customer needs | – | – |
+| Adding value: what it means | – | – |
+| Adding value: convenience | – | – |
+| Adding value: branding | – | – |
+| Adding value: quality | – | – |
+| Adding value: design | – | – |
+| Adding value: unique selling points | – | – |
+| What entrepreneurs do: organise resources | – | – |
+| What entrepreneurs do: make decisions | – | – |
+| What entrepreneurs do: take risks | – | – |
+
+## 1.2 Finding customers (not built yet)
+
+### 1.2.1 Customer needs
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| Needs: price | – | – |
+| Needs: quality | – | – |
+| Needs: choice | – | – |
+| Needs: convenience | – | – |
+| Why meeting needs matters: sales and survival | – | – |
+
+### 1.2.2 Market research
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| What research is for | – | – |
+| Primary: survey | – | – |
+| Primary: questionnaire | – | – |
+| Primary: focus group | – | – |
+| Primary: observation | – | – |
+| Secondary: internet | – | – |
+| Secondary: market reports | – | – |
+| Secondary: government reports | – | – |
+| Qualitative data | – | – |
+| Quantitative data | – | – |
+| Using social media for research | – | – |
+| Reliable data | – | – |
+
+### 1.2.3 Market segmentation
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| By location | – | – |
+| By demographics | – | – |
+| By lifestyle | – | – |
+| By income | – | – |
+| By age | – | – |
+| Market maps | – | – |
+| Finding a gap | – | – |
+| Seeing the competition | – | – |
+
+### 1.2.4 The competitive environment
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| Strengths and weaknesses: price | – | – |
+| Strengths and weaknesses: quality | – | – |
+| Strengths and weaknesses: location | – | – |
+| Strengths and weaknesses: product range | – | – |
+| Strengths and weaknesses: customer service | – | – |
+| How rivals change decisions | – | – |
+
+## 1.3 Money
+
+### 1.3.1 Business aims and objectives
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| What aims and objectives are | “What are you aiming for?” (1.3.1) step 2, 3 | Spot an objective (1.3.1 step 10) |
+| Financial: survival | “What are you aiming for?” (1.3.1) step 4, 5 | Money aims or not (1.3.1 step 9); Match the aim (1.3.1 step 11); Explain: survival (1.3.1 step 14) |
+| Financial: profit | “What are you aiming for?” (1.3.1) step 4 | Money aims or not (1.3.1 step 9) |
+| Financial: sales | “What are you aiming for?” (1.3.1) step 4 | Money aims or not (1.3.1 step 9) |
+| Financial: market share | “What are you aiming for?” (1.3.1) step 4, 8 | Money aims or not (1.3.1 step 9); Match the aim (1.3.1 step 11) |
+| Financial: financial security | “What are you aiming for?” (1.3.1) step 4 | Money aims or not (1.3.1 step 9); Match the aim (1.3.1 step 11) |
+| Non-financial: social objectives | “What are you aiming for?” (1.3.1) step 6, 8 | Money aims or not (1.3.1 step 9); Match the aim (1.3.1 step 11) |
+| Non-financial: personal satisfaction | “What are you aiming for?” (1.3.1) step 6 | Money aims or not (1.3.1 step 9) |
+| Non-financial: challenge | “What are you aiming for?” (1.3.1) step 6 | Money aims or not (1.3.1 step 9); Match the aim (1.3.1 step 11) |
+| Non-financial: independence and control | “What are you aiming for?” (1.3.1) step 6 | Money aims or not (1.3.1 step 9); Match the aim (1.3.1 step 11); Case: spot the aim (case study step 3) |
+| Why aims differ between businesses | “What are you aiming for?” (1.3.1) step 7 | Why aims differ (1.3.1 step 12) |
+
+### 1.3.2 Business revenues, costs and profits
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| Revenue | “Did we make money?” (1.3.2 part 1) step 2, 3 | Revenue (1.3.2a step 12); Spot the slip: profit (1.3.2a step 13) |
+| Fixed costs | “Did we make money?” (1.3.2 part 1) step 4 | Fixed or variable (1.3.2a step 11) |
+| Variable costs | “Did we make money?” (1.3.2 part 1) step 5 | Fixed or variable (1.3.2a step 11) |
+| Total costs | “Did we make money?” (1.3.2 part 1) step 6, 7 | Total costs (1.3.2a step 14) |
+| Profit and loss | “Did we make money?” (1.3.2 part 1) step 7, 8, 10 | Profit or loss (1.3.2a step 9); Profit, exam style (1.3.2a step 16); Formula: profit (1.3.2a step 15) |
+| Interest | “What does borrowing cost?” (1.3.2 part 4) step 2, 4, 5, 7 | What interest means (1.3.2d step 9); Interest % (1.3.2d step 6); Spot the slip: interest (1.3.2d step 12); Interest, exam style (1.3.2d step 13) |
+| Break-even level of output | “How many must I sell?” (1.3.2 part 2) step 2, 4, 5, 6, 10 | Round up (1.3.2b step 11); Break-even units (1.3.2b step 7); Spot the slip: break-even (1.3.2b step 15); Break-even, exam style (1.3.2b step 16); Case: break-even (case study step 6) |
+| Margin of safety | “How safe is my stall?” (1.3.2 part 3) step 7, 8 | Margin of safety (1.3.2c step 9); Case: margin of safety (case study step 8) |
+| Reading break-even charts | “How safe is my stall?” (1.3.2 part 3) step 2, 3, 4, 5, 6 | Read the chart (1.3.2c step 11); Read profit off a chart (1.3.2c step 15) |
+| What changes in price, cost and sales do to the chart | “How safe is my stall?” (1.3.2 part 3) step 10 | What moves break-even (1.3.2c step 13) |
+
+### 1.3.3 Cash and cash flow
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| Why cash matters: paying suppliers, overheads and staff | “Why is the tin empty?” (1.3.3 part 1) step 2, 4, 6 | Explain: why cash matters (1.3.3a step 11); Is it cash yet? (1.3.3a step 7) |
+| Why cash matters: avoiding insolvency | “Why is the tin empty?” (1.3.3 part 1) step 5 | Running out of cash (1.3.3a step 10) |
+| The difference between cash and profit | “Why is the tin empty?” (1.3.3 part 1) step 1, 3 | Cash or profit (1.3.3a step 8); Is it cash yet? (1.3.3a step 7) |
+| Cash inflows, outflows and net cash flow | “Will the cash last?” (1.3.3 part 2) step 3, 4 | Net cash flow (1.3.3b step 5); Complete the table (1.3.3b step 13) |
+| Opening and closing balances | “Will the cash last?” (1.3.3 part 2) step 3, 6 | Closing balance (1.3.3b step 7); Complete the table (1.3.3b step 13) |
+| Reading and fixing a cash-flow forecast | “Will the cash last?” (1.3.3 part 2) step 2, 8 | Find the danger month (1.3.3b step 10); Fix a cash gap (1.3.3b step 12); Explain: why forecast (1.3.3b step 14) |
+
+### 1.3.4 Sources of business finance
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| Short-term: overdraft | “Money for a small gap” (1.3.4 part 1) step 3, 5, 6 | Overdraft or trade credit (1.3.4a step 7); Short-term finance (1.3.4a step 8); Using an overdraft (1.3.3a step 9); Explain: overdraft drawback (1.3.4a step 11) |
+| Short-term: trade credit | “Money for a small gap” (1.3.4 part 1) step 4, 5, 6 | Overdraft or trade credit (1.3.4a step 7); Short-term finance (1.3.4a step 8) |
+| Long-term: personal savings | “Money for something big” (1.3.4 part 2) step 2 | Match the source (1.3.4b step 7); All eight sources (1.3.4b step 8) |
+| Long-term: venture capital | “Money for something big” (1.3.4 part 2) step 4 | Match the source (1.3.4b step 7); All eight sources (1.3.4b step 8); Pick the best source (1.3.4b step 9) |
+| Long-term: share capital | “Money for something big” (1.3.4 part 2) step 3, 4 | Match the source (1.3.4b step 7); Loan or shares (1.3.4b step 10); Case: justify (case study step 15) |
+| Long-term: loan | “Money for something big” (1.3.4 part 2) step 2 | Match the source (1.3.4b step 7); Loan or shares (1.3.4b step 10); Case: justify (case study step 15) |
+| Long-term: retained profit | “Money for something big” (1.3.4 part 2) step 2 | Match the source (1.3.4b step 7); All eight sources (1.3.4b step 8); Pick the best source (1.3.4b step 9) |
+| Long-term: crowdfunding | “Money for something big” (1.3.4 part 2) step 4 | Match the source (1.3.4b step 7); Discuss: crowdfunding (1.3.4b step 12) |
+| Short-term or long-term? | “Money for a small gap” (1.3.4 part 1) step 2; “Money for something big” (1.3.4 part 2) step 5 | Short-term or long-term (1.3.4a step 10); All eight sources (1.3.4b step 8) |
+
+## 1.4 Opening properly (not built yet)
+
+### 1.4.1 Business ownership
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| Limited liability | – | – |
+| Unlimited liability | – | – |
+| Sole trader: good and bad | – | – |
+| Partnership: good and bad | – | – |
+| Private limited company: good and bad | – | – |
+| Franchising: good and bad | – | – |
+
+### 1.4.2 Business location
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| Near the market | – | – |
+| Near labour | – | – |
+| Near materials | – | – |
+| Near competitors | – | – |
+| The type of business | – | – |
+| How the internet changes location | – | – |
+
+### 1.4.3 The marketing mix
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| Price | – | – |
+| Product | – | – |
+| Promotion | – | – |
+| Place | – | – |
+| How the four work together | – | – |
+| Changing customer needs | – | – |
+| How technology changes the mix | – | – |
+
+### 1.4.4 Business plans
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| Business idea | – | – |
+| Aims and objectives | – | – |
+| Target market | – | – |
+| Forecast revenue, cost and profit | – | – |
+| Cash-flow forecast | – | – |
+| Sources of finance | – | – |
+| Location | – | – |
+| Marketing mix | – | – |
+| Why plan: less risk | – | – |
+| Why plan: getting finance | – | – |
+
+## 1.5 The outside world (not built yet)
+
+### 1.5.1 Stakeholders
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| Owners (shareholders) | – | – |
+| Employees | – | – |
+| Customers | – | – |
+| Managers | – | – |
+| Suppliers | – | – |
+| Local community | – | – |
+| Pressure groups | – | – |
+| The government | – | – |
+| How a business affects stakeholders | – | – |
+| How stakeholders affect a business | – | – |
+| Conflicts between stakeholders | – | – |
+
+### 1.5.2 Technology and business
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| E-commerce | – | – |
+| Social media | – | – |
+| Digital communication | – | – |
+| Payment systems | – | – |
+| Effect on sales | – | – |
+| Effect on costs | – | – |
+| Effect on the marketing mix | – | – |
+
+### 1.5.3 Legislation and business
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| Consumer law: quality | – | – |
+| Consumer law: consumer rights | – | – |
+| Employment law: recruitment | – | – |
+| Employment law: pay | – | – |
+| Employment law: discrimination | – | – |
+| Employment law: health and safety | – | – |
+| The cost of following the law | – | – |
+| What happens if you break it | – | – |
+
+### 1.5.4 The economy and business
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| Unemployment | – | – |
+| Consumer income | – | – |
+| Inflation | – | – |
+| Interest rates | – | – |
+| Taxation | – | – |
+| Exchange rates | – | – |
+
+### 1.5.5 External influences
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| Responding to technology | – | – |
+| Responding to law | – | – |
+| Responding to the economy | – | – |
+
+## 2.1 Growing and going global (not built yet)
+
+### 2.1.1 Business growth
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| Organic growth: new products | – | – |
+| Organic growth: new markets | – | – |
+| External growth: merger | – | – |
+| External growth: takeover | – | – |
+| Public limited companies | – | – |
+| Internal finance: retained profit | – | – |
+| Internal finance: selling assets | – | – |
+| External finance: loan | – | – |
+| External finance: share capital | – | – |
+| Stock market flotation | – | – |
+
+### 2.1.2 Changes in aims and objectives
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| Why they change: market conditions | – | – |
+| Why they change: technology | – | – |
+| Why they change: performance | – | – |
+| Why they change: law | – | – |
+| Why they change: internal reasons | – | – |
+| How they change: survival or growth | – | – |
+| How they change: entering or leaving markets | – | – |
+| How they change: size of the workforce | – | – |
+| How they change: product range | – | – |
+
+### 2.1.3 Business and globalisation
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| Imports | – | – |
+| Exports | – | – |
+| Changing location | – | – |
+| Multinationals | – | – |
+| Tariffs | – | – |
+| Trade blocs | – | – |
+| Competing with e-commerce | – | – |
+| Changing the marketing mix abroad | – | – |
+
+### 2.1.4 Ethics, the environment and business
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| Ethics against profit | – | – |
+| The environment against profit | – | – |
+| Pressure groups and the marketing mix | – | – |
+
+## 2.2 Marketing (not built yet)
+
+### 2.2.1 Product
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| Design mix: function | – | – |
+| Design mix: aesthetics | – | – |
+| Design mix: cost | – | – |
+| Product life cycle: every phase | – | – |
+| Extension strategies | – | – |
+| Differentiation | – | – |
+
+### 2.2.2 Price
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| Pricing strategies | – | – |
+| Influence of technology | – | – |
+| Influence of competition | – | – |
+| Influence of market segments | – | – |
+| Influence of the life cycle | – | – |
+
+### 2.2.3 Promotion
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| Advertising | – | – |
+| Sponsorship | – | – |
+| Product trials | – | – |
+| Special offers | – | – |
+| Branding | – | – |
+| Choosing for each segment | – | – |
+| Targeted online advertising | – | – |
+| Viral advertising | – | – |
+| E-newsletters | – | – |
+
+### 2.2.4 Place
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| Retailers | – | – |
+| E-tailers | – | – |
+
+### 2.2.5 Using the marketing mix
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| How each part affects the others | – | – |
+| Building a competitive advantage | – | – |
+| Making decisions with the whole mix | – | – |
+
+## 2.3 Making and selling (not built yet)
+
+### 2.3.1 Business operations
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| What operations is for | – | – |
+| Job production | – | – |
+| Batch production | – | – |
+| Flow production | – | – |
+| Technology: cost | – | – |
+| Technology: productivity | – | – |
+| Technology: quality | – | – |
+| Technology: flexibility | – | – |
+
+### 2.3.2 Working with suppliers
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| Reading bar gate stock graphs | – | – |
+| Just in time | – | – |
+| Procurement: quality | – | – |
+| Procurement: delivery | – | – |
+| Procurement: availability | – | – |
+| Procurement: cost | – | – |
+| Procurement: trust | – | – |
+| Effects on costs, reputation and customer satisfaction | – | – |
+
+### 2.3.3 Managing quality
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| Quality control | – | – |
+| Quality assurance | – | – |
+| Effect on cost and competitive advantage | – | – |
+
+### 2.3.4 The sales process
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| Product knowledge | – | – |
+| Speed and efficiency | – | – |
+| Customer engagement | – | – |
+| Responding to feedback | – | – |
+| After-sales service | – | – |
+| Why good service matters | – | – |
+
+## 2.4 Finance (not built yet)
+
+### 2.4.1 Business calculations
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| Gross profit | – | – |
+| Net profit | – | – |
+| Gross profit margin | – | – |
+| Net profit margin | – | – |
+| Average rate of return | – | – |
+
+### 2.4.2 Understanding business performance
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| Reading graphs and charts | – | – |
+| Financial data | – | – |
+| Marketing data | – | – |
+| Market data | – | – |
+| Limits of financial information | – | – |
+
+## 2.5 Hiring a team (not built yet)
+
+### 2.5.1 Organisational structures
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| Hierarchical | – | – |
+| Flat | – | – |
+| Centralised | – | – |
+| Decentralised | – | – |
+| Communication problems | – | – |
+| Part-time and full-time | – | – |
+| Flexible hours | – | – |
+| Permanent, temporary and freelance | – | – |
+| Technology and remote working | – | – |
+
+### 2.5.2 Effective recruitment
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| Job roles and responsibilities | – | – |
+| Job description | – | – |
+| Person specification | – | – |
+| Application form | – | – |
+| CV | – | – |
+| Internal recruitment | – | – |
+| External recruitment | – | – |
+
+### 2.5.3 Effective training and development
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| Formal training | – | – |
+| Informal training | – | – |
+| Self-learning | – | – |
+| Ongoing training | – | – |
+| Targets and performance reviews | – | – |
+| Why train: motivation | – | – |
+| Why train: keeping staff | – | – |
+| Why train: new technology | – | – |
+
+### 2.5.4 Motivation
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| Why motivation matters | – | – |
+| Pay | – | – |
+| Bonus | – | – |
+| Commission | – | – |
+| Promotion | – | – |
+| Fringe benefits | – | – |
+| Job rotation | – | – |
+| Job enrichment | – | – |
+| Autonomy | – | – |
+
+## Formulas
+
+Each one is built from pieces, watched line by line, done with help, then done alone.
+
+| Formula | Built and practised in | Questions |
+|---|---|---|
+| Revenue = price × quantity | “Did we make money?” (1.3.2 part 1) | Revenue (1.3.2a step 12); Formula: revenue (regular customers) |
+| Total cost = fixed costs + variable costs | “Did we make money?” (1.3.2 part 1) | Total costs (1.3.2a step 14); Formula: total costs (regular customers) |
+| Profit = revenue − total costs | “Did we make money?” (1.3.2 part 1) | Profit or loss (1.3.2a step 9); Profit, exam style (1.3.2a step 16); Formula: profit (1.3.2a step 15) |
+| Break-even units = fixed costs ÷ (price − variable cost per unit), rounded up | “How many must I sell?” (1.3.2 part 2) | Break-even units (1.3.2b step 7); Break-even, exam style (1.3.2b step 16); Round up (1.3.2b step 11); Formula: break-even units (1.3.2b step 13) |
+| Break-even revenue = break-even units × price | “How many must I sell?” (1.3.2 part 2) | Break-even revenue (1.3.2b step 9); Formula: break-even revenue (regular customers) |
+| Margin of safety = actual or budgeted sales − break-even sales | “How safe is my stall?” (1.3.2 part 3) | Margin of safety (1.3.2c step 9); Formula: margin of safety (1.3.2c step 14) |
+| Interest % = (total repayment − amount borrowed) ÷ amount borrowed × 100 | “What does borrowing cost?” (1.3.2 part 4) | Interest % (1.3.2d step 6); Interest, exam style (1.3.2d step 13); Formula: interest % (1.3.2d step 10) |
+| Net cash flow = cash in − cash out | “Will the cash last?” (1.3.3 part 2) | Net cash flow (1.3.3b step 5); Formula: net cash flow (regular customers) |
+| Closing balance = opening balance + net cash flow | “Will the cash last?” (1.3.3 part 2) | Closing balance (1.3.3b step 7); Complete the table (1.3.3b step 13); Formula: closing balance (regular customers) |
+| Gross profit = sales revenue − cost of sales | – | – |
+| Net profit = gross profit − other operating expenses and interest | – | – |
+| Gross profit margin % = gross profit ÷ sales revenue × 100 | – | – |
+| Net profit margin % = net profit ÷ sales revenue × 100 | – | – |
+| Average rate of return % = average annual profit ÷ cost of investment × 100 | – | – |
+| Percentage change = change ÷ original × 100 | – | – |
+| Average = total ÷ how many | – | – |
+| Market share % = your sales ÷ total market sales × 100 | – | – |
+
+## Exam question types
+
+| Type | Where you practise it |
+|---|---|
+| Multiple choice | “What are you aiming for?” (1.3.1); “How many must I sell?” (1.3.2 part 2); “How safe is my stall?” (1.3.2 part 3); “What does borrowing cost?” (1.3.2 part 4); “Why is the tin empty?” (1.3.3 part 1); “Will the cash last?” (1.3.3 part 2) and 2 more |
+| Define | – |
+| Give | – |
+| State | – |
+| Identify | – |
+| Complete the table | “Will the cash last?” (1.3.3 part 2) |
+| Calculate | “Did we make money?” (1.3.2 part 1); “How many must I sell?” (1.3.2 part 2); “How safe is my stall?” (1.3.2 part 3); “What does borrowing cost?” (1.3.2 part 4); “The toastie van” (case study) |
+| Outline | “The toastie van” (case study) |
+| Explain | “What are you aiming for?” (1.3.1); “Why is the tin empty?” (1.3.3 part 1); “Will the cash last?” (1.3.3 part 2); “Money for a small gap” (1.3.4 part 1) |
+| Discuss | “Money for something big” (1.3.4 part 2) |
+| Analyse | – |
+| Justify | “The toastie van” (case study) |
+| Evaluate | – |
+
+## Case studies
+
+All the businesses in them are invented.
+
+| Topic | Case study |
+|---|---|
+| 1.1 | – |
+| 1.2 | – |
+| 1.3 | The toastie van |
+| 1.4 | – |
+| 1.5 | – |
+| All of Theme 1 | – |
+| 2.1 | – |
+| 2.2 | – |
+| 2.3 | – |
+| 2.4 | – |
+| 2.5 | – |
+| All of Theme 2 | – |

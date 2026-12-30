@@ -1,0 +1,101 @@
+/* Checks that do not need the whole game to be played. Run: node tests/checks.js
+   1. Every calculation is worked out again here, a different way, and compared with the game's answer.
+   2. Closing halfway and reopening, save codes, damaged saves and old saves.
+   3. Each round has all its parts, and no activity comes twice in a row.
+   4. Words used before they are explained (a list to read by eye: add WORDS=1). */
+const { chromium } = require('playwright'), path = require('path');
+const root = path.join(__dirname, '..'), url = 'file://' + root + '/index.html';
+
+/* ---- the sums, done the long way on purpose ---- */
+const add = (...a) => a.reduce((x, y) => x + Math.round(y * 100), 0) / 100;
+const times = (a, n) => { let t = 0; for (let i = 0; i < n; i++) t += Math.round(a * 100); return t / 100; };
+const get = (d, re) => { const x = d.filter(q => re.test(q.t)); if (x.length !== 1) throw new Error(`${x.length} labels match ${re} in ${d.map(q => q.t).join(', ')}`); return x[0].n; };
+const LONG = {
+  'interest-exam': d => { const b = get(d, /^borrowed/), back = times(get(d, /a month/), get(d, /months/)); return add(back, -b) * 100 / b; },
+  'c13-be': d => { const left = get(d, /price/) - get(d, /to make one/); let n = 0; while (n * left < get(d, /parking/)) n++; return n; },
+  'chart-read': d => add(get(d, /^revenue/), -get(d, /^total costs/)),
+  'overdraft-calc': d => add(get(d, /in the bank/), -get(d, /bill to pay/)),
+  revenue: d => times(get(d, /^price$/), get(d, /sold$/)),
+  'total-cost': d => add(times(get(d, /to make one/), get(d, /made$/)), get(d, /rent/)),
+  profit: d => { const n = get(d, /sold$/); return add(times(get(d, /^price$/), n), -times(get(d, /to make one/), n), -get(d, /rent/)); },
+  'be-units': d => { const bill = get(d, /rent|bills|fixed/), left = get(d, /price/) - get(d, /to make one|ingredients|each/); let n = 0; while (n * left < bill - 1e-9) n++; return n; },
+  'be-rev': d => times(get(d, /price/), get(d, /break even/)),
+  mos: d => get(d, /sold|expected|expects/) - get(d, /to break even/),
+  interest: d => { const b = get(d, /borrowed/), extra = add(get(d, /paid back/), -b); return extra * 100 / b; },
+  'net-cash': d => add(get(d, /cash in/), -get(d, /cash out/)),
+  closing: d => add(get(d, /opening/), get(d, /net cash/))
+};
+module.exports = { LONG, add, times, get };
+
+(async () => {
+  if (require.main !== module) return;
+  const b = await chromium.launch(); let bad = 0; const say = (ok, t) => { if (!ok) bad++; console.log((ok ? 'ok   ' : 'FAIL ') + t); };
+  const open = async c => { const p = await c.newPage(); p.on('pageerror', e => { say(false, 'crash: ' + e.message); }); await p.goto(url); await p.addScriptTag({ path: path.join(__dirname, 'bot.js') }); return p; };
+
+  /* 1. calculations */
+  const c1 = await b.newContext(), p1 = await open(c1);
+  const calcs = await p1.evaluate(() => { const out = {}; Object.keys(G.skills).forEach(id => { const k = G.skills[id]; for (let i = 1; i <= 250; i++) { const s = k.make(G.rng(i * 7919), {}); if (s.type !== 'calc') return; (out[id] = out[id] || []).push({ as: k.as || id, d: s.data.map(x => ({ t: x.t, n: x.n, v: x.v })), ans: s.ans, tol: s.tol || .005, unit: s.unit, m: (s.mistakes || []).filter(Boolean).map(x => x.v), help: s.help && s.help[s.help.length - 1].ans, long: s.long }); } }); return out; });
+  let sums = 0; const missing = [];
+  for (const id of Object.keys(calcs)) { const L = LONG[id] || LONG[calcs[id][0].as]; let w = 0, eg = ''; for (const s of calcs[id]) { let v; if (s.long !== undefined) v = s.long; else if (!L) { missing.push(id); break; } else try { v = L(s.d); } catch (e) { w++; eg = e.message; continue; } sums++; if (Math.abs(v - s.ans) > s.tol + 1e-6) { w++; eg = `${JSON.stringify(s.d)} game says ${s.ans}, long way says ${v}`; } if (s.help !== undefined && s.help !== null && Math.abs(s.help - s.ans) > s.tol + 1e-6) { w++; eg = `help ends on ${s.help}, answer is ${s.ans}`; } s.d.forEach(q => { const shown = parseFloat(String(q.v).replace(/[£,%()]/g, '').replace('−', '-')); if (Math.abs(shown - q.n) > .0051) { w++; eg = `label shows ${q.v} but the game uses ${q.n}`; } }); } if (w) say(false, `${id}: ${w} wrong. ${eg}`); }
+  say(!missing.length, `${sums} calculations checked against a separate method${missing.length ? '. No separate method for: ' + missing.join(', ') : ''}`);
+
+  /* 2. saving */
+  const c2 = await b.newContext(); let p = await open(c2);
+  const nights = await p.evaluate(() => [].concat(...G.TOPICS.filter(t => G.topics[t.id]).map(t => G.nightsOf(t.id).map(n => n.id))));
+  const some = nights.filter((_, i) => i % Math.max(1, Math.floor(nights.length / 8)) === 0).slice(0, 9); let same = 0;
+  const now = q => q.evaluate(() => JSON.stringify([G.S.cur && G.S.cur.at, G.now && G.now.s, document.querySelector('.in').innerText]));
+  for (const id of some) {
+    await p.evaluate(async id => { G.S.set.calm = true; G.S.started = true; G.start(id); const half = Math.floor(G.S.cur.q.length / 2); let g = 0; while (G.S.cur.at < half && g++ < 60) await bot.step({}); }, id);
+    const before = await now(p), jar = await p.evaluate(() => G.S.jar); await p.close(); p = await open(c2);
+    const home = await p.evaluate(() => document.querySelector('.nextup').textContent); await p.evaluate(() => G.play()); const after = await now(p), jar2 = await p.evaluate(() => G.S.jar);
+    if (before === after && jar === jar2 && /Carry on/.test(home)) same++; else say(false, `${id}: reopened in a different place\n     ${before.slice(0, 200)}\n     ${after.slice(0, 200)}`);
+    const done = await p.evaluate(async id => { await bot.finish({}); const d = !!G.S.done[id]; document.querySelector('[data-a=stop]').click(); return d && !G.S.cur; }, id); if (!done) say(false, id + ' could not be finished after reopening');
+  }
+  say(same === some.length, `${same} of ${some.length} rounds reopened exactly where they were left, with the same numbers`);
+  const code = await p.evaluate(() => G.exportCode()), was = await p.evaluate(() => JSON.stringify(G.S));
+  const c3 = await b.newContext(), p3 = await open(c3);
+  say(await p3.evaluate(([c, was]) => G.importCode('  ' + c.slice(0, 40) + '\n ' + c.slice(40)) && JSON.stringify(G.S) === was, [code, was]), 'a save code moves everything to a new device');
+  say(await p3.evaluate(c => !G.importCode(c.slice(0, -5)) && !G.importCode('hello'), code), 'half a save code is refused and nothing is lost');
+  await p3.evaluate(() => { localStorage.setItem('rainy-day-money', '{broken'); }); const p4 = await open(c3);
+  say(await p4.evaluate(was => JSON.stringify(G.S.done) === JSON.stringify(JSON.parse(was).done), was), 'a damaged save is rescued from the second copy');
+  /* a save made by an older version: missing new parts, and halfway through a step that no longer exists */
+  await p4.evaluate(id => { const o = { v: 1, started: true, name: 'Old Stall', jar: 77, done: { [id]: { n: 2, day: 5 }, 'gone-night': { n: 1 } }, skills: { revenue: { r: 3, w: 1, due: [1] }, 'gone-skill': { r: 1, w: 0, due: [2] } }, mock: { '1.3': false }, cur: { n: id, at: 3, sub: { p: 1, i: 4 }, earned: 6, q: [{ k: 'problem1', seed: 1 }, { k: 'old-step', seed: 2 }, { q: 'gone-skill', seed: 4, why: 'retry' }, { k: 'also-gone', seed: 3 }, { k: 'prove1', seed: 5 }, { v: 'pay' }] } }; const t = JSON.stringify(o); localStorage.setItem('rainy-day-money', t); localStorage.setItem('rainy-day-money-copy', t); }, nights[1] || nights[0]);
+  const p5 = await open(c3);
+  say(await p5.evaluate(async id => { const s = G.S; if (!(s.jar === 77 && s.name === 'Old Stall' && s.done[id].n === 2 && s.done['gone-night'] && s.mock['1.3'] === false && s.mock['1.1'] === true && s.set.sound === false)) return false; G.play(); if (!document.querySelector('.play')) return false; G.S.set.calm = true; await bot.finish({}); return !!G.S.cur.paid && !bot.errs.length; }, nights[1] || nights[0]), 'an old save keeps its progress after an update, even halfway through a round that changed');
+  /* regular customers come back after 1, 3 and 7 days */
+  const c6 = await b.newContext(), p6 = await open(c6);
+  say(await p6.evaluate(async id => {
+    G.S.set.calm = true; G.S.started = true; const n = G.nights[id]; await bot.play(id, {}); document.querySelector('[data-a=stop]').click(); if (G.due().length) return 'due too soon';
+    const res = []; for (const d of [1, 3, 7]) { G.dayShift = d; if (!G.due().length) return `nothing due after ${d} days`; G.S.lastWasVisit = false; if (G.pick().go !== 'visit') return 'visit not picked'; G.play(); if (G.S.cur.n !== 'visit') return 'visit did not start'; await bot.finish({}); document.querySelector('[data-a=stop]').click(); res.push(G.due().length); } return bot.errs.length ? bot.errs.join('; ') : true;
+  }, nights[0]) === true, 'regular customers come back after 1, 3 and 7 days');
+  say(await p6.evaluate(async () => { G.dayShift = 400; Object.keys(G.S.skills).forEach(k => { G.S.skills[k].due = []; }); const m = G.mixSkills(); if (!m.length) return false; G.visit(m, true); const j = G.S.jar; await bot.finish({}); return G.S.jar - j <= m.length + 4 && !bot.errs.length; }), 'easy repeats earn very little');
+  say(await p6.evaluate(() => { const ids = G.TOPICS.filter(t => G.topics[t.id]).map(t => t.id), keep = Object.assign({}, G.S.mock); G.S.cur = null; G.S.done = {}; Object.keys(G.S.skills).forEach(k => { G.S.skills[k].due = []; }); let ok = true; ids.forEach(on => { ids.forEach(i => { G.S.mock[i] = i === on; }); const q = G.pick(); if (!(q.go === 'night' && G.nights[q.id].topic === on)) ok = false; }); G.S.mock = keep; return ok; }), 'Play only picks topics that are switched on');
+
+  /* 3. shape of every round */
+  const shape = await p1.evaluate(() => {
+    const out = [], ALL = [].concat(...Object.keys(G.topics).map(t => G.nightsOf(t)));
+    ALL.forEach(n => {
+      const kind = s => { const o = s.q && !s.type ? G.skills[s.q].make(G.rng(5), {}) : s.type ? s : s.make(G.rng(5), {}); return o.type + (o.grow || o.move ? ' with a slider' : ''); }, ph = s => s.ph || 'learn';
+      const ls = n.steps.filter(s => ph(s) === 'learn' && !(n.isCase)), pr = n.steps.filter(s => ph(s) === 'prove' && !['talk', 'read', 'versus'].includes(s.type)), pl = n.steps.filter(s => ph(s) === 'play');
+      n.steps.forEach((s, i) => { if (s.q && !s.type && !G.skills[s.q]) out.push(`${n.id}: no skill called ${s.q}`); if (s.idea && !G.skills[s.idea]) out.push(`${n.id}: no idea called ${s.idea}`); if (i && kind(s) === kind(n.steps[i - 1]) && kind(s) !== 'read') out.push(`${n.id}: ${kind(s)} twice in a row (${n.steps[i - 1].key}, ${s.key})`); });
+      if (!n.isCase) { if (ph(n.steps[0]) !== 'problem') out.push(`${n.id}: does not start with a problem`); if (ls.length < 4 || ls.length > 9) out.push(`${n.id}: ${ls.length} learn steps`); if (!pl.length) out.push(`${n.id}: no game`); if (pr.length < 4 || pr.length > 6) out.push(`${n.id}: ${pr.length} questions`); }
+      if (!(n.ways || []).length) out.push(`${n.id}: no other explanations`); if (!n.pay || !n.pay.up || !n.pay.line) out.push(`${n.id}: no payday`);
+      (n.recall || []).forEach(k => { if (!G.skills[k]) out.push(`${n.id}: comes back later, but no skill called ${k}`); });
+      (n.ways || []).forEach((w, i) => (w.for || []).forEach(k => { if (!G.skills[k]) out.push(`${n.id}: way ${i} is for a missing skill ${k}`); }));
+    });
+    Object.keys(G.topics).forEach(t => G.topics[t].rounds.forEach(r => { const w = [].concat(...(r.nights || [r]).map(n => n.ways || [])); if (w.length < 2) out.push(`${r.id}: only ${w.length} other explanations`); }));
+    const used = new Set(); ALL.forEach(n => { n.steps.forEach(s => { if (s.q && !s.type) used.add(s.q); }); (n.recall || []).forEach(k => used.add(k)); }); Object.keys(G.skills).forEach(k => { const id = G.skills[k].as || k; if (!ALL.some(n => n.topic === G.skills[id].topic && (n.ways || []).some(w => (w.for || []).includes(id)))) out.push(`skill ${k} has no other explanation`); if (!used.has(k)) out.push(`skill ${k} is never asked`); });
+    return out;
+  });
+  shape.forEach(x => say(false, x)); say(!shape.length, 'every round has a problem, short steps, a game, questions, other explanations and a payday');
+
+  /* 4. words before they are explained */
+  const early = await p1.evaluate(() => {
+    const EVERY = ['price', 'cash', 'loan', 'share', 'quantity', 'key word', 'interest', 'aim'], out = [];
+    const texts = o => { const a = []; const go = (x, d) => { if (d > 7 || x === null || x === undefined) return; if (typeof x === 'string') a.push(x); else if (typeof x === 'object') Object.keys(x).forEach(k => { if (!['type', 'a', 'id', 'ph', 'f', 'k', 'q', 'bin', 'idea', 'cmd', 'key', 'c', 'm', 'umb', 'fx', 'arm', 'anchor'].includes(k)) go(x[k], d + 1); }); }; go(o, 0); return a.join(' • '); };
+    Object.keys(G.topics).forEach(t => { const seen = {}, terms = Object.keys(G.words).filter(w => !EVERY.includes(w) && !G.CMD[w[0].toUpperCase() + w.slice(1)]); G.nightsOf(t).forEach(n => n.steps.forEach(s => { let o; try { o = s.q && !s.type ? G.skills[s.q].make(G.rng(3), {}) : s.make ? s.make(G.rng(3), {}) : s; } catch (e) { return; } const x = texts(o) + (o.f && G.formulas[o.f] ? ' [[' + G.formulas[o.f].name + ']]' : ''); terms.forEach(w => { if (seen[w]) return; const re = new RegExp('(^|[^a-z])' + w.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&') + '(e?s)?([^a-z]|$)', 'i'); if (!re.test(x)) return; seen[w] = 1; const tap = new RegExp('\\[\\[([^\\]]*\\|)?' + w.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&') + '(e?s)?\\]\\]', 'i'); if (!tap.test(x)) { const i = x.search(re); out.push(`${n.id}/${s.key}: “${w}” … ${x.slice(Math.max(0, i - 30), i + 50).replace(/\n/g, ' ')}`); } }); })); });
+    return out;
+  });
+  console.log(`note ${early.length} exam words first appear without a tap-for-meaning${process.env.WORDS ? '' : ' (WORDS=1 lists them)'}`); if (process.env.WORDS) early.filter(x => !process.env.IN || x.startsWith(process.env.IN)).forEach(x => console.log('     ' + x));
+  await b.close(); console.log(bad ? `\n${bad} problems` : '\nAll good'); process.exit(bad ? 1 : 0);
+})();

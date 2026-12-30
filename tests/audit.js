@@ -1,0 +1,53 @@
+/* Looks at whatever is on screen and lists anything that breaks the clarity rules. Runs inside the page. */
+(function () {
+  const G = window.G, $ = G.$, $$ = G.$$;
+  const vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; };
+  const words = s => (s.replace(/[“”"().,!?:;…]/g, ' ').match(/[A-Za-z0-9£%’'−-]+/g) || []).filter(w => /[A-Za-z0-9]/.test(w)).length;
+  /* text a player reads, without the header, buttons row, keypad or chart axes */
+  const readable = root => {
+    let t = '';
+    const walk = n => {
+      if (n.nodeType === 3) { t += n.data + ' '; return; }
+      if (n.nodeType !== 1) return;
+      if (n.closest('svg') || n.classList.contains('pad') || n.classList.contains('foot') || n.classList.contains('evb')) return;
+      if (!vis(n) && n !== root) return;
+      n.childNodes.forEach(walk);
+    };
+    walk(root); return t.replace(/\s+/g, ' ').trim();
+  };
+  G.readable = readable; G.countWords = words;
+  G.audit = function (tag) {
+    document.getAnimations().forEach(a => { try { a.finish(); } catch (e) { a.cancel(); } });
+    const out = [], c = G.S.cur, e = c && c.q[c.at];
+    const id = c ? `${c.n}/${e ? e.k || e.q || e.v || (e.w && 'way ' + e.w.join('#')) : ''}${e && e.q ? ':' + (e.why || '') : ''}` : 'home';
+    const add = (kind, msg, n) => out.push({ kind, id, tag, msg, n: n || 0 });
+    const st = $('.stage'), inn = $('.in'), pan = $('.panel'), w = innerWidth, h = innerHeight; if (!pan) return out;
+    const isRead = !!$('.read', inn), fb = $$('.fb', inn).map(readable).join(' '), panel = readable(inn), stage = st ? readable(st) : '';
+    const n = words(panel) + words(stage) - words(fb), nf = words(fb);
+    if (!isRead) { if (n > 34) add('words', `${n} words: ${stage} || ${panel}`, n); if (nf > 34) add('feedback', `${nf} words: ${fb}`, nf); }
+    const m = document.body.innerText.match(/undefined|NaN|\[object|\{[a-z]:|\[\[|\]\]|\*\*|Infinity|null/); if (m) add('junk', `“${m[0]}” in ${panel.slice(0, 120)}`);
+    $$('.kw').forEach(k => { if (!G.word(k.dataset.w)) add('meaning', `no meaning for “${k.dataset.w}”`); });
+    if (inn.scrollHeight - inn.clientHeight > 6) add('scroll', `${inn.scrollHeight - inn.clientHeight}px hidden`, inn.scrollHeight - inn.clientHeight);
+    const fit = (sel, root) => $$(sel, root).filter(vis).forEach(x => {
+      const r = x.getBoundingClientRect();
+      if (r.left < -1 || r.right > w + 1) add('offside', `${sel} “${x.textContent.trim().slice(0, 30)}” ${Math.round(r.left)}..${Math.round(r.right)} of ${w}`);
+      if (x.scrollWidth > x.clientWidth + 3 && x.clientWidth > 0 && getComputedStyle(x).display !== 'inline') add('squash', `${sel} “${x.textContent.trim().slice(0, 40)}” is wider than its box`);
+    });
+    ['.bub', '.cap', '.stagechip', '.opt', '.card', '.bin', '.slot', '.btn', '.slate', '.n', '.bin span', '.opt span'].forEach(q => fit(q, $('#app')));
+    const hud = $('.hud'), hb = hud ? hud.getBoundingClientRect().bottom : 0;
+    $$('.bub,.cap.up,.stagechip', st).filter(vis).forEach(b => { const r = b.getBoundingClientRect(); if (r.top < hb - 3) add('hidden', `“${b.textContent.trim().slice(0, 30)}” is under the header by ${Math.round(hb - r.top)}px`); });
+    const sr = st.getBoundingClientRect(); if ($('.sp,.chartbox', st) && sr.height < 120) add('small', `picture is only ${Math.round(sr.height)}px tall`, 200 - sr.height);
+    const hit = (a, b) => { const x = Math.min(a.right, b.right) - Math.max(a.left, b.left), y = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top); return x > 5 && y > 5; };
+    const lab = $$('.bub,.cap,.stagechip', st).filter(vis);
+    for (let i = 0; i < lab.length; i++) for (let j = i + 1; j < lab.length; j++) if (hit(lab[i].getBoundingClientRect(), lab[j].getBoundingClientRect())) add('overlap', `“${lab[i].textContent.trim().slice(0, 24)}” and “${lab[j].textContent.trim().slice(0, 24)}”`);
+    const btn = $('.foot .btn.main'); if (btn && vis(btn)) { const r = btn.getBoundingClientRect(); if (r.bottom > h + 1) add('offside', `main button is below the screen by ${Math.round(r.bottom - h)}px`); }
+    /* numbers in a sum that have no label */
+    const bare = [];
+    const scan = x => x.childNodes.forEach(y => { if (y.nodeType === 3) { if (/\d/.test(y.data)) bare.push(y.data.trim()); } else if (y.nodeType === 1 && !y.classList.contains('n') && !y.closest('svg')) scan(y); });
+    $$('.slate.sum', inn).forEach(scan);
+    bare.forEach(t => { const t2 = t.replace(/× 100\b/g, '').replace(/\d[\d.,]* (towards rent|umbrellas?|sales)/g, ''); if (/\d/.test(t2)) add('bare', `in a sum: “${t}”`); });
+    /* tap targets */
+    $$('.opt,.card,.btn,.bin,.slot,.pad button,.ib', $('#app')).filter(vis).forEach(x => { const r = x.getBoundingClientRect(); if (r.height < 38 || r.width < 34) add('tiny', `${x.className} “${x.textContent.trim().slice(0, 20)}” ${Math.round(r.width)}×${Math.round(r.height)}`); });
+    return out;
+  };
+})();

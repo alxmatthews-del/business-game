@@ -1,0 +1,247 @@
+/* The flow of the game: home, rounds, wrong answers, regular customers, map and settings. */
+(function () {
+  const G = window.G, h = G.h, $ = G.$, $$ = G.$$, T = G.T, gbp = G.gbp;
+  const app = document.getElementById('app');
+  const REG = ['dot', 'stilt', 'mole', 'hedge', 'fox', 'goose', 'rabbit', 'duck'];
+  let ctx = null, tick = null;
+
+  /* ---------------- what is built, what is on ---------------- */
+  const built = () => G.TOPICS.filter(t => G.topics[t.id]);
+  const nightsOf = id => { const t = G.topics[id]; const a = []; t.rounds.forEach(r => (r.nights || [r]).forEach(n => a.push(n))); if (t.caseStudy) (t.caseStudy.nights || [t.caseStudy]).forEach(n => a.push(n)); return a; };
+  G.nightsOf = nightsOf;
+  const skillsLearned = () => Object.keys(G.S.skills).filter(k => G.skills[k]);
+  const on = id => { const t = G.skills[id] && G.skills[id].topic; return G.S.mock[t] !== false; };
+  const due = () => skillsLearned().filter(k => on(k) && (G.S.skills[k].due || []).some(d => d <= G.day()));
+  G.due = due;
+  G.pick = function () {
+    if (G.S.cur && valid(G.S.cur)) return { go: 'resume' };
+    if (!G.S.started) return { go: 'intro' };
+    const d = due(); if (d.length && G.S.lastWasVisit !== true) return { go: 'visit', skills: d.slice(0, 4) };
+    for (const t of built()) if (G.S.mock[t.id]) for (const n of nightsOf(t.id)) if (!G.S.done[n.id]) return { go: 'night', id: n.id };
+    if (d.length) return { go: 'visit', skills: d.slice(0, 4) };
+    return { go: 'mix' };
+  };
+  const label = n => n.isCase ? 'Case study' : n.round + (n.parts > 1 ? `, part ${n.part} of ${n.parts}` : '');
+  G.nightLabel = label;
+
+  /* ---------------- starting things ---------------- */
+  const valid = c => c.n === 'visit' || c.n === 'mix' ? c.q.every(e => !e.q || G.skills[e.q]) : !!G.nights[c.n];
+  function park() { const c = G.S.cur; if (c && c.n !== 'visit' && c.n !== 'mix' && !c.paid) { G.S.parked = G.S.parked || {}; G.S.parked[c.n] = c; } G.S.cur = null; }
+  G.start = function (id) {
+    park(); const n = G.nights[id], old = G.S.parked && G.S.parked[id];
+    if (old && !old.paid) { G.S.cur = old; delete G.S.parked[id]; }
+    else G.S.cur = { n: id, at: 0, sub: null, earned: 0, again: !!G.S.done[id], q: n.steps.map(s => ({ k: s.key, seed: G.seed() })).concat([{ v: 'pay' }]) };
+    G.save(); G.run();
+  };
+  G.visit = function (skills, mix) {
+    park(); const who = REG[(G.S.plays || 0) % REG.length]; G.S.plays = (G.S.plays || 0) + 1;
+    G.S.cur = { n: mix ? 'mix' : 'visit', who, at: 0, sub: null, earned: 0, q: [{ v: 'hi' }].concat(skills.map(q => ({ q, seed: G.seed(), why: mix ? 'mix' : 'visit' })), [{ v: 'bye' }]) };
+    G.save(); G.run();
+  };
+  G.mixSkills = () => { const s = skillsLearned().filter(on), day = G.day(); return s.map(k => [k, (G.S.skills[k].w || 0) * 2 - (G.S.skills[k].r || 0) + (day - (G.S.skills[k].last || day)) * .7 + Math.random()]).sort((a, b) => b[1] - a[1]).slice(0, 4).map(x => x[0]); };
+  G.play = function () {
+    const p = G.pick();
+    if (p.go === 'resume') { fixCur(); return G.run(); }
+    if (p.go === 'intro') return G.start('intro');
+    if (p.go === 'night') { G.S.lastWasVisit = false; return G.start(p.id); }
+    if (p.go === 'visit') { G.S.lastWasVisit = true; return G.visit(p.skills); }
+    const m = G.mixSkills(); if (m.length) return G.visit(m, true);
+    const any = built()[0]; G.start(nightsOf(any.id)[0].id);
+  };
+  /* If an update changed a round while you were halfway, keep everything that still exists. */
+  function fixCur() {
+    const c = G.S.cur, n = G.nights[c.n]; if (!n) return;
+    const ok = e => e.v || (e.w !== undefined ? waysAll(n)[e.w] : e.q ? G.skills[e.q] : n.steps.some(s => s.key === e.k));
+    const before = c.q.slice(0, c.at).filter(e => !ok(e)).length; const cur = c.q[c.at]; if (cur && !ok(cur)) c.sub = null;
+    c.q = c.q.filter(ok); c.at = Math.max(0, Math.min(c.at - before, c.q.length - 1));
+  }
+
+  /* ---------------- one step on screen ---------------- */
+  const hud = (left, frac) => `<header class="hud"><button type="button" class="ib" data-a="home" aria-label="Save and go home">${G.ICON.home}</button><div class="prog"><div class="t"><span class="lt">${left}</span><span class="ct"></span></div><div class="bar" role="progressbar" aria-valuenow="${Math.round(frac * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.max(4, frac * 100)}%"></i></div></div><button type="button" class="ib" data-a="snd" aria-label="Sound ${G.S.set.sound ? 'on' : 'off'}">${G.S.set.sound ? G.ICON.on : G.ICON.off}</button><div class="purse" aria-label="Your savings"><b>${gbp(G.S.jar)}</b>saved</div></header>`;
+  function shell(leftText, frac) {
+    G.unpop(); app.innerHTML = `<div class="scr play">${hud(leftText, frac)}<section class="stage"></section><section class="panel"><div class="in"></div><div class="foot"><button type="button" class="btn quiet" data-a="help">I don’t get it</button><div class="r"></div></div></section></div>`;
+    $('[data-a=home]', app).onclick = () => { G.save(); G.home(); };
+    $('[data-a=snd]', app).onclick = e => { G.setSound(!G.S.set.sound); const b = $('[data-a=snd]', app); b.innerHTML = G.S.set.sound ? G.ICON.on : G.ICON.off; b.setAttribute('aria-label', 'Sound ' + (G.S.set.sound ? 'on' : 'off')); };
+    return { stage: $('.stage', app), inn: $('.in', app), foot: $('.foot', app), panel: $('.panel', app) };
+  }
+  const waysAll = n => n.ways || [];
+  const waysFor = (skill, n) => { const all = []; const seen = new Set(); (n && n.ways ? [n] : []).concat(Object.values(G.nights).filter(x => x !== n && x.topic === (G.skills[skill] || {}).topic)).forEach(x => (x.ways || []).forEach((w, i) => { if (w.for && w.for.includes(skill) && !seen.has(x.id + i)) { seen.add(x.id + i); all.push([x.id, i]); } })); return all; };
+  const pickWay = (skill, n) => { let c = skill ? waysFor(skill, n) : []; if (!c.length && n && n.ways) c = n.ways.map((w, i) => [n.id, i]); if (!c.length) return null; const used = G.S.ways; c.sort((a, b) => (used[a.join('#')] || 0) - (used[b.join('#')] || 0)); return c[0]; };
+
+  let watch = null;
+  const observe = el => { if (watch) watch.disconnect(); if (!window.ResizeObserver) { place(el); return; } watch = new ResizeObserver(() => { place(el); refit(el); }); watch.observe(el.panel); watch.observe(el.stage); if (el.inn) { const m = () => more(el); el.inn.addEventListener('scroll', m); new MutationObserver(m).observe(el.inn, { childList: true, subtree: true }); setTimeout(m, 60); } place(el); };
+  /* when the words need more room the picture shrinks, so fit it again */
+  const refit = el => { if (!el.stage.isConnected) return; if (el.stage._draw) el.stage._draw(); else G.fitPic(el.stage); if (el.inn) more(el); };
+  /* a small sign whenever there is more to read below */
+  const more = el => el.panel.classList.toggle('more', el.inn.scrollHeight - el.inn.scrollTop - el.inn.clientHeight > 14);
+  const place = el => { if (!el.stage.isConnected) return; const r = el.stage.getBoundingClientRect(); if (r.height > 20) G.world.floorTo(Math.round(r.bottom - Math.min(26, r.height * .1))); };
+
+  G.run = function () {
+    const c = G.S.cur; if (!c) return G.home();
+    const n = G.nights[c.n], e = c.q[c.at]; if (!e) { G.S.cur = null; G.save(); return G.home(); }
+    if (e.v) return special(e, c, n);
+    let s, skill = null, r = G.rng(e.seed || 1);
+    if (e.w) { return showWay(e.w, () => advance(), c); }
+    if (e.q) { skill = G.skills[e.q]; s = skill.make(r, { guided: e.g }); s.ph = s.ph || (c.n === 'visit' || c.n === 'mix' ? 'visit' : 'prove'); }
+    else { const raw = n.steps.find(x => x.key === e.k); if (!raw) { c.at++; return G.run(); } if (raw.q && !raw.type) { skill = G.skills[raw.q]; s = Object.assign({}, skill.make(r, { guided: raw.guided }), { ph: raw.ph || 'prove' }); if (raw.guided) s.guided = true; } else s = raw.make ? Object.assign({ ph: raw.ph }, raw.make(r, c)) : raw; }
+    const left = c.q.length - c.at - 1, el = shell(`${left} step${left === 1 ? '' : 's'} left`, c.at / (c.q.length - 1));
+    G.world.view('step', $('.stage', app).getBoundingClientRect().bottom - 20, s.cam === undefined ? -900 : s.cam, s.ph === 'problem' ? .28 : .42);
+    observe(el);
+    const isQ = !!skill && !raw0(e, n).guided && s.ph !== 'learn';
+    const W = G.W[s.type]; if (!W) { console.error('No activity called ' + s.type); return; }
+    ctx = make(el, s, r, e, c, n, skill, isQ); G.now = { s, ctx, skill, e };
+    document.body.classList.toggle('calm', G.calm());
+    W(s, ctx); if (n && n.isCase) G.evidence(ctx); refit(el); requestAnimationFrame(() => refit(el));
+    $('[data-a=help]', app).onclick = () => help(skill, n, c, s);
+    clearInterval(tick); if (G.S.set.timer && s.ph === 'prove') { const t0 = Date.now(); tick = setInterval(() => { const ct = $('.ct', app); if (!ct || !el.inn.isConnected) return clearInterval(tick); const q = Math.floor((Date.now() - t0) / 1000); ct.textContent = `Time ${Math.floor(q / 60)}:${String(q % 60).padStart(2, '0')}`; }, 1000); }
+  };
+  const raw0 = (e, n) => (n && e.k && n.steps.find(x => x.key === e.k)) || {};
+
+  function make(el, s, r, e, c, n, skill, isQ) {
+    const right = $('.r', el.foot); let settled = false;
+    const x = {
+      stage: el.stage, inn: el.inn, panel: el.panel, r, isQ, sub: c.sub, guided: !!e.g, cur: c, night: n, step: s,
+      save: v => { x.sub = v; c.sub = v; G.save(); },
+      count: t => { const q = $('.ct', app); if (q && !(G.S.set.timer && s.ph === 'prove')) q.textContent = t || ''; },
+      main: (t, fn, off) => { if (t === null) { right.innerHTML = ''; return; } let b = $('.btn.main', right); if (!b) { right.innerHTML = '<button type="button" class="btn main"></button>'; b = $('.btn.main', right); } b.textContent = t; b.disabled = !!off; b.onclick = fn; },
+      alt: (t, fn) => { $$('.altb', el.inn).forEach(q => q.remove()); if (t) { const b = h(`<button type="button" class="btn quiet altb" style="align-self:center;margin:-6px 0">${t}</button>`); b.onclick = fn; el.inn.appendChild(b); } },
+      flat: () => el.panel.parentNode.classList.add('flat'),
+      next: () => advance(),
+      right: (msg, from, miss) => {
+        if (settled) return; settled = true; G.snd('ok');
+        if (msg) G.setFb(x, 'yes', msg);
+        if (isQ) score(skill, true, e, c, from);
+        else if (s.ph === 'play') { const m = c.again ? 2 : 10; c.earned += m; G.earn(m, from); }
+        x.main('Next', () => advance()); x.count('');
+      },
+      wrong: m => {
+        if (settled) return; settled = true; G.snd('no'); if (isQ) score(skill, false, e, c); miss3(x, m, e, c, n, skill);
+      }
+    };
+    return x;
+  }
+
+  function advance() { const c = G.S.cur; if (!c) return G.home(); c.at++; c.sub = null; G.save(); G.run(); }
+
+  /* ---------------- getting it wrong ---------------- */
+  function miss3(x, m, e, c, n, skill) {
+    const old = x.inn.innerHTML; x.count('');
+    x.inn.innerHTML = `<div class="steps"><div class="s"><em>What happened</em><span>${T(m.did)}</span></div>${m.why ? `<div class="s"><em>Why it’s easy to do</em><span>${T(m.why)}</span></div>` : ''}<div class="s"><em>Change this</em><span>${T(m.fix || '')}</span></div></div>`;
+    const id = skill && (skill.as || skill.id), ins = [], add = (o) => ins.push(o);
+    const third = e.why === 'fixed' || e.g;
+    if (skill && !third) {
+      const w = pickWay(id, n || skillNight(id)); if (w) add({ w });
+      add({ q: id, seed: G.seed(), why: e.why === 'retry' ? 'fixed' : 'retry', g: e.why === 'retry' ? 1 : 0 });
+      const later = c.q.slice(c.at + 1).some(q => q.q === id && q.why === 'later');
+      c.q.splice(c.at + 1, 0, ...ins);
+      if (!later && c.n !== 'visit' && c.n !== 'mix') { const end = c.q.length - 1; const spot = Math.max(c.at + 1 + ins.length, lastProve(c, n, end)); c.q.splice(spot, 0, { q: id, seed: G.seed(), why: 'later' }); }
+      G.save();
+    }
+    x.main(skill && !third ? 'Show me another way' : 'OK, next', () => advance());
+  }
+  /* the comeback question goes just before the final exam-style one, if there is still room */
+  const lastProve = (c, n, end) => { for (let i = end - 1; i > c.at; i--) { const q = c.q[i]; if (q.k && n && n.steps[n.steps.length - 1].key === q.k) return i; } return end; };
+  const skillNight = id => Object.values(G.nights).find(n => (n.ways || []).some(w => w.for && w.for.includes(id)));
+
+  function score(skill, good, e, c, from) {
+    const d = G.day(), id = skill.as || skill.id, k = G.S.skills[id] = G.S.skills[id] || { r: 0, w: 0 };
+    k.last = d;
+    if (good) {
+      const easy = c.again || c.n === 'mix';
+      const pay = easy ? 1 : e.why === 'visit' ? 8 : e.why === 'retry' || e.why === 'fixed' ? 4 : e.why === 'later' ? 5 : 6;
+      k.r++; if (k.due) k.due = k.due.filter(x => x > d); c.earned += pay; G.earn(pay, from);
+    } else { k.w++; k.due = [d + 1, d + 3, d + 7]; }
+    G.save();
+  }
+
+  /* ---------------- another explanation ---------------- */
+  function showWay(w, done, c) {
+    const n = G.nights[w[0]], way = n && n.ways[w[1]]; if (!way) return done();
+    let i = 0; const key = w.join('#');
+    const draw = () => {
+      const s = way.s[i], left = c ? c.q.length - c.at - 1 : 0, el = shell(c ? `${left} step${left === 1 ? '' : 's'} left` : 'Another way', c ? c.at / (c.q.length - 1) : 1);
+      G.world.view('step', $('.stage', app).getBoundingClientRect().bottom - 20, 900, .42); observe(el);
+      $('.ct', app).textContent = `Another way: ${i + 1} of ${way.s.length}`; G.pic(el.stage, s.pic);
+      el.inn.innerHTML = (s.sum ? `<div class="slate sum">${T(s.sum)}</div>` : '') + G.sayHTML(s.say);
+      $('[data-a=help]', app).onclick = () => { G.S.ways[key] = (G.S.ways[key] || 0) + 1; const o = pickWay(way.for && way.for[0], n); if (o && o.join('#') !== key) showWay(o, done, c); else { i = 0; draw(); } };
+      const r = $('.r', el.foot); r.innerHTML = '<button type="button" class="btn main"></button>'; const b = $('.btn', r); b.textContent = i < way.s.length - 1 ? 'Next' : 'Got it'; b.onclick = () => { if (++i >= way.s.length) { G.S.ways[key] = (G.S.ways[key] || 0) + 1; G.save(); done(); } else draw(); };
+      requestAnimationFrame(() => G.fitPic(el.stage));
+    };
+    draw();
+  }
+  function help(skill, n, c, s) { const w = pickWay(skill ? (skill.as || skill.id) : s.idea, n || (skill && skillNight(skill.id))); if (!w) return G.toast('Tap any bold word to see what it means.'); showWay(w, () => G.run(), null); }
+
+  /* ---------------- hello, goodbye, payday ---------------- */
+  function special(e, c, n) {
+    const left = c.q.length - c.at - 1;
+    if (e.v === 'hi') {
+      const el = shell(`${left} steps left`, .04); G.world.view('step', $('.stage', app).getBoundingClientRect().bottom - 20, -420, .3); observe(el);
+      const who = G.NAMES[c.who]; G.pic(el.stage, [{ a: c.who, m: 'happy', umb: ['sky', 'dot'], say: c.n === 'mix' ? 'Quiet night! Test me?' : 'Hello again!', h: 94, fx: 'walk' }]);
+      el.inn.innerHTML = G.sayHTML(c.n === 'mix' ? `**${who}** stops for a chat. Help with a few mixed questions.` : `**${who}** is a regular customer. Remembering old ideas earns you **more**.`);
+      $('[data-a=help]', app).style.visibility = 'hidden'; $('.r', el.foot).innerHTML = '<button type="button" class="btn main">Serve them</button>'; $('.r .btn', app).onclick = advance; requestAnimationFrame(() => G.fitPic(el.stage)); return;
+    }
+    if (e.v === 'bye') return payday(c, null, { line: 'Remembering something days later is what makes it stick.', up: `${G.NAMES[c.who]} leaves happy, under a new umbrella.` });
+    if (e.v === 'pay') return payday(c, n, n.pay);
+  }
+  function payday(c, n, pay) {
+    const first = n && !G.S.done[n.id];
+    if (!c.paid) {
+      c.paid = true; const bonus = !n ? 2 : first ? 20 : 2; c.earned += bonus; G.S.jar += bonus;
+      if (n) { const d = G.S.done[n.id] = G.S.done[n.id] || { n: 0 }; d.n++; d.day = G.day(); if (first) (n.recall || []).forEach(k => { const s = G.S.skills[k] = G.S.skills[k] || { r: 0, w: 0 }; if (!s.due || !s.due.length) s.due = [G.day() + 1, G.day() + 3, G.day() + 7]; }); if (n.id === 'intro') G.S.started = true; }
+      else G.S.lastVisit = G.day();
+      G.save();
+    }
+    app.innerHTML = `<div class="scr play">${hud('Payday', 1)}<section class="stage clear"></section><section class="panel"><div class="in">${G.sayHTML(pay.up)}<div class="slate" style="background:#FFF6D8;box-shadow:inset 0 0 0 3px #E0A114"><p class="kicker">Remember this</p>${G.sayHTML(pay.line, 'big')}</div>${G.sayHTML(`{g:+${gbp(c.earned)}|into your savings|You earn money by understanding things. New ideas and old ones you remember pay the most.}`, 'center')}</div><div class="foot"><button type="button" class="btn" data-a="stop">Stop here</button><div class="r"><button type="button" class="btn main" data-a="more">One more</button></div></div></section></div>`;
+    $('[data-a=home]', app).onclick = $('[data-a=stop]', app).onclick = () => { G.S.cur = null; G.save(); G.home(); };
+    $('[data-a=more]', app).onclick = () => { G.S.cur = null; G.save(); G.play(); };
+    $('[data-a=snd]', app).onclick = () => { G.setSound(!G.S.set.sound); $('[data-a=snd]', app).innerHTML = G.S.set.sound ? G.ICON.on : G.ICON.off; };
+    G.world.refresh(); const st = $('.stage', app); G.world.view('step', st.getBoundingClientRect().bottom - 24, n ? G.world.itemX(n.id) * .55 : 0, 0); observe({ stage: st, panel: $('.panel', app) }); G.snd('win'); setTimeout(() => G.world.party(), G.calm() ? 0 : 350);
+  }
+
+  /* ---------------- home ---------------- */
+  G.home = function () {
+    clearInterval(tick); document.body.classList.toggle('calm', G.calm()); document.body.classList.toggle('bigtext', !!G.S.set.big);
+    const p = G.pick(); let t = '';
+    if (p.go === 'intro') t = 'Learn GCSE Business by running one.';
+    else if (p.go === 'resume') { const c = G.S.cur, n = G.nights[c.n], left = c.q.length - c.at - 1; t = `Carry on: ${n ? n.title : 'a regular customer'}<br>${left} step${left === 1 ? '' : 's'} left`; }
+    else if (p.go === 'visit') t = 'Next: a regular customer is back';
+    else if (p.go === 'night') { const n = G.nights[p.id]; t = `Next: ${n.title}<br>${label(n)}`; }
+    else t = 'Everything switched on is done!<br>Next: a quick mixed round';
+    app.innerHTML = `<div class="scr home"><div class="top"><div class="minis">${G.S.started ? `<button type="button" class="mini" data-a="map">${G.ICON.map}Topics</button>` : ''}<button type="button" class="mini" data-a="set">${G.ICON.cog}Settings</button></div><div class="minis"><button type="button" class="mini" data-a="snd" aria-label="Sound ${G.S.set.sound ? 'on' : 'off'}">${G.S.set.sound ? G.ICON.on : G.ICON.off}</button>${G.S.started ? `<div class="purse"><b>${gbp(G.S.jar)}</b>saved</div>` : ''}</div></div><h1 class="logo" style="pointer-events:none">Rainy Day<br><span>Money</span></h1><div style="flex:1;pointer-events:none"></div><div class="bot" style="pointer-events:none"><p class="nextup">${t}</p><button type="button" class="playbtn pulse" data-a="play" style="pointer-events:auto">Play</button></div></div>`;
+    $('[data-a=play]', app).onclick = () => { G.snd('ok'); G.play(); };
+    if ($('[data-a=map]', app)) $('[data-a=map]', app).onclick = G.map; $('[data-a=set]', app).onclick = G.settings;
+    $('[data-a=snd]', app).onclick = () => { G.setSound(!G.S.set.sound); G.home(); };
+    if (watch) watch.disconnect(); G.world.view('home', innerHeight * .74, 0, 0);
+    if (!G.canStore) G.toast('This browser is blocking saves. Use a save code in Settings.');
+  };
+  G.relayout = () => { if ($('.home', app)) G.world.view('home', innerHeight * .74, 0, 0); else if (G.S.cur && $('.play', app) && !$('textarea', app)) G.run(); };
+
+  /* ---------------- topic map ---------------- */
+  const sheet = (title, body) => { app.innerHTML = `<div class="scr"><div class="sheet"><header><h2>${title}</h2><button type="button" class="btn" data-a="x" style="padding:9px 18px 11px;min-height:46px">Back</button></header><div class="body">${body}</div></div></div>`; $('[data-a=x]', app).onclick = G.home; };
+  const sw = (id, isOn, name) => `<button type="button" class="sw" role="switch" aria-checked="${!!isOn}" data-sw="${id}" aria-label="${name}"><span>${name}</span><i></i></button>`;
+  const flip = (b, fn) => b.onclick = () => { const v = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', v); G.snd('tick'); fn(v); G.save(); };
+  G.map = function () {
+    sheet('Topics', built().map(t => { const ns = nightsOf(t.id); return `<div class="tcard"><div class="h"><b>${t.id.length > 3 ? '' : t.id + ' '}${t.name}</b>${sw(t.id, G.S.mock[t.id], 'On my mock')}</div>${ns.map(n => `<button type="button" class="nbtn" data-n="${n.id}"><span>${label(n)}: ${n.title}</span>${G.S.done[n.id] ? '<span class="d">Done</span>' : (G.S.cur && G.S.cur.n === n.id) || (G.S.parked && G.S.parked[n.id]) ? '<span class="d" style="background:#B65F00">Halfway</span>' : ''}</button>`).join('')}</div>`; }).join(''));
+    $$('[data-sw]', app).forEach(b => flip(b, v => { G.S.mock[b.dataset.sw] = v; }));
+    $$('[data-n]', app).forEach(b => b.onclick = () => { const c = G.S.cur; if (c && c.n === b.dataset.n && !c.paid) { fixCur(); G.run(); } else G.start(b.dataset.n); });
+  };
+
+  /* ---------------- settings ---------------- */
+  G.settings = function () {
+    const s = G.S.set, row = (id, name, about) => `<div class="setrow"><div><b>${name}</b><p>${about}</p></div>${sw(id, s[id], '')}</div>`;
+    sheet('Settings', row('sound', 'Sound', 'Rain and small sounds.') + row('calm', 'Reduce motion', 'Stops things moving.') + row('big', 'Bigger text', 'Makes the words larger.') + row('timer', 'Show a clock', 'Counts up on questions. It never stops you.') +
+      `<div class="setcol"><b>Move to another device</b><p>Copy this code. Paste it in Settings on the other device.</p><textarea class="code" readonly aria-label="Your save code">${G.exportCode()}</textarea><button type="button" class="btn main" data-a="copy">Copy my code</button></div>
+       <div class="setcol"><b>Got a code?</b><textarea class="code" data-a="in" aria-label="Paste a save code" placeholder="Paste it here"></textarea><button type="button" class="btn" data-a="load">Load this code</button><p class="msg"></p></div>
+       <div class="setcol"><b>Start again</b><p>This deletes your progress on this device.</p><button type="button" class="btn" data-a="wipe">Delete my progress</button></div>`);
+    $$('[data-sw]', app).forEach(b => flip(b, v => { s[b.dataset.sw] = v; if (b.dataset.sw === 'sound') G.setSound(v); document.body.classList.toggle('calm', G.calm()); document.body.classList.toggle('bigtext', !!s.big); G.world.refresh(); }));
+    $('[data-a=copy]', app).onclick = () => { const t = $('.code', app); t.select(); t.setSelectionRange(0, 1e6); const ok = () => G.toast('Copied!'); if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t.value).then(ok, () => { document.execCommand('copy'); ok(); }); else { document.execCommand('copy'); ok(); } };
+    $('[data-a=load]', app).onclick = () => { const v = $('[data-a=in]', app).value; if (G.importCode(v)) { G.toast('Loaded. Welcome back!'); G.home(); } else $('.msg', app).innerHTML = '<b>That code isn’t complete.</b> Copy the whole thing and try again.'; };
+    let sure = false; $('[data-a=wipe]', app).onclick = e => { if (!sure) { sure = true; e.target.textContent = 'Tap again to delete everything'; return; } G.wipe(); paintAwning(); G.home(); };
+  };
+
+  /* ---------------- start ---------------- */
+  const paintAwning = () => { const a = G.S.awn, n = parseInt(a.slice(1), 16), m = v => Math.round(v + (255 - v) * .8); document.documentElement.style.setProperty('--awn1', a); document.documentElement.style.setProperty('--awn2', `rgb(${m(n >> 16)},${m(n >> 8 & 255)},${m(n & 255)})`); };
+  G.paintAwning = paintAwning;
+  G.load(); paintAwning(); G.world.start(); G.home();
+  window.addEventListener('pagehide', G.save);
+})();
