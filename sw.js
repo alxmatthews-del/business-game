@@ -7,7 +7,7 @@ const FILES = {
   'icons/icon-180.png': '04952b8142ca49c0',
   'css/fonts.css': 'bb1aa69a095a93cd',
   'css/game.css': '95611963fc90af08',
-  'css/exam.css': 'ceb4446f6d4ab0ee',
+  'css/exam.css': 'c20f8f54d008800b',
   'js/maths.js': '7a1ba728aa874517',
   'js/art.js': '231aba5a366eb403',
   'js/art2.js': '842be0126cb619dd',
@@ -61,7 +61,7 @@ const FILES = {
   'icons/icon-192.png': '1cfa46971818b7a4',
   'icons/icon-512.png': '18b59fd4a4c96c64'
 };
-const VERSION = '58283a0a32';
+const VERSION = 'bf83d1168a';
 const PRE = 'rainy-day-money-', NAME = PRE + VERSION, HERE = self.registration.scope;
 
 const hex = b => Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 16);
