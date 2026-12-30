@@ -94,7 +94,7 @@ b,strong{font-weight:750}
 
 /* ---- answer tiles ---- */
 .opts{display:grid;gap:10px}
-.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}@media (max-width:400px){.opts.two .opt{padding-left:9px;padding-right:6px;gap:8px;font-size:16.5px}}.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .opt{border:0;border-radius:16px;background:#fff;box-shadow:0 0 0 3px var(--line),0 6px 0 3px var(--line);padding:12px 15px;text-align:left;font-size:19px;line-height:1.3;font-weight:600;display:flex;align-items:center;gap:12px;min-height:56px;transition:transform .1s}
 .opt:active{transform:translateY(4px)}
 .opt .l{width:33px;height:33px;border-radius:11px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:750;flex:none;font-size:17px}

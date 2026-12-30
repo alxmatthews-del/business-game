@@ -3,7 +3,7 @@
 This list is made by `node tests/coverage.js`. It checks that every place below really exists in the game.
 Questions also come back later as “regular customers”, after 1, 3 and 7 days.
 
-**Not built yet:** 2.2 Marketing, 2.3 Making and selling, 2.4 Finance, 2.5 Hiring a team.
+**Not built yet:** 2.3 Making and selling, 2.4 Finance, 2.5 Hiring a team.
 
 ## 1.1 The idea
 
@@ -321,57 +321,57 @@ Questions also come back later as “regular customers”, after 1, 3 and 7 days
 | The environment against profit | “The seagull problem” (2.1.4) step 4, 7, 10 | Ethics or environment? (2.1.4 step 5); Trade-offs (2.1.4 step 11); The cost of being fair (2.1.4 step 13); Case: greener packets (case study step 7) |
 | Pressure groups and the marketing mix | “The seagull problem” (2.1.4) step 8, 10 | Pressure on the four Ps (2.1.4 step 9); Discuss: pressure groups (2.1.4 step 16); Case: outline (case study step 6) |
 
-## 2.2 Marketing (not built yet)
+## 2.2 Marketing
 
 ### 2.2.1 Product
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Design mix: function | – | – |
-| Design mix: aesthetics | – | – |
-| Design mix: cost | – | – |
-| Product life cycle: every phase | – | – |
-| Extension strategies | – | – |
-| Differentiation | – | – |
+| Design mix: function | “Not just any umbrella” (2.2.1 part 1) step 2, 3, 5, 8 | The design mix (2.2.1a step 4); Design and difference (2.2.1a step 10) |
+| Design mix: aesthetics | “Not just any umbrella” (2.2.1 part 1) step 3, 5, 8 | The design mix (2.2.1a step 4); Design and difference (2.2.1a step 10); Case: which topic (case study step 11) |
+| Design mix: cost | “Not just any umbrella” (2.2.1 part 1) step 3, 5, 8 | The design mix (2.2.1a step 4); Design and difference (2.2.1a step 10) |
+| Product life cycle: every phase | “Your umbrella grows old” (2.2.1 part 2) step 2, 3, 4, 8 | Phases of the life cycle (2.2.1b step 5); Read a life cycle (2.2.1b step 9); Life cycle questions (2.2.1b step 11); Case: life cycle phase (case study step 4) |
+| Extension strategies | “Your umbrella grows old” (2.2.1 part 2) step 6, 8 | Extension strategies (2.2.1b step 7); Life cycle questions (2.2.1b step 11); Explain: extending a life (2.2.1b step 14); Case: outline (case study step 6) |
+| Differentiation | “Not just any umbrella” (2.2.1 part 1) step 6, 7 | Design and difference (2.2.1a step 10); Explain: standing out (2.2.1a step 14) |
 
 ### 2.2.2 Price
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Pricing strategies | – | – |
-| Influence of technology | – | – |
-| Influence of competition | – | – |
-| Influence of market segments | – | – |
-| Influence of the life cycle | – | – |
+| Pricing strategies | “What’s it worth?” (2.2.2) step 2, 3, 8 | High or low price (2.2.2 step 4); Pricing questions (2.2.2 step 11); Compare two prices (2.2.2 step 10); Discuss: low prices (2.2.2 step 14); Case: the new price (case study step 9); Case: evaluate (case study step 13) |
+| Influence of technology | “What’s it worth?” (2.2.2) step 5, 7 | What pushes the price (2.2.2 step 6); Pricing questions (2.2.2 step 11) |
+| Influence of competition | “What’s it worth?” (2.2.2) step 5, 8 | What pushes the price (2.2.2 step 6); Pricing questions (2.2.2 step 11); Case: evaluate (case study step 13) |
+| Influence of market segments | “What’s it worth?” (2.2.2) step 5, 8 | What pushes the price (2.2.2 step 6) |
+| Influence of the life cycle | “What’s it worth?” (2.2.2) step 5, 8 | What pushes the price (2.2.2 step 6) |
 
 ### 2.2.3 Promotion
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Advertising | – | – |
-| Sponsorship | – | – |
-| Product trials | – | – |
-| Special offers | – | – |
-| Branding | – | – |
-| Choosing for each segment | – | – |
-| Targeted online advertising | – | – |
-| Viral advertising | – | – |
-| E-newsletters | – | – |
+| Advertising | “Tell everybody” (2.2.3 part 1) step 3, 5, 8 | Kinds of promotion (2.2.3a step 4); Is the promotion worth it? (2.2.3a step 10) |
+| Sponsorship | “Tell everybody” (2.2.3 part 1) step 3, 8 | Kinds of promotion (2.2.3a step 4); Promotion questions (2.2.3a step 12) |
+| Product trials | “Tell everybody” (2.2.3 part 1) step 3, 6 | Kinds of promotion (2.2.3a step 4); Explain: product trials (2.2.3a step 14) |
+| Special offers | “Tell everybody” (2.2.3 part 1) step 3, 8 | Kinds of promotion (2.2.3a step 4) |
+| Branding | “Tell everybody” (2.2.3 part 1) step 3 | Kinds of promotion (2.2.3a step 4); Promotion questions (2.2.3a step 12) |
+| Choosing for each segment | “Tell everybody” (2.2.3 part 1) step 6, 8 | Promotion for each group (2.2.3a step 7); Case: give a method (case study step 7) |
+| Targeted online advertising | “Pip gets famous” (2.2.3 part 2) step 4, 6, 8 | Online promotion (2.2.3b step 5); Online: good and bad (2.2.3b step 7); Online promotion questions (2.2.3b step 10) |
+| Viral advertising | “Pip gets famous” (2.2.3 part 2) step 2, 3, 4, 6 | Online promotion (2.2.3b step 5); Online: good and bad (2.2.3b step 7); Online promotion questions (2.2.3b step 10); Discuss: social media (2.2.3b step 14) |
+| E-newsletters | “Pip gets famous” (2.2.3 part 2) step 4, 6 | Online promotion (2.2.3b step 5); Online: good and bad (2.2.3b step 7) |
 
 ### 2.2.4 Place
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Retailers | – | – |
-| E-tailers | – | – |
+| Retailers | “Shop or click?” (2.2.4) step 2, 4, 6, 8 | Retailer or e-tailer (2.2.4 step 3); Place questions (2.2.4 step 7) |
+| E-tailers | “Shop or click?” (2.2.4) step 2, 4, 6, 8 | Retailer or e-tailer (2.2.4 step 3); Place questions (2.2.4 step 7); Shop or website? (2.2.4 step 10); Explain: selling online (2.2.4 step 14) |
 
-### 2.2.5 Using the marketing mix
+### 2.2.5 Using the marketing mix to make decisions
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| How each part affects the others | – | – |
-| Building a competitive advantage | – | – |
-| Making decisions with the whole mix | – | – |
+| How each part affects the others | “All four Ps at once” (2.2.5) step 2, 7 | One P changes another (2.2.5 step 3); The whole mix (2.2.5 step 9) |
+| Building a competitive advantage | “All four Ps at once” (2.2.5) step 4, 5, 7 | The whole mix (2.2.5 step 9); Where’s the advantage? (2.2.5 step 6); Discuss: winning with the mix (2.2.5 step 13) |
+| Making decisions with the whole mix | “All four Ps at once” (2.2.5) step 2, 7 | One P changes another (2.2.5 step 3); Discuss: winning with the mix (2.2.5 step 13); Case: evaluate (case study step 13) |
 
 ## 2.3 Making and selling (not built yet)
 
@@ -525,19 +525,19 @@ Each one is built from pieces, watched line by line, done with help, then done a
 
 | Type | Where you practise it |
 |---|---|
-| Multiple choice | “Where do ideas come from?” (1.1.1); “Why would anyone pay that?” (1.1.3); “The jeans rescue” (case study); “What do customers want?” (1.2.1); “Ask before you make” (1.2.2 part 1); “Can you trust it?” (1.2.2 part 2) and 31 more |
+| Multiple choice | “Where do ideas come from?” (1.1.1); “Why would anyone pay that?” (1.1.3); “The jeans rescue” (case study); “What do customers want?” (1.2.1); “Ask before you make” (1.2.2 part 1); “Can you trust it?” (1.2.2 part 2) and 39 more |
 | Define | “Where do ideas come from?” (1.1.1); “Short and quick” (case study) |
-| Give | “Silver Steps” (case study) |
+| Give | “Silver Steps” (case study); “Wibble” (case study) |
 | State | “The jeans rescue” (case study); “Cat’s Cradle” (case study); “Wobbly Board” (case study); “Squeaky Soles” (case study); “Big Crunch” (case study) |
 | Identify | “Silver Steps” (case study) |
 | Complete the table | “Will the cash last?” (1.3.3 part 2); “Short and quick” (case study); “Squeaky Soles” (case study) |
-| Calculate | “The jeans rescue” (case study); “Silver Steps” (case study); “Did we make money?” (1.3.2 part 1); “How many must I sell?” (1.3.2 part 2); “How safe is my stall?” (1.3.2 part 3); “What does borrowing cost?” (1.3.2 part 4) and 17 more |
-| Outline | “The jeans rescue” (case study); “Silver Steps” (case study); “The toastie van” (case study); “Cat’s Cradle” (case study); “Wobbly Board” (case study); “Squeaky Soles” (case study) and 1 more |
-| Explain | “Where do ideas come from?” (1.1.1); “Is it worth the risk?” (1.1.2); “Why would anyone pay that?” (1.1.3); “What do customers want?” (1.2.1); “Ask before you make” (1.2.2 part 1); “Who is it for?” (1.2.3) and 16 more |
-| Discuss | “Can you trust it?” (1.2.2 part 2); “Money for something big” (1.3.4 part 2); “Somebody else’s sign” (1.4.1 part 2); “Mr Croke wants a plan” (1.4.4); “Sorry, cash only” (1.5.2); “The pound has the wobbles” (1.5.4 part 2) and 4 more |
+| Calculate | “The jeans rescue” (case study); “Silver Steps” (case study); “Did we make money?” (1.3.2 part 1); “How many must I sell?” (1.3.2 part 2); “How safe is my stall?” (1.3.2 part 3); “What does borrowing cost?” (1.3.2 part 4) and 24 more |
+| Outline | “The jeans rescue” (case study); “Silver Steps” (case study); “The toastie van” (case study); “Cat’s Cradle” (case study); “Wobbly Board” (case study); “Squeaky Soles” (case study) and 2 more |
+| Explain | “Where do ideas come from?” (1.1.1); “Is it worth the risk?” (1.1.2); “Why would anyone pay that?” (1.1.3); “What do customers want?” (1.2.1); “Ask before you make” (1.2.2 part 1); “Who is it for?” (1.2.3) and 20 more |
+| Discuss | “Can you trust it?” (1.2.2 part 2); “Money for something big” (1.3.4 part 2); “Somebody else’s sign” (1.4.1 part 2); “Mr Croke wants a plan” (1.4.4); “Sorry, cash only” (1.5.2); “The pound has the wobbles” (1.5.4 part 2) and 7 more |
 | Analyse | “The jeans rescue” (case study); “Silver Steps” (case study); “Squeaky Soles” (case study) |
 | Justify | “The toastie van” (case study); “Cat’s Cradle” (case study); “Amara’s big decision” (case study); “Big Crunch” (case study) |
-| Evaluate | “Wobbly Board” (case study); “Amara’s big decision” (case study) |
+| Evaluate | “Wobbly Board” (case study); “Amara’s big decision” (case study); “Wibble” (case study) |
 
 ## Case studies
 
@@ -552,7 +552,7 @@ All the businesses in them are invented.
 | 1.5 | Wobbly Board |
 | All of Theme 1 | Short and quick; Squeaky Soles; Amara’s big decision |
 | 2.1 | Big Crunch |
-| 2.2 | – |
+| 2.2 | Wibble |
 | 2.3 | – |
 | 2.4 | – |
 | 2.5 | – |

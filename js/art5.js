@@ -1,6 +1,6 @@
 /* Drawings for marketing: adverts, offers, the life cycle, and things for the street. */
 (function () {
-  const G = window.G, A = G.ART, INK = G.INK, svg = G.svg, { p, c, el, rc, ln, shade } = G.artkit, nest = G.nest, out = `stroke="${INK}" stroke-width="5" stroke-linejoin="round"`, thin = `stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"`;
+  const G = window.G, A = G.A, INK = G.INK, svg = G.svg, { p, c, el, rc, ln, shade } = G.artkit, nest = G.nest, out = `stroke="${INK}" stroke-width="5" stroke-linejoin="round"`, thin = `stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"`;
   const word = (x, y, t, fs, col, more) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="${col || INK}" ${more || ''}>${t}</text>`;
   const brolly = (x, y, k, a, b) => `<g transform="translate(${x} ${y}) scale(${k})">${p('M-40 6 A40 40 0 0 1 40 6 Q30 -4 20 6 Q10 -4 0 6 Q-10 -4 -20 6 Q-30 -4 -40 6Z', a || '#FF5A45', out)}${p('M-20 6 Q-14 -28 0 -34 Q14 -28 20 6 Q10 -4 0 6 Q-10 -4 -20 6Z', b || '#FFC9BE')}${ln('M0 4 V34 q0 9 9 9 q8 0 8 -8', '#FFE9B0', 5)}</g>`;
   /* sales over a life: up, along, down */
