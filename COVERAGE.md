@@ -169,7 +169,7 @@ Averages are practised in Topic Practice.
 | Sole trader: good and bad | “Who pays if it goes wrong?” (1.4.1 part 1) step 4, 7, 8 | Who owns it? (1.4.1a step 5); Types of business (1.4.1a step 10); Which type fits best? (1.4.1a step 12) |
 | Partnership: good and bad | “Who pays if it goes wrong?” (1.4.1 part 1) step 4, 6, 8 | Who owns it? (1.4.1a step 5); Types of business (1.4.1a step 10); Which type fits best? (1.4.1a step 12); Case: type of business (case study step 3) |
 | Private limited company: good and bad | “Who pays if it goes wrong?” (1.4.1 part 1) step 4, 6, 8 | Who owns it? (1.4.1a step 5); Types of business (1.4.1a step 10); Which type fits best? (1.4.1a step 12); Explain: limited company (1.4.1a step 14) |
-| Franchising: good and bad | “Somebody else’s sign” (1.4.1 part 2) step 2, 3, 5, 6, 7, 8 | Franchisor or franchisee (1.4.1b step 4); Franchise facts (1.4.1b step 9); Good or bad for the franchisee (1.4.1b step 11); Work out a royalty (1.4.1b step 10); Discuss: buying a franchise (1.4.1b step 13) |
+| Franchising: good and bad | “Using a famous name” (1.4.1 part 2) step 2, 3, 5, 6, 7, 8 | Franchisor or franchisee (1.4.1b step 4); Franchise facts (1.4.1b step 9); Good or bad for the franchisee (1.4.1b step 11); Work out a royalty (1.4.1b step 10); Discuss: buying a franchise (1.4.1b step 13) |
 
 ### 1.4.2 Business location
 
@@ -541,7 +541,7 @@ Each one is built from pieces, watched line by line, done with help, then done a
 | Calculate | “The jeans rescue” (case study); “Silver Steps” (case study); “Did we make money?” (1.3.2 part 1); “How many must I sell?” (1.3.2 part 2); “How safe is my stall?” (1.3.2 part 3); “What does borrowing cost?” (1.3.2 part 4) and 30 more |
 | Outline | “The jeans rescue” (case study); “Silver Steps” (case study); “The toastie van” (case study); “Cat’s Cradle” (case study); “Wobbly Board” (case study); “Squeaky Soles” (case study) and 5 more |
 | Explain | “Where do ideas come from?” (1.1.1); “Is it worth the risk?” (1.1.2); “Why would anyone pay that?” (1.1.3); “What do customers want?” (1.2.1); “Ask before you make” (1.2.2 part 1); “Who is it for?” (1.2.3) and 26 more |
-| Discuss | “Can you trust it?” (1.2.2 part 2); “Money for something big” (1.3.4 part 2); “Somebody else’s sign” (1.4.1 part 2); “Mr Croke wants a plan” (1.4.4); “Sorry, cash only” (1.5.2); “The pound has the wobbles” (1.5.4 part 2) and 11 more |
+| Discuss | “Can you trust it?” (1.2.2 part 2); “Money for something big” (1.3.4 part 2); “Using a famous name” (1.4.1 part 2); “Mr Croke wants a plan” (1.4.4); “Sorry, cash only” (1.5.2); “The pound has the wobbles” (1.5.4 part 2) and 11 more |
 | Analyse | “The jeans rescue” (case study); “Silver Steps” (case study); “Squeaky Soles” (case study); “Analyse” (case study); “Analyse practice” (case study) |
 | Justify | “The toastie van” (case study); “Cat’s Cradle” (case study); “Amara’s big decision” (case study); “Big Crunch” (case study); “Snug” (case study); “Justify” (case study) and 2 more |
 | Evaluate | “Wobbly Board” (case study); “Amara’s big decision” (case study); “Wibble” (case study); “Evaluate” (case study); “Evaluate practice” (case study) |

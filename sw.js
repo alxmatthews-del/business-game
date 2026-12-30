@@ -20,8 +20,8 @@ const FILES = {
   'js/world.js': 'd1c0df60dc885e3d',
   'js/widgets.js': 'f1cbbb10ee8c2bbe',
   'js/charts.js': '342350c5089b5592',
-  'js/games.js': '6e4052636cbd49fd',
-  'js/games2.js': '72a974475a1c6ea2',
+  'js/games.js': '072319ddd2aa8b93',
+  'js/games2.js': 'cf3c65de8ec3a763',
   'js/games3.js': '0ef2f80ba67b855b',
   'js/games4.js': '8202dad2bda45ab3',
   'js/games5.js': 'c3bf4e01e7c9c165',
@@ -34,11 +34,11 @@ const FILES = {
   'js/reader.js': 'adcdf7d993c2d249',
   'js/book.js': 'bf9ba0522cae65a1',
   'content/topics.js': '4b963d8490456f02',
-  'content/answers.js': 'b23833c508d3a0d4',
+  'content/answers.js': '4b7635c8c8e3603e',
   'content/topic-1-1.js': 'a41e28465fd6e0e5',
   'content/topic-1-2.js': 'f039815eb955221d',
   'content/topic-1-3.js': 'def80a3b5bbcf4a3',
-  'content/topic-1-4.js': 'd3a361ad43740352',
+  'content/topic-1-4.js': 'c2c93d12c5ef5804',
   'content/topic-1-5.js': '4b647bec648dfecf',
   'content/theme-1.js': '55ec18f0694b94e1',
   'content/topic-2-1.js': '4127edaeec04a4c6',
@@ -60,7 +60,7 @@ const FILES = {
   'icons/icon-192.png': '1cfa46971818b7a4',
   'icons/icon-512.png': '18b59fd4a4c96c64'
 };
-const VERSION = '1150546268';
+const VERSION = 'f0ac19776c';
 const PRE = 'rainy-day-money-', NAME = PRE + VERSION, HERE = self.registration.scope;
 
 const hex = b => Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 16);
