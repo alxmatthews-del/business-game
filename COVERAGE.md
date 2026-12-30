@@ -3,7 +3,7 @@
 This list is made by `node tests/coverage.js`. It checks that every place below really exists in the game.
 Questions also come back later as “regular customers”, after 1, 3 and 7 days.
 
-**Not built yet:** 1.2 Finding customers, 1.4 Opening properly, 1.5 The outside world, 2.1 Growing and going global, 2.2 Marketing, 2.3 Making and selling, 2.4 Finance, 2.5 Hiring a team.
+**Not built yet:** 1.4 Opening properly, 1.5 The outside world, 2.1 Growing and going global, 2.2 Marketing, 2.3 Making and selling, 2.4 Finance, 2.5 Hiring a team.
 
 ## 1.1 The idea
 
@@ -44,58 +44,58 @@ Questions also come back later as “regular customers”, after 1, 3 and 7 days
 | What entrepreneurs do: make decisions | “Why would anyone pay that?” (1.1.3) step 7 | What entrepreneurs do (1.1.3 step 9) |
 | What entrepreneurs do: take risks | “Why would anyone pay that?” (1.1.3) step 7; “Is it worth the risk?” (1.1.2) step 7 | What entrepreneurs do (1.1.3 step 9) |
 
-## 1.2 Finding customers (not built yet)
+## 1.2 Finding customers
 
 ### 1.2.1 Customer needs
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Needs: price | – | – |
-| Needs: quality | – | – |
-| Needs: choice | – | – |
-| Needs: convenience | – | – |
-| Why meeting needs matters: sales and survival | – | – |
+| Needs: price | “What do customers want?” (1.2.1) step 2, 7 | What does the customer need? (1.2.1 step 3); Which need is met (1.2.1 step 8); Come back or go elsewhere (1.2.1 step 9); Which need is missed (1.2.1 step 11) |
+| Needs: quality | “What do customers want?” (1.2.1) step 2, 4, 7 | What does the customer need? (1.2.1 step 3); Which need is met (1.2.1 step 8); Come back or go elsewhere (1.2.1 step 9); Which need is missed (1.2.1 step 11) |
+| Needs: choice | “What do customers want?” (1.2.1) step 2, 7 | What does the customer need? (1.2.1 step 3); Which need is met (1.2.1 step 8); Come back or go elsewhere (1.2.1 step 9); Which need is missed (1.2.1 step 11) |
+| Needs: convenience | “What do customers want?” (1.2.1) step 2, 7 | What does the customer need? (1.2.1 step 3); Which need is met (1.2.1 step 8); Come back or go elsewhere (1.2.1 step 9); Which need is missed (1.2.1 step 11) |
+| Why meeting needs matters: sales and survival | “What do customers want?” (1.2.1) step 5, 6 | Why needs matter (1.2.1 step 10); Come back or go elsewhere (1.2.1 step 9); Explain: meeting needs (1.2.1 step 13) |
 
 ### 1.2.2 Market research
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| What research is for | – | – |
-| Primary: survey | – | – |
-| Primary: questionnaire | – | – |
-| Primary: focus group | – | – |
-| Primary: observation | – | – |
-| Secondary: internet | – | – |
-| Secondary: market reports | – | – |
-| Secondary: government reports | – | – |
-| Qualitative data | – | – |
-| Quantitative data | – | – |
-| Using social media for research | – | – |
-| Reliable data | – | – |
+| What research is for | “Ask before you make” (1.2.2 part 1) step 2 | Why do research (1.2.2a step 11); Discuss: market research (1.2.2b step 14) |
+| Primary: survey | “Ask before you make” (1.2.2 part 1) step 5, 9 | Primary or secondary (1.2.2a step 8); Pick the method (1.2.2a step 10); Case: give one method (case study step 5) |
+| Primary: questionnaire | “Ask before you make” (1.2.2 part 1) step 5 | Spot the secondary research (1.2.2a step 13); Primary or secondary (1.2.2a step 8) |
+| Primary: focus group | “Ask before you make” (1.2.2 part 1) step 5, 9 | Primary or secondary (1.2.2a step 8); Pick the method (1.2.2a step 10); Explain: focus groups (1.2.2a step 15) |
+| Primary: observation | “Ask before you make” (1.2.2 part 1) step 5, 6 | Primary or secondary (1.2.2a step 8); Pick the method (1.2.2a step 10); Spot the secondary research (1.2.2a step 13) |
+| Secondary: internet | “Ask before you make” (1.2.2 part 1) step 7, 9 | Primary or secondary (1.2.2a step 8); Pick the method (1.2.2a step 10) |
+| Secondary: market reports | “Ask before you make” (1.2.2 part 1) step 7, 9 | Primary or secondary (1.2.2a step 8); Spot the secondary research (1.2.2a step 13) |
+| Secondary: government reports | “Ask before you make” (1.2.2 part 1) step 7, 9 | Primary or secondary (1.2.2a step 8); Spot the secondary research (1.2.2a step 13); Pick the method (1.2.2a step 10) |
+| Qualitative data | “Can you trust it?” (1.2.2 part 2) step 2 | Numbers or opinions (1.2.2b step 3); Which is qualitative (1.2.2b step 10); Finish the data sentence (1.2.2b step 11) |
+| Quantitative data | “Can you trust it?” (1.2.2 part 2) step 2 | Numbers or opinions (1.2.2b step 3); Which is qualitative (1.2.2b step 10); Finish the data sentence (1.2.2b step 11); Case: percentage (case study step 6) |
+| Using social media for research | “Can you trust it?” (1.2.2 part 2) step 7 | Social media for research (1.2.2b step 12) |
+| Reliable data | “Can you trust it?” (1.2.2 part 2) step 4, 5, 6, 8 | Can you trust it (1.2.2b step 9); Finish the data sentence (1.2.2b step 11) |
 
 ### 1.2.3 Market segmentation
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| By location | – | – |
-| By demographics | – | – |
-| By lifestyle | – | – |
-| By income | – | – |
-| By age | – | – |
-| Market maps | – | – |
-| Finding a gap | – | – |
-| Seeing the competition | – | – |
+| By location | “Who is it for?” (1.2.3) step 3 | Name the segment (1.2.3 step 4); Sort the segments (1.2.3 step 10); Which segment (1.2.3 step 11) |
+| By demographics | “Who is it for?” (1.2.3) step 3 | Name the segment (1.2.3 step 4) |
+| By lifestyle | “Who is it for?” (1.2.3) step 3, 5 | Name the segment (1.2.3 step 4); Sort the segments (1.2.3 step 10); Which segment (1.2.3 step 11) |
+| By income | “Who is it for?” (1.2.3) step 3 | Name the segment (1.2.3 step 4); Sort the segments (1.2.3 step 10); Which segment (1.2.3 step 11) |
+| By age | “Who is it for?” (1.2.3) step 3 | Name the segment (1.2.3 step 4); Which segment (1.2.3 step 11); Case: which segment (case study step 3) |
+| Market maps | “Who is it for?” (1.2.3) step 6, 7, 9 | Find the gap (1.2.3 step 12) |
+| Finding a gap | “Who is it for?” (1.2.3) step 7, 8, 9 | Find the gap (1.2.3 step 12); Is it a good gap? (1.2.3 step 8) |
+| Seeing the competition | “Who is it for?” (1.2.3) step 6, 9 | Find the gap (1.2.3 step 12) |
 
 ### 1.2.4 The competitive environment
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Strengths and weaknesses: price | – | – |
-| Strengths and weaknesses: quality | – | – |
-| Strengths and weaknesses: location | – | – |
-| Strengths and weaknesses: product range | – | – |
-| Strengths and weaknesses: customer service | – | – |
-| How rivals change decisions | – | – |
+| Strengths and weaknesses: price | “Fenn opens next door” (1.2.4) step 2, 3 | What are they comparing? (1.2.4 step 9); Read a table of rivals (1.2.4 step 10); Strengths and weaknesses (1.2.4 step 11) |
+| Strengths and weaknesses: quality | “Fenn opens next door” (1.2.4) step 2, 3 | What are they comparing? (1.2.4 step 9); Read a table of rivals (1.2.4 step 10); Strengths and weaknesses (1.2.4 step 11) |
+| Strengths and weaknesses: location | “Fenn opens next door” (1.2.4) step 2, 3 | What are they comparing? (1.2.4 step 9); Strengths and weaknesses (1.2.4 step 11) |
+| Strengths and weaknesses: product range | “Fenn opens next door” (1.2.4) step 2, 3 | What are they comparing? (1.2.4 step 9); Read a table of rivals (1.2.4 step 10); Strengths and weaknesses (1.2.4 step 11); Case: identify a strength (case study step 7) |
+| Strengths and weaknesses: customer service | “Fenn opens next door” (1.2.4) step 2, 8 | What are they comparing? (1.2.4 step 9); Strengths and weaknesses (1.2.4 step 11); What to do about a rival (1.2.4 step 12) |
+| How rivals change decisions | “Fenn opens next door” (1.2.4) step 4, 5, 6, 7, 8 | What to do about a rival (1.2.4 step 12); Explain: a new rival (1.2.4 step 14); Case: analyse (case study step 13) |
 
 ## 1.3 Money
 
@@ -524,17 +524,17 @@ Each one is built from pieces, watched line by line, done with help, then done a
 
 | Type | Where you practise it |
 |---|---|
-| Multiple choice | “Where do ideas come from?” (1.1.1); “Why would anyone pay that?” (1.1.3); “The jeans rescue” (case study); “What are you aiming for?” (1.3.1); “How many must I sell?” (1.3.2 part 2); “How safe is my stall?” (1.3.2 part 3) and 5 more |
+| Multiple choice | “Where do ideas come from?” (1.1.1); “Why would anyone pay that?” (1.1.3); “The jeans rescue” (case study); “What do customers want?” (1.2.1); “Ask before you make” (1.2.2 part 1); “Can you trust it?” (1.2.2 part 2) and 11 more |
 | Define | “Where do ideas come from?” (1.1.1) |
-| Give | – |
+| Give | “Silver Steps” (case study) |
 | State | “The jeans rescue” (case study) |
-| Identify | – |
+| Identify | “Silver Steps” (case study) |
 | Complete the table | “Will the cash last?” (1.3.3 part 2) |
-| Calculate | “The jeans rescue” (case study); “Did we make money?” (1.3.2 part 1); “How many must I sell?” (1.3.2 part 2); “How safe is my stall?” (1.3.2 part 3); “What does borrowing cost?” (1.3.2 part 4); “The toastie van” (case study) |
-| Outline | “The jeans rescue” (case study); “The toastie van” (case study) |
-| Explain | “Where do ideas come from?” (1.1.1); “Is it worth the risk?” (1.1.2); “Why would anyone pay that?” (1.1.3); “What are you aiming for?” (1.3.1); “Why is the tin empty?” (1.3.3 part 1); “Will the cash last?” (1.3.3 part 2) and 1 more |
-| Discuss | “The jeans rescue” (case study); “Money for something big” (1.3.4 part 2) |
-| Analyse | – |
+| Calculate | “The jeans rescue” (case study); “Silver Steps” (case study); “Did we make money?” (1.3.2 part 1); “How many must I sell?” (1.3.2 part 2); “How safe is my stall?” (1.3.2 part 3); “What does borrowing cost?” (1.3.2 part 4) and 1 more |
+| Outline | “The jeans rescue” (case study); “Silver Steps” (case study); “The toastie van” (case study) |
+| Explain | “Where do ideas come from?” (1.1.1); “Is it worth the risk?” (1.1.2); “Why would anyone pay that?” (1.1.3); “What do customers want?” (1.2.1); “Ask before you make” (1.2.2 part 1); “Who is it for?” (1.2.3) and 5 more |
+| Discuss | “Can you trust it?” (1.2.2 part 2); “Money for something big” (1.3.4 part 2) |
+| Analyse | “The jeans rescue” (case study); “Silver Steps” (case study) |
 | Justify | “The toastie van” (case study) |
 | Evaluate | – |
 
@@ -545,7 +545,7 @@ All the businesses in them are invented.
 | Topic | Case study |
 |---|---|
 | 1.1 | The jeans rescue |
-| 1.2 | – |
+| 1.2 | Silver Steps |
 | 1.3 | The toastie van |
 | 1.4 | – |
 | 1.5 | – |

@@ -18,7 +18,7 @@
     const st = ctx.sub || { on: Object.assign({}, s.start), n: 0 }; let busy = false;
     const draw = mark => {
       G.pic(ctx.stage, s.art(st.on, mark)); if (st.n || st.t) $$('.sp .im', ctx.stage).forEach(e => { e.style.animation = 'none'; });
-      ctx.inn.innerHTML = (st.n ? '' : say(s.say)) + (s.people ? folk(s.people, mark) : '') + `<div class="mix">${s.slots.map(q => { const o = q.opts.find(x => x.id === st.on[q.id]); return `<button type="button" class="mixrow" data-s="${q.id}" aria-label="${q.t}: ${G.plain(o.t)}. Tap to change."><span class="mt">${q.t}</span><span class="mv">${G.TF(o.t)}</span><span class="mi">${TURN}</span></button>`; }).join('')}</div>` + (s.read ? `<div class="data">${s.read(st.on).map(T).join('')}</div>` : '');
+      ctx.inn.innerHTML = (st.n ? '' : say(s.say)) + (s.people ? folk(s.people, mark) : '') + `<div class="mix${s.slots.length > 3 ? ' two' : ''}">${s.slots.map(q => { const o = q.opts.find(x => x.id === st.on[q.id]); return `<button type="button" class="mixrow" data-s="${q.id}" aria-label="${q.t}: ${G.plain(o.t)}. Tap to change."><span class="mt">${q.t}</span><span class="mv">${G.TF(o.t)}</span><span class="mi">${TURN}</span></button>`; }).join('')}</div>` + (s.read ? `<div class="data">${s.read(st.on).map(T).join('')}</div>` : '');
       $$('.mixrow', ctx.inn).forEach(b => b.onclick = () => { if (busy) return; const q = s.slots.find(x => x.id === b.dataset.s), i = q.opts.findIndex(o => o.id === st.on[q.id]); st.on[q.id] = q.opts[(i + 1) % q.opts.length].id; st.t = 1; ctx.save(st); G.snd('tick'); draw(); const f = $(`.mixrow[data-s="${q.id}"]`, ctx.inn); if (f) { f.focus({ preventScroll: true }); f.classList.add('bump'); } });
       ctx.main(s.btn || 'Open up', test);
     };
@@ -112,7 +112,7 @@
     const st = ctx.sub || { i: 0, m: 0 }; ctx.panel.parentNode.classList.add('charty'); const base = { x: s.x, y: s.y };
     if (s.mode === 'place') {
       const R = s.rounds, show = () => {
-        const q = R[st.i], names = { '00': `${s.x[0]} and ${s.y[0]}`, 10: `${s.x[1]} and ${s.y[0]}`, '01': `${s.x[0]} and ${s.y[1]}`, 11: `${s.x[1]} and ${s.y[1]}` }, want = `${q.x > 50 ? 1 : 0}${q.y > 50 ? 1 : 0}`;
+        const q = R[st.i], low = t => t.charAt(0).toLowerCase() + t.slice(1), names = { '00': `${s.x[0]} and ${low(s.y[0])}`, 10: `${s.x[1]} and ${low(s.y[0])}`, '01': `${s.x[0]} and ${low(s.y[1])}`, 11: `${s.x[1]} and ${low(s.y[1])}` }, want = `${q.x > 50 ? 1 : 0}${q.y > 50 ? 1 : 0}`;
         ctx.count(`${st.i + 1} of ${R.length}`); let done = false;
         const paint = () => { mapDraw(ctx.stage, Object.assign({ hot: true, rivals: R.slice(0, st.i + (done ? 1 : 0)) }, base)); $$('.q', ctx.stage).forEach(e => e.addEventListener('click', () => pickQ(e.dataset.q))); }; G.chartOn(ctx.stage, paint);
         ctx.inn.innerHTML = say(q.say) + `<div class="opts two">${['01', '11', '00', '10'].map(k => `<button type="button" class="opt" data-q="${k}" style="justify-content:center;text-align:center;font-size:17px;padding:8px 8px">${names[k]}</button>`).join('')}</div>`; ctx.main(null);
@@ -142,7 +142,7 @@
   /* ---------- pick a set of things inside a limit ----------
      items:[{id,t,d:{money:10},give}], caps:[{id,t,max,k,unit}], rules:[{ok(on),say}], art, btn, yes */
   W.pick = (s, ctx) => {
-    const st = ctx.sub || { on: {}, last: null }, show1 = (c, n) => c.unit === '£' ? gbp(n) : `${n} ${c.unit}`;
+    const st = ctx.sub || { on: {}, last: null }, show1 = (c, n) => c.unit === '£' ? gbp(n) : `${n} ${n === 1 ? c.unit.replace(/s$/, '') : c.unit}`;
     const used = c => s.items.filter(q => st.on[q.id]).reduce((a, q) => a + ((q.d || {})[c.id] || 0), 0);
     const draw = () => {
       G.pic(ctx.stage, typeof s.art === 'function' ? s.art(st.on) : s.art || s.pic); if (st.last) $$('.sp .im', ctx.stage).forEach(e => { e.style.animation = 'none'; });

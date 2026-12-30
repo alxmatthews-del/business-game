@@ -8,7 +8,7 @@
   G.pic = function (stage, pic) {
     stage.innerHTML = ''; stage._draw = null; if (!pic) return;
     const list = (Array.isArray(pic) ? pic : [pic]).map(q => typeof q === 'string' ? { a: q } : q), n = list.filter(q => q.x === undefined && !q.chip).length;
-    const auto = { 1: [50], 2: [28, 72], 3: [18, 50, 82], 4: [13, 38, 63, 88], 5: [10, 30, 50, 70, 90] }[n] || [50]; let i = 0;
+    const auto = { 1: [50], 2: [28, 72], 3: [18, 50, 82], 4: [13, 38, 63, 88], 5: [10, 30, 50, 70, 90], 6: [8, 25, 42, 58, 75, 92] }[n] || [50]; let i = 0;
     list.forEach((q, j) => {
       if (q.chip) { const e = h(`<div class="stagechip" style="left:${q.x || 50}%;bottom:${q.y || 50}%">${T(q.chip)}</div>`); stage.appendChild(e); return; }
       const x = q.x === undefined ? auto[i++] : q.x, who = isWho(q.a), o = Object.assign({ id: 's' + j }, q.o || {}); if (q.m) o.mood = q.m; if (q.arm) o.arm = q.arm; if (q.umb) o.umb = q.umb; if (q.wet) o.wet = true;
@@ -27,7 +27,7 @@
     const room = sw / Math.max(1, all.length) * 1.32;
     all.forEach(e => {
       const who = e.classList.contains('who'), cap = $('.cap:not(.up)', e), base = +e.dataset.h, max = (sh - 6 - e.dataset.under), px = Math.min(sh * base / 100, max), w = px * e.dataset.ar;
-      const lim = who ? room * 1.45 : Math.min(room, sw * .9); const f = w > lim ? lim / w : 1;
+      const at = parseFloat(e.style.left), lim = who ? room * 1.45 : Math.min(room, sw * .9, 2 * Math.min(at, 100 - at) / 100 * sw + 14); const f = w > lim ? lim / w : 1;
       e.style.height = (px * f) / sh * 100 + '%';
       const c = $('.cap', e); if (c) { c.style.width = c.style.marginLeft = ''; c.style.maxWidth = Math.max(96, room * .86) + 'px'; c.style.whiteSpace = c.scrollWidth > room * .86 ? 'normal' : 'nowrap'; if (c.style.whiteSpace === 'normal') c.style.width = Math.max(96, room * .86) + 'px'; }
       const b = $('.bub', e); if (b) b.style.display = sh < 100 ? 'none' : ''; if (b && sh >= 100) {
@@ -48,7 +48,10 @@
   /* ---------- shared bits ---------- */
   const say = (s, cls) => `<p class="say ${cls || ''}">${T(s)}</p>`;
   G.sayHTML = say;
-  const nums = s => s.data && !s.data[0].k ? `<div class="data">${s.data.map(T).join('')}</div>` : '';
+  /* info: {cols:['You','Fenn'], rows:[['Price','£9','£6'], …]} is a small table to read from */
+  const info = s => s.info ? `<table class="cf info"><tr><th></th>${s.info.cols.map(c => `<th>${T(c)}</th>`).join('')}</tr>${s.info.rows.map(r => `<tr>${r.map(c => `<td>${T(c)}</td>`).join('')}</tr>`).join('')}</table>` : '';
+  G.infoHTML = info;
+  const nums = s => info(s) + (s.data && !s.data[0].k ? `<div class="data">${s.data.map(T).join('')}</div>` : '');
   G.numsHTML = nums;
   const fbHTML = (kind, html) => `<div class="fb ${kind}" role="status"><span class="ic">${kind === 'yes' ? G.ICON.tick : G.ICON.look}</span><div>${html}</div></div>`;
   G.fbHTML = fbHTML;
@@ -305,7 +308,7 @@
       cs.forEach(c => c.onclick = () => { c.setAttribute('aria-checked', c.getAttribute('aria-checked') !== 'true'); G.snd('tick'); }); u();
     }
   };
-  W.write = (s, ctx) => { G.scene(ctx, s); if (!ctx.sub) ctx.sub = {}; G.write(ctx, Object.assign({ head: s.q ? qLine(s) : '' }, s), n => n === 0 && ctx.isQ ? ctx.wrong({ did: 'You marked your own answer, and it needs more work.', why: 'Exam words take a few goes to stick.', fix: `Try to get this in: **${s.check[0]}**.` }) : ctx.right(s.yes || 'You marked your own work. That’s a real exam skill.', ctx.inn.firstElementChild)); };
+  W.write = (s, ctx) => { G.scene(ctx, s); if (!ctx.sub) ctx.sub = {}; G.write(ctx, Object.assign({ head: s.q ? qLine(s) + info(s) : '' }, s), n => n === 0 && ctx.isQ ? ctx.wrong({ did: 'You marked your own answer, and it needs more work.', why: 'Exam words take a few goes to stick.', fix: `Try to get this in: **${s.check[0]}**.` }) : ctx.right(s.yes || 'You marked your own work. That’s a real exam skill.', ctx.inn.firstElementChild)); };
 
   /* slider that shows cause and effect */
   W.slide = (s, ctx) => {

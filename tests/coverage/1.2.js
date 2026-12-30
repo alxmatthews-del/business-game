@@ -1,0 +1,36 @@
+module.exports = { id: '1.2', name: 'Finding customers', rounds: [
+  ['1.2.1 Customer needs', [
+    ['Needs: price', ['1.2.1/learn1', '1.2.1/play1'], ['need-match', 'need-mcq', 'needs-sort', 'needs-gap']],
+    ['Needs: quality', ['1.2.1/learn1', '1.2.1/learn3', '1.2.1/play1'], ['need-match', 'need-mcq', 'needs-sort', 'needs-gap']],
+    ['Needs: choice', ['1.2.1/learn1', '1.2.1/play1'], ['need-match', 'need-mcq', 'needs-sort', 'needs-gap']],
+    ['Needs: convenience', ['1.2.1/learn1', '1.2.1/play1'], ['need-match', 'need-mcq', 'needs-sort', 'needs-gap']],
+    ['Why meeting needs matters: sales and survival', ['1.2.1/learn4', '1.2.1/learn5'], ['needs-two', 'needs-sort', 'needs-explain']]]],
+  ['1.2.2 Market research', [
+    ['What research is for', ['1.2.2a/learn1'], ['research-why', 'research-discuss']],
+    ['Primary: survey', ['1.2.2a/learn4', '1.2.2a/play1'], ['ps-sort', 'method-match', 'c12-give']],
+    ['Primary: questionnaire', ['1.2.2a/learn4'], ['ps-mcq', 'ps-sort']],
+    ['Primary: focus group', ['1.2.2a/learn4', '1.2.2a/play1'], ['ps-sort', 'method-match', 'ps-explain']],
+    ['Primary: observation', ['1.2.2a/learn4', '1.2.2a/learn5'], ['ps-sort', 'method-match', 'ps-mcq']],
+    ['Secondary: internet', ['1.2.2a/learn6', '1.2.2a/play1'], ['ps-sort', 'method-match']],
+    ['Secondary: market reports', ['1.2.2a/learn6', '1.2.2a/play1'], ['ps-sort', 'ps-mcq']],
+    ['Secondary: government reports', ['1.2.2a/learn6', '1.2.2a/play1'], ['ps-sort', 'ps-mcq', 'method-match']],
+    ['Qualitative data', ['1.2.2b/learn1'], ['qq-sort', 'qq-mcq', 'data-gap']],
+    ['Quantitative data', ['1.2.2b/learn1'], ['qq-sort', 'qq-mcq', 'data-gap', 'c12-pct']],
+    ['Using social media for research', ['1.2.2b/learn6'], ['social-mcq']],
+    ['Reliable data', ['1.2.2b/learn3', '1.2.2b/learn4', '1.2.2b/learn5', '1.2.2b/play1'], ['reliable-sort', 'data-gap']]]],
+  ['1.2.3 Market segmentation', [
+    ['By location', ['1.2.3/learn2'], ['seg-match', 'seg-sort', 'seg-mcq']],
+    ['By demographics', ['1.2.3/learn2'], ['seg-match']],
+    ['By lifestyle', ['1.2.3/learn2', '1.2.3/learn4'], ['seg-match', 'seg-sort', 'seg-mcq']],
+    ['By income', ['1.2.3/learn2'], ['seg-match', 'seg-sort', 'seg-mcq']],
+    ['By age', ['1.2.3/learn2'], ['seg-match', 'seg-mcq', 'c12-seg']],
+    ['Market maps', ['1.2.3/learn5', '1.2.3/learn6', '1.2.3/play1'], ['map-gap']],
+    ['Finding a gap', ['1.2.3/learn6', '1.2.3/learn7', '1.2.3/play1'], ['map-gap', 'gap-check']],
+    ['Seeing the competition', ['1.2.3/learn5', '1.2.3/play1'], ['map-gap']]]],
+  ['1.2.4 The competitive environment', [
+    ['Strengths and weaknesses: price', ['1.2.4/learn1', '1.2.4/learn2'], ['comp-match', 'comp-table', 'comp-sort']],
+    ['Strengths and weaknesses: quality', ['1.2.4/learn1', '1.2.4/learn2'], ['comp-match', 'comp-table', 'comp-sort']],
+    ['Strengths and weaknesses: location', ['1.2.4/learn1', '1.2.4/learn2'], ['comp-match', 'comp-sort']],
+    ['Strengths and weaknesses: product range', ['1.2.4/learn1', '1.2.4/learn2'], ['comp-match', 'comp-table', 'comp-sort', 'c12-identify']],
+    ['Strengths and weaknesses: customer service', ['1.2.4/learn1', '1.2.4/play1'], ['comp-match', 'comp-sort', 'comp-decide']],
+    ['How rivals change decisions', ['1.2.4/learn3', '1.2.4/learn4', '1.2.4/learn5', '1.2.4/learn6', '1.2.4/play1'], ['comp-decide', 'comp-explain', 'c12-analyse']]]]] };

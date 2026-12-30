@@ -183,6 +183,8 @@
     if (e.v === 'bye') return payday(c, null, { line: 'Remembering something days later is what makes it stick.', up: `${G.NAMES[c.who]} leaves happy, under a new umbrella.` });
     if (e.v === 'pay') return payday(c, n, n.pay);
   }
+  /* the new thing on the street, with as much of the stall as will fit */
+  const camTo = n => { const x = !n ? 0 : n.pay.at ? n.pay.at() : G.world.itemX(n.id); return x - Math.sign(x) * Math.min(Math.abs(x) * .45, 150); };
   function payday(c, n, pay) {
     const first = n && !G.S.done[n.id];
     if (!c.paid) {
@@ -195,7 +197,7 @@
     $('[data-a=home]', app).onclick = $('[data-a=stop]', app).onclick = () => { G.S.cur = null; G.save(); G.home(); };
     $('[data-a=more]', app).onclick = () => { G.S.cur = null; G.save(); G.play(); };
     $('[data-a=snd]', app).onclick = () => { G.setSound(!G.S.set.sound); $('[data-a=snd]', app).innerHTML = G.S.set.sound ? G.ICON.on : G.ICON.off; };
-    G.world.refresh(); const st = $('.stage', app); G.world.view('step', st.getBoundingClientRect().bottom - 24, n ? G.world.itemX(n.id) * .55 : 0, 0); observe({ stage: st, panel: $('.panel', app) }); G.snd('win'); setTimeout(() => G.world.party(), G.calm() ? 0 : 350);
+    G.world.refresh(); const st = $('.stage', app); G.world.view('step', st.getBoundingClientRect().bottom - 24, camTo(n), 0); observe({ stage: st, panel: $('.panel', app) }); G.snd('win'); setTimeout(() => G.world.party(), G.calm() ? 0 : 350);
   }
 
   /* ---------------- home ---------------- */
