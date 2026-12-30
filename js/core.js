@@ -67,7 +67,8 @@
     l: ['Loss', 'Costs were bigger than revenue, so money is missing.'],
     c: ['Cash', 'Money the business has in hand right now.'],
     q: ['How many', 'A count of things, like items or customers.'],
-    i: ['Percentage', 'How many out of every 100.']
+    i: ['Percentage', 'How many out of every 100.'],
+    x: ['Exchange rate', 'How much foreign money you get for £1.']
   };
   const MARK = /\*\*(.+?)\*\*|\[\[(.+?)\]\]|\{([a-z]):([^|}]+)\|([^|}]*)(?:\|([^}]*))?\}/g;
   G.T = function (s) {

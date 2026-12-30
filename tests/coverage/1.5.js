@@ -1,0 +1,41 @@
+module.exports = { id: '1.5', name: 'The outside world', rounds: [
+  ['1.5.1 Business stakeholders', [
+    ['Owners (shareholders)', ['1.5.1/learn1', '1.5.1/learn2', '1.5.1/play1'], ['stake-match', 'stake-mcq', 'stake-conflict']],
+    ['Employees', ['1.5.1/learn2', '1.5.1/learn3', '1.5.1/play1'], ['stake-match', 'stake-conflict']],
+    ['Customers', ['1.5.1/learn2', '1.5.1/learn3', '1.5.1/play1'], ['stake-match']],
+    ['Managers', ['1.5.1/learn2'], ['stake-match']],
+    ['Suppliers', ['1.5.1/learn4', '1.5.1/learn6'], ['stake-match', 'stake-mcq']],
+    ['Local community', ['1.5.1/learn3', '1.5.1/learn4', '1.5.1/play1'], ['stake-match', 'stake-mcq', 'stake-explain', 'c15-stake']],
+    ['Pressure groups', ['1.5.1/learn4', '1.5.1/play1'], ['stake-match', 'stake-conflict']],
+    ['The government', ['1.5.1/learn4'], ['stake-match']],
+    ['How a business affects stakeholders', ['1.5.1/learn3', '1.5.1/learn6', '1.5.1/play1'], ['stake-affect', 'stake-explain']],
+    ['How stakeholders affect a business', ['1.5.1/learn7', '1.5.1/play1'], ['stake-affect']],
+    ['Conflicts between stakeholders', ['1.5.1/learn3', '1.5.1/learn6', '1.5.1/play1'], ['stake-conflict']]]],
+  ['1.5.2 Technology and business', [
+    ['E-commerce', ['1.5.2/learn1', '1.5.2/play1'], ['tech-match', 'tech-mcq', 'tech-discuss']],
+    ['Social media', ['1.5.2/learn1', '1.5.2/learn6', '1.5.2/play1'], ['tech-match', 'tech-mcq']],
+    ['Digital communication', ['1.5.2/learn1', '1.5.2/learn4'], ['tech-match', 'tech-cost']],
+    ['Payment systems', ['1.5.2/problem1', '1.5.2/learn1', '1.5.2/play1'], ['tech-match', 'tech-mcq']],
+    ['Effect on sales', ['1.5.2/learn3', '1.5.2/play1'], ['tech-mcq', 'tech-discuss']],
+    ['Effect on costs', ['1.5.2/learn3', '1.5.2/learn4'], ['tech-cost', 'tech-discuss']],
+    ['Effect on the marketing mix', ['1.5.2/learn5'], ['mix-tech']]]],
+  ['1.5.3 Legislation and business', [
+    ['Consumer law: quality', ['1.5.3/learn1', '1.5.3/play1'], ['law-cust', 'law-mcq']],
+    ['Consumer law: consumer rights', ['1.5.3/problem1', '1.5.3/learn2', '1.5.3/play1'], ['law-cust']],
+    ['Employment law: recruitment', ['1.5.3/learn4', '1.5.3/play1'], ['law-emp']],
+    ['Employment law: pay', ['1.5.3/learn4', '1.5.3/play1'], ['law-emp', 'law-explain', 'wage-calc']],
+    ['Employment law: discrimination', ['1.5.3/learn4', '1.5.3/play1'], ['law-emp']],
+    ['Employment law: health and safety', ['1.5.3/learn4', '1.5.3/learn6', '1.5.3/play1'], ['law-emp', 'law-mcq', 'c15-outline']],
+    ['The cost of following the law', ['1.5.3/learn6'], ['law-result', 'law-explain', 'wage-calc']],
+    ['What happens if you break it', ['1.5.3/learn6'], ['law-result', 'law-mcq']]]],
+  ['1.5.4 The economy and business', [
+    ['Unemployment', ['1.5.4a/learn1', '1.5.4a/play1'], ['econ-mcq', 'econ-explain', 'econ-match']],
+    ['Consumer income', ['1.5.4a/learn2', '1.5.4a/play1'], ['inc-sort', 'econ-mcq']],
+    ['Inflation', ['1.5.4a/learn4', '1.5.4a/learn6', '1.5.4a/play1'], ['econ-mcq', 'pct', 'econ-match']],
+    ['Interest rates', ['1.5.4b/learn1', '1.5.4b/learn2', '1.5.4b/learn3', '1.5.4b/play1'], ['rate-mcq', 'rate-discuss', 'econ-match']],
+    ['Taxation', ['1.5.4b/learn4', '1.5.4b/play1'], ['rate-mcq', 'econ-match']],
+    ['Exchange rates', ['1.5.4b/learn5', '1.5.4b/learn6', '1.5.4b/learn7', '1.5.4b/play1'], ['fx-calc', 'fx-sort', 'econ-match', 'c15-fx', 'c15-state']]]],
+  ['1.5.5 External influences', [
+    ['Responding to technology', ['1.5.5/learn2', '1.5.5/learn5', '1.5.5/play1'], ['ext-match', 'ext-respond', 'c15-evaluate']],
+    ['Responding to law', ['1.5.5/learn2', '1.5.5/learn4', '1.5.5/play1'], ['ext-match', 'ext-respond', 'wage-calc', 'c15-outline']],
+    ['Responding to the economy', ['1.5.5/learn2', '1.5.5/learn6', '1.5.5/play1'], ['ext-match', 'ext-econ', 'ext-respond', 'ext-explain']]]]] };

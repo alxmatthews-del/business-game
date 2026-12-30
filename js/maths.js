@@ -17,6 +17,10 @@
     breakEvenRevenue: (units, price) => r2(units * price),
     marginOfSafety: (sales, breakEven) => sales - breakEven,
     interestPct: (repay, borrowed) => r2((repay - borrowed) / borrowed * 100),
+    pctChange: (before, now) => r2((now - before) / before * 100),
+    share: (part, whole) => r2(part / whole * 100),
+    toPounds: (foreign, rate) => r2(foreign / rate),
+    toForeign: (pounds, rate) => r2(pounds * rate),
     netCash: (cashIn, cashOut) => r2(cashIn - cashOut),
     closing: (opening, net) => r2(opening + net),
     /* months: [{in, out}] -> [{open, in, out, net, close}] */

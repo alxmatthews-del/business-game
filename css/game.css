@@ -333,3 +333,13 @@ input.name{border:0;border-radius:16px;box-shadow:inset 0 0 0 4px var(--ink);pad
 .rise{transform-box:fill-box;transform-origin:50% 100%;animation:rise 1.1s cubic-bezier(.3,0,.2,1) both}
 @keyframes rise{from{transform:scaleY(0)}}
 body.calm .rise{animation:none}
+/* the shop inspector's rooms */
+.room{position:absolute;inset:4px 8px 10px;border-radius:18px;overflow:hidden;box-shadow:0 5px 0 rgba(6,24,32,.35);background:linear-gradient(#F3E3C3 0 57%,#B98552 57% 58.5%,#D9A877 58.5%)}
+.thing{position:absolute;transform:translateX(-50%);border:0;background:none;padding:4px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;color:var(--ink);min-width:74px;min-height:56px;border-radius:14px;cursor:pointer}
+.thing.on{background:rgba(255,201,40,.55);box-shadow:0 0 0 4px #E0A114}
+.tcap{background:#102430;color:#fff;font-weight:700;font-size:13.5px;line-height:1.15;border-radius:8px;padding:3px 7px;white-space:nowrap}
+.thing.done .tcap{background:#0E7A43}.thing .tick{position:absolute;right:-1px;top:-1px;width:24px;height:24px;border-radius:50%;background:#0E7A43;display:grid;place-items:center;color:#fff}.thing .tick svg{width:15px;height:15px}
+/* forecasting dials */
+.dial{display:flex;align-items:center;gap:10px;font-size:17px}.dial>b{flex:0 0 86px}.dials{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.dials .opt{padding:7px 4px;min-height:52px;flex-direction:column;gap:1px;justify-content:center;align-items:center;font-size:15px;text-align:center}
+.k-x,.card.k.k-x,.slot.k-x{background:#5B6410}

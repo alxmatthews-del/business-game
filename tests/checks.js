@@ -2,7 +2,8 @@
    1. Every calculation is worked out again here, a different way, and compared with the game's answer.
    2. Closing halfway and reopening, save codes, damaged saves and old saves.
    3. Each round has all its parts, and no activity comes twice in a row.
-   4. Words used before they are explained (a list to read by eye: add WORDS=1). */
+   4. Words used before they are explained (a list to read by eye: add WORDS=1).
+   To go faster, run the three parts side by side: PART=sums, PART=save and PART=shape. */
 const { chromium } = require('playwright'), path = require('path');
 const root = path.join(__dirname, '..'), url = 'file://' + root + '/index.html';
 
@@ -11,6 +12,10 @@ const add = (...a) => a.reduce((x, y) => x + Math.round(y * 100), 0) / 100;
 const times = (a, n) => { let t = 0; for (let i = 0; i < n; i++) t += Math.round(a * 100); return t / 100; };
 const get = (d, re) => { const x = d.filter(q => re.test(q.t)); if (x.length !== 1) throw new Error(`${x.length} labels match ${re} in ${d.map(q => q.t).join(', ')}`); return x[0].n; };
 const LONG = {
+  pct: d => { const a = get(d, /last year|before/), ch = add(get(d, /this year|now/), -a); let n = 0; while (Math.abs(a * n / 100 - Math.abs(ch)) > 1e-9 && n < 1000) n++; return ch < 0 ? -n : n; },
+  'fx-calc': d => { const each = get(d, /for £1/), want = get(d, /price of/); let n = 0; while (Math.round(n * each * 100) < Math.round(want * 100)) n++; return n; },
+  'c15-fx': d => { const each = get(d, /for £1/), want = get(d, /price of/); let n = 0; while (Math.round(n * each * 100) < Math.round(want * 100)) n++; return n; },
+  'wage-calc': d => { const h = get(d, /each week/); return add(times(get(d, /new law/), h), -times(get(d, /hour now/), h)); },
   'liab-calc': d => add(get(d, /owes/), -get(d, /left in the business/)),
   'fran-royalty': d => { const penny = Math.round(get(d, /sales/) * 100), pc = get(d, /royalty/); let n = 0; for (let i = 0; i < pc; i++) n += penny; return n / 10000; },
   'plan-calc': d => add(times(get(d, /^price$/), get(d, /expects to sell/)), -get(d, /total costs/)),
@@ -38,25 +43,32 @@ module.exports = { LONG, add, times, get };
   const b = await chromium.launch(); let bad = 0; const say = (ok, t) => { if (!ok) bad++; console.log((ok ? 'ok   ' : 'FAIL ') + t); };
   const open = async c => { const p = await c.newPage(); p.on('pageerror', e => { say(false, 'crash: ' + e.message); }); await p.goto(url); await p.addScriptTag({ path: path.join(__dirname, 'bot.js') }); return p; };
 
+  const part = x => !process.env.PART || process.env.PART === x;
   /* 1. calculations */
   const c1 = await b.newContext(), p1 = await open(c1);
-  const calcs = await p1.evaluate(() => { const out = {}; Object.keys(G.skills).forEach(id => { const k = G.skills[id]; for (let i = 1; i <= 250; i++) { const s = k.make(G.rng(i * 7919), {}); if (s.type !== 'calc') return; (out[id] = out[id] || []).push({ as: k.as || id, d: s.data.map(x => ({ t: x.t, n: x.n, v: x.v })), ans: s.ans, tol: s.tol || .005, unit: s.unit, m: (s.mistakes || []).filter(Boolean).map(x => x.v), help: s.help && s.help[s.help.length - 1].ans, long: s.long }); } }); return out; });
-  let sums = 0; const missing = [];
+  const calcs = !part('sums') ? {} : await p1.evaluate(() => { const out = {}; Object.keys(G.skills).forEach(id => { const k = G.skills[id]; for (let i = 1; i <= 250; i++) { const s = k.make(G.rng(i * 7919), {}); if (s.type !== 'calc') return; (out[id] = out[id] || []).push({ as: k.as || id, d: s.data.map(x => ({ t: x.t, n: x.n, v: x.v })), ans: s.ans, tol: s.tol || .005, unit: s.unit, m: (s.mistakes || []).filter(Boolean).map(x => x.v), help: s.help && s.help[s.help.length - 1].ans, long: s.long }); } }); return out; });
+  let sums = 0; const missing = []; if (part('sums')) {
   for (const id of Object.keys(calcs)) { const L = LONG[id] || LONG[calcs[id][0].as]; let w = 0, eg = ''; for (const s of calcs[id]) { let v; if (s.long !== undefined) v = s.long; else if (!L) { missing.push(id); break; } else try { v = L(s.d); } catch (e) { w++; eg = e.message; continue; } sums++; if (Math.abs(v - s.ans) > s.tol + 1e-6) { w++; eg = `${JSON.stringify(s.d)} game says ${s.ans}, long way says ${v}`; } if (s.help !== undefined && s.help !== null && Math.abs(s.help - s.ans) > s.tol + 1e-6) { w++; eg = `help ends on ${s.help}, answer is ${s.ans}`; } s.d.forEach(q => { const shown = parseFloat(String(q.v).replace(/[£,%()]/g, '').replace('−', '-')); if (Math.abs(shown - q.n) > .0051) { w++; eg = `label shows ${q.v} but the game uses ${q.n}`; } }); } if (w) say(false, `${id}: ${w} wrong. ${eg}`); }
   say(!missing.length, `${sums} calculations checked against a separate method${missing.length ? '. No separate method for: ' + missing.join(', ') : ''}`);
 
+  }
+
   /* 2. saving */
+  if (part('save')) {
   const c2 = await b.newContext(); let p = await open(c2);
   const nights = await p.evaluate(() => [].concat(...G.TOPICS.filter(t => G.topics[t.id]).map(t => G.nightsOf(t.id).map(n => n.id))));
   const some = nights.filter((_, i) => i % Math.max(1, Math.floor(nights.length / 8)) === 0).slice(0, 9); let same = 0;
   const now = q => q.evaluate(() => JSON.stringify([G.S.cur && G.S.cur.at, G.now && G.now.s, document.querySelector('.in').innerText]));
-  for (const id of some) {
+  const halfway = async (id, c) => {
+    let p = c === c2 ? p0 : await open(c);
     await p.evaluate(async id => { G.S.set.calm = true; G.S.started = true; G.start(id); const half = Math.floor(G.S.cur.q.length / 2); let g = 0; while (G.S.cur.at < half && g++ < 60) await bot.step({}); }, id);
-    const before = await now(p), jar = await p.evaluate(() => G.S.jar); await p.close(); p = await open(c2);
+    const before = await now(p), jar = await p.evaluate(() => G.S.jar); await p.close(); p = await open(c);
     const home = await p.evaluate(() => document.querySelector('.nextup').textContent); await p.evaluate(() => G.play()); const after = await now(p), jar2 = await p.evaluate(() => G.S.jar);
     if (before === after && jar === jar2 && /Carry on/.test(home)) same++; else say(false, `${id}: reopened in a different place\n     ${before.slice(0, 200)}\n     ${after.slice(0, 200)}`);
     const done = await p.evaluate(async id => { await bot.finish({}); const d = !!G.S.done[id]; document.querySelector('[data-a=stop]').click(); return d && !G.S.cur; }, id); if (!done) say(false, id + ' could not be finished after reopening');
-  }
+  };
+  const p0 = p, line = some.slice(); await Promise.all([c2, await b.newContext(), await b.newContext()].map(async c => { let first = c === c2; while (line.length) { const id = line.shift(); if (first) { first = false; await halfway(id, c); } else { const q = await b.newContext(); await halfway(id, q); await q.close(); } } }));
+  p = await open(c2);
   say(same === some.length, `${same} of ${some.length} rounds reopened exactly where they were left, with the same numbers`);
   const code = await p.evaluate(() => G.exportCode()), was = await p.evaluate(() => JSON.stringify(G.S));
   const c3 = await b.newContext(), p3 = await open(c3);
@@ -77,7 +89,10 @@ module.exports = { LONG, add, times, get };
   say(await p6.evaluate(async () => { G.dayShift = 400; Object.keys(G.S.skills).forEach(k => { G.S.skills[k].due = []; }); const m = G.mixSkills(); if (!m.length) return false; G.visit(m, true); const j = G.S.jar; await bot.finish({}); return G.S.jar - j <= m.length + 4 && !bot.errs.length; }), 'easy repeats earn very little');
   say(await p6.evaluate(() => { const ids = G.TOPICS.filter(t => G.topics[t.id]).map(t => t.id), keep = Object.assign({}, G.S.mock); G.S.cur = null; G.S.done = {}; Object.keys(G.S.skills).forEach(k => { G.S.skills[k].due = []; }); let ok = true; ids.forEach(on => { ids.forEach(i => { G.S.mock[i] = i === on; }); const q = G.pick(); if (!(q.go === 'night' && G.nights[q.id].topic === on)) ok = false; }); G.S.mock = keep; return ok; }), 'Play only picks topics that are switched on');
 
+  }
+
   /* 3. shape of every round */
+  if (part('shape')) {
   const shape = await p1.evaluate(() => {
     const out = [], ALL = [].concat(...Object.keys(G.topics).map(t => G.nightsOf(t)));
     ALL.forEach(n => {
@@ -103,5 +118,6 @@ module.exports = { LONG, add, times, get };
     return out;
   });
   console.log(`note ${early.length} exam words first appear without a tap-for-meaning${process.env.WORDS ? '' : ' (WORDS=1 lists them)'}`); if (process.env.WORDS) early.filter(x => !process.env.IN || x.startsWith(process.env.IN)).forEach(x => console.log('     ' + x));
+  }
   await b.close(); console.log(bad ? `\n${bad} problems` : '\nAll good'); process.exit(bad ? 1 : 0);
 })();

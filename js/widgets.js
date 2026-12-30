@@ -231,7 +231,7 @@
     }
     function alone() {
       let tk = [], res = null; if (!s.chart) ctx.flat();
-      G.scene(ctx, s); ctx.count('Tap the labels to use them');
+      G.scene(ctx, s); ctx.count('');
       ctx.inn.innerHTML = say(s.ask) + `<div class="data noexplain">${s.data.map((d, i) => T(chip(d)).replace('<button', `<button data-i="${i}"`)).join('')}</div><div class="disp" aria-live="polite"></div><div class="pad">${[['7'], ['8'], ['9'], ['÷', 'o'], ['(', 'o'], ['4'], ['5'], ['6'], ['×', 'o'], [')', 'o'], ['1'], ['2'], ['3'], ['−', 'o'], ['⌫', 'bk'], ['0'], ['.'], ['=', 'eq'], ['+', 'o'], ['C', 'bk']].map(k => `<button type="button" data-k="${k[0]}" class="${k[1] || ''}" ${k[0] === '⌫' ? 'aria-label="rub out"' : k[0] === 'C' ? 'aria-label="clear"' : ''}>${k[0]}</button>`).join('')}</div>`;
       const disp = $('.disp', ctx.inn), map = { '÷': '/', '×': '*', '−': '-', '+': '+', '(': '(', ')': ')' };
       const val = () => { const out = []; tk.forEach(q => { if (q.op) out.push(map[q.op]); else out.push(parseFloat(q.v)); }); return G.evalTokens(out); };
