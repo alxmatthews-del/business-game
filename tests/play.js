@@ -3,9 +3,11 @@
    Add NOTES=1 to see how many ways each game can be won, MAX=50 to list more findings. */
 const { chromium } = require('playwright'), path = require('path');
 /* phone sizes are what is left inside Safari once its bars are showing. tall = the game added to the home screen */
-const SIZE = { phone: [390, 664], tall: [390, 844], small: [375, 553], ipad: [820, 1106], ipadwide: [1180, 746], laptop: [1440, 789], wide: [750, 342] };
+const SIZE = { phone: [390, 664], tall: [390, 844], small: [375, 553], ipad: [820, 1106], ipadwide: [1180, 746], laptop: [1440, 789], wide: [750, 342],
+  /* the game as an app: the whole screen, with the parts the phone keeps for itself. [width, height, top, right, bottom, left] */
+  app: [393, 852, 59, 0, 34, 0], appside: [852, 393, 0, 59, 21, 59], appmini: [375, 667, 20, 0, 0, 0], appipad: [820, 1180, 24, 0, 20, 0] };
 (async () => {
-  const [, , size = 'phone', mode = 'right', ...want] = process.argv, [w, h] = SIZE[size], root = path.join(__dirname, '..');
+  const [, , size = 'phone', mode = 'right', ...want] = process.argv, [w, h, ...safe] = SIZE[size], root = path.join(__dirname, '..');
   const b = await chromium.launch(), p0 = await b.newPage(); await p0.goto('file://' + root + '/index.html');
   const ids = await p0.evaluate(() => ['intro'].concat([].concat(...G.TOPICS.filter(t => G.topics[t.id]).map(t => G.nightsOf(t.id).map(n => n.id)), G.nightsOf('exam').map(n => n.id))));
   await p0.close();
@@ -16,6 +18,7 @@ const SIZE = { phone: [390, 664], tall: [390, 844], small: [375, 553], ipad: [82
     p.on('console', m => { if (m.type() === 'error') errs.push('CONSOLE ' + m.text()); });
     await p.goto('file://' + root + '/index.html');
     for (const f of ['bot.js', 'audit.js']) await p.addScriptTag({ path: path.join(__dirname, f) });
+    if (safe.length) await p.evaluate(s => { G.SAFE = s; ['--st', '--sr', '--sb', '--sl'].forEach((k, i) => document.documentElement.style.setProperty(k, s[i] + 'px')); }, safe);
     const r = await p.evaluate(async ([id, wrong]) => {
       G.S.set.calm = true; G.S.started = true; const found = {};
       const frame = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));

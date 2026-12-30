@@ -27,7 +27,8 @@
   const sumOf = s => { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h.toString(36); };
   G.exportCode = () => { const j = unescape(encodeURIComponent(JSON.stringify(G.S))); const b = btoa(j); return 'RDM1-' + sumOf(b) + '-' + b; };
   G.importCode = code => {
-    const m = String(code).replace(/\s+/g, '').match(/^RDM1-([a-z0-9]+)-(.+)$/);
+    /* spaces, quotes or other words copied with it do not matter */
+    const m = String(code).replace(/[^A-Za-z0-9+/=-]+/g, '').match(/RDM1-([a-z0-9]+)-([A-Za-z0-9+/]+=*)/);
     if (!m || sumOf(m[2]) !== m[1]) return false;
     try { const o = JSON.parse(decodeURIComponent(escape(atob(m[2])))); G.S = pour(fresh(), o); newOn(); G.save(); return true; } catch (e) { return false; }
   };

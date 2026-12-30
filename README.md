@@ -4,11 +4,18 @@ A game that teaches GCSE Business by letting you run one. You sell umbrellas in 
 
 **To play:** open `index.html`. Nothing to install.
 
-**To play on a phone or iPad:** turn on GitHub Pages (Settings, then Pages, then choose the `main` branch and Save). GitHub gives you a link.
+**To play it as an app:** https://alxmatthews-del.github.io/business-game/
+
+1. iPhone or iPad: open the link in Safari, tap Share, then Add to Home Screen. Mac: File, then Add to Dock.
+2. Open the game from its new icon, once, with the internet on. After that it works offline.
+3. In Settings, paste your save code. Then add your papers.
+
+The link needs GitHub Pages: Settings, then Pages, then choose the `main` branch and Save.
 
 - `content/` has one file for each topic.
 - `js/` has the game itself. `css/` has how it looks.
 - `lib/` has pdf.js, which reads the PDFs you add. Its licence is next to it.
+- `sw.js` keeps the game on your device for offline use and updates it. It never touches progress or papers. **Run `node tests/app-files.js` before every release**, or devices won't see the update.
 - `COVERAGE.md` lists every syllabus item and where the game teaches and tests it.
 
 ## Past papers
@@ -29,6 +36,9 @@ These need Node and Playwright.
     node tests/practice.js phone right   Topic Practice, every kind of question
     node tests/stories.js phone practice    opens every case study: whole, pictures, question in sight
     node tests/stories.js phone rounds      the same in the topic rounds (or: exam, for Past Papers)
+    node tests/app-files.js             writes the list of files for offline use (before every release)
+    node tests/app.js FOLDER            installing, offline, updating, moving a save
+    node tests/edges.js app             nothing under the notch or bottom bar (app, appside, appmini, appipad)
     node tests/practice-flow.js          skipping, stopping, reopening, coming back another day
     node tests/exam.js phone right       sits and marks a whole practice paper
     node tests/papers.js FOLDER phone    adds a folder of your own PDFs and plays them

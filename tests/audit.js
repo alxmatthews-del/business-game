@@ -16,6 +16,23 @@
     walk(root); return t.replace(/\s+/g, ' ').trim();
   };
   G.readable = readable; G.countWords = words;
+  /* nothing to read or tap may sit under the notch, the round corners or the bar at the bottom. G.SAFE: [top, right, bottom, left] */
+  G.edges = function () {
+    if (!G.SAFE) return []; const [t, r, b, l] = G.SAFE, W = innerWidth, H = innerHeight, out = [];
+    $$('button,input,textarea,p,b,span,h1,h2,h3,li,label,small,td,th,i', document.body).forEach(x => {
+      if (x.closest('svg,[hidden],.flyc,.stage,.sr') || x.classList.contains('veil') || (x.tagName !== 'BUTTON' && !x.innerText)) return;
+      const c = x.getBoundingClientRect(); if (c.width < 3 || c.height < 3) return; let q = { t: c.top, b: c.bottom, l: c.left, r: c.right };
+      for (let p = x.parentElement; p && p !== document.body; p = p.parentElement) {
+        const o = getComputedStyle(p); if (o.opacity === '0' || o.visibility === 'hidden') return;
+        if (o.overflowY !== 'visible' || o.overflowX !== 'visible') { const z = p.getBoundingClientRect(); q = { t: Math.max(q.t, z.top), b: Math.min(q.b, z.bottom), l: Math.max(q.l, z.left), r: Math.min(q.r, z.right) }; }
+      }
+      if (q.b - q.t < 3 || q.r - q.l < 3) return;
+      const e = q.t < t - 1 ? 'top' : q.b > H - b + 1 && x.closest('button,input,textarea') ? 'bottom' : q.l < l - 1 ? 'left' : q.r > W - r + 1 ? 'right' : ''; if (!e) return;
+      /* covered by a page on top of it? then it does not matter */
+      const m = document.elementFromPoint((q.l + q.r) / 2, (q.t + q.b) / 2); if (m && !x.contains(m) && !m.contains(x)) return;
+      out.push(`${e}: ${x.tagName}.${x.className} “${(x.innerText || '').slice(0, 24)}” ${Math.round(q.t)}-${Math.round(q.b)}, ${Math.round(q.l)}-${Math.round(q.r)}`);
+    }); return out;
+  };
   G.audit = function (tag) {
     document.getAnimations().forEach(a => { try { a.finish(); } catch (e) { a.cancel(); } });
     const out = [], c = G.S.cur, e = c && c.q[c.at];
@@ -24,6 +41,7 @@
     const st = $('.stage'), inn = $('.in'), pan = $('.panel'), w = innerWidth, h = innerHeight; if (!pan) return out;
     const isRead = !!$('.read', inn) || inn.classList.contains('bkt'), fb = $$('.fb', inn).map(readable).join(' '), panel = readable(inn), stage = st ? readable(st) : '';
     const n = words(panel) + words(stage) - words(fb), nf = words(fb);
+    G.edges().forEach(m => add('edge', m));
     if (!isRead) { if (n > 34) add('words', `${n} words: ${stage} || ${panel}`, n); if (nf > 34) add('feedback', `${nf} words: ${fb}`, nf); }
     const m = document.body.innerText.match(/undefined|NaN|\[object|\{[a-z]:|\[\[|\]\]|\*\*|Infinity|null/); if (m) add('junk', `“${m[0]}” in ${panel.slice(0, 120)}`);
     $$('.kw').forEach(k => { if (!G.word(k.dataset.w)) add('meaning', `no meaning for “${k.dataset.w}”`); });

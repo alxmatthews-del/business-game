@@ -1,0 +1,87 @@
+/* Keeps a copy of the game on the device, so it opens with no internet.
+   It only looks after the game's own files. Progress and papers are kept somewhere else, and nothing here can reach them.
+   The list below is written by: node tests/app-files.js   (run it before every release) */
+const FILES = {
+  'index.html': '85effb255a3105a8',
+  'manifest.webmanifest': 'e0bd992bc85ff983',
+  'icons/icon-180.png': '04952b8142ca49c0',
+  'css/fonts.css': 'bb1aa69a095a93cd',
+  'css/game.css': 'dc669e64a1fff1e4',
+  'css/exam.css': '212443bb22eaf6e8',
+  'js/maths.js': '7a1ba728aa874517',
+  'js/art.js': '231aba5a366eb403',
+  'js/art2.js': '842be0126cb619dd',
+  'js/art3.js': 'd7e09bbaaf3310e6',
+  'js/art4.js': '245f35986fe81628',
+  'js/art5.js': '01067af849d2e07a',
+  'js/art6.js': 'ff9d98fb150c8820',
+  'js/core.js': 'aad5954d0ea4d649',
+  'js/sound.js': 'c1fb2365f0f3da76',
+  'js/world.js': 'd1c0df60dc885e3d',
+  'js/widgets.js': '55f762a942e3f004',
+  'js/charts.js': '342350c5089b5592',
+  'js/games.js': 'db11575b85a2ce53',
+  'js/games2.js': '6711b9526d2bd358',
+  'js/games3.js': '0ef2f80ba67b855b',
+  'js/games4.js': '8202dad2bda45ab3',
+  'js/games5.js': 'c3bf4e01e7c9c165',
+  'js/games6.js': '7b8b17c4cc7fef65',
+  'js/casestudy.js': '264d92b0c1b0dc71',
+  'js/calcs.js': 'bbfadf77d758a2bb',
+  'js/short.js': '306d74f9ff1697d5',
+  'js/answer.js': '57fbf4140282782f',
+  'js/graphs.js': 'a73d66a75599cfc9',
+  'js/reader.js': 'adcdf7d993c2d249',
+  'js/book.js': '3583b2017ed375be',
+  'content/topics.js': 'bbc058fa734abef7',
+  'content/answers.js': '827057bac175b4e6',
+  'content/topic-1-1.js': 'e18598e1b2510d9a',
+  'content/topic-1-2.js': '6ea91f93cedf8922',
+  'content/topic-1-3.js': '762e404b024d4689',
+  'content/topic-1-4.js': 'd3a361ad43740352',
+  'content/topic-1-5.js': '4b647bec648dfecf',
+  'content/theme-1.js': '55ec18f0694b94e1',
+  'content/topic-2-1.js': '4127edaeec04a4c6',
+  'content/topic-2-2.js': '1c469b3f50f671e7',
+  'content/topic-2-3.js': 'abac615d6a27b923',
+  'content/training.js': '81c78631f74e0645',
+  'content/practice.js': 'f97aad5f0be6ffcc',
+  'content/papers-where.js': 'a29172e7790e474b',
+  'content/papers-help.js': '6ebbd849970950fe',
+  'content/mock-paper-1.js': '3d1df56f002daaff',
+  'content/stories.js': 'ee33ca64c5d7310a',
+  'js/papers.js': '6025437ace923c0a',
+  'js/practice.js': 'd2756d07255e4c9e',
+  'js/exam.js': '35c4d9c023446c6b',
+  'js/flow.js': 'e4a88a47b661913e',
+  'js/app.js': 'b2a4551c719c10cd',
+  'lib/pdf.min.js': '978fd1b2d134a98e',
+  'lib/pdf.worker.min.js': '38cde5311957b86b',
+  'icons/icon-192.png': '1cfa46971818b7a4',
+  'icons/icon-512.png': '18b59fd4a4c96c64'
+};
+const VERSION = '8e5694bdfb';
+const PRE = 'rainy-day-money-', NAME = PRE + VERSION, HERE = self.registration.scope;
+
+const hex = b => Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 16);
+const right = async (r, want) => r && r.ok && hex(await crypto.subtle.digest('SHA-256', await r.clone().arrayBuffer())) === want;
+
+/* fetch every file, reusing any that has not changed. If one is missing or wrong, the old version simply carries on. */
+async function fill() {
+  const c = await caches.open(NAME);
+  await Promise.all(Object.keys(FILES).map(async f => {
+    const url = new URL(f, HERE).href, want = FILES[f]; let r = await caches.match(url);
+    if (!(await right(r, want))) { r = await fetch(url + '?v=' + want, { cache: 'no-store' }); if (!(await right(r, want))) throw new Error('not ready: ' + f); }
+    await c.put(url, r);
+  }));
+}
+self.addEventListener('install', e => e.waitUntil(fill()));
+self.addEventListener('message', e => { if (e.data === 'use the new version') self.skipWaiting(); });
+self.addEventListener('activate', e => e.waitUntil((async () => { for (const n of await caches.keys()) if (n.startsWith(PRE) && n !== NAME) await caches.delete(n); await self.clients.claim(); })()));
+
+self.addEventListener('fetch', e => {
+  const q = e.request, u = new URL(q.url); if (q.method !== 'GET' || !u.href.startsWith(HERE)) return;
+  let f = u.pathname.slice(new URL(HERE).pathname.length); if (!f) f = 'index.html';
+  if (!Object.prototype.hasOwnProperty.call(FILES, f)) return;
+  e.respondWith(caches.open(NAME).then(c => c.match(new URL(f, HERE).href)).then(r => r || fetch(q)));
+});
