@@ -122,13 +122,13 @@ Averages are practised in Topic Practice.
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Revenue | “Did we make money?” (1.3.2 part 1) step 2, 3 | Revenue (1.3.2a step 12); Spot the slip: profit (1.3.2a step 13) |
+| Revenue | “Did we make money?” (1.3.2 part 1) step 2, 3 | Revenue (1.3.2a step 12); Find the mistake: profit (1.3.2a step 13) |
 | Fixed costs | “Did we make money?” (1.3.2 part 1) step 4 | Fixed or variable (1.3.2a step 11) |
 | Variable costs | “Did we make money?” (1.3.2 part 1) step 5 | Fixed or variable (1.3.2a step 11) |
 | Total costs | “Did we make money?” (1.3.2 part 1) step 6, 7 | Total costs (1.3.2a step 14) |
 | Profit and loss | “Did we make money?” (1.3.2 part 1) step 7, 8, 10 | Profit or loss (1.3.2a step 9); Profit, exam style (1.3.2a step 16); Formula: profit (1.3.2a step 15) |
-| Interest | “What does borrowing cost?” (1.3.2 part 4) step 2, 4, 5, 7 | What interest means (1.3.2d step 9); Interest % (1.3.2d step 6); Spot the slip: interest (1.3.2d step 12); Interest, exam style (1.3.2d step 13) |
-| Break-even level of output | “How many must I sell?” (1.3.2 part 2) step 2, 4, 5, 6, 10 | What each one leaves (1.3.2b step 11); Break-even units (1.3.2b step 7); Spot the slip: break-even (1.3.2b step 15); Break-even, exam style (1.3.2b step 16); Case: break-even (case study step 4) |
+| Interest | “What does borrowing cost?” (1.3.2 part 4) step 2, 4, 5, 7 | What interest means (1.3.2d step 9); Interest % (1.3.2d step 6); Find the mistake: interest (1.3.2d step 12); Interest, exam style (1.3.2d step 13) |
+| Break-even level of output | “How many must I sell?” (1.3.2 part 2) step 2, 4, 5, 6, 10 | Money left from each sale (1.3.2b step 11); Break-even units (1.3.2b step 7); Find the mistake: break-even (1.3.2b step 15); Break-even, exam style (1.3.2b step 16); Case: break-even (case study step 4) |
 | Margin of safety | “How safe is my stall?” (1.3.2 part 3) step 7, 8 | Margin of safety (1.3.2c step 9); Case: margin of safety (case study step 6) |
 | Reading break-even charts | “How safe is my stall?” (1.3.2 part 3) step 2, 3, 4, 5, 6 | Read the chart (1.3.2c step 11); Read profit off a chart (1.3.2c step 15) |
 | What changes in price, cost and sales do to the chart | “How safe is my stall?” (1.3.2 part 3) step 10 | What moves break-even (1.3.2c step 13) |
@@ -137,9 +137,9 @@ Averages are practised in Topic Practice.
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Why cash matters: paying suppliers, overheads and staff | “Why is the tin empty?” (1.3.3 part 1) step 2, 4, 6 | Explain: why cash matters (1.3.3a step 11); Is it cash yet? (1.3.3a step 7) |
-| Why cash matters: avoiding insolvency | “Why is the tin empty?” (1.3.3 part 1) step 5 | Running out of cash (1.3.3a step 10) |
-| The difference between cash and profit | “Why is the tin empty?” (1.3.3 part 1) step 1, 3 | Cash or profit (1.3.3a step 8); Is it cash yet? (1.3.3a step 7) |
+| Why cash matters: paying suppliers, overheads and staff | “I made a profit. Where’s my cash?” (1.3.3 part 1) step 2, 4, 6 | Explain: why cash matters (1.3.3a step 11); Is it cash yet? (1.3.3a step 7) |
+| Why cash matters: avoiding insolvency | “I made a profit. Where’s my cash?” (1.3.3 part 1) step 5 | Running out of cash (1.3.3a step 10) |
+| The difference between cash and profit | “I made a profit. Where’s my cash?” (1.3.3 part 1) step 1, 3 | Cash or profit (1.3.3a step 8); Is it cash yet? (1.3.3a step 7) |
 | Cash inflows, outflows and net cash flow | “Will the cash last?” (1.3.3 part 2) step 3, 4 | Net cash flow (1.3.3b step 5); Complete the table (1.3.3b step 13) |
 | Opening and closing balances | “Will the cash last?” (1.3.3 part 2) step 3, 6 | Closing balance (1.3.3b step 7); Complete the table (1.3.3b step 13) |
 | Reading and fixing a cash-flow forecast | “Will the cash last?” (1.3.3 part 2) step 2, 8 | Find the danger month (1.3.3b step 10); Fix a cash gap (1.3.3b step 12); Explain: why forecast (1.3.3b step 14) |
@@ -148,15 +148,15 @@ Averages are practised in Topic Practice.
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Short-term: overdraft | “Money for a small gap” (1.3.4 part 1) step 3, 5, 6 | Overdraft or trade credit (1.3.4a step 7); Short-term finance (1.3.4a step 8); Using an overdraft (1.3.3a step 9); Explain: overdraft drawback (1.3.4a step 11) |
-| Short-term: trade credit | “Money for a small gap” (1.3.4 part 1) step 4, 5, 6 | Overdraft or trade credit (1.3.4a step 7); Short-term finance (1.3.4a step 8) |
+| Short-term: overdraft | “Money for a few days or weeks” (1.3.4 part 1) step 3, 5, 6 | Overdraft or trade credit (1.3.4a step 7); Short-term finance (1.3.4a step 8); Using an overdraft (1.3.4a step 9); Explain: overdraft drawback (1.3.4a step 11) |
+| Short-term: trade credit | “Money for a few days or weeks” (1.3.4 part 1) step 4, 5, 6 | Overdraft or trade credit (1.3.4a step 7); Short-term finance (1.3.4a step 8) |
 | Long-term: personal savings | “Money for something big” (1.3.4 part 2) step 2 | Match the source (1.3.4b step 7); All eight sources (1.3.4b step 8) |
 | Long-term: venture capital | “Money for something big” (1.3.4 part 2) step 4 | Match the source (1.3.4b step 7); All eight sources (1.3.4b step 8); Pick the best source (1.3.4b step 9) |
 | Long-term: share capital | “Money for something big” (1.3.4 part 2) step 3, 4 | Match the source (1.3.4b step 7); Loan or shares (1.3.4b step 10); Case: justify (case study step 11) |
 | Long-term: loan | “Money for something big” (1.3.4 part 2) step 2 | Match the source (1.3.4b step 7); Loan or shares (1.3.4b step 10); Case: justify (case study step 11) |
 | Long-term: retained profit | “Money for something big” (1.3.4 part 2) step 2 | Match the source (1.3.4b step 7); All eight sources (1.3.4b step 8); Pick the best source (1.3.4b step 9) |
 | Long-term: crowdfunding | “Money for something big” (1.3.4 part 2) step 4 | Match the source (1.3.4b step 7); Discuss: crowdfunding (1.3.4b step 12) |
-| Short-term or long-term? | “Money for a small gap” (1.3.4 part 1) step 2; “Money for something big” (1.3.4 part 2) step 5 | Short-term or long-term (1.3.4a step 10); All eight sources (1.3.4b step 8) |
+| Short-term or long-term? | “Money for a few days or weeks” (1.3.4 part 1) step 2; “Money for something big” (1.3.4 part 2) step 5 | Short-term or long-term (1.3.4a step 10); All eight sources (1.3.4b step 8) |
 
 ## 1.4 Opening properly
 
@@ -515,7 +515,7 @@ Each one is built from pieces, watched line by line, done with help, then done a
 | Revenue = price × quantity | “Did we make money?” (1.3.2 part 1) | Revenue (1.3.2a step 12); Formula: revenue (regular customers) |
 | Total cost = fixed costs + variable costs | “Did we make money?” (1.3.2 part 1) | Total costs (1.3.2a step 14); Formula: total costs (regular customers) |
 | Profit = revenue − total costs | “Did we make money?” (1.3.2 part 1) | Profit or loss (1.3.2a step 9); Profit, exam style (1.3.2a step 16); Formula: profit (1.3.2a step 15) |
-| Break-even units = fixed costs ÷ (price − variable cost per unit) | “How many must I sell?” (1.3.2 part 2) | Break-even units (1.3.2b step 7); Break-even, exam style (1.3.2b step 16); What each one leaves (1.3.2b step 11); Formula: break-even units (1.3.2b step 13) |
+| Break-even units = fixed costs ÷ (price − variable cost per unit) | “How many must I sell?” (1.3.2 part 2) | Break-even units (1.3.2b step 7); Break-even, exam style (1.3.2b step 16); Money left from each sale (1.3.2b step 11); Formula: break-even units (1.3.2b step 13) |
 | Break-even revenue = break-even units × price | “How many must I sell?” (1.3.2 part 2) | Break-even revenue (1.3.2b step 9); Formula: break-even revenue (regular customers) |
 | Margin of safety = actual or budgeted sales − break-even sales | “How safe is my stall?” (1.3.2 part 3) | Margin of safety (1.3.2c step 9); Formula: margin of safety (1.3.2c step 14) |
 | Interest % = (total repayment − amount borrowed) ÷ amount borrowed × 100 | “What does borrowing cost?” (1.3.2 part 4) | Interest % (1.3.2d step 6); Interest, exam style (1.3.2d step 13); Formula: interest % (1.3.2d step 10) |
@@ -579,7 +579,7 @@ New questions written for this game, by topic and marks. Graph questions make ne
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 1.1 | 11 | 9 | 4 | 3 | 1 | 1 | 2 | 5 | 1 | 4 | 31 |
 | 1.2 | 20 | 11 | 6 | 6 | 1 | 1 | 4 | 4 | 1 | 4 | 51 |
-| 1.3 | 17 | 29 | 6 | 2 | 1 | 4 | 5 | 25 | 1 | 5 | 69 |
+| 1.3 | 17 | 30 | 6 | 2 | 1 | 4 | 5 | 26 | 1 | 5 | 69 |
 | 1.4 | 16 | 13 | 4 | 4 | 5 | 2 | 2 | 8 | 1 | 4 | 44 |
 | 1.5 | 22 | 16 | 7 | 3 | 1 | 1 | 5 | 11 | 1 | 4 | 49 |
 | 2.1 | 18 | 11 | 3 | 3 | 3 | 1 | 3 | 8 | 1 | 4 | 42 |

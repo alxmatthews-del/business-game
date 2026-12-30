@@ -52,7 +52,7 @@
   const info = s => s.info ? `<table class="cf info"><tr><th></th>${s.info.cols.map(c => `<th>${T(c)}</th>`).join('')}</tr>${s.info.rows.map(r => `<tr>${r.map(c => `<td>${T(c)}</td>`).join('')}</tr>`).join('')}</table>` : '';
   G.infoHTML = info;
   /* what to press, in a few words. Left out when the question already says it. */
-  const how = (t, s) => s && /\b(tap|drag|pick|choose|move|build)\b/i.test(G.plain(s)) ? '' : `<p class="how">${T(t)}</p>`;
+  const how = (t, s) => s && /\b(tap|drag|pick|choose|move|build)\b/i.test(G.plain(s)) ? '' : `<p class="press">${T(t)}</p>`;
   G.how = how;
   const nums = s => info(s) + (s.data && !s.data[0].k ? `<div class="data">${s.data.map(T).join('')}</div>` : '');
   G.numsHTML = nums;
@@ -226,7 +226,7 @@
   W.calc = (s, ctx) => {
     const st = ctx.sub || { p: 0, i: 0 };
     const help = s.help && (s.guided || ctx.guided);
-    const intro = () => { G.scene(ctx, s); ctx.inn.innerHTML = (s.kick ? `<p class="kicker">${T(s.kick)}</p>` : '') + say(s.why) + `<div class="data">${s.data.map(d => T(chip(d))).join('')}</div><p class="say ques">${T(s.ask)}</p>` + (s.note ? say(s.note, 'small') : '') + how(form(s)); ctx.main(help ? 'Do it step by step' : 'Open the calculator', () => { st.p = 1; ctx.save(st); go(); }); };
+    const intro = () => { G.scene(ctx, s); ctx.inn.innerHTML = (s.kick ? `<p class="kicker">${T(s.kick)}</p>` : '') + say(s.why) + `<div class="data">${s.data.map(d => T(chip(d))).join('')}</div><p class="say ques">${T(s.ask)}</p>` + (s.note ? say(s.note, 'small') : ''); ctx.main(help ? 'Do it step by step' : 'Open calculator', () => { st.p = 1; ctx.save(st); go(); }); };
     const go = () => help ? guided() : alone();
     function guided() {
       const q = s.help[st.i];
@@ -290,7 +290,7 @@
       const bin = $('.bin', ctx.inn);
       G.dnd({ cards: () => $$('.card', ctx.inn), spots: () => [bin], one: true, drop: c => {
         const o = l.opts[c.dataset.i];
-        if (o.ok) { bin.innerHTML = `<span>${T(o.t)}</span>`; bin.style.background = '#DDF6E6'; $('.tray', ctx.inn).remove(); st.i++; ctx.save(st); G.snd('ok'); setFb(ctx, 'yes', (l.mark ? `**${l.mark}** ` : '') + (o.why || '')); ctx.main(st.i >= n && !s.write ? 'See the whole answer' : 'Next sentence', show); }
+        if (o.ok) { bin.innerHTML = `<span>${T(o.t)}</span>`; bin.style.background = '#DDF6E6'; $('.tray', ctx.inn).remove(); st.i++; ctx.save(st); G.snd('ok'); setFb(ctx, 'yes', (l.mark ? `**${l.mark}** ` : '') + (o.why || '')); ctx.main(st.i >= n && !s.write ? 'See full answer' : 'Next sentence', show); }
         else { st.miss++; ctx.save(st); c.classList.add('used'); c.style.opacity = .35; jolt(c); G.snd('no'); setFb(ctx, 'no', o.why); }
       } });
     };

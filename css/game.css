@@ -76,7 +76,7 @@ b,strong{font-weight:750}
 .say{font-size:var(--say);line-height:1.42;margin:0;font-weight:450;text-wrap:pretty}
 .say.big{font-size:calc(var(--say) + 4px)}
 .say.small{font-size:calc(var(--say) - 3px)}
-.say.ques{font-weight:700}.how{margin:-3px 0 0;font-size:16px;font-weight:600;line-height:1.35;color:#33616c}
+.say.ques{font-weight:700}.press{margin:-3px 0 0;font-size:16px;font-weight:600;line-height:1.35;color:#33616c}
 .kicker{font-size:15px;font-weight:700;color:#3f646c;margin:0}
 .foot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:62px}
 .foot .r{display:flex;gap:10px;margin-left:auto}
@@ -292,6 +292,9 @@ input.name{border:0;border-radius:16px;box-shadow:inset 0 0 0 4px var(--ink);pad
   .hud{padding:8px 10px 4px}
   .tray.tight .card{font-size:16px;padding:7px 10px;min-height:42px}
 }
+@media (max-width:430px) and (orientation:portrait){.foot .btn.main{font-size:19.5px;padding-left:16px;padding-right:16px}.foot .btn.quiet{font-size:17.5px;padding-left:4px;padding-right:4px;white-space:nowrap}}
+/* the keypad needs the room: smaller labels, tighter lines */
+@media (max-height:720px) and (orientation:portrait){.in:has(.pad){gap:6px}.in:has(.pad) .data{font-size:16.5px;gap:4px 5px}.in:has(.pad) .data .n{padding:2px 8px 4px}.in:has(.pad) .press{line-height:1.25}}
 @media (max-height:600px) and (orientation:portrait){.flat .stage{min-height:0!important}.stage{min-height:92px}}
 /* calmer motion */
 .calm *,.calm *:before,.calm *:after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}
