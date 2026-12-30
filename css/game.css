@@ -472,3 +472,5 @@ mark{color:inherit;border-radius:6px;padding:0 3px;-webkit-box-decoration-break:
 /* the lines on a chart are light in the dark, so the words on their labels are dark */
 .dk .legend span{color:var(--deep)}
 .dk .bkt figure.art svg{box-shadow:0 0 0 5px var(--card),0 0 0 7px var(--l-pic)}
+/* the yellow box on a table: behind the words, never over them */
+.dk .xhi{background:var(--hitint);mix-blend-mode:lighten}
