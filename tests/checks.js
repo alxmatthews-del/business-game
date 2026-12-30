@@ -20,6 +20,8 @@ const LONG = {
   'eth-calc': d => times(Math.round(get(d, /extra/) * 100), get(d, /sold/)) / 100,
   'price-calc': d => { const sum = (p, q) => { let t = 0; for (let i = 0; i < p; i++) t += q; return t; }; return sum(get(d, /price now/), get(d, /sold a week now/)) - sum(get(d, /^new price/), get(d, /would sell/)); },
   'promo-calc': d => { let m = -get(d, /cost of the advert/); for (let i = 0; i < get(d, /extra umbrellas/); i++) m += get(d, /profit on each/); return m; },
+  'c23-left': d => { const n = get(d, /pairs sold/); return times(get(d, /price of a pair/), n) - times(get(d, /to make a pair/), n); },
+  'c23-waste': d => { let t = 0; for (let m = 0; m < get(d, /months/); m++) for (let i = 0; i < get(d, /wasted a month/); i++) t += get(d, /make a pair/); return t; },
   'waste-calc': d => { const n = get(d, /umbrellas made/), pc = get(d, /wonky/); let bad = 0, left = n; while (left >= 100) { bad += pc; left -= 100; } bad += left * pc / 100; let t = 0; for (let i = 0; i < Math.round(bad); i++) t += get(d, /make each/); return t; },
   'level-calc': d => { let n = get(d, /buffer/); for (let i = 0; i < get(d, /lead time/); i++) n += get(d, /sold each week/); return n; },
   'sup-calc': d => { let n = get(d, /delivery/); for (let i = 0; i < get(d, /rolls ordered/); i++) n += get(d, /each roll/); return n; },
@@ -71,7 +73,7 @@ module.exports = { LONG, add, times, get };
   if (part('save')) {
   const c2 = await b.newContext(); let p = await open(c2);
   const nights = await p.evaluate(() => [].concat(...G.TOPICS.filter(t => G.topics[t.id]).map(t => G.nightsOf(t.id).map(n => n.id))));
-  const some = nights.filter((_, i) => i % Math.max(1, Math.floor(nights.length / 8)) === 0).slice(0, 9).concat('x-discuss1', 'x-justify2', 'x-evaluate2'); let same = 0;
+  const some = nights.filter((_, i) => i % Math.max(1, Math.floor(nights.length / 8)) === 0).slice(0, 9).concat('x-discuss1', 'x-justify2', 'x-evaluate2', '2.3.2a', '2.3.4', 'case-2.3').filter((x, i, a) => a.indexOf(x) === i); let same = 0;
   const now = q => q.evaluate(() => JSON.stringify([G.S.cur && G.S.cur.at, G.now && G.now.s, document.querySelector('.in').innerText]));
   const halfway = async (id, c) => {
     let p = c === c2 ? p0 : await open(c);
@@ -120,6 +122,8 @@ module.exports = { LONG, add, times, get };
     });
     Object.keys(G.topics).forEach(t => G.topics[t].rounds.forEach(r => { const w = [].concat(...(r.nights || [r]).map(n => n.ways || [])); if (w.length < 2) out.push(`${r.id}: only ${w.length} other explanations`); }));
     const used = new Set(); ALL.forEach(n => { n.steps.forEach(s => { if (s.q && !s.type) used.add(s.q); }); (n.recall || []).forEach(k => used.add(k)); }); Object.keys(G.skills).forEach(k => { const id = G.skills[k].as || k; if (!ALL.some(n => n.topic === G.skills[id].topic && (n.ways || []).some(w => (w.for || []).includes(id)))) out.push(`skill ${k} has no other explanation`); if (!used.has(k)) out.push(`skill ${k} is never asked`); });
+    /* exam break-even answers are always whole numbers */
+    ['be-units', 'be-exam', 'loc-be', 'c13-be', 'c14-be', 't1-be'].forEach(id => { for (let i = 1; i <= 150; i++) { const d = G.skills[id].make(G.rng(i * 7), {}).data, n = re => (d.find(q => re.test(q.t)) || {}).n, x = n(/rent|bills|fixed|parking/) / (n(/price/) - n(/to make one|ingredients|products|food|each/)); if (Math.abs(x - Math.round(x)) > 1e-9 || !(x > 0)) { out.push(`${id}: breaks even at ${x}, not a whole number`); break; } } });
     (G.clash || []).forEach(k => out.push(`two topics both have a skill called ${k}`));
     return out;
   });

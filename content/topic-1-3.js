@@ -118,7 +118,7 @@
             { aim: 'Social', who: 'dot', say: 'Dot’s aim is **social**: keep every child dry. What fits?', rows: [[{ t: 'Give spare umbrellas to a school', ok: 1, fb: 'Children stay dry. That’s exactly the aim.' }, { t: 'Double the price', fb: 'Maybe more profit, but fewer children can buy one.' }], [{ t: 'Teach kids to mend umbrellas', ok: 1, fb: 'It helps people, and umbrellas last longer.' }, { t: 'Only sell to hotels', fb: 'Hotels pay well, but no child stays dry.' }]] },
             { aim: 'Market share', who: 'fox', say: 'Fenn’s aim is **market share**: a bigger slice of all sales. What fits?', rows: [[{ t: 'Win customers from rivals', ok: 1, fb: 'Their customers become yours. Your slice grows.' }, { t: 'Work fewer hours', fb: 'Nice for Fenn, but the slice shrinks.' }], [{ t: 'Open near the station', ok: 1, fb: 'More new customers, so a bigger slice.' }, { t: 'Raise prices a lot', fb: 'Customers leave for rivals. The slice shrinks.' }]] }] },
           { ph: 'prove', q: 'aims-sort' }, { ph: 'prove', q: 'objective' }, { ph: 'prove', q: 'aims-owner' }, { ph: 'prove', q: 'aims-differ' },
-          { ph: 'prove', type: 'talk', pic: [{ a: 'cat', say: 'This one’s like the real exam.', h: 92 }], say: '**[[Explain]]** is worth 3 marks. Give one reason. Then say “so what?” twice.' },
+          K.tipFor('Explain', '', 0),
           { ph: 'prove', q: 'aims-explain' }],
         ways: [
           { for: ['aims-sort', 'aims-owner'], s: [{ pic: [{ a: 'trophy' }, { a: 'heart' }], say: 'Think about football. A club may want more ticket money. That’s a **financial** aim.' }, { pic: [{ a: 'crowd', h: 56 }], say: 'It may also want local kids to have fun. That can’t be counted in £, so it’s **non-financial**.' }] },

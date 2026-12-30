@@ -389,6 +389,43 @@ Questions also come back later as “regular customers”, after 1, 3 and 7 days
 | Technology: quality | “The robot arm” (2.3.1 part 2) step 2, 8 | What did it change? (2.3.1b step 3); Does the machine help? (2.3.1b step 7); Technology in the workshop (2.3.1b step 12) |
 | Technology: flexibility | “The robot arm” (2.3.1 part 2) step 2, 6, 8 | What did it change? (2.3.1b step 3); Does the machine help? (2.3.1b step 7); Technology in the workshop (2.3.1b step 12); Discuss: using robots (2.3.1b step 14) |
 
+### 2.3.2 Working with suppliers
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| Managing stock: too little and too much | “The empty shelf” (2.3.2 part 1) step 2, 3 | Too little or too much? (2.3.2a step 11); Explain: too much stock (2.3.2a step 15) |
+| Reading bar gate stock graphs | “The empty shelf” (2.3.2 part 1) step 4, 5, 7, 9 | Lines on a stock graph (2.3.2a step 6); Read a stock graph (2.3.2a step 8) |
+| Stock graphs: maximum stock | “The empty shelf” (2.3.2 part 1) step 5, 9 | Lines on a stock graph (2.3.2a step 6); Read a stock graph (2.3.2a step 8) |
+| Stock graphs: reorder level | “The empty shelf” (2.3.2 part 1) step 5, 9 | Lines on a stock graph (2.3.2a step 6); Read a stock graph (2.3.2a step 8); When to reorder (2.3.2a step 13) |
+| Stock graphs: buffer (minimum) stock | “The empty shelf” (2.3.2 part 1) step 5, 9 | Lines on a stock graph (2.3.2a step 6); When to reorder (2.3.2a step 13) |
+| Stock graphs: lead time and order size | “The empty shelf” (2.3.2 part 1) step 7, 9 | Read a stock graph (2.3.2a step 8); When to reorder (2.3.2a step 13) |
+| Just in time | “Who do you trust?” (2.3.2 part 2) step 2, 3 | Just in time: good or bad? (2.3.2b step 4); Stock and suppliers (2.3.2b step 12); Case: state a risk (case study step 9) |
+| Procurement: quality | “Who do you trust?” (2.3.2 part 2) step 5, 8 | What makes a good supplier? (2.3.2b step 6); Discuss: a cheaper supplier (2.3.2b step 14) |
+| Procurement: delivery | “Who do you trust?” (2.3.2 part 2) step 5, 7, 8 | What makes a good supplier? (2.3.2b step 6); The cost of an order (2.3.2b step 10); Case: which topic (case study step 10) |
+| Procurement: availability | “Who do you trust?” (2.3.2 part 2) step 5, 8 | What makes a good supplier? (2.3.2b step 6) |
+| Procurement: cost | “Who do you trust?” (2.3.2 part 2) step 5, 8 | What makes a good supplier? (2.3.2b step 6); The cost of an order (2.3.2b step 10); Discuss: a cheaper supplier (2.3.2b step 14) |
+| Procurement: trust | “Who do you trust?” (2.3.2 part 2) step 5, 8 | What makes a good supplier? (2.3.2b step 6) |
+| Effects on costs, reputation and customer satisfaction | “Who do you trust?” (2.3.2 part 2) step 7, 8 | Stock and suppliers (2.3.2b step 12); Discuss: a cheaper supplier (2.3.2b step 14) |
+
+### 2.3.3 Managing quality
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| Quality control | “Wonky Wednesday” (2.3.3) step 2, 5, 7 | Control or assurance? (2.3.3 step 4); Quality questions (2.3.3 step 11); Case: outline (case study step 7) |
+| Quality assurance | “Wonky Wednesday” (2.3.3) step 2, 3, 5, 7 | Control or assurance? (2.3.3 step 4); Quality questions (2.3.3 step 11); Explain: quality assurance (2.3.3 step 13); Case: justify (case study step 14) |
+| Effect on cost and competitive advantage | “Wonky Wednesday” (2.3.3) step 6, 7 | What mistakes cost (2.3.3 step 9); Why quality pays (2.3.3 step 10); Quality questions (2.3.3 step 11); Case: a year of waste (case study step 6) |
+
+### 2.3.4 The sales process
+
+| What you need to know | Where it’s taught | Where it’s tested |
+|---|---|---|
+| Product knowledge | “Wake up, Pip!” (2.3.4) step 3, 7 | The sales process (2.3.4 step 4); Good service or bad? (2.3.4 step 10); Explain: product knowledge (2.3.4 step 13) |
+| Speed and efficiency | “Wake up, Pip!” (2.3.4) step 3, 7 | The sales process (2.3.4 step 4); Good service or bad? (2.3.4 step 10) |
+| Customer engagement | “Wake up, Pip!” (2.3.4) step 3, 7 | The sales process (2.3.4 step 4); Good service or bad? (2.3.4 step 10) |
+| Responding to feedback | “Wake up, Pip!” (2.3.4) step 3 | The sales process (2.3.4 step 4); Good service or bad? (2.3.4 step 10); Good service (2.3.4 step 11) |
+| After-sales service | “Wake up, Pip!” (2.3.4) step 3, 5, 7 | The sales process (2.3.4 step 4); Good service or bad? (2.3.4 step 10); Good service (2.3.4 step 11) |
+| Why good service matters | “Wake up, Pip!” (2.3.4) step 6 | Good service (2.3.4 step 11); Explain: product knowledge (2.3.4 step 13) |
+
 ## 2.4 Finance (not built yet)
 
 ### 2.4.1 Business calculations
@@ -494,16 +531,16 @@ Each one is built from pieces, watched line by line, done with help, then done a
 
 | Type | Where you practise it |
 |---|---|
-| Multiple choice | “Where do ideas come from?” (1.1.1); “Why would anyone pay that?” (1.1.3); “The jeans rescue” (case study); “What do customers want?” (1.2.1); “Ask before you make” (1.2.2 part 1); “Can you trust it?” (1.2.2 part 2) and 41 more |
+| Multiple choice | “Where do ideas come from?” (1.1.1); “Why would anyone pay that?” (1.1.3); “The jeans rescue” (case study); “What do customers want?” (1.2.1); “Ask before you make” (1.2.2 part 1); “Can you trust it?” (1.2.2 part 2) and 46 more |
 | Define | “Where do ideas come from?” (1.1.1); “Short and quick” (case study) |
-| State | “The jeans rescue” (case study); “Silver Steps” (case study); “Cat’s Cradle” (case study); “Wobbly Board” (case study); “Squeaky Soles” (case study); “Big Crunch” (case study) and 3 more |
+| State | “The jeans rescue” (case study); “Silver Steps” (case study); “Cat’s Cradle” (case study); “Wobbly Board” (case study); “Squeaky Soles” (case study); “Big Crunch” (case study) and 4 more |
 | Complete the table | “Will the cash last?” (1.3.3 part 2); “Short and quick” (case study); “Squeaky Soles” (case study) |
-| Calculate | “The jeans rescue” (case study); “Silver Steps” (case study); “Did we make money?” (1.3.2 part 1); “How many must I sell?” (1.3.2 part 2); “How safe is my stall?” (1.3.2 part 3); “What does borrowing cost?” (1.3.2 part 4) and 26 more |
-| Outline | “The jeans rescue” (case study); “Silver Steps” (case study); “The toastie van” (case study); “Cat’s Cradle” (case study); “Wobbly Board” (case study); “Squeaky Soles” (case study) and 4 more |
-| Explain | “Where do ideas come from?” (1.1.1); “Is it worth the risk?” (1.1.2); “Why would anyone pay that?” (1.1.3); “What do customers want?” (1.2.1); “Ask before you make” (1.2.2 part 1); “Who is it for?” (1.2.3) and 23 more |
-| Discuss | “Can you trust it?” (1.2.2 part 2); “Money for something big” (1.3.4 part 2); “Somebody else’s sign” (1.4.1 part 2); “Mr Croke wants a plan” (1.4.4); “Sorry, cash only” (1.5.2); “The pound has the wobbles” (1.5.4 part 2) and 10 more |
+| Calculate | “The jeans rescue” (case study); “Silver Steps” (case study); “Did we make money?” (1.3.2 part 1); “How many must I sell?” (1.3.2 part 2); “How safe is my stall?” (1.3.2 part 3); “What does borrowing cost?” (1.3.2 part 4) and 30 more |
+| Outline | “The jeans rescue” (case study); “Silver Steps” (case study); “The toastie van” (case study); “Cat’s Cradle” (case study); “Wobbly Board” (case study); “Squeaky Soles” (case study) and 5 more |
+| Explain | “Where do ideas come from?” (1.1.1); “Is it worth the risk?” (1.1.2); “Why would anyone pay that?” (1.1.3); “What do customers want?” (1.2.1); “Ask before you make” (1.2.2 part 1); “Who is it for?” (1.2.3) and 26 more |
+| Discuss | “Can you trust it?” (1.2.2 part 2); “Money for something big” (1.3.4 part 2); “Somebody else’s sign” (1.4.1 part 2); “Mr Croke wants a plan” (1.4.4); “Sorry, cash only” (1.5.2); “The pound has the wobbles” (1.5.4 part 2) and 11 more |
 | Analyse | “The jeans rescue” (case study); “Silver Steps” (case study); “Squeaky Soles” (case study); “Analyse” (case study); “Analyse practice” (case study) |
-| Justify | “The toastie van” (case study); “Cat’s Cradle” (case study); “Amara’s big decision” (case study); “Big Crunch” (case study); “Justify” (case study); “Justify practice” (case study) and 1 more |
+| Justify | “The toastie van” (case study); “Cat’s Cradle” (case study); “Amara’s big decision” (case study); “Big Crunch” (case study); “Snug” (case study); “Justify” (case study) and 2 more |
 | Evaluate | “Wobbly Board” (case study); “Amara’s big decision” (case study); “Wibble” (case study); “Evaluate” (case study); “Evaluate practice” (case study) |
 
 ## Exam training
@@ -545,7 +582,7 @@ All the businesses in them are invented.
 | All of Theme 1 | Short and quick; Squeaky Soles; Amara’s big decision |
 | 2.1 | Big Crunch |
 | 2.2 | Wibble |
-| 2.3 | – |
+| 2.3 | Snug |
 | 2.4 | – |
 | 2.5 | – |
 | All of Theme 2 | – |
