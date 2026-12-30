@@ -15,6 +15,7 @@
   const plain = t => t.replace(/[\^~_|]/g, '');
   const ink = t => t.replace(/\|/g, '').replace(/\^([^^]+)\^/g, '<em class="aw con">$1</em>').replace(/~([^~]+)~/g, '<em class="aw ev2">$1</em>').replace(/_([^_]+)_/g, '<em class="aw key">$1</em>').replace(/(However|This depends on)/g, '<em class="aw dec">$1</em>');
   G.inkAnswer = ink; G.plainAnswer = plain;
+  G.starterOf = b => { const m = b.t.split('|'); if (m.length > 1) return G.plainAnswer(m[0]).trim(); const c = b.t.match(/^\^[^^]+\^,?/); if (c) return G.plainAnswer(c[0]).replace(/,$/, ''); const w = G.plainAnswer(b.t).split(' '); return w.slice(0, Math.min(4, Math.max(2, Math.ceil(w.length / 2)))).join(' '); };
   const isCase = s => /State|Outline|Analyse|Justify|Evaluate/.test(s.cmd);
   const legend = s => `<div class="leg"><em class="aw con">connective</em>${isCase(s) ? '<em class="aw ev2">case study detail</em>' : ''}${/_/.test(flat(s).map(b => b.t).join('')) ? '<em class="aw key">key term</em>' : ''}${/Justify|Evaluate/.test(s.cmd) ? '<em class="aw dec">judgement words</em>' : ''}</div>`;
   const whole = s => s.paras.map(p => `<p>${p.map(ink).join(' ')}</p>`).join('');
@@ -91,8 +92,7 @@
     const win = msg => { const was = open(s.cmd); G.S.exam = G.S.exam || {}; if (st.lv >= was && was < 3) { G.S.exam[s.cmd] = was + 1; G.save(); msg = (msg ? msg + ' ' : '') + `**Level ${was + 1} unlocked** for ${s.cmd}: ${['', 'finish it', 'write it'][was]}.`; } ctx.right(msg || s.yes || 'Point first, then link after link.', $('.read,.slate', ctx.inn), st.miss); };
 
     /* level 2 */
-    const starter = b => { const m = b.t.split('|'); if (m.length > 1) return plain(m[0]).trim(); const c = b.t.match(/^\^[^^]+\^,?/); if (c) return plain(c[0]).replace(/,$/, ''); const w = plain(b.t).split(' '); return w.slice(0, Math.min(4, Math.max(2, Math.ceil(w.length / 2)))).join(' '); };
-    G.starterOf = starter;
+    const starter = G.starterOf;
     const nudge = b => b.k === 0 ? (b.p === 2 ? 'Make your **decision**.' : b.p === 1 && /Justify|Evaluate/.test(s.cmd) ? 'Now the **other side**.' : 'Make your **point**.') : /This depends on/.test(b.t) ? 'What could make it succeed or fail? Customers, rivals, workers or the economy?' : /because/.test(starter(b)) ? '**Why** is that?' : '**So what** happens next?';
     const finish = () => {
       if (st.i >= n.length) { st.mark = 1; keep(); return compare(); }

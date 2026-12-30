@@ -209,9 +209,10 @@
     else if (p.go === 'visit') t = 'Next: a regular customer is back';
     else if (p.go === 'night') { const n = G.nights[p.id]; t = `Next: ${n.title}<br>${label(n)}`; }
     else t = 'Everything switched on is done!<br>Next: a quick mixed round';
-    app.innerHTML = `<div class="scr home"><div class="top"><div class="minis">${G.S.started ? `<button type="button" class="mini" data-a="map">${G.ICON.map}Topics</button>` : ''}<button type="button" class="mini" data-a="set">${G.ICON.cog}Settings</button></div><div class="minis"><button type="button" class="mini" data-a="snd" aria-label="Sound ${G.S.set.sound ? 'on' : 'off'}">${G.S.set.sound ? G.ICON.on : G.ICON.off}</button>${G.S.started ? `<div class="purse"><b>${gbp(G.S.jar)}</b>saved</div>` : ''}</div></div><h1 class="logo" style="pointer-events:none">Rainy Day<br><span>Money</span></h1><div style="flex:1;pointer-events:none"></div><div class="bot" style="pointer-events:none"><p class="nextup">${t}</p><button type="button" class="playbtn pulse" data-a="play" style="pointer-events:auto">Play</button></div></div>`;
+    app.innerHTML = `<div class="scr home"><div class="top"><div class="minis">${G.S.started ? `<button type="button" class="mini" data-a="map">${G.ICON.map}Topics</button>` : ''}<button type="button" class="mini" data-a="set">${G.ICON.cog}Settings</button></div><div class="minis"><button type="button" class="mini" data-a="snd" aria-label="Sound ${G.S.set.sound ? 'on' : 'off'}">${G.S.set.sound ? G.ICON.on : G.ICON.off}</button>${G.S.started ? `<div class="purse"><b>${gbp(G.S.jar)}</b>saved</div>` : ''}</div></div><h1 class="logo" style="pointer-events:none">Rainy Day<br><span>Money</span></h1><div style="flex:1;pointer-events:none"></div><div class="bot" style="pointer-events:none"><p class="nextup">${t}</p><button type="button" class="playbtn pulse" data-a="play" style="pointer-events:auto">Play</button>${G.S.started && G.practice ? `<div class="minis two" style="pointer-events:auto"><button type="button" class="mini big" data-a="prac">Topic practice</button>${G.pastPapers ? '<button type="button" class="mini big" data-a="past">Past papers</button>' : ''}</div>` : ''}</div></div>`;
     $('[data-a=play]', app).onclick = () => { G.snd('ok'); G.play(); };
     if ($('[data-a=map]', app)) $('[data-a=map]', app).onclick = G.map; $('[data-a=set]', app).onclick = G.settings;
+    if ($('[data-a=prac]', app)) $('[data-a=prac]', app).onclick = () => { G.snd('tick'); G.practice(); }; if ($('[data-a=past]', app)) $('[data-a=past]', app).onclick = () => { G.snd('tick'); G.pastPapers(); };
     $('[data-a=snd]', app).onclick = () => { G.setSound(!G.S.set.sound); G.home(); };
     if (watch) watch.disconnect(); G.world.view('home', innerHeight * .74, 0, 0);
     if (!G.canStore) G.toast('This browser is blocking saves. Use a save code in Settings.');
@@ -220,7 +221,7 @@
 
   /* ---------------- topic map ---------------- */
   G.open = id => { const c = G.S.cur; if (c && c.n === id && !c.paid) { fixCur(); G.run(); } else G.start(id); };
-  const sheet = (title, body) => { app.innerHTML = `<div class="scr"><div class="sheet"><header><h2>${title}</h2><button type="button" class="btn" data-a="x" style="padding:9px 18px 11px;min-height:46px">Back</button></header><div class="body">${body}</div></div></div>`; $('[data-a=x]', app).onclick = G.home; };
+  const sheet = (title, body, back) => { app.innerHTML = `<div class="scr"><div class="sheet"><header><h2>${title}</h2><button type="button" class="btn" data-a="x" style="padding:9px 18px 11px;min-height:46px">Back</button></header><div class="body">${body}</div></div></div>`; $('[data-a=x]', app).onclick = back || G.home; };
   const sw = (id, isOn, name) => `<button type="button" class="sw" role="switch" aria-checked="${!!isOn}" data-sw="${id}" aria-label="${name}"><span>${name}</span><i></i></button>`;
   const flip = (b, fn) => b.onclick = () => { const v = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', v); G.snd('tick'); fn(v); G.save(); };
   G.map = function () {
@@ -242,6 +243,9 @@
     $('[data-a=load]', app).onclick = () => { const v = $('[data-a=in]', app).value; if (G.importCode(v)) { G.toast('Loaded. Welcome back!'); G.home(); } else $('.msg', app).innerHTML = '<b>That code isn’t complete.</b> Copy the whole thing and try again.'; };
     let sure = false; $('[data-a=wipe]', app).onclick = e => { if (!sure) { sure = true; e.target.textContent = 'Tap again to delete everything'; return; } G.wipe(); paintAwning(); G.home(); };
   };
+
+  /* the same screens, for Topic Practice and Past Papers */
+  G.ui = { shell, sheet, observe, refit, sw, flip, stop: () => { clearInterval(tick); if (watch) watch.disconnect(); } };
 
   /* ---------------- start ---------------- */
   const paintAwning = () => { const a = G.S.awn, n = parseInt(a.slice(1), 16), m = v => Math.round(v + (255 - v) * .8); document.documentElement.style.setProperty('--awn1', a); document.documentElement.style.setProperty('--awn2', `rgb(${m(n >> 16)},${m(n >> 8 & 255)},${m(n & 255)})`); };

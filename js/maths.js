@@ -1,7 +1,8 @@
 /* Every formula in the game lives here, once. Content and games call these; nothing is typed in by hand. */
 (function () {
   const G = (window.G = window.G || {});
-  const r2 = n => Math.round((n + Number.EPSILON) * 100) / 100;
+  /* halves round away from zero, as on paper: 2.425 is 2.43 */
+  const r2 = n => (Math.sign(n) * Math.round((Math.abs(n) + 1e-9) * 100) / 100) || 0;
   const M = {
     r2,
     revenue: (price, qty) => r2(price * qty),
