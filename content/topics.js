@@ -3,7 +3,7 @@
   const G = window.G, { $, $$ } = G;
   G.TOPICS = [
     { id: '1.1', name: 'The idea' }, { id: '1.2', name: 'Finding customers' }, { id: '1.3', name: 'Money' }, { id: '1.4', name: 'Opening properly' }, { id: '1.5', name: 'The outside world' },
-    { id: 'theme1', name: 'Theme 1: the big one' },
+    { id: 'theme1', name: 'Theme 1: practice paper' },
     { id: '2.1', name: 'Growing and going global' }, { id: '2.2', name: 'Marketing' }, { id: '2.3', name: 'Making and selling' }, { id: '2.4', name: 'Finance' }, { id: '2.5', name: 'Hiring a team' },
     { id: 'theme2', name: 'Theme 2: the big one' }
   ];
