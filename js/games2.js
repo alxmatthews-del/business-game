@@ -34,7 +34,7 @@
       reveal(ctx, res.length, i => draw(res.slice(0, i)), () => {
         busy = false;
         if (good >= s.need) return won(() => $('.folks', ctx.inn));
-        G.snd('no'); const q = s.people[res.indexOf(false)]; G.setFb(ctx, 'no', `**${good} of ${res.length} happy.** You need ${s.need}. ${typeof q.no === 'function' ? q.no(st.on) : q.no}`); ctx.main(s.again || 'Try again', test);
+        G.snd('no'); const q = s.people[res.indexOf(false)]; G.setFb(ctx, 'no', `**${good} of ${res.length} people ${good === 1 ? 'is' : 'are'} happy.** You need ${s.need}. ${typeof q.no === 'function' ? q.no(st.on) : q.no}`); ctx.main(s.again || 'Try again', test);
       });
     };
     draw();
@@ -77,16 +77,16 @@
     const crowd = mark => G.pic(ctx.stage, s.people.map((q, i) => { const m = mark && mark[i]; return { a: q.who, h: 74, m: m === true ? 'happy' : 'ok', arm: m === true ? 'cheer' : null, cap: m === undefined || !mark ? q.cap || s.feats.find(f => f.id === q.c).t : m ? '✓ You' : `✗ ${s.name}`, d: 0 }; }));
     const draw = mark => {
       crowd(mark); if (st.n || st.t) $$('.sp .im', ctx.stage).forEach(e => { e.style.animation = 'none'; });
-      ctx.inn.innerHTML = say(s.say) + `<div class="duel"><div class="dr hd"><span></span><b>You</b><span></span><b>${s.name}</b></div>${s.feats.map(f => `<div class="dr"><span class="ft">${f.t}</span>${dots(lv(f.id), st.add[f.id] || 0)}<span class="pm"><button type="button" data-f="${f.id}" data-d="-1" aria-label="Less ${f.t}" ${st.add[f.id] ? '' : 'disabled'}>−</button><button type="button" data-f="${f.id}" data-d="1" aria-label="More ${f.t}" ${left() > 0 && lv(f.id) < MAX ? '' : 'disabled'}>+</button></span>${dots(s.them[f.id], 0, true)}</div>`).join('')}</div><div class="data">${T(`{q:${left()}|points left to spend}`)}</div>`;
+      ctx.inn.innerHTML = say(s.say) + `<div class="duel"><div class="dr hd"><span></span><b>You</b><span></span><b>${s.name}</b></div>${s.feats.map(f => `<div class="dr"><span class="ft">${f.t}</span>${dots(lv(f.id), st.add[f.id] || 0)}<span class="pm"><button type="button" data-f="${f.id}" data-d="-1" aria-label="Less ${f.t}" ${st.add[f.id] ? '' : 'disabled'}>−</button><button type="button" data-f="${f.id}" data-d="1" aria-label="More ${f.t}" ${left() > 0 && lv(f.id) < MAX ? '' : 'disabled'}>+</button></span>${dots(s.them[f.id], 0, true)}</div>`).join('')}</div><div class="data">${T(`{q:${left()}|dots left to add}`)}</div>`;
       $$('.pm button', ctx.inn).forEach(b => b.onclick = () => { if (busy) return; st.add[b.dataset.f] = (st.add[b.dataset.f] || 0) + +b.dataset.d; st.t = 1; ctx.save(st); G.snd('tick'); draw(); });
       ctx.main('Open the stalls', test);
     };
     const test = () => {
-      if (busy) return; if (left() > 0) { G.snd('no'); return G.setFb(ctx, 'hint', `You still have ${left()} point${left() === 1 ? '' : 's'} to spend.`); }
+      if (busy) return; if (left() > 0) { G.snd('no'); return G.setFb(ctx, 'hint', `You still have ${left()} dot${left() === 1 ? '' : 's'} to add. Tap **+**.`); }
       st.n++; ctx.save(st); const res = s.people.map(q => lv(q.c) > s.them[q.c]), good = res.filter(Boolean).length; busy = true; ctx.main('Open the stalls', null, true);
       reveal(ctx, res.length, i => crowd(res.map((x, k) => k < i ? x : undefined)), () => {
         busy = false; if (good >= s.need) { $$('.pm button', ctx.inn).forEach(b => { b.disabled = true; }); return ctx.right(s.yes, $('.duel', ctx.inn)); }
-        G.snd('no'); G.setFb(ctx, 'no', `**${good} of ${res.length} chose you.** You need ${s.need}. ${s.hint}`); ctx.main('Try again', test);
+        G.snd('no'); G.setFb(ctx, 'no', `**${good} of the ${res.length} customers chose you.** You need ${s.need}. ${s.hint}`); ctx.main('Try again', test);
       });
     };
     draw();
@@ -144,19 +144,25 @@
   };
 
   /* ---------- pick a set of things inside a limit ----------
-     items:[{id,t,s,d:{money:10},give}], caps:[{id,t,max,k,unit}], mins:[{id,t,min,no}], rules:[{ok(on),say}], art, btn, yes */
+     items:[{id,t,s,d:{money:10},give}], caps:[{id,t,max,k,unit}], mins:[{id,t,min,no}], rules:[{ok(on),say}], art, btn, yes
+     You get 3 tries, then you start again, so it can't be won by tapping without thinking. */
   W.pick = (s, ctx) => {
-    const st = ctx.sub || { on: {}, last: null }, show1 = (c, n) => c.unit === '£' ? gbp(n) : `${n} ${n === 1 ? c.unit.replace(/s$/, '') : c.unit}`;
+    const st = ctx.sub || { on: {}, last: null }, TRY = 3, show1 = (c, n) => c.unit === '£' ? gbp(n) : `${n} ${n === 1 ? c.unit.replace(/s$/, '') : c.unit}`;
     const used = c => s.items.filter(q => st.on[q.id]).reduce((a, q) => a + ((q.d || {})[c.id] || 0), 0);
     const goals = () => (s.mins || []).map(c => T(`{${used(c) >= c.min ? 'g' : 'q'}:${Math.max(0, Math.min(c.min, used(c)))} of ${c.min}|${c.t}}`)).join('');
     const draw = () => {
-      G.pic(ctx.stage, typeof s.art === 'function' ? s.art(st.on) : s.art || s.pic); if (st.last) $$('.sp .im', ctx.stage).forEach(e => { e.style.animation = 'none'; });
+      ctx.count(`Try ${Math.min(TRY, (st.f || 0) + 1)} of ${TRY}`); G.pic(ctx.stage, typeof s.art === 'function' ? s.art(st.on) : s.art || s.pic); if (st.last) $$('.sp .im', ctx.stage).forEach(e => { e.style.animation = 'none'; });
       ctx.inn.innerHTML = say(s.say) + (s.caps ? `<div class="data">${s.caps.map(c => T(`{${used(c) > c.max ? 'l' : c.k || 'c'}:${show1(c, c.max - used(c)).replace('-', '−')}|${c.t}}`)).join('')}${goals()}</div>` : '') + `<div class="opts two">${s.items.map(q => `<button type="button" class="opt pk ${st.on[q.id] ? 'ok' : ''}" data-i="${q.id}" aria-pressed="${!!st.on[q.id]}"><b>${G.TF(q.t)}</b>${q.s ? `<span>${G.TF(q.s)}</span>` : s.caps && q.d ? `<span>${s.caps.map(c => show1(c, q.d[c.id] || 0)).join(', ')}</span>` : ''}</button>`).join('')}</div>`;
       $$('.opt', ctx.inn).forEach(b => b.onclick = () => { const id = b.dataset.i, q = s.items.find(x => x.id === id); st.on[id] = !st.on[id]; st.last = id; ctx.save(st); G.snd('coin'); draw(); if (st.on[id] && q.give) G.setFb(ctx, 'hint', q.give); });
       ctx.main(s.btn || 'Go', () => {
-        const over = (s.caps || []).find(c => used(c) > c.max); if (over) { G.snd('no'); return G.setFb(ctx, 'no', `That’s ${show1(over, used(over) - over.max)} too much. Take something out.`); }
-        const low = (s.mins || []).find(c => used(c) < c.min); if (low && s.rules.every(q => q.first !== 1 || q.ok(st.on))) { G.snd('no'); return G.setFb(ctx, 'no', low.no); }
-        const bad = s.rules.find(q => !q.ok(st.on)); if (bad) { G.snd('no'); return G.setFb(ctx, 'no', typeof bad.say === 'function' ? bad.say(st.on) : bad.say); }
+        const no = t => {
+          G.snd('no'); st.f = (st.f || 0) + 1; ctx.save(st); if (st.f < TRY) { ctx.count(`Try ${st.f + 1} of ${TRY}`); return G.setFb(ctx, 'no', t); }
+          $$('.opt', ctx.inn).forEach(b => { b.disabled = true; }); G.setFb(ctx, 'no', `${t} That was your last try.`); ctx.main('Try again', () => { st.on = {}; st.last = null; st.f = 0; ctx.save(st); draw(); });
+        };
+        if (!Object.keys(st.on).some(k => st.on[k])) { G.snd('no'); return G.setFb(ctx, 'hint', 'Tap a box to choose it first.'); }
+        const over = (s.caps || []).find(c => used(c) > c.max); if (over) { G.snd('no'); return G.setFb(ctx, 'no', `That’s ${show1(over, used(over) - over.max)} too much. Tap a green box to take it out.`); }
+        const low = (s.mins || []).find(c => used(c) < c.min); if (low && s.rules.every(q => q.first !== 1 || q.ok(st.on))) return no(low.no);
+        const bad = s.rules.find(q => !q.ok(st.on)); if (bad) return no(typeof bad.say === 'function' ? bad.say(st.on) : bad.say);
         $$('.opt', ctx.inn).forEach(b => { b.disabled = true; }); ctx.right(typeof s.yes === 'function' ? s.yes(st.on) : s.yes, $('.opts', ctx.inn));
       });
     };

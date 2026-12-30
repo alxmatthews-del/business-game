@@ -40,8 +40,8 @@
 
     /* ---------------- Discuss: two paragraphs, 3 linked steps in each ---------------- */
     'research-discuss': ['Discuss', 'the likely benefits to a small business of doing market research.', [
-      ['_Market research_ finds out what customers really want.', '^As a result^, the business can make products that people will buy.', '^This leads to^ higher sales and more revenue.', '^Therefore^, _market research_ helps the business to survive.'],
-      ['_Market research_ can test an idea before much money is spent.', '^This is because^ the owner can ask people what they think of it first.', '^As a result^, less money is wasted on stock nobody wants.', '^Consequently^, there’s less risk of the business failing.']]],
+      ['_Market research_ finds out what customers really want.', '^As a result^, the business can make products that people will buy.', '^This leads to^ more sales, so more money comes in.', '^Therefore^, _market research_ helps the business to survive.'],
+      ['_Market research_ can test an idea before much money is spent.', '^This is because^ the owner can ask people what they think of it first.', '^As a result^, less money is wasted on things nobody wants.', '^Consequently^, there’s less risk of the business failing.']]],
     'finance-discuss': ['Discuss', 'the likely benefits to a new business of using crowdfunding.', [
       ['With _crowdfunding_, lots of people each put in a small amount.', '^As a result^, the business may not need a bank loan.', '^Therefore^, there’s often no interest to pay.', '^This leads to^ lower costs, so it’s easier to break even.'],
       ['_Crowdfunding_ shows if people like the idea.', '^This is because^ they only give money to ideas they believe in.', '^As a result^, the owner knows customers are ready to buy.', '^Consequently^, _crowdfunding_ lowers the risk of making something nobody wants.']]],
@@ -113,7 +113,7 @@
       ['Priya would have to ~borrow £8,000 for machines~.', '^As a result^, she has loan payments to make every month.', '^Therefore^, she still owes money if the order for ~500 bags~ stops.', '^This leads to^ a bigger risk than the ~£2,000 of savings~ she first put in.'],
       ['At the moment, Priya ~sews every bag herself~.', '^As a result^, she could struggle to make so many on time.', '^This leads to^ rushed bags, with ~zips and straps~ that come loose.', '^Consequently^, ~teenagers~ stop trusting the brand, and sales fall.']]],
     'c12-analyse': ['Analyse', 'the impact on Silver Steps of FlexBox’s new £3 class.', [
-      ['The new class is half of Marcus’s ~£6 price~.', '^As a result^, some ~over-60s~ may switch to save money.', '^This leads to^ smaller groups in his ~five classes a week~.', '^Consequently^, his revenue falls.'],
+      ['The new class is half of Marcus’s ~£6 price~.', '^As a result^, some ~over-60s~ may switch to save money.', '^This leads to^ smaller groups in his ~five classes a week~.', '^Consequently^, less money comes in.'],
       ['Marcus ~knows everyone’s name~, and gives ~free tea~.', '^As a result^, people come to make friends, not just to dance.', '^Therefore^, many won’t want ~loud music and 40 people~ in a class.', '^Thus^, he could keep most of his customers without cutting his price.']]],
     't1-analyse': ['Analyse', 'the impact on Squeaky Soles of the big shoe shop starting to clean trainers.', [
       ['The rival charges ~£9 a pair~, which is ~£3 less~ than Amara.', '^As a result^, ~students without much money~ may go there.', '^This leads to^ Amara cleaning fewer than ~110 pairs a month~.', '^Consequently^, her revenue falls.'],
