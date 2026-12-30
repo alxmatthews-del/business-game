@@ -33,7 +33,7 @@
   K.ask = (...q) => q.map(id => ({ ph: 'prove', q: id }));
   K.try = (q, o) => A({ ph: 'learn', q }, o);
   /* a chain tip before a long answer */
-  K.tip = (say, bub) => ({ ph: 'prove', type: 'talk', pic: [{ a: 'cat', say: bub || 'This one’s like the real exam.', h: 92 }], say });
+  K.tip = (say, bub) => ({ ph: 'prove', type: 'talk', pic: [{ a: 'cat', say: bub || 'This is like a real exam question.', h: 92 }], say });
   /* case study questions, added once the topic exists */
   K.add = topic => (id, name, make, o) => { G.skills[id] = A({ id, topic, name, make }, o); };
 })();

@@ -145,14 +145,14 @@
     const found = () => good.filter(i => st.got.includes(i)).length;
     const show = msg => {
       const n = found(); $$('.ev', ctx.inn).forEach(b => { const i = +b.dataset.i, on = st.got.includes(i) || mineToo.includes(i); b.classList.toggle('got', on && !!E[i].ok); b.classList.toggle('meh', on && !E[i].ok); });
-      bar.innerHTML = `<p>${msg || (from ? 'The new parts start here. Scroll up for the rest. ' : 'Read it all. ') + `Tap the ${G.words && ctx.night && ctx.night.training ? 'details' : 'clues'} worth using.`}</p><b>${n} of ${good.length} found</b>`;
-      ctx.count(n < need ? `Find ${need - n} more` : n < good.length ? 'Find more, or go on' : 'All found'); ctx.main('Next', ctx.next, n < need);
+      bar.innerHTML = `<p>${msg || (from ? 'The new part starts here. Scroll up to read the rest. ' : 'Read the whole case study. ') + `Then tap facts you could use in an exam answer: **numbers**, **problems** and **aims**. Find at least ${need}.`.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</p><b>${n} of ${good.length} found</b>`;
+      ctx.count(n < need ? `${n ? `Find ${need - n} more` : `Find at least ${need}`}` : n < good.length ? 'Find more, or go on' : 'You found them all'); ctx.main('Next', ctx.next, n < need);
     };
     $$('.ev', ctx.inn).forEach(b => { b.setAttribute('role', 'button'); b.tabIndex = 0; b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); b.click(); } }; });
     ctx.inn.addEventListener('click', e => {
-      const b = e.target.closest('.ev'); if (!b) { if (!e.target.closest('.kw,[data-zoom]')) show('That part sets the scene. Look for **numbers**, **problems** and **aims**.'.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')); return; }
+      const b = e.target.closest('.ev'); if (!b) { if (!e.target.closest('.kw,[data-zoom]')) show('That part doesn’t help with exam questions. Look for **numbers**, **problems** and **aims**.'.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')); return; }
       const i = +b.dataset.i, q = E[i]; if (!st.got.includes(i)) { st.got.push(i); ctx.save(st); if (q.ok) { if (!c.ev.includes(q.card)) c.ev.push(q.card); G.save(); G.snd('coin'); } else G.snd('tick'); }
-      show(q.ok ? `<b>Kept:</b> ${G.T(q.card)}.${q.why ? ' ' + G.T(q.why) : ''}` : G.T(q.why || 'That’s just for colour. It won’t help you answer.'));
+      show(q.ok ? `<b>Useful:</b> ${G.T(q.card)}.${q.why ? ' ' + G.T(q.why) : ''}` : G.T(q.why || 'That won’t help you answer an exam question.'));
     });
     let wait = null; ctx.inn.addEventListener('scroll', () => { clearTimeout(wait); wait = setTimeout(() => { st.y = Math.round(ctx.inn.scrollTop); ctx.save(st); }, 200); });
     show(); const go = () => { if (st.y) ctx.inn.scrollTop = st.y; else if (from) { const e = $(`[data-n="${from}"]`, ctx.inn); if (e) ctx.inn.scrollTop = e.offsetTop - 8; } }; go(); requestAnimationFrame(go);

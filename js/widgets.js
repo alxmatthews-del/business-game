@@ -240,7 +240,7 @@
       ctx.inn.innerHTML = say(s.ask, 'ques') + (s.note ? say(s.note, 'small') : '') + how(form(s)) + `<div class="data noexplain">${s.data.map((d, i) => T(chip(d)).replace('<button', `<button data-i="${i}"`)).join('')}</div><div class="disp" aria-live="polite"></div><div class="pad">${[['7'], ['8'], ['9'], ['÷', 'o'], ['(', 'o'], ['4'], ['5'], ['6'], ['×', 'o'], [')', 'o'], ['1'], ['2'], ['3'], ['−', 'o'], ['⌫', 'bk'], ['0'], ['.'], ['=', 'eq'], ['+', 'o'], ['C', 'bk']].map(k => `<button type="button" data-k="${k[0]}" class="${k[1] || ''}" ${k[0] === '⌫' ? 'aria-label="rub out"' : k[0] === 'C' ? 'aria-label="clear"' : ''}>${k[0]}</button>`).join('')}</div>`;
       const disp = $('.disp', ctx.inn), map = { '÷': '/', '×': '*', '−': '-', '+': '+', '(': '(', ')': ')' };
       const val = () => { const out = []; tk.forEach(q => { if (q.op) out.push(map[q.op]); else out.push(parseFloat(q.v)); }); return G.evalTokens(out); };
-      const show = () => { const v = val(); disp.innerHTML = tk.length ? tk.map(q => q.chip ? `<span class="n k-${q.chip.k}"><b>${q.chip.v}</b><i>${q.chip.t}</i></span>` : q.op ? `<span class="op">${q.op}</span>` : `<span>${q.v}</span>`).join('') + (res !== null ? `<span class="res">= ${s.unit === '£' ? gbp(G.M.r2(res)) : G.num(res)}</span>` : '') : `<span class="ph">Tap numbers and signs to make your sum</span>`; ctx.main('Check my answer', check, v === null); };
+      const show = () => { const v = val(); disp.innerHTML = tk.length ? tk.map(q => q.chip ? `<span class="n k-${q.chip.k}"><b>${q.chip.v}</b><i>${q.chip.t}</i></span>` : q.op ? `<span class="op">${q.op}</span>` : `<span>${q.v}</span>`).join('') + (res !== null ? `<span class="res">= ${s.unit === '£' ? gbp(G.M.r2(res)) : G.num(res)}</span>` : '') : `<span class="ph">Type your sum, or just your answer</span>`; ctx.main('Check my answer', check, v === null); };
       const press = k => {
         const lastT = tk[tk.length - 1];
         if (res !== null && k !== '=' && k !== '⌫' && k !== 'C') { if (map[k]) tk = [{ v: String(res) }]; else if (k !== '=') tk = []; res = null; }
@@ -268,11 +268,11 @@
     G.scene(ctx, s);
     ctx.inn.innerHTML = say(s.say) + `<div class="opts">${s.rows.map((r, i) => `<button type="button" class="opt" data-i="${i}" style="justify-content:center"><span class="sum" style="font-size:19px">${T(r).replace(/<button/g, '<span').replace(/<\/button>/g, '</span>')}</span></button>`).join('')}</div>`;
     const all = $$('.opt', ctx.inn);
-    all.forEach(b => b.onclick = () => { all.forEach(q => { q.disabled = true; if (q !== b) q.classList.add('dim'); }); if (+b.dataset.i === s.bad) { b.classList.add('ok'); ctx.right(s.yes, b); } else { b.classList.add('no'); ctx.wrong({ did: 'You tapped a line that is correct.', why: s.trap || 'It’s easy to miss the mistake in another line.', fix: s.fix }); } });
+    all.forEach(b => b.onclick = () => { all.forEach(q => { q.disabled = true; if (q !== b) q.classList.add('dim'); }); if (+b.dataset.i === s.bad) { b.classList.add('ok'); ctx.right(s.yes, b); } else { b.classList.add('no'); ctx.wrong({ did: 'You tapped a different line.', why: s.trap || 'It’s easy to miss the mistake in another line.', fix: s.fix }); } });
   };
 
   /* ---------- long answers ---------- */
-  const CMD = { Explain: '3 marks. One point, then two linked steps. A way or method means how it works. A benefit, drawback or impact means what it causes.', Outline: '2 marks. A correct point, a connective, and a detail from the case study.', Discuss: '6 marks. Two paragraphs, with three linked steps in each. Keep using the key term.', Analyse: '6 marks. Two points about this business, with at least five linked steps and four case study details.', Justify: '9 marks. Choose one option. Give its advantages, then “However” and its drawbacks, then decide.', Evaluate: '12 marks, only in Section C. One side, then “However” and the other side, then a judgement.', Calculate: '2 marks. Show your working. Write the answer clearly in the answer space, with its unit.', State: '1 mark. One short point, tied to the case study.', Identify: 'Find or name the right thing.', Define: 'Say exactly what the word means.' };
+  const CMD = { Explain: '3 marks. Write one point. Then 2 sentences that say what happens next. If it says “way” or “method”, say how it works. If it says “benefit”, “drawback” or “impact”, say what it causes.', Outline: '2 marks. Write one point. Then a joining word, like “as a result”, and what happens next. Use a fact from the case study.', Discuss: '6 marks. Write 2 paragraphs. In each one, make a point, then write 3 sentences that say what happens next. Use the business word more than once.', Analyse: '6 marks. Write 2 paragraphs, with a different point in each. Say what happens next at least 5 times. Use at least 4 facts from the case study.', Justify: '9 marks. Choose one option. Write what’s good about it. Then “However” and what’s bad about it. Then your decision.', Evaluate: '12 marks, only in Section C. Write one side. Then “However” and the other side. Then your decision.', Calculate: '2 marks. Work out a number. Show your working, and write the answer with its unit.', State: '1 mark. Write one short point, with a fact from the case study.', Identify: 'Find or name the right thing.', Define: 'Say what the word means.' };
   G.CMD = CMD;
   Object.keys(CMD).forEach(k => { G.words[k.toLowerCase()] = CMD[k]; });
   const qLine = s => `<p class="kicker"><button type="button" class="kw" data-w="${s.cmd.toLowerCase()}">${s.cmd}</button> ${s.q} <b>(${s.marks} mark${s.marks === 1 ? '' : 's'})</b></p>`;
@@ -284,38 +284,38 @@
     const recall = () => $$('.link[data-i]', ctx.inn).forEach(b => b.onclick = () => G.pop(`<h3>${s.links[b.dataset.i].role}</h3><p>${T(s.links[b.dataset.i].opts.find(o => o.ok).t)}</p><p><b>${s.links[b.dataset.i].mark || ''}</b></p>`));
     const show = () => {
       if (st.i >= n) return s.write ? writeOne() : finish();
-      const l = s.links[st.i], op = ctx.r.shuffle(l.opts.map((o, i) => i)); ctx.count(`Link ${st.i + 1} of ${n + (s.write ? 1 : 0)}`);
-      ctx.inn.innerHTML = qLine(s) + chips() + `<button type="button" class="bin" style="min-height:60px"><span>${l.role}…</span>${l.hint ? `<small>${l.hint}</small>` : ''}</button><div class="tray">${op.map(i => `<button type="button" class="card" style="font-size:17.5px;text-align:left" data-i="${i}">${T(l.opts[i].t)}</button>`).join('')}</div>`;
+      const l = s.links[st.i], op = ctx.r.shuffle(l.opts.map((o, i) => i)); ctx.count(`Sentence ${st.i + 1} of ${n + (s.write ? 1 : 0)}`);
+      ctx.inn.innerHTML = qLine(s) + chips() + `<button type="button" class="bin" style="min-height:60px"><span>${l.role}…</span><small>${l.hint ? l.hint + ' ' : ''}Tap the best sentence.</small></button><div class="tray">${op.map(i => `<button type="button" class="card" style="font-size:17.5px;text-align:left" data-i="${i}">${T(l.opts[i].t)}</button>`).join('')}</div>`;
       ctx.main(null); recall();
       const bin = $('.bin', ctx.inn);
       G.dnd({ cards: () => $$('.card', ctx.inn), spots: () => [bin], one: true, drop: c => {
         const o = l.opts[c.dataset.i];
-        if (o.ok) { bin.innerHTML = `<span>${T(o.t)}</span>`; bin.style.background = '#DDF6E6'; $('.tray', ctx.inn).remove(); st.i++; ctx.save(st); G.snd('ok'); setFb(ctx, 'yes', (l.mark ? `**${l.mark}** ` : '') + (o.why || '')); ctx.main('Next link', show); }
+        if (o.ok) { bin.innerHTML = `<span>${T(o.t)}</span>`; bin.style.background = '#DDF6E6'; $('.tray', ctx.inn).remove(); st.i++; ctx.save(st); G.snd('ok'); setFb(ctx, 'yes', (l.mark ? `**${l.mark}** ` : '') + (o.why || '')); ctx.main(st.i >= n && !s.write ? 'See the whole answer' : 'Next sentence', show); }
         else { st.miss++; ctx.save(st); c.classList.add('used'); c.style.opacity = .35; jolt(c); G.snd('no'); setFb(ctx, 'no', o.why); }
       } });
     };
-    const writeOne = () => { ctx.count('Your turn'); G.write(ctx, Object.assign({ head: qLine(s) + chips(), cmd: s.cmd }, s.write), finish); recall(); };
-    const finish = () => { if (ctx.isQ && st.miss > Math.floor(n / 2)) ctx.wrong({ did: 'Several blocks bounced back.', why: 'They were true, but they didn’t follow on from the link before.', fix: 'Each link must answer “so what?” about the last one.' }); else ctx.right(s.yes || 'That’s a full chain. Each link answers “so what?”', ctx.inn.firstElementChild, st.miss); };
+    const writeOne = () => { ctx.count('Write the last sentence'); G.write(ctx, Object.assign({ head: qLine(s) + chips(), cmd: s.cmd }, s.write), finish); recall(); };
+    const finish = () => { if (ctx.isQ && st.miss > Math.floor(n / 2)) ctx.wrong({ did: 'You chose the wrong sentence a few times.', why: 'They were true, but they didn’t follow on from the sentence before.', fix: 'Read the last sentence. Then ask: “What happens because of that?”' }); else ctx.right(s.yes || 'That’s a full answer. Each sentence says what happens because of the one before.', ctx.inn.firstElementChild, st.miss); };
     show();
   };
   /* type it, compare it, tick it */
   G.write = function (ctx, o, done) {
-    ctx.inn.innerHTML = (o.head || '') + G.sayHTML(o.prompt) + `<textarea aria-label="Your answer" placeholder="${o.start || 'Type here'}"></textarea>`;
+    ctx.inn.innerHTML = (o.head || '') + G.sayHTML(o.prompt) + `<textarea aria-label="Your answer" placeholder="${o.start || 'Type your answer here'}"></textarea>`;
     const ta = $('textarea', ctx.inn); const saved = ctx.sub && ctx.sub.txt; if (saved) ta.value = saved;
-    const upd = () => ctx.main('Check it myself', mark, ta.value.trim().length < (o.min || 12)); ta.oninput = () => { if (ctx.sub && typeof ctx.sub === 'object') { ctx.sub.txt = ta.value; ctx.save(ctx.sub); } upd(); }; upd();
-    ctx.alt('Show me one', () => { G.pop(`<h3>One good answer</h3><p>${T(o.model)}</p>`); });
+    const upd = () => ctx.main('Check my answer', mark, ta.value.trim().length < (o.min || 12)); ta.oninput = () => { if (ctx.sub && typeof ctx.sub === 'object') { ctx.sub.txt = ta.value; ctx.save(ctx.sub); } upd(); }; upd();
+    ctx.alt('Show me an example', () => { G.pop(`<h3>A good answer</h3><p>${T(o.model)}</p>`); });
     function mark() {
       const mine = G.esc(ta.value.trim()); ctx.alt(null);
-      ctx.inn.innerHTML = `<div class="slate" style="font-size:18px;line-height:1.45"><b>Yours:</b> ${mine}</div><div class="model" style="font-size:18px"><b>One good answer:</b> ${T(o.model)}</div>`; ctx.count('Compare them'); ctx.main('Now mark mine', tick);
+      ctx.inn.innerHTML = `<div class="slate" style="font-size:18px;line-height:1.45"><b>Your answer:</b> ${mine}</div><div class="model" style="font-size:18px"><b>A good answer:</b> ${T(o.model)}</div>`; ctx.count('Compare the two'); ctx.main('Mark my answer', tick);
     }
     function tick() {
-      const mine = G.esc((ctx.sub && ctx.sub.txt || ta.value).trim()); ctx.count('Mark your own');
-      ctx.inn.innerHTML = `<div class="slate" style="font-size:18px;line-height:1.45"><b>Yours:</b> ${mine}</div>` + G.sayHTML('Tick what yours has.', 'small') + `<div class="opts">${o.check.map(c => `<button type="button" class="check" role="checkbox" aria-checked="false"><span class="bx">${G.ICON.tick}</span><span>${T(c)}</span></button>`).join('')}</div>`;
-      const cs = $$('.check', ctx.inn); const u = () => ctx.main('Done', () => { const n = cs.filter(c => c.getAttribute('aria-checked') === 'true').length; if (n < cs.length && !(o.q && !n && ctx.isQ)) { const miss = cs.filter(c => c.getAttribute('aria-checked') !== 'true').map(c => c.textContent.trim())[0]; G.pop(`<h3>Good honest marking</h3><p>Next time, add this: <b>${miss}</b></p>`); } done(n, cs.length); });
+      const mine = G.esc((ctx.sub && ctx.sub.txt || ta.value).trim()); ctx.count('Mark your answer');
+      ctx.inn.innerHTML = `<div class="slate" style="font-size:18px;line-height:1.45"><b>Your answer:</b> ${mine}</div>` + G.sayHTML('What did your answer have? Tick each one that’s true.', 'small') + `<div class="opts">${o.check.map(c => `<button type="button" class="check" role="checkbox" aria-checked="false"><span class="bx">${G.ICON.tick}</span><span>${T(c)}</span></button>`).join('')}</div>`;
+      const cs = $$('.check', ctx.inn); const u = () => ctx.main('Finish marking', () => { const n = cs.filter(c => c.getAttribute('aria-checked') === 'true').length; if (n < cs.length && !(o.q && !n && ctx.isQ)) { const miss = cs.filter(c => c.getAttribute('aria-checked') !== 'true').map(c => c.textContent.trim())[0]; G.pop(`<h3>Thanks for being honest</h3><p>Next time, try this one: <b>${miss}</b></p>`); } done(n, cs.length); });
       cs.forEach(c => c.onclick = () => { c.setAttribute('aria-checked', c.getAttribute('aria-checked') !== 'true'); G.snd('tick'); }); u();
     }
   };
-  W.write = (s, ctx) => { G.scene(ctx, s); if (!ctx.sub) ctx.sub = {}; G.write(ctx, Object.assign({ head: s.q ? qLine(s) + info(s) : '' }, s), n => n === 0 && ctx.isQ ? ctx.wrong({ did: 'You marked your own answer, and it needs more work.', why: 'Exam words take a few goes to stick.', fix: `Try to get this in: **${s.check[0]}**.` }) : ctx.right(s.yes || 'You marked your own work. That’s a real exam skill.', ctx.inn.firstElementChild)); };
+  W.write = (s, ctx) => { G.scene(ctx, s); if (!ctx.sub) ctx.sub = {}; G.write(ctx, Object.assign({ head: s.q ? qLine(s) + info(s) : '' }, s), n => n === 0 && ctx.isQ ? ctx.wrong({ did: 'You didn’t tick anything on the list.', why: 'Exam answers take practice.', fix: `Next time, start with this one: **${s.check[0]}**.` }) : ctx.right(s.yes || 'You wrote an answer and marked it yourself.', ctx.inn.firstElementChild)); };
 
   /* slider that shows cause and effect */
   W.slide = (s, ctx) => {

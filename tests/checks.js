@@ -41,6 +41,7 @@ const LONG = {
   'interest-exam': d => { const b = get(d, /^borrowed/), back = times(get(d, /a month/), get(d, /months/)); return add(back, -b) * 100 / b; },
   'c13-be': d => { const left = get(d, /price/) - get(d, /to make one/); let n = 0; while (n * left < get(d, /parking/)) n++; return n; },
   'chart-read': d => add(get(d, /^revenue/), -get(d, /^total costs/)),
+  'cash-now': d => add(get(d, /this morning/), -get(d, /paid today/)),
   'overdraft-calc': d => add(get(d, /in the bank/), -get(d, /bill to pay/)),
   revenue: d => times(get(d, /^price$/), get(d, /sold$/)),
   'total-cost': d => add(times(get(d, /to make one/), get(d, /made$/)), get(d, /rent/)),
