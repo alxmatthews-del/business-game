@@ -19,7 +19,7 @@ function look(o) {
   if ($('.swipe,.swn,.swc')) out.push('still split into pieces');
   const imgs = $$('img', t), want = cs.pics.length + cs.figs.length, near = document.createElement('i');
   if (imgs.length !== want) out.push(`${imgs.length} of ${want} pictures`);
-  imgs.forEach(i => { const r = box(i); if (!i.complete || i.naturalWidth < 40) out.push('a picture is empty'); if (r.width < 55 || r.height < 30) out.push(`a picture is tiny: ${Math.round(r.width)}x${Math.round(r.height)}`); if (Math.abs(r.width / r.height - i.naturalWidth / i.naturalHeight) > .06 * i.naturalWidth / i.naturalHeight) out.push('a picture is stretched'); if (r.width > i.naturalWidth * 1.35) out.push('a picture is blurry'); });
+  imgs.forEach(i => { const r = box(i); if (!i.complete || i.naturalWidth < 40) out.push('a picture is empty'); if (r.width < 55 || r.height < 30) out.push(`a picture is tiny: ${Math.round(r.width)}x${Math.round(r.height)}`); if (Math.abs(r.width / r.height - i.naturalWidth / i.naturalHeight) > .06 * i.naturalWidth / i.naturalHeight) out.push('a picture is stretched'); if (r.width > i.naturalWidth * 1.35) out.push('a picture is blurry'); if (i.closest('.photo') && r.height > Math.max(innerHeight * .64, 305)) out.push('a photo is taller than the screen'); });
   if (cs.art) { const s = $('.art svg', t); if (!s || box(s).height < 90) out.push('no drawing'); }
   if (cs.pics.length + cs.figs.length === 0 && !cs.art) out.push('no picture at all');
   $$('.bkb,.bkb *', t).forEach(e => { if (e.closest('svg') && e.tagName !== 'svg') return; const r = box(e); if (r.width && (r.right > T.right + 1.5 || r.left < T.left - 1.5)) out.push('cut off at the side: ' + e.tagName + '.' + e.className); });

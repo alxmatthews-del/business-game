@@ -37,7 +37,8 @@
     const put = ([a, x, tall, o, up]) => { let s = G.art(a, o || {}), v = s.match(/viewBox="([^"]+)"/)[1].split(' ').map(Number); if (v[0] === -50) v = [8, 26, 184, 250]; const w = tall * v[2] / v[3]; return s.replace(/^<svg [^>]*>/, `<svg x="${(x - w / 2).toFixed(1)}" y="${(base - tall - (up || 0)).toFixed(1)}" width="${w.toFixed(1)}" height="${tall}" viewBox="${v.join(' ')}">`); };
     return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(name)}"><rect width="${W}" height="${H}" fill="${sky}"/><rect y="138" width="${W}" height="${H - 138}" fill="${floor}"/><rect y="138" width="${W}" height="4" fill="rgba(16,48,59,.18)"/>${items.map(put).join('')}</svg>`;
   };
-  const cut = (f, alt, big, hi) => `<button type="button" class="${big || 'xfig'}" data-zoom="1" aria-label="${alt}. Tap to make it bigger"><span class="xin"><img src="${f.d}" alt="${alt}" style="aspect-ratio:${(f.w / f.h).toFixed(3)}">${hi ? hi.map(b => `<i class="xhi" style="left:${((b[0] - f.x) / f.w * 100).toFixed(1)}%;top:${((b[1] - f.y) / f.h * 100).toFixed(1)}%;width:${((b[2] - b[0]) / f.w * 100).toFixed(1)}%;height:${((b[3] - b[1]) / f.h * 100).toFixed(1)}%"></i>`).join('') : ''}</span><small>Tap to zoom</small></button>`;
+  /* photo: never stretched until it blurs, never taller than the screen */
+  const cut = (f, alt, big, hi, photo) => `<button type="button" class="${big || 'xfig'}" data-zoom="1" aria-label="${alt}. Tap to make it bigger"><span class="xin"${photo ? ` style="max-width:min(100%,${Math.round(f.w * 3.75)}px,calc(max(62vh,300px)*${(f.w / f.h).toFixed(3)}))"` : ''}><img src="${f.d}" alt="${alt}" style="aspect-ratio:${(f.w / f.h).toFixed(3)}">${hi ? hi.map(b => `<i class="xhi" style="left:${((b[0] - f.x) / f.w * 100).toFixed(1)}%;top:${((b[1] - f.y) / f.h * 100).toFixed(1)}%;width:${((b[2] - b[0]) / f.w * 100).toFixed(1)}%;height:${((b[3] - b[1]) / f.h * 100).toFixed(1)}%"></i>`).join('') : ''}</span><small>Tap to zoom</small></button>`;
   const caps = c => (c || []).map(x => x.b ? `<b class="bkc">${esc(x.t)}</b>` : `<small class="src">${esc(x.t)}</small>`).join('');
   /* o.exam: plain, for Past Papers.  o.hi: a yellow box on a table or graph  o.got: useful parts found in a round */
   B.html = function (cs, o) {
@@ -52,7 +53,7 @@
       return `<p class="bkb">${out.trim()}</p>`;
     };
     const one = b => b.k === 't' ? para(b.i) : b.k === 'h' ? `<h4 class="bkb"${b.n !== undefined ? ` data-n="${b.n}"` : ''}>${esc(b.t)}</h4>` : b.k === 's' ? `<small class="src bkb">${esc(b.t)}</small>`
-      : b.k === 'p' ? `<figure class="bkb ph">${cut(cs.pics[b.i], 'Photo from your paper', o.exam ? 'xfg ph' : 'xfig photo')}${caps(b.c)}</figure>` : b.k === 'f' ? `<figure class="bkb">${cut(cs.figs[b.i], 'Table or graph from your paper', o.exam ? 'xfg ph' : 'xfig', o.hi && o.hi(cs.figs[b.i]))}${caps(b.c)}</figure>`
+      : b.k === 'p' ? `<figure class="bkb ph">${cut(cs.pics[b.i], 'Photo from your paper', o.exam ? 'xfg ph' : 'xfig photo', null, 1)}${caps(b.c)}</figure>` : b.k === 'f' ? `<figure class="bkb">${cut(cs.figs[b.i], 'Table or graph from your paper', o.exam ? 'xfg ph' : 'xfig', o.hi && o.hi(cs.figs[b.i]))}${caps(b.c)}</figure>`
         : b.k === 'art' ? `<figure class="bkb art">${B.scene(cs.art, cs.say)}<small class="src">${esc(cs.say)} (invented)</small></figure>` : `<div class="bkb ${o.exam ? 'xfg' : b.flat ? '' : 'xg'}">${b.get()}</div>`;
     return cs.l.map(one).join('');
   };
@@ -115,7 +116,7 @@
     btn.onclick = () => { G.snd('tick'); if (c.bo && el) close(); else { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); open('tap'); if (o.fit) o.fit(); } };
     name(); if (c.bo) open();
     /* "I don't get it": colour the useful parts, then open the page at the first one */
-    const api = now = { open: () => { if (!el) open('lit'); else { c.bv = 'text'; body(); show(); } }, close, paint, get on() { return !!el; }, put: () => { if (el) put(); } };
+    const api = now = { open: () => { if (!el) open('lit'); else { c.bv = 'text'; body(); show(); } }, close, paint, get on() { return !!el && el.isConnected; }, put: () => { if (el) put(); } };
     api.useful = () => { c.bv = 'text'; api.open(); if (o.fit) o.fit(); }; return api;
   };
   addEventListener('keydown', e => { if (e.key === 'Escape' && now && now.on && !$('.zoomv') && $('#pop').hidden) now.close(); });

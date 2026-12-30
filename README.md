@@ -27,6 +27,8 @@ These need Node and Playwright.
     node tests/answers.js                marks every model answer against its own tick-list
     node tests/graphs.js                 works out every graph question a second way
     node tests/practice.js phone right   Topic Practice, every kind of question
+    node tests/stories.js phone practice    opens every case study: whole, pictures, question in sight
+    node tests/stories.js phone rounds      the same in the topic rounds (or: exam, for Past Papers)
     node tests/practice-flow.js          skipping, stopping, reopening, coming back another day
     node tests/exam.js phone right       sits and marks a whole practice paper
     node tests/papers.js FOLDER phone    adds a folder of your own PDFs and plays them
