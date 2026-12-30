@@ -53,11 +53,11 @@ Averages are practised in Topic Practice.
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Needs: price | “What do customers want?” (1.2.1) step 2, 7 | What does the customer need? (1.2.1 step 3); Which need is met (1.2.1 step 8); Come back or go elsewhere (1.2.1 step 9); Which need is missed (1.2.1 step 11) |
-| Needs: quality | “What do customers want?” (1.2.1) step 2, 4, 7 | What does the customer need? (1.2.1 step 3); Which need is met (1.2.1 step 8); Come back or go elsewhere (1.2.1 step 9); Which need is missed (1.2.1 step 11) |
-| Needs: choice | “What do customers want?” (1.2.1) step 2, 7 | What does the customer need? (1.2.1 step 3); Which need is met (1.2.1 step 8); Come back or go elsewhere (1.2.1 step 9); Which need is missed (1.2.1 step 11) |
-| Needs: convenience | “What do customers want?” (1.2.1) step 2, 7 | What does the customer need? (1.2.1 step 3); Which need is met (1.2.1 step 8); Come back or go elsewhere (1.2.1 step 9); Which need is missed (1.2.1 step 11) |
-| Why meeting needs matters: sales and survival | “What do customers want?” (1.2.1) step 5, 6 | Why needs matter (1.2.1 step 10); Come back or go elsewhere (1.2.1 step 9); Explain: meeting needs (1.2.1 step 13) |
+| Needs: price | “What do customers want?” (1.2.1) step 2, 7 | What does the customer need? (1.2.1 step 3); Which need is met (1.2.1 step 8); Will they come back? (1.2.1 step 9); Which need is missed (1.2.1 step 11) |
+| Needs: quality | “What do customers want?” (1.2.1) step 2, 4, 7 | What does the customer need? (1.2.1 step 3); Which need is met (1.2.1 step 8); Will they come back? (1.2.1 step 9); Which need is missed (1.2.1 step 11) |
+| Needs: choice | “What do customers want?” (1.2.1) step 2, 7 | What does the customer need? (1.2.1 step 3); Which need is met (1.2.1 step 8); Will they come back? (1.2.1 step 9); Which need is missed (1.2.1 step 11) |
+| Needs: convenience | “What do customers want?” (1.2.1) step 2, 7 | What does the customer need? (1.2.1 step 3); Which need is met (1.2.1 step 8); Will they come back? (1.2.1 step 9); Which need is missed (1.2.1 step 11) |
+| Why meeting needs matters: sales and survival | “What do customers want?” (1.2.1) step 5, 6 | Why needs matter (1.2.1 step 10); Will they come back? (1.2.1 step 9); Explain: meeting needs (1.2.1 step 13) |
 
 ### 1.2.2 Market research
 

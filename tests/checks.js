@@ -36,7 +36,7 @@ const LONG = {
   'fran-royalty': d => { const penny = Math.round(get(d, /sales/) * 100), pc = get(d, /royalty/); let n = 0; for (let i = 0; i < pc; i++) n += penny; return n / 10000; },
   'plan-calc': d => add(times(get(d, /^price$/), get(d, /expects to sell/)), -get(d, /total costs/)),
   'c14-be': d => { const left = add(get(d, /price/), -get(d, /food/)); let n = 0; while (n * left < get(d, /rent/)) n++; return n; },
-  'c12-pct': d => { const per = get(d, /asked/); let n = 0; while (Math.abs(n * per / 100 - get(d, /every week/)) > 1e-9 && n < 1000) n++; return n; },
+  'c12-pct': d => { const per = get(d, /asked/); let n = 0; while (Math.abs(n * per / 100 - get(d, /said yes/)) > 1e-9 && n < 1000) n++; return n; },
   'value-calc': d => { let n = get(d, /price/); d.filter(x => !/price/.test(x.t)).forEach(x => { n = add(n, -x.n); }); return n; },
   'interest-exam': d => { const b = get(d, /^borrowed/), back = times(get(d, /a month/), get(d, /months/)); return add(back, -b) * 100 / b; },
   'c13-be': d => { const left = get(d, /price/) - get(d, /to make one/); let n = 0; while (n * left < get(d, /parking/)) n++; return n; },
