@@ -25,7 +25,7 @@ const FILES = {
   'js/games3.js': 'fdcb323b63b78ed8',
   'js/games4.js': 'eb5e4e4cca6b3f4f',
   'js/games5.js': 'dc77be09ee924f0f',
-  'js/games6.js': '7b8b17c4cc7fef65',
+  'js/games6.js': '5e2d5128c5ca53ea',
   'js/casestudy.js': '264d92b0c1b0dc71',
   'js/calcs.js': '29c8b33b5022d234',
   'js/short.js': '67a3c745fba9bee2',
@@ -43,7 +43,7 @@ const FILES = {
   'content/theme-1.js': 'bdc28ef7f173b49e',
   'content/topic-2-1.js': '44bd6c4561343514',
   'content/topic-2-2.js': '00855541b7ef23c8',
-  'content/topic-2-3.js': 'abac615d6a27b923',
+  'content/topic-2-3.js': 'dadd67f7cb41230e',
   'content/training.js': '81c78631f74e0645',
   'content/practice.js': 'f97aad5f0be6ffcc',
   'content/papers-where.js': 'a29172e7790e474b',
@@ -60,7 +60,7 @@ const FILES = {
   'icons/icon-192.png': '1cfa46971818b7a4',
   'icons/icon-512.png': '18b59fd4a4c96c64'
 };
-const VERSION = 'b74adf409b';
+const VERSION = '4ca4cb8077';
 const PRE = 'rainy-day-money-', NAME = PRE + VERSION, HERE = self.registration.scope;
 
 const hex = b => Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 16);

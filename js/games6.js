@@ -31,24 +31,24 @@
     const paint = () => G.stockDraw(ctx.stage, { max: s.max, re: s.re, min: s.min, use: s.use, weeks: s.weeks, pts: st.pts, show: st.ok ? 'max re min' : 'max min' });
     const draw = msg => {
       ctx.count(`Week ${st.w} of ${s.weeks}`); paint(); const over = st.w >= s.weeks;
-      ctx.inn.innerHTML = (st.w === 0 && st.due === null ? say(s.say) : '') + `<div class="data">${T(`{q:${num(st.q)}|umbrellas left}`)}${T(`{q:${num(s.use)}|sold each week}`)}${st.due !== null ? T(`{c:${num(s.size)}|on the way}`) : ''}</div>`;
-      if (st.bad) { G.setFb(ctx, 'no', st.bad); return ctx.main('Try that bit again', () => { const b = st.snap || fresh(); Object.keys(st).forEach(k => delete st[k]); Object.assign(st, copy(b), { snap: copy(b), bad: null }); ctx.save(st); G.setFb(ctx); draw(); }); }
+      ctx.inn.innerHTML = (st.w === 0 && st.due === null ? say(s.say) : '') + `<div class="data">${T(`{q:${num(st.q)}|umbrellas left}`)}${T(`{q:${num(s.use)}|sold each week}`)}${st.due !== null ? T(`{c:${num(s.size)}|coming in the delivery}`) : ''}</div>`;
+      if (st.bad) { G.setFb(ctx, 'no', st.bad); return ctx.main('Try again', () => { const b = st.snap || fresh(); Object.keys(st).forEach(k => delete st[k]); Object.assign(st, copy(b), { snap: copy(b), bad: null }); ctx.save(st); G.setFb(ctx); draw(); }); }
       if (msg) G.setFb(ctx, msg[0], msg[1]);
       if (over) return ctx.right(s.yes, ctx.inn.firstElementChild);
       if (st.due === null) { const b = document.createElement('div'); b.className = 'opts'; b.innerHTML = `<button type="button" class="opt" data-i="order" style="justify-content:center;text-align:center">Order ${num(s.size)} more now</button>`; $('.data', ctx.inn).after(b); $('.opt', b).onclick = order; }
       ctx.main('Next week', next);
     };
-    const order = () => { st.n++; st.at = st.q; st.due = st.w + s.lead + (st.n === s.late ? 1 : 0); ctx.save(st); G.snd('tick'); draw(['hint', `Ordered! The boat takes **${s.lead} ${s.lead === 1 ? 'week' : 'weeks'}**.`]); };
+    const order = () => { st.n++; st.at = st.q; st.due = st.w + s.lead + (st.n === s.late ? 1 : 0); ctx.save(st); G.snd('tick'); draw(['hint', `You’ve ordered ${num(s.size)}. The delivery takes **${s.lead} ${s.lead === 1 ? 'week' : 'weeks'}**. Tap “Next week”.`]); };
     const next = () => {
       let msg = null; st.w++; const lost = Math.max(0, s.use - st.q); st.q = Math.max(0, st.q - s.use); st.pts.push([st.w, st.q]); G.snd('drop');
       if (lost) st.bad = st.at !== null ? s.slow : s.empty.replace('#', num(lost));
       else if (st.due !== null && st.w >= st.due) {
         const was = st.q; st.q += s.size; st.pts.push([st.w, Math.min(st.q, s.max)]); st.due = null; st.at = null;
         if (st.q > s.max) { const x = st.q - s.max; st.q = s.max; st.bad = s.early.replace('#', num(x)); }
-        else { st.ok++; G.snd('coin'); msg = ['yes', was < s.min ? (st.n === s.late ? s.saved : s.close) : st.ok === 1 ? s.good : 'The boat’s in, and the shelf is full again.']; st.snap = null; const c = copy(st); st.snap = c; }
+        else { st.ok++; G.snd('coin'); msg = ['yes', was < s.min ? (st.n === s.late ? s.saved : s.close) : st.ok === 1 ? s.good : 'The delivery is here, and you didn’t run out.']; st.snap = null; const c = copy(st); st.snap = c; }
       } else if (st.due !== null && st.n === s.late && st.w === st.due - 1) msg = ['hint', s.storm];
-      ctx.save(st); if (st.bad) G.snd('no'); draw(msg);
+      ctx.save(st); if (st.bad) { ctx.slip(); G.snd('no'); } draw(msg);
     };
-    G.chartOn(ctx.stage, paint); draw();
+    ctx.turns(s.weeks); G.chartOn(ctx.stage, paint); draw();
   };
 })();
