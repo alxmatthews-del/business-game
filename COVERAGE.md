@@ -3,7 +3,7 @@
 This list is made by `node tests/coverage.js`. It checks that every place below really exists in the game.
 Questions also come back later as “regular customers”, after 1, 3 and 7 days.
 
-**Not built yet:** 2.1 Growing and going global, 2.2 Marketing, 2.3 Making and selling, 2.4 Finance, 2.5 Hiring a team.
+**Not built yet:** 2.2 Marketing, 2.3 Making and selling, 2.4 Finance, 2.5 Hiring a team.
 
 ## 1.1 The idea
 
@@ -269,57 +269,57 @@ Questions also come back later as “regular customers”, after 1, 3 and 7 days
 | Responding to law | “Which way is the wind blowing?” (1.5.5) step 3, 5, 8 | Which influence? (1.5.5 step 4); Choose a response (1.5.5 step 12); A new wage law (1.5.5 step 10); Case: outline (case study step 8) |
 | Responding to the economy | “Which way is the wind blowing?” (1.5.5) step 3, 7, 8 | Which influence? (1.5.5 step 4); Good times, bad times (1.5.5 step 7); Choose a response (1.5.5 step 12); Explain: a response (1.5.5 step 14) |
 
-## 2.1 Growing and going global (not built yet)
+## 2.1 Growing and going global
 
 ### 2.1.1 Business growth
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Organic growth: new products | – | – |
-| Organic growth: new markets | – | – |
-| External growth: merger | – | – |
-| External growth: takeover | – | – |
-| Public limited companies | – | – |
-| Internal finance: retained profit | – | – |
-| Internal finance: selling assets | – | – |
-| External finance: loan | – | – |
-| External finance: share capital | – | – |
-| Stock market flotation | – | – |
+| Organic growth: new products | “Bigger than Mizzle” (2.1.1 part 1) step 2, 3, 4, 9 | Ways to grow (2.1.1a step 6); Organic or external? (2.1.1a step 8); Growing a business (2.1.1a step 10) |
+| Organic growth: new markets | “Bigger than Mizzle” (2.1.1 part 1) step 3, 4, 9 | Ways to grow (2.1.1a step 6); Organic or external? (2.1.1a step 8) |
+| External growth: merger | “Bigger than Mizzle” (2.1.1 part 1) step 5, 7 | Ways to grow (2.1.1a step 6); Organic or external? (2.1.1a step 8); Growing a business (2.1.1a step 10) |
+| External growth: takeover | “Bigger than Mizzle” (2.1.1 part 1) step 5, 7, 9 | Ways to grow (2.1.1a step 6); Organic or external? (2.1.1a step 8); Growing a business (2.1.1a step 10); Explain: takeover (2.1.1a step 15); Case: which topic (case study step 10); Case: justify (case study step 12) |
+| Public limited companies | “Ring the bell” (2.1.1 part 2) step 6, 7, 8 | Public limited companies (2.1.1b step 11); Discuss: drawbacks of a plc (2.1.1b step 14) |
+| Internal finance: retained profit | “Ring the bell” (2.1.1 part 2) step 3, 9 | Money for growth (2.1.1b step 5); Internal or external finance? (2.1.1b step 10); Case: state a source (case study step 4) |
+| Internal finance: selling assets | “Ring the bell” (2.1.1 part 2) step 2, 3, 9 | Money for growth (2.1.1b step 5); Internal or external finance? (2.1.1b step 10) |
+| External finance: loan | “Ring the bell” (2.1.1 part 2) step 4, 9 | Money for growth (2.1.1b step 5); Internal or external finance? (2.1.1b step 10); Case: justify (case study step 12) |
+| External finance: share capital | “Ring the bell” (2.1.1 part 2) step 4, 8, 9 | Money for growth (2.1.1b step 5); Internal or external finance? (2.1.1b step 10) |
+| Stock market flotation | “Ring the bell” (2.1.1 part 2) step 6, 7 | Internal or external finance? (2.1.1b step 10); Public limited companies (2.1.1b step 11); Discuss: drawbacks of a plc (2.1.1b step 14) |
 
 ### 2.1.2 Changes in aims and objectives
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Why they change: market conditions | – | – |
-| Why they change: technology | – | – |
-| Why they change: performance | – | – |
-| Why they change: law | – | – |
-| Why they change: internal reasons | – | – |
-| How they change: survival or growth | – | – |
-| How they change: entering or leaving markets | – | – |
-| How they change: size of the workforce | – | – |
-| How they change: product range | – | – |
+| Why they change: market conditions | “It stopped raining” (2.1.2) step 3, 5, 8 | Why aims change (2.1.2 step 4); Explain: a change of aim (2.1.2 step 14) |
+| Why they change: technology | “It stopped raining” (2.1.2) step 3 | Why aims change (2.1.2 step 4) |
+| Why they change: performance | “It stopped raining” (2.1.2) step 3, 8 | Why aims change (2.1.2 step 4); Changing aims (2.1.2 step 10); Explain: a change of aim (2.1.2 step 14) |
+| Why they change: law | “It stopped raining” (2.1.2) step 3, 8 | Why aims change (2.1.2 step 4) |
+| Why they change: internal reasons | “It stopped raining” (2.1.2) step 3 | Why aims change (2.1.2 step 4) |
+| How they change: survival or growth | “It stopped raining” (2.1.2) step 1, 5, 6, 8 | Growing or surviving? (2.1.2 step 7); Changing aims (2.1.2 step 10); Explain: a change of aim (2.1.2 step 14) |
+| How they change: entering or leaving markets | “It stopped raining” (2.1.2) step 5, 6, 8 | Growing or surviving? (2.1.2 step 7); Changing aims (2.1.2 step 10) |
+| How they change: size of the workforce | “It stopped raining” (2.1.2) step 6, 8 | Growing or surviving? (2.1.2 step 7) |
+| How they change: product range | “It stopped raining” (2.1.2) step 5, 6, 8 | Growing or surviving? (2.1.2 step 7); Changing aims (2.1.2 step 10) |
 
 ### 2.1.3 Business and globalisation
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Imports | – | – |
-| Exports | – | – |
-| Changing location | – | – |
-| Multinationals | – | – |
-| Tariffs | – | – |
-| Trade blocs | – | – |
-| Competing with e-commerce | – | – |
-| Changing the marketing mix abroad | – | – |
+| Imports | “A ship full of rivals” (2.1.3 part 1) step 1, 3, 9 | Imports and exports (2.1.3a step 4); Global trade (2.1.3a step 13) |
+| Exports | “A ship full of rivals” (2.1.3 part 1) step 3, 9 | Imports and exports (2.1.3a step 4); Explain: tariffs (2.1.3a step 15) |
+| Changing location | “A ship full of rivals” (2.1.3 part 1) step 5, 9 | Global words (2.1.3a step 8); Global trade (2.1.3a step 13) |
+| Multinationals | “A ship full of rivals” (2.1.3 part 1) step 5 | Global words (2.1.3a step 8) |
+| Tariffs | “A ship full of rivals” (2.1.3 part 1) step 6, 9 | Add a tariff (2.1.3a step 11); Global words (2.1.3a step 8); Global trade (2.1.3a step 13); Explain: tariffs (2.1.3a step 15) |
+| Trade blocs | “A ship full of rivals” (2.1.3 part 1) step 7, 9 | Global words (2.1.3a step 8); Global trade (2.1.3a step 13) |
+| Competing with e-commerce | “Umbrellas for Sunland” (2.1.3 part 2) step 2, 3, 7 | Selling abroad online (2.1.3b step 3); Competing abroad (2.1.3b step 8); Case: justify (case study step 12) |
+| Changing the marketing mix abroad | “Umbrellas for Sunland” (2.1.3 part 2) step 4, 6, 7 | Changing the mix abroad (2.1.3b step 5); Competing abroad (2.1.3b step 8); Discuss: a new mix abroad (2.1.3b step 13) |
 
 ### 2.1.4 Ethics, the environment and business
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Ethics against profit | – | – |
-| The environment against profit | – | – |
-| Pressure groups and the marketing mix | – | – |
+| Ethics against profit | “The seagull problem” (2.1.4) step 2, 3, 6, 7, 10 | Ethics or environment? (2.1.4 step 5); Trade-offs (2.1.4 step 11); The cost of being fair (2.1.4 step 13) |
+| The environment against profit | “The seagull problem” (2.1.4) step 4, 7, 10 | Ethics or environment? (2.1.4 step 5); Trade-offs (2.1.4 step 11); The cost of being fair (2.1.4 step 13); Case: greener packets (case study step 7) |
+| Pressure groups and the marketing mix | “The seagull problem” (2.1.4) step 8, 10 | Pressure on the four Ps (2.1.4 step 9); Discuss: pressure groups (2.1.4 step 16); Case: outline (case study step 6) |
 
 ## 2.2 Marketing (not built yet)
 
@@ -525,18 +525,18 @@ Each one is built from pieces, watched line by line, done with help, then done a
 
 | Type | Where you practise it |
 |---|---|
-| Multiple choice | “Where do ideas come from?” (1.1.1); “Why would anyone pay that?” (1.1.3); “The jeans rescue” (case study); “What do customers want?” (1.2.1); “Ask before you make” (1.2.2 part 1); “Can you trust it?” (1.2.2 part 2) and 25 more |
+| Multiple choice | “Where do ideas come from?” (1.1.1); “Why would anyone pay that?” (1.1.3); “The jeans rescue” (case study); “What do customers want?” (1.2.1); “Ask before you make” (1.2.2 part 1); “Can you trust it?” (1.2.2 part 2) and 31 more |
 | Define | “Where do ideas come from?” (1.1.1); “Short and quick” (case study) |
 | Give | “Silver Steps” (case study) |
-| State | “The jeans rescue” (case study); “Cat’s Cradle” (case study); “Wobbly Board” (case study); “Squeaky Soles” (case study) |
+| State | “The jeans rescue” (case study); “Cat’s Cradle” (case study); “Wobbly Board” (case study); “Squeaky Soles” (case study); “Big Crunch” (case study) |
 | Identify | “Silver Steps” (case study) |
 | Complete the table | “Will the cash last?” (1.3.3 part 2); “Short and quick” (case study); “Squeaky Soles” (case study) |
-| Calculate | “The jeans rescue” (case study); “Silver Steps” (case study); “Did we make money?” (1.3.2 part 1); “How many must I sell?” (1.3.2 part 2); “How safe is my stall?” (1.3.2 part 3); “What does borrowing cost?” (1.3.2 part 4) and 12 more |
-| Outline | “The jeans rescue” (case study); “Silver Steps” (case study); “The toastie van” (case study); “Cat’s Cradle” (case study); “Wobbly Board” (case study); “Squeaky Soles” (case study) |
-| Explain | “Where do ideas come from?” (1.1.1); “Is it worth the risk?” (1.1.2); “Why would anyone pay that?” (1.1.3); “What do customers want?” (1.2.1); “Ask before you make” (1.2.2 part 1); “Who is it for?” (1.2.3) and 13 more |
-| Discuss | “Can you trust it?” (1.2.2 part 2); “Money for something big” (1.3.4 part 2); “Somebody else’s sign” (1.4.1 part 2); “Mr Croke wants a plan” (1.4.4); “Sorry, cash only” (1.5.2); “The pound has the wobbles” (1.5.4 part 2) and 1 more |
+| Calculate | “The jeans rescue” (case study); “Silver Steps” (case study); “Did we make money?” (1.3.2 part 1); “How many must I sell?” (1.3.2 part 2); “How safe is my stall?” (1.3.2 part 3); “What does borrowing cost?” (1.3.2 part 4) and 17 more |
+| Outline | “The jeans rescue” (case study); “Silver Steps” (case study); “The toastie van” (case study); “Cat’s Cradle” (case study); “Wobbly Board” (case study); “Squeaky Soles” (case study) and 1 more |
+| Explain | “Where do ideas come from?” (1.1.1); “Is it worth the risk?” (1.1.2); “Why would anyone pay that?” (1.1.3); “What do customers want?” (1.2.1); “Ask before you make” (1.2.2 part 1); “Who is it for?” (1.2.3) and 16 more |
+| Discuss | “Can you trust it?” (1.2.2 part 2); “Money for something big” (1.3.4 part 2); “Somebody else’s sign” (1.4.1 part 2); “Mr Croke wants a plan” (1.4.4); “Sorry, cash only” (1.5.2); “The pound has the wobbles” (1.5.4 part 2) and 4 more |
 | Analyse | “The jeans rescue” (case study); “Silver Steps” (case study); “Squeaky Soles” (case study) |
-| Justify | “The toastie van” (case study); “Cat’s Cradle” (case study); “Amara’s big decision” (case study) |
+| Justify | “The toastie van” (case study); “Cat’s Cradle” (case study); “Amara’s big decision” (case study); “Big Crunch” (case study) |
 | Evaluate | “Wobbly Board” (case study); “Amara’s big decision” (case study) |
 
 ## Case studies
@@ -551,7 +551,7 @@ All the businesses in them are invented.
 | 1.4 | Cat’s Cradle |
 | 1.5 | Wobbly Board |
 | All of Theme 1 | Short and quick; Squeaky Soles; Amara’s big decision |
-| 2.1 | – |
+| 2.1 | Big Crunch |
 | 2.2 | – |
 | 2.3 | – |
 | 2.4 | – |

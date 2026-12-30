@@ -243,7 +243,7 @@
             ...K.ask('econ-mcq', 'pct', 'inc-sort'), K.tip('**[[Explain]]**: 3 marks. Say how it affects **the business**, then link it twice.'), ...K.ask('econ-explain')],
           ways: [
             K.way('inc-sort econ-mcq econ-explain', [[P('jar', { h: 62, o: { l: .15 } }), P('you', { m: 'sad' })], 'Your pocket money is cut in half. You still buy lunch. But you stop buying games.'], [[P('dice', { h: 52 }), P('oven', { h: 56 })], 'Now a whole town does that. Game shops suffer. Sandwich shops don’t. That’s how **income** changes sales.']),
-            K.way('pct f-pct econ-mcq', [[P('oven', { h: 58 })], 'A chocolate bar was {v:50p|before}. Now it’s {v:60p|now}. It went up by {v:10p|the change}.'], [[P('pie', { h: 60, o: { s: .2 } })], '10p is a fifth of the 50p you started with. A fifth of 100 is 20. So it went up by **20%**.'])],
+            K.way('pct f-pct econ-mcq', [[P('choc', { h: 50 })], 'A chocolate bar was {v:50p|before}. Now it’s {v:60p|now}. It went up by {v:10p|the change}.'], [[P('pie', { h: 60, o: { s: .2 } })], '10p is a fifth of the 50p you started with. A fifth of 100 is 20. So it went up by **20%**.'])],
           recall: ['pct', 'f-pct', 'inc-sort'],
           pay: { up: 'You put a **bargain bin** by the door. Umbrellas from £3. The shop fills up again!', line: 'Less **income**, or more **unemployment**: people spend less. **Inflation**: your costs go up too.' } },
 

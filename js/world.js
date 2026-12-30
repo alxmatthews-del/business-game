@@ -53,7 +53,7 @@
     s = sprites[k] = { ok: false }; const markup = make(), m = markup.match(/viewBox="([-\d. ]+)"/)[1].split(' ').map(Number), w = Math.ceil(px * m[2] / m[3]);
     const img = new Image();
     img.onload = () => { const o = document.createElement('canvas'); o.width = w; o.height = px; o.getContext('2d').drawImage(img, 0, 0, w, px); s.cv = o; s.ok = true; dirty = true; };
-    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(markup.replace(/width="[\d.]+" height="[\d.]+"/, `width="${w}" height="${px}"`));
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(markup.replace(/width="[\d.]+" height="[\d.]+"/, `width="${w}" height="${px}" font-family="Avenir Next, Verdana, Arial, sans-serif"`));
     s.ar = m[2] / m[3]; return s;
   }
   function draw(key, make, x, y, h, o) {
@@ -155,7 +155,7 @@
     for (let i = spark.length - 1; i >= 0; i--) { const s = spark[i]; s.l -= dt; if (s.l <= 0) { spark.splice(i, 1); continue; } s.vy += 420 * dt; s.x += s.vx * dt; s.y += s.vy * dt; cx.globalAlpha = Math.min(1, s.l * 1.5); cx.fillStyle = s.c; cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 7); cx.fill(); cx.globalAlpha = 1; dirty = true; }
   }
   function name(f) {
-    const n = (G.S.name || 'Umbrellas') + (D('1.4.1a') ? ' Ltd' : ''); if (!document.fonts || !document.fonts.check('20px "Bagel Fat One"')) return;
+    const n = (G.S.name || 'Umbrellas') + (D('2.1.1b') ? ' plc' : D('1.4.1a') ? ' Ltd' : ''); if (!document.fonts || !document.fonts.check('20px "Bagel Fat One"')) return;
     const w = (f === 2 ? 292 : 214) * scale, y = floor - (f === 2 ? 320 : f === 0 ? 62 : 332) * scale; cx.save(); cx.translate(sx(0), y); if (f === 0) cx.rotate(-.05);
     let fs = (f === 0 ? 24 : 34) * scale; const mw = f === 0 ? 80 * scale : w; cx.font = `${fs}px "Bagel Fat One"`; const m = cx.measureText(n).width; if (m > mw) { fs *= mw / m; cx.font = `${fs}px "Bagel Fat One"`; }
     cx.fillStyle = INK; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(n, 0, 0); cx.restore();

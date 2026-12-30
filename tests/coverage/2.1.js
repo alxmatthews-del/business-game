@@ -1,0 +1,35 @@
+module.exports = { id: '2.1', name: 'Growing and going global', rounds: [
+  ['2.1.1 Business growth', [
+    ['Organic growth: new products', ['2.1.1a/learn1', '2.1.1a/learn2', '2.1.1a/learn3', '2.1.1a/play1'], ['grow-match', 'grow-sort', 'grow-mcq']],
+    ['Organic growth: new markets', ['2.1.1a/learn2', '2.1.1a/learn3', '2.1.1a/play1'], ['grow-match', 'grow-sort']],
+    ['External growth: merger', ['2.1.1a/learn4', '2.1.1a/learn6'], ['grow-match', 'grow-sort', 'grow-mcq']],
+    ['External growth: takeover', ['2.1.1a/learn4', '2.1.1a/learn6', '2.1.1a/play1'], ['grow-match', 'grow-sort', 'grow-mcq', 'grow-explain', 'c21-topic', 'c21-justify']],
+    ['Public limited companies', ['2.1.1b/learn5', '2.1.1b/learn6', '2.1.1b/learn7'], ['plc-mcq', 'plc-discuss']],
+    ['Internal finance: retained profit', ['2.1.1b/learn2', '2.1.1b/play1'], ['bigfin-match', 'bigfin-sort', 'c21-state']],
+    ['Internal finance: selling assets', ['2.1.1b/learn1', '2.1.1b/learn2', '2.1.1b/play1'], ['bigfin-match', 'bigfin-sort']],
+    ['External finance: loan', ['2.1.1b/learn3', '2.1.1b/play1'], ['bigfin-match', 'bigfin-sort', 'c21-justify']],
+    ['External finance: share capital', ['2.1.1b/learn3', '2.1.1b/learn7', '2.1.1b/play1'], ['bigfin-match', 'bigfin-sort']],
+    ['Stock market flotation', ['2.1.1b/learn5', '2.1.1b/learn6'], ['bigfin-sort', 'plc-mcq', 'plc-discuss']]]],
+  ['2.1.2 Changes in aims and objectives', [
+    ['Why they change: market conditions', ['2.1.2/learn2', '2.1.2/learn4', '2.1.2/play1'], ['aim-why', 'aim-explain']],
+    ['Why they change: technology', ['2.1.2/learn2'], ['aim-why']],
+    ['Why they change: performance', ['2.1.2/learn2', '2.1.2/play1'], ['aim-why', 'aim-mcq', 'aim-explain']],
+    ['Why they change: law', ['2.1.2/learn2', '2.1.2/play1'], ['aim-why']],
+    ['Why they change: internal reasons', ['2.1.2/learn2'], ['aim-why']],
+    ['How they change: survival or growth', ['2.1.2/problem1', '2.1.2/learn4', '2.1.2/learn5', '2.1.2/play1'], ['aim-how', 'aim-mcq', 'aim-explain']],
+    ['How they change: entering or leaving markets', ['2.1.2/learn4', '2.1.2/learn5', '2.1.2/play1'], ['aim-how', 'aim-mcq']],
+    ['How they change: size of the workforce', ['2.1.2/learn5', '2.1.2/play1'], ['aim-how']],
+    ['How they change: product range', ['2.1.2/learn4', '2.1.2/learn5', '2.1.2/play1'], ['aim-how', 'aim-mcq']]]],
+  ['2.1.3 Business and globalisation', [
+    ['Imports', ['2.1.3a/problem1', '2.1.3a/learn2', '2.1.3a/play1'], ['im-ex', 'glob-mcq']],
+    ['Exports', ['2.1.3a/learn2', '2.1.3a/play1'], ['im-ex', 'glob-explain']],
+    ['Changing location', ['2.1.3a/learn4', '2.1.3a/play1'], ['glob-match', 'glob-mcq']],
+    ['Multinationals', ['2.1.3a/learn4'], ['glob-match']],
+    ['Tariffs', ['2.1.3a/learn5', '2.1.3a/play1'], ['tariff-calc', 'glob-match', 'glob-mcq', 'glob-explain']],
+    ['Trade blocs', ['2.1.3a/learn6', '2.1.3a/play1'], ['glob-match', 'glob-mcq']],
+    ['Competing with e-commerce', ['2.1.3b/learn1', '2.1.3b/learn2', '2.1.3b/play1'], ['web-abroad', 'abroad-mcq', 'c21-justify']],
+    ['Changing the marketing mix abroad', ['2.1.3b/learn3', '2.1.3b/learn5', '2.1.3b/play1'], ['mix-abroad', 'abroad-mcq', 'abroad-discuss']]]],
+  ['2.1.4 Ethics, the environment and business', [
+    ['Ethics against profit', ['2.1.4/learn1', '2.1.4/learn2', '2.1.4/learn5', '2.1.4/learn6', '2.1.4/play1'], ['eth-env', 'eth-mcq', 'eth-calc']],
+    ['The environment against profit', ['2.1.4/learn3', '2.1.4/learn6', '2.1.4/play1'], ['eth-env', 'eth-mcq', 'eth-calc', 'c21-cost']],
+    ['Pressure groups and the marketing mix', ['2.1.4/learn7', '2.1.4/play1'], ['press-p', 'eth-discuss', 'c21-outline']]]]] };
