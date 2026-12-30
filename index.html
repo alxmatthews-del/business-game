@@ -12,7 +12,13 @@
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <title>Rainy Day Money</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M6 56C6 24 32 10 50 10s44 14 44 46q-11-10-22 0-11-10-22 0-11-10-22 0-11-10-22 0z' fill='%23FF5A45'/%3E%3Cpath d='M50 50v30q0 9-8 9t-8-8' fill='none' stroke='%2310303B' stroke-width='6'/%3E%3C/svg%3E">
+<script>
+/* light or dark is chosen before anything is drawn, so the screen never flashes white */
+(function () { var v = null, d = document.documentElement; try { v = localStorage.getItem('rainy-day-look'); } catch (e) {} if (v === 'dark' || (v !== 'light' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)) { d.className = 'dk'; document.querySelector('meta[name=theme-color]').content = '#0F1C23'; } })();
+</script>
+<style>html{background:#0E2F3D}html.dk{background:#0F1C23;color-scheme:dark}</style>
 <link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/theme.css">
 <link rel="stylesheet" href="css/game.css">
 <link rel="stylesheet" href="css/exam.css">
 </head>
@@ -30,6 +36,7 @@
 <script src="js/art5.js"></script>
 <script src="js/art6.js"></script>
 <script src="js/core.js"></script>
+<script src="js/look.js"></script>
 <script src="js/sound.js"></script>
 <script src="js/world.js"></script>
 <script src="js/widgets.js"></script>

@@ -1,6 +1,6 @@
 /* Marketing games. life: keep a product alive. price: find the right price. feed: aim an advert. split: choose where to sell. */
 (function () {
-  const G = window.G, W = G.W, T = G.T, $ = G.$, $$ = G.$$, say = G.sayHTML, gbp = G.gbp, num = G.num, INK = G.INK, { line, text, halo } = G.svgkit;
+  const G = window.G, W = G.W, T = G.T, $ = G.$, $$ = G.$$, say = G.sayHTML, gbp = G.gbp, num = G.num, INK = G.CINK, { line, text, halo } = G.svgkit;
   const PH = ['Introduction', 'Growth', 'Maturity', 'Decline'], EDGE = [0, .245, .47, .755, 1];
   G.PHASES = PH;
   /* how sales rise and fall over a life. t and the answer both go from 0 to 1 */
@@ -12,12 +12,12 @@
     let box = $('.chartbox', stage); if (!box) { stage.innerHTML = '<div class="chartbox"></div>'; box = $('.chartbox', stage); } o = o || {};
     const w = Math.max(240, box.clientWidth - 12), h = Math.max(110, box.clientHeight - 12), fs = h < 190 ? 12.5 : 15, L = 16, R = 8, top = fs + 12, B = fs * 2 + 18, X = t => L + (w - L - R) * t, Y = v => h - B - (h - B - top) * v, only = o.axes, f2 = Math.min(fs, (w - L - R) * .245 / 6.5);
     let g = '';
-    if (!only) PH.forEach((p, i) => { const x = X(EDGE[i]), W2 = X(EDGE[i + 1]) - x, on = o.hi === i; g += `<rect x="${x + 1.5}" y="${top - 6}" width="${W2 - 3}" height="${h - B - top + 6}" rx="8" fill="${on ? '#FFE48A' : i % 2 ? '#EAF3F0' : '#F5F9F7'}"/>`; if (o.names !== false) g += text(x + W2 / 2, h - B + fs + 5, p, on ? '#8a5f00' : '#33505A', f2, 'middle'); else g += text(x + W2 / 2, h - B + fs + 5, 'ABCD'[i], '#33505A', fs, 'middle'); });
+    if (!only) PH.forEach((p, i) => { const x = X(EDGE[i]), W2 = X(EDGE[i + 1]) - x, on = o.hi === i; g += `<rect x="${x + 1.5}" y="${top - 6}" width="${W2 - 3}" height="${h - B - top + 6}" rx="8" fill="${on ? 'var(--c-ffe48a)' : i % 2 ? 'var(--c-eaf3f0)' : 'var(--c-f5f9f7)'}"/>`; if (o.names !== false) g += text(x + W2 / 2, h - B + fs + 5, p, on ? 'var(--c-8a5f00)' : 'var(--c-33505a)', f2, 'middle'); else g += text(x + W2 / 2, h - B + fs + 5, 'ABCD'[i], 'var(--c-33505a)', fs, 'middle'); });
     const path = (from, to, K) => { let d = ''; for (let i = 0; i <= 60; i++) { const t = from + (to - from) * i / 60; d += (i ? 'L' : 'M') + X(t).toFixed(1) + ' ' + Y(at(t, K)).toFixed(1); } return d; };
-    if (!only || only === 'line') g += `<path d="${path(0, o.till === undefined ? 1 : o.till)}" fill="none" stroke="#1B66C9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
-    if (o.ext) g += `<path d="${path(.66, 1, LONGER)}" fill="none" stroke="#0F7A45" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 11"/>` + halo(X(.99), Y(.96) - 9, 'With an extension strategy', '#0F7A45', fs, 'end');
-    if (o.dot !== undefined) g += `<circle cx="${X(o.dot)}" cy="${Y(at(o.dot))}" r="11" fill="#FFC928" stroke="${INK}" stroke-width="4"/>`;
-    const lit = k => only === k ? '#D94040' : INK;
+    if (!only || only === 'line') g += `<path d="${path(0, o.till === undefined ? 1 : o.till)}" fill="none" stroke="var(--c-1b66c9)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+    if (o.ext) g += `<path d="${path(.66, 1, LONGER)}" fill="none" stroke="var(--c-0f7a45)" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 11"/>` + halo(X(.99), Y(.96) - 9, 'With an extension strategy', 'var(--c-0f7a45)', fs, 'end');
+    if (o.dot !== undefined) g += `<circle cx="${X(o.dot)}" cy="${Y(at(o.dot))}" r="11" fill="var(--c-ffc928)" stroke="${INK}" stroke-width="4"/>`;
+    const lit = k => only === k ? 'var(--c-d94040)' : INK;
     g += line(L, top - 8, L, h - B, lit('sales'), only === 'sales' ? 7 : 3.5) + line(L, h - B, w - R, h - B, lit('time'), only === 'time' ? 7 : 3.5) + text(L - 8, fs + 1, '▲ Sales', lit('sales'), fs, 'start') + text(w - R, h - 5, 'Time ▶', lit('time'), fs, 'end');
     box.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="Product life cycle: sales over time">${g}</svg>`;
   };
@@ -29,10 +29,10 @@
     const paint = () => {
       let box = $('.chartbox', ctx.stage); if (!box) { ctx.stage.innerHTML = '<div class="chartbox"></div>'; box = $('.chartbox', ctx.stage); }
       const w = Math.max(240, box.clientWidth - 12), h = Math.max(110, box.clientHeight - 12), fs = h < 190 ? 12.5 : 15, L = 16, R = 14, top = fs + 14, B = fs * 2 + 16, X = i => L + 10 + (w - L - R - 20) * (i - 1) / (YR - 1), Y = v => h - B - (h - B - top) * v / 100;
-      let g = line(L, Y(s.goal), w - R, Y(s.goal), '#D79A00', 3.5, 'stroke-dasharray="9 7"') + halo(w - R - 4, Y(s.goal) + fs + 6, `Goal in year ${YR}: ${s.goal} a week`, '#8a5f00', fs, 'end');
-      for (let i = 1; i <= YR; i++) g += text(X(i), h - B + fs + 5, i, i === st.y ? '#8a5f00' : '#33505A', fs, 'middle');
-      g += `<polyline points="${st.log.map((v, i) => X(i + 1) + ',' + Y(v)).join(' ')}" fill="none" stroke="#1B66C9" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>` + st.used.map(u => `<g transform="translate(${X(u.y)} ${Y(st.log[u.y - 1])})"><circle r="13" fill="${u.ok ? '#0F7A45' : '#B8323E'}" stroke="#fff" stroke-width="3"/>${text(0, 5, u.ok ? '✓' : '✗', '#fff', 15, 'middle')}</g>`).join('');
-      if (!st.used.some(u => u.y === st.y)) g += `<circle cx="${X(st.y)}" cy="${Y(st.log[st.y - 1])}" r="10" fill="#FFC928" stroke="${INK}" stroke-width="4"/>`;
+      let g = line(L, Y(s.goal), w - R, Y(s.goal), 'var(--c-d79a00)', 3.5, 'stroke-dasharray="9 7"') + halo(w - R - 4, Y(s.goal) + fs + 6, `Goal in year ${YR}: ${s.goal} a week`, 'var(--c-8a5f00)', fs, 'end');
+      for (let i = 1; i <= YR; i++) g += text(X(i), h - B + fs + 5, i, i === st.y ? 'var(--c-8a5f00)' : 'var(--c-33505a)', fs, 'middle');
+      g += `<polyline points="${st.log.map((v, i) => X(i + 1) + ',' + Y(v)).join(' ')}" fill="none" stroke="var(--c-1b66c9)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>` + st.used.map(u => `<g transform="translate(${X(u.y)} ${Y(st.log[u.y - 1])})"><circle r="13" fill="${u.ok ? 'var(--c-0f7a45)' : 'var(--c-b8323e)'}" stroke="var(--card)" stroke-width="3"/>${text(0, 5, u.ok ? '✓' : '✗', 'var(--card)', 15, 'middle')}</g>`).join('');
+      if (!st.used.some(u => u.y === st.y)) g += `<circle cx="${X(st.y)}" cy="${Y(st.log[st.y - 1])}" r="10" fill="var(--c-ffc928)" stroke="${INK}" stroke-width="4"/>`;
       g += line(L, top - 8, L, h - B, INK, 3.5) + line(L, h - B, w - R, h - B, INK, 3.5) + text(L - 8, fs + 1, '▲ Sold each week', INK, fs, 'start') + text((L + w - R) / 2, h - 5, 'Years since you launched it', INK, fs, 'middle');
       box.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="Sales so far. Year ${st.y}: ${st.log[st.y - 1]} a week.">${g}</svg>`;
     };
@@ -82,9 +82,9 @@
     const st = ctx.sub || { on: {}, ran: 0 }; ctx.panel.parentNode.classList.add('charty'); let shown = null;
     const hit = () => { const f = s.clues.filter(c => st.on[c.id]).map(c => c.id); return s.people.map(p => f.every(id => p.tags.split(' ').includes(id))); };
     const paint = () => {
-      let box = $('.chartbox', ctx.stage); if (!box) { ctx.stage.innerHTML = '<div class="chartbox" style="background:#DDEBE6"></div>'; box = $('.chartbox', ctx.stage); }
+      let box = $('.chartbox', ctx.stage); if (!box) { ctx.stage.innerHTML = '<div class="chartbox" style="background:var(--c-ddebe6)"></div>'; box = $('.chartbox', ctx.stage); }
       const w = Math.max(240, box.clientWidth - 12), h = Math.max(110, box.clientHeight - 12), per = Math.ceil(s.people.length / 2), cw = w / per, ch = (h - 4) / 2, k = Math.min(cw * .92, ch * .68); let g = '';
-      s.people.forEach((p, i) => { const x = (i % per + .5) * cw, y = Math.floor(i / per) * ch + ch * .42, saw = shown && shown[i], buy = saw && p.buys; g += `<rect x="${x - k / 2}" y="${y - k / 2}" width="${k}" height="${k}" rx="${k * .2}" fill="${buy ? '#BFE8CF' : saw ? '#FFD9D2' : '#fff'}" stroke="${buy ? '#0F7A45' : saw ? '#B8323E' : '#9FB6BC'}" stroke-width="${saw ? 4 : 2.5}" opacity="${shown && !saw ? .45 : 1}"/><g opacity="${shown && !saw ? .4 : 1}"><clipPath id="fc${i}"><rect x="${x - k / 2 + 2}" y="${y - k / 2 + 2}" width="${k - 4}" height="${k - 4}" rx="${k * .17}"/></clipPath><g clip-path="url(#fc${i})">${G.nest(p.a, { mood: buy ? 'happy' : saw ? 'shut' : 'ok' }, x - k * .75, y - k * .47, k * 1.5, k * 1.75)}</g></g>` + (saw ? halo(x, y + k / 2 + 13, buy ? 'Buys' : 'No', buy ? '#0F7A45' : '#B8323E', Math.min(14, cw / 4.4), 'middle') : ''); });
+      s.people.forEach((p, i) => { const x = (i % per + .5) * cw, y = Math.floor(i / per) * ch + ch * .42, saw = shown && shown[i], buy = saw && p.buys; g += `<rect x="${x - k / 2}" y="${y - k / 2}" width="${k}" height="${k}" rx="${k * .2}" fill="${buy ? 'var(--c-bfe8cf)' : saw ? 'var(--c-ffd9d2)' : 'var(--card)'}" stroke="${buy ? 'var(--c-0f7a45)' : saw ? 'var(--c-b8323e)' : 'var(--c-9fb6bc)'}" stroke-width="${saw ? 4 : 2.5}" opacity="${shown && !saw ? .45 : 1}"/><g opacity="${shown && !saw ? .4 : 1}"><clipPath id="fc${i}"><rect x="${x - k / 2 + 2}" y="${y - k / 2 + 2}" width="${k - 4}" height="${k - 4}" rx="${k * .17}"/></clipPath><g clip-path="url(#fc${i})">${G.nest(p.a, { mood: buy ? 'happy' : saw ? 'shut' : 'ok' }, x - k * .75, y - k * .47, k * 1.5, k * 1.75)}</g></g>` + (saw ? halo(x, y + k / 2 + 13, buy ? 'Buys' : 'No', buy ? 'var(--c-0f7a45)' : 'var(--c-b8323e)', Math.min(14, cw / 4.4), 'middle') : ''); });
       box.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${s.people.length} people online">${g}</svg>`;
     };
     const draw = () => {

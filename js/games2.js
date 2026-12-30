@@ -46,7 +46,7 @@
     const base = ctx.r.int(1, 999999), st = ctx.sub || { i: 0, cash: s.cash, run: 0 }, D = s.days, sizes = s.sizes || [0, 20, 40];
     /* likely days usually come good, so careful choices nearly always pay off */
     const weather = () => { const good = D.map((d, i) => d.c >= 7 ? i : -1).filter(i => i >= 0); for (let k = 0; k < 400; k++) { const r = G.rng(base + st.run * 101 + k * 13), w = D.map(d => r.f() < d.c / 10); if (good.filter(i => w[i]).length >= good.length - 1 && D.every((d, i) => d.c > 3 || !w[i])) return w; } return D.map(d => d.c >= 7); };
-    const drops = c => `<div class="drops" role="img" aria-label="${c} in 10 chance of rain">${Array.from({ length: 10 }, (_, i) => `<svg viewBox="0 0 20 26" width="20" height="26"><path d="M10 1C15 9 19 13 19 17a9 8.5 0 0 1-18 0C1 13 5 9 10 1Z" fill="${i < c ? '#2F7DE1' : '#fff'}" stroke="#1C4F96" stroke-width="2"/></svg>`).join('')}</div>`;
+    const drops = c => `<div class="drops" role="img" aria-label="${c} in 10 chance of rain">${Array.from({ length: 10 }, (_, i) => `<svg viewBox="0 0 20 26" width="20" height="26"><path d="M10 1C15 9 19 13 19 17a9 8.5 0 0 1-18 0C1 13 5 9 10 1Z" fill="${i < c ? 'var(--c-2f7de1)' : 'var(--card)'}" stroke="var(--c-1c4f96)" stroke-width="2"/></svg>`).join('')}</div>`;
     const day = () => {
       if (!st.on) { ctx.count(''); G.pic(ctx.stage, [{ a: 'you', x: 24, h: 84 }, { a: 'cloud', x: 72, h: 46, y: 34 }]); ctx.inn.innerHTML = say(`You have ${gbp(s.cash)}. Each day, choose how much to risk. If it rains, you **win** that much. If it stays dry, you **lose** it.`) + say(`To win, finish day ${D.length} with **${gbp(s.goal)} or more**.`); ctx.main('Start day 1', () => { st.on = 1; ctx.save(st); day(); }); return; }
       const d = D[st.i]; ctx.count(`Day ${st.i + 1} of ${D.length}`); G.pic(ctx.stage, [{ a: 'you', x: 24, h: 84 }, { a: d.c >= 5 ? 'cloud' : 'sun', x: 72, h: 46, y: 34 }]);
@@ -99,14 +99,14 @@
     let box = $('.chartbox', stage); if (!box) { stage.innerHTML = '<div class="chartbox mapbox"></div>'; box = $('.chartbox', stage); }
     const w = Math.max(240, box.clientWidth - 12), H = Math.max(110, box.clientHeight - 12), fs = H < 200 ? 13 : 15, X = v => 10 + (w - 20) * v / 100, Y = v => H - fs - 8 - (H - fs * 2 - 16) * v / 100;
     let g = '';
-    if (o.hot) [[0, 0], [1, 0], [0, 1], [1, 1]].forEach(([a, b]) => { const x0 = X(a * 50), y0 = Y(b * 50 + 50); g += `<rect x="${x0 + 3}" y="${y0 + 3}" width="${X(50) - X(0) - 6}" height="${Y(0) - Y(50) - 6}" rx="12" fill="#EAF5F2" class="q" data-q="${a}${b}"/>`; });
-    if (o.ring) g += `<circle cx="${X(o.ring[0])}" cy="${Y(o.ring[1])}" r="${o.ring[2] || 30}" fill="#FFF0B8" stroke="#E0A114" stroke-width="3" stroke-dasharray="7 6"/>`;
-    g += line(X(50), Y(0), X(50), Y(100), '#7E9AA0', 3) + line(X(0), Y(50), X(100), Y(50), '#7E9AA0', 3);
-    (o.buyers || []).forEach((b, i) => { const mine = o.mine && o.mine[i]; g += `<circle cx="${X(b[0])}" cy="${Y(b[1])}" r="${mine ? 6.5 : 5}" fill="${mine ? '#1E9E77' : '#8FB4BD'}" ${mine ? 'stroke="#0F5F47" stroke-width="2"' : ''}/>`; });
-    const pin = (p, col, me) => { const x = X(p.x), y = Y(p.y), t = p.t || ''; const an = p.x > 78 ? 'end' : p.x < 22 ? 'start' : 'middle'; return `<circle cx="${x}" cy="${y}" r="${me ? 12 : 10}" fill="${col}" stroke="#fff" stroke-width="3"/>` + halo(x + (an === 'end' ? 10 : an === 'start' ? -10 : 0), y - 16, t, col, fs, an); };
-    (o.rivals || []).forEach(p => { g += pin(p, p.col || '#8F2645'); }); if (o.me) g += pin(o.me, '#0B7285', true);
-    (o.spots || []).forEach(p => { g += `<g class="spot" data-id="${p.t}"><circle cx="${X(p.x)}" cy="${Y(p.y)}" r="17" fill="#fff" stroke="${G.INK}" stroke-width="3.5"/>${text(X(p.x), Y(p.y) + 6, p.t, G.INK, 17, 'middle', 'font-weight="800"')}</g>`; });
-    const lab = (x, y, s, a) => halo(x, y, s, G.INK, fs, a);
+    if (o.hot) [[0, 0], [1, 0], [0, 1], [1, 1]].forEach(([a, b]) => { const x0 = X(a * 50), y0 = Y(b * 50 + 50); g += `<rect x="${x0 + 3}" y="${y0 + 3}" width="${X(50) - X(0) - 6}" height="${Y(0) - Y(50) - 6}" rx="12" fill="var(--c-eaf5f2)" class="q" data-q="${a}${b}"/>`; });
+    if (o.ring) g += `<circle cx="${X(o.ring[0])}" cy="${Y(o.ring[1])}" r="${o.ring[2] || 30}" fill="var(--c-fff0b8)" stroke="var(--c-e0a114)" stroke-width="3" stroke-dasharray="7 6"/>`;
+    g += line(X(50), Y(0), X(50), Y(100), 'var(--c-7e9aa0)', 3) + line(X(0), Y(50), X(100), Y(50), 'var(--c-7e9aa0)', 3);
+    (o.buyers || []).forEach((b, i) => { const mine = o.mine && o.mine[i]; g += `<circle cx="${X(b[0])}" cy="${Y(b[1])}" r="${mine ? 6.5 : 5}" fill="${mine ? 'var(--c-1e9e77)' : 'var(--c-8fb4bd)'}" ${mine ? 'stroke="var(--c-0f5f47)" stroke-width="2"' : ''}/>`; });
+    const pin = (p, col, me) => { const x = X(p.x), y = Y(p.y), t = p.t || ''; const an = p.x > 78 ? 'end' : p.x < 22 ? 'start' : 'middle'; return `<circle cx="${x}" cy="${y}" r="${me ? 12 : 10}" fill="${col}" stroke="var(--card)" stroke-width="3"/>` + halo(x + (an === 'end' ? 10 : an === 'start' ? -10 : 0), y - 16, t, col, fs, an); };
+    (o.rivals || []).forEach(p => { g += pin(p, p.col || 'var(--c-8f2645)'); }); if (o.me) g += pin(o.me, 'var(--c-0b7285)', true);
+    (o.spots || []).forEach(p => { g += `<g class="spot" data-id="${p.t}"><circle cx="${X(p.x)}" cy="${Y(p.y)}" r="17" fill="var(--card)" stroke="${G.CINK}" stroke-width="3.5"/>${text(X(p.x), Y(p.y) + 6, p.t, G.CINK, 17, 'middle', 'font-weight="800"')}</g>`; });
+    const lab = (x, y, s, a) => halo(x, y, s, G.CINK, fs, a);
     g += lab(X(50), fs + 1, `▲ ${o.y[1]}`, 'middle') + lab(X(50), H - 3, `▼ ${o.y[0]}`, 'middle') + lab(X(0), Y(50) - 7, `◀ ${o.x[0]}`, 'start') + lab(X(100), Y(50) - 7, `${o.x[1]} ▶`, 'end');
     box.innerHTML = `<svg viewBox="0 0 ${w} ${H}" width="${w}" height="${H}" font-weight="700" role="img" aria-label="Market map from ${o.x[0]} to ${o.x[1]}, and ${o.y[0]} to ${o.y[1]}">${g}</svg>`;
     return { box, inv: (px, py) => [Math.max(3, Math.min(97, (px - 10) / (w - 20) * 100)), Math.max(3, Math.min(97, (H - fs - 8 - py) / (H - fs * 2 - 16) * 100))] };
@@ -174,12 +174,12 @@
   const townDraw = (stage, s, o) => {
     let box = $('.chartbox', stage); if (!box) { stage.innerHTML = '<div class="chartbox mapbox"></div>'; box = $('.chartbox', stage); }
     const w = Math.max(240, box.clientWidth - 12), H = Math.max(110, box.clientHeight - 12), fs = H < 200 ? 13 : 15, X = v => w * v / 100, Y = v => H - H * v / 100, R = Math.max(19, Math.min(30, H / 9));
-    const road = d => `<path d="${d}" fill="none" stroke="#B9CBB9" stroke-width="19" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/>`;
-    let g = `<rect width="${w}" height="${H}" rx="12" fill="#DDEBD9"/><path d="M${X(50)} ${H} Q${X(62)} ${Y(20)} ${X(80)} ${Y(24)} T${w} ${Y(42)} V${H - 12} Q${w} ${H} ${w - 12} ${H}Z" fill="#8EC2F7"/>`;
-    g += `<path d="M0 ${Y(92)} H${X(48)}" stroke="#6F868D" stroke-width="7" stroke-dasharray="3 6"/>`;
+    const road = d => `<path d="${d}" fill="none" stroke="var(--c-b9cbb9)" stroke-width="19" stroke-linecap="round"/><path d="${d}" fill="none" stroke="var(--card)" stroke-width="13" stroke-linecap="round"/>`;
+    let g = `<rect width="${w}" height="${H}" rx="12" fill="var(--c-ddebd9)"/><path d="M${X(50)} ${H} Q${X(62)} ${Y(20)} ${X(80)} ${Y(24)} T${w} ${Y(42)} V${H - 12} Q${w} ${H} ${w - 12} ${H}Z" fill="var(--c-8ec2f7)"/>`;
+    g += `<path d="M0 ${Y(92)} H${X(48)}" stroke="var(--c-6f868d)" stroke-width="7" stroke-dasharray="3 6"/>`;
     const at = Object.fromEntries(s.spots.map(q => [q.id, q])), l = s.spots; g += road(`M${X(l[0].x)} ${Y(l[0].y)} L${X(l[1].x)} ${Y(l[1].y)}`) + road(`M${X(l[0].x)} ${Y(l[0].y)} L${X(l[2].x)} ${Y(l[2].y)}`) + road(`M${X(l[2].x)} ${Y(l[2].y)} L${X(l[1].x)} ${Y(l[1].y)}`) + (l[3] ? road(`M${X(l[1].x)} ${Y(l[1].y)} L${X(l[3].x)} ${Y(l[3].y)}`) : '');
-    [[34, 62], [42, 50], [30, 44], [48, 70], [8, 50], [86, 58], [52, 34], [40, 24]].forEach(([a, b], i) => { g += `<rect x="${X(a)}" y="${Y(b)}" width="${11 + i % 3 * 4}" height="${11 + i % 2 * 5}" rx="2" fill="${['#E9B9A2', '#C7B7DD', '#F0D49A'][i % 3]}"/>`; });
-    l.forEach(q => { const x = X(q.x), y = Y(q.y), on = o.at === q.id, own = (o.done || {})[q.id]; g += `<g class="spot" data-id="${q.id}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${R}" fill="${on ? '#FFF0B8' : '#fff'}" stroke="${on ? '#E0A114' : G.INK}" stroke-width="${on ? 6 : 3.5}"/>${G.nest(q.a, {}, x - R * .7, y - R * .7, R * 1.4, R * 1.4)}${own ? G.nest(own, { mood: 'happy' }, x + R * .5, y - R * 1.5, R * 1.5, R * 1.7) : ''}${halo(x, y + R + fs, q.t, G.INK, fs, 'middle')}</g>`; });
+    [[34, 62], [42, 50], [30, 44], [48, 70], [8, 50], [86, 58], [52, 34], [40, 24]].forEach(([a, b], i) => { g += `<rect x="${X(a)}" y="${Y(b)}" width="${11 + i % 3 * 4}" height="${11 + i % 2 * 5}" rx="2" fill="${['var(--c-e9b9a2)', 'var(--c-c7b7dd)', 'var(--c-f0d49a)'][i % 3]}"/>`; });
+    l.forEach(q => { const x = X(q.x), y = Y(q.y), on = o.at === q.id, own = (o.done || {})[q.id]; g += `<g class="spot" data-id="${q.id}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${R}" fill="${on ? 'var(--c-fff0b8)' : 'var(--card)'}" stroke="${on ? 'var(--c-e0a114)' : G.CINK}" stroke-width="${on ? 6 : 3.5}"/>${G.nest(q.a, {}, x - R * .7, y - R * .7, R * 1.4, R * 1.4)}${own ? G.nest(own, { mood: 'happy' }, x + R * .5, y - R * 1.5, R * 1.5, R * 1.7) : ''}${halo(x, y + R + fs, q.t, G.CINK, fs, 'middle')}</g>`; });
     box.innerHTML = `<svg viewBox="0 0 ${w} ${H}" width="${w}" height="${H}" font-weight="700" role="img" aria-label="Map of Mizzle with ${l.map(q => q.t).join(', ')}">${g}</svg>`; return at;
   };
   W.town = (s, ctx) => {

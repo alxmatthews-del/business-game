@@ -38,7 +38,7 @@
     return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(name)}"><rect width="${W}" height="${H}" fill="${sky}"/><rect y="138" width="${W}" height="${H - 138}" fill="${floor}"/><rect y="138" width="${W}" height="4" fill="rgba(16,48,59,.18)"/>${items.map(put).join('')}</svg>`;
   };
   /* photo: never stretched until it blurs, never taller than the screen */
-  const cut = (f, alt, big, hi, photo) => `<button type="button" class="${big || 'xfig'}" data-zoom="1" aria-label="${alt}. Tap to make it bigger"><span class="xin"${photo ? ` style="max-width:min(100%,${Math.round(f.w * 3.75)}px,calc(max(62vh,300px)*${(f.w / f.h).toFixed(3)}))"` : ''}><img src="${f.d}" alt="${alt}" style="aspect-ratio:${(f.w / f.h).toFixed(3)}">${hi ? hi.map(b => `<i class="xhi" style="left:${((b[0] - f.x) / f.w * 100).toFixed(1)}%;top:${((b[1] - f.y) / f.h * 100).toFixed(1)}%;width:${((b[2] - b[0]) / f.w * 100).toFixed(1)}%;height:${((b[3] - b[1]) / f.h * 100).toFixed(1)}%"></i>`).join('') : ''}</span><small>Tap to zoom</small></button>`;
+  const cut = (f, alt, big, hi, photo) => `<button type="button" class="${big || 'xfig'}" data-zoom="1" aria-label="${alt}. Tap to make it bigger"><span class="xin"${photo ? ` style="max-width:min(100%,${Math.round(f.w * 3.75)}px,calc(max(62vh,300px)*${(f.w / f.h).toFixed(3)}))"` : ''}><img src="${f.d}" class="${photo ? 'pho' : 'cut'}" alt="${alt}" style="aspect-ratio:${(f.w / f.h).toFixed(3)}">${hi ? hi.map(b => `<i class="xhi" style="left:${((b[0] - f.x) / f.w * 100).toFixed(1)}%;top:${((b[1] - f.y) / f.h * 100).toFixed(1)}%;width:${((b[2] - b[0]) / f.w * 100).toFixed(1)}%;height:${((b[3] - b[1]) / f.h * 100).toFixed(1)}%"></i>`).join('') : ''}</span><small>Tap to zoom</small></button>`;
   const caps = c => (c || []).map(x => x.b ? `<b class="bkc">${esc(x.t)}</b>` : `<small class="src">${esc(x.t)}</small>`).join('');
   /* o.exam: plain, for Past Papers.  o.hi: a yellow box on a table or graph  o.got: useful parts found in a round */
   B.html = function (cs, o) {
@@ -64,7 +64,7 @@
     box.innerHTML = '<p class="job">Opening your paper…</p>';
     try {
       const doc = await G.papers.doc(G.PWHERE[cs.p].q); if (!doc) throw new Error('missing'); const out = [];
-      for (const [p, end] of cs.pg || []) { const k = cs.p + p; if (!drawn[k]) { const ks = Object.keys(drawn); if (ks.length > 3) delete drawn[ks[0]]; drawn[k] = await G.papers.draw(doc, p, 2.4, [28, 34, 568, Math.max(300, end)]); } out.push(drawn[k]); }
+      for (const [p, end] of cs.pg || []) { const k = cs.p + p + G.look.pages(); if (!drawn[k]) { const ks = Object.keys(drawn); if (ks.length > 3) delete drawn[ks[0]]; drawn[k] = await G.papers.show(doc, p, 2.4, [28, 34, 568, Math.max(300, end)]); } out.push(drawn[k]); }
       if (!box.isConnected) return; box.innerHTML = ''; out.forEach((c, i) => { c.className = 'bkb'; c.setAttribute('role', 'img'); c.setAttribute('aria-label', `The real page${out.length > 1 ? `, ${i + 1} of ${out.length}` : ''}`); c.style.width = (z || 1) * 100 + '%'; box.appendChild(c); });
     } catch (e) { if (box.isConnected) box.innerHTML = '<p class="job">I couldn’t open that page. Try closing the game and opening it again.</p>'; }
   };
@@ -96,12 +96,12 @@
       const t = T(), pg = view() === 'page'; t.classList.toggle('pg', pg);
       if (pg) { t.innerHTML = ''; B.pages(t, cs, c.bz || 1).then(() => { if (el && view() === 'page') put(); }); }
       else { t.innerHTML = `<div class="bkh"><b>${esc(cs.title)}</b><span>${esc(cs.real ? cs.say : cs.tag)}</span></div><div class="bkl"></div>` + B.html(cs, { hi: f => lit().length || c.hp ? o.hi && o.hi(f) : null }); G.zoomPics(t); paint(); put(); }
-      const v = $('.bkv', el); if (cs.real) { $('[data-a=view]', v).textContent = pg ? 'Easy to read' : 'Real page'; $$('.zb', v).forEach(b => { b.hidden = !pg; }); }
+      const v = $('.bkv', el); if (cs.real) { $('[data-a=view]', v).textContent = pg ? 'Easy to read' : 'Real page'; $$('.zb,.pgw', v).forEach(b => { b.hidden = !pg; }); G.look.sync(); }
     };
     const size = big => { c.bq = big ? 1 : 0; const q = $('.bkq', el); q.classList.toggle('big', !!big); $('.bkqt', q).innerHTML = big ? o.q.full : o.q.short; const b = $('.bkqs', q); b.innerHTML = big ? 'Make smaller ▴' : 'Show all of it ▾'; b.setAttribute('aria-expanded', !!big); if (big) G.zoomPics(q); };
     const open = how => {
       c.bo = 1; name(); const S = o.scr;
-      el = h(`<section class="bk ${o.see ? 'see' : ''}" role="region" aria-label="The whole case study"><div class="bkq"><div class="bkqr"><b>Question</b>${o.q.marks ? `<span class="bkm">${o.q.marks} mark${o.q.marks === 1 ? '' : 's'}</span>` : ''}<button type="button" class="btn quiet bkqs"></button></div><div class="bkqt"></div></div><div class="bkt" tabindex="0" aria-label="Case study"></div><div class="bkf"><div class="bkv">${cs.real ? '<button type="button" class="btn" data-a="view"></button><button type="button" class="btn zb" data-z="-1" aria-label="Zoom out" hidden>−</button><button type="button" class="btn zb" data-z="1" aria-label="Zoom in" hidden>+</button>' : ''}</div><button type="button" class="btn main bkx">Close case study</button></div></section>`);
+      el = h(`<section class="bk ${o.see ? 'see' : ''}" role="region" aria-label="The whole case study"><div class="bkq"><div class="bkqr"><b>Question</b>${o.q.marks ? `<span class="bkm">${o.q.marks} mark${o.q.marks === 1 ? '' : 's'}</span>` : ''}<button type="button" class="btn quiet bkqs"></button></div><div class="bkqt"></div></div><div class="bkt" tabindex="0" aria-label="Case study"></div><div class="bkf"><div class="bkv">${cs.real ? '<button type="button" class="btn" data-a="view"></button><button type="button" class="btn zb" data-z="-1" aria-label="Zoom out" hidden>−</button><button type="button" class="btn zb" data-z="1" aria-label="Zoom in" hidden>+</button><span class="pgw" hidden>' + G.look.btn('btn') + '</span>' : ''}</div><button type="button" class="btn main bkx">Close case study</button></div></section>`);
       S.appendChild(el); S.classList.add('bkon'); const t = T(); size(c.bq);
       $('.bkq', el).onclick = e => { if (e.target.closest('[data-zoom],.kw')) return; G.snd('tick'); size(!c.bq); G.save(); };
       $('.bkx', el).onclick = () => close(); const v = $('[data-a=view]', el);
@@ -109,7 +109,7 @@
       $$('[data-z]', el).forEach(b => b.onclick = () => { const L = [1, 1.5, 2.1, 3], i = L.indexOf(c.bz || 1), z = L[Math.max(0, Math.min(3, i + +b.dataset.z))]; keep(); c.bz = z; $$('canvas', t).forEach(x => { x.style.width = z * 100 + '%'; }); put(); G.save(); });
       t.onclick = e => { const s = e.target.closest('.sen'); if (!s || e.target.closest('.kw') || String(getSelection())) return; const H = G.S.prac.hl = G.S.prac.hl || {}, a = H[cs.key] = H[cs.key] || [], i = +s.dataset.s, at = a.indexOf(i); if (at < 0) a.push(i); else a.splice(at, 1); if (!a.length) delete H[cs.key]; G.snd('tick'); G.save(); paint(); };
       t.addEventListener('scroll', () => { clearTimeout(wait); wait = setTimeout(() => { keep(); G.save(); }, 160); });
-      body(); if (how === 'lit') show(); else if (how) { if (wide()) t.focus({ preventScroll: true }); else $('.bkx', el).focus({ preventScroll: true }); } G.save();
+      G.look.live(t, () => { if (el && view() === 'page') { keep(); body(); } }); body(); if (how === 'lit') show(); else if (how) { if (wide()) t.focus({ preventScroll: true }); else $('.bkx', el).focus({ preventScroll: true }); } G.save();
     };
     const show = () => { const s = el && ($('.sen.use', el) || $('.xhi', el)); if (!s) return; const t = T(); t.scrollTop = Math.max(0, s.getBoundingClientRect().top - t.getBoundingClientRect().top + t.scrollTop - 70); keep(); G.save(); };
     const close = () => { clearTimeout(wait); keep(); c.bo = 0; if (el) el.remove(); el = null; o.scr.classList.remove('bkon'); name(); G.save(); btn.focus({ preventScroll: true }); if (o.fit) o.fit(); };

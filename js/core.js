@@ -11,7 +11,7 @@
     v: 1, started: false, name: '', coat: '#FF5A45', awn: '#FF5A45', jar: 0,
     done: {}, cur: null, skills: {}, ways: {},
     mock: { '1.1': true, '1.2': true, '1.3': true, '1.4': true, '1.5': true, theme1: true, '2.1': true, '2.2': true, '2.3': true, '2.4': false, '2.5': false, theme2: false },
-    set: { sound: false, calm: false, big: false, timer: false },
+    set: { sound: false, calm: false, big: false, timer: false, look: 'auto' },
     lastVisit: 0, plays: 0, exam: {}, prac: { log: {}, src: 'all', n: 0, cur: null }, past: {}
   });
   const pour = (base, old) => { Object.keys(old || {}).forEach(k => { if (old[k] && typeof old[k] === 'object' && !Array.isArray(old[k]) && base[k] && typeof base[k] === 'object') pour(base[k], old[k]); else if (old[k] !== undefined) base[k] = old[k]; }); return base; };
@@ -32,7 +32,7 @@
     if (!m || sumOf(m[2]) !== m[1]) return false;
     try { const o = JSON.parse(decodeURIComponent(escape(atob(m[2])))); G.S = pour(fresh(), o); newOn(); G.save(); return true; } catch (e) { return false; }
   };
-  G.wipe = () => { G.S = fresh(); G.save(); };
+  G.wipe = () => { const l = G.S.set.look; G.S = fresh(); G.S.set.look = l; G.save(); };
   G.day = () => { const d = new Date(Date.now() + (G.dayShift || 0) * 864e5); return Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / 864e5); };
 
   /* ---------------- small helpers ---------------- */

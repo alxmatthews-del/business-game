@@ -41,11 +41,15 @@
   const openPdf = async data => (await reader()).getDocument({ data: new Uint8Array(data.slice(0)), isEvalSupported: false, disableFontFace: true, useSystemFonts: false, verbosity: 0 }).promise;
   P.doc = async key => { if (docs[key]) return docs[key]; const f = await get('files', key); if (!f) return null; const ks = Object.keys(docs); if (ks.length > 2) { const k = ks[0]; docs[k].destroy(); delete docs[k]; } return docs[key] = await openPdf(f.data); };
   /* draw a page, or a box cut out of it. box: [left, top, right, bottom], measured from the top left */
-  P.draw = async function (doc, n, scale, box) {
+  P.draw = async function (doc, n, scale, box, note) {
     const pg = await doc.getPage(n), v = pg.getViewport({ scale }), [x0, y0, x1, y1] = box || [0, 0, v.width / scale, v.height / scale], c = document.createElement('canvas');
     c.width = Math.round((x1 - x0) * scale); c.height = Math.round((y1 - y0) * scale); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+    /* note where each picture on the page lands */
+    if (note) { const own = g.drawImage; c.pics = []; g.drawImage = function (im, ...a) { const [x, y, w, h] = a.length > 4 ? a.slice(4) : a.length > 2 ? a : [a[0], a[1], im.width, im.height], m = g.getTransform(), X = [[x, y], [x + w, y], [x, y + h], [x + w, y + h]].map(([p, q]) => [m.a * p + m.c * q + m.e, m.b * p + m.d * q + m.f]), xs = X.map(q => q[0]), ys = X.map(q => q[1]); c.pics.push([Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]); return own.call(g, im, ...a); }; }
     await pg.render({ canvasContext: g, viewport: pg.getViewport({ scale, offsetX: -x0 * scale, offsetY: -y0 * scale }) }).promise; pg.cleanup(); return c;
   };
+  /* the same page the way it should look just now: dark at night, with its photos left alone. Saved cut-outs always use P.draw */
+  P.show = async function (doc, n, scale, box) { const c = await P.draw(doc, n, scale, box, 1); return G.look.pages() ? G.look.turn(c, c.pics, scale) : c; };
   const linesOf = async (doc, want) => { const out = {}; for (const n of want) { const pg = await doc.getPage(n); out[n] = G.pageLines(await pg.getTextContent(), pg.view); pg.cleanup(); } return out; };
   /* cut the empty white edges off, so a graph is as big as it can be on a phone */
   const trim = async (doc, f) => { const c = await P.draw(doc, f[0], 1, f.slice(1)), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let x0 = c.width, x1 = 0, y0 = c.height, y1 = 0; for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) { const i = (y * c.width + x) * 4; if (d[i] < 235 || d[i + 1] < 235 || d[i + 2] < 235) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } } return x1 <= x0 ? f.slice(1) : [f[1] + Math.max(0, x0 - 5), f[2] + Math.max(0, y0 - 5), Math.min(f[3], f[1] + x1 + 6), Math.min(f[4], f[2] + y1 + 6)]; };
@@ -106,10 +110,10 @@
   P.crop = async function (id, n) {
     const w = G.PWHERE[id], q = w.qs[n], doc = await P.doc(w.q), by = {}; if (!doc) throw new Error('missing');
     [].concat(q.s || [], q.q || [], q.o || [], (q.f || []).map(f => [f[0], f[2], f[4]])).forEach(([p, a, b]) => { by[p] = by[p] ? [Math.min(by[p][0], a), Math.max(by[p][1], b)] : [a, b]; });
-    const out = []; for (const p of Object.keys(by)) out.push(await P.draw(doc, +p, 2, [36, Math.max(0, by[p][0] - 6), 562, by[p][1] + 8])); return out;
+    const out = []; for (const p of Object.keys(by)) out.push(await P.show(doc, +p, 2, [36, Math.max(0, by[p][0] - 6), 562, by[p][1] + 8])); return out;
   };
   /* the matching part of the real mark scheme page */
-  P.cropScheme = async function (id, n) { const w = G.PWHERE[id], doc = await P.doc(w.a), out = []; if (!doc) throw new Error('missing'); for (const [p, a, b] of w.qs[n].a) { const v = (await doc.getPage(p)).getViewport({ scale: 1 }); out.push(await P.draw(doc, p, 2, [30, Math.max(0, a - 12), v.width - 30, Math.min(v.height, b + 10)])); } return out; };
+  P.cropScheme = async function (id, n) { const w = G.PWHERE[id], doc = await P.doc(w.a), out = []; if (!doc) throw new Error('missing'); for (const [p, a, b] of w.qs[n].a) { const v = (await doc.getPage(p)).getViewport({ scale: 1 }); out.push(await P.show(doc, p, 2, [30, Math.max(0, a - 12), v.width - 30, Math.min(v.height, b + 10)])); } return out; };
   P.clear = async () => { for (const k of Object.keys(P.files).concat(P.other.map(o => o.id))) await del('files', k); for (const k of Object.keys(P.cuts).concat('list')) await del('cuts', k); P.files = {}; P.cuts = {}; P.other = []; Object.keys(docs).forEach(k => { docs[k].destroy(); delete docs[k]; }); };
 
   /* ---------------- the "Add my papers" page ---------------- */
@@ -137,8 +141,8 @@
   /* ---------------- just read a PDF, page by page ---------------- */
   P.read = async function (key, back, from) {
     const doc = await P.doc(key), o = P.other.find(x => x.id === key); if (!doc) return back(); let n = from || 1;
-    app.innerHTML = `<div class="scr paperv"><div class="pvbar"><button type="button" class="btn" data-a="x">Back</button><b class="pvn"></b><span><button type="button" class="btn" data-a="p" aria-label="Page before">←</button> <button type="button" class="btn" data-a="n" aria-label="Next page">→</button></span></div><div class="pvpage" tabindex="0"></div></div>`;
-    const show = async () => { $('.pvn', app).textContent = `Page ${n} of ${doc.numPages}`; const box = $('.pvpage', app), w = Math.min(box.clientWidth - 12, 900), k = n; const c = await P.draw(doc, n, w / 595 * Math.min(2.5, Math.max(1.5, window.devicePixelRatio || 1))); if (k !== n || !box.isConnected) return; box.innerHTML = ''; c.style.width = w + 'px'; c.setAttribute('role', 'img'); c.setAttribute('aria-label', `Page ${n}`); box.appendChild(c); box.scrollTop = 0; };
-    $('[data-a=x]', app).onclick = back; $('[data-a=p]', app).onclick = () => { if (n > 1) { n--; show(); } }; $('[data-a=n]', app).onclick = () => { if (n < doc.numPages) { n++; show(); } }; show();
+    app.innerHTML = `<div class="scr paperv"><div class="pvbar"><button type="button" class="btn" data-a="x">Back</button><b class="pvn"></b><span>${G.look.btn('btn')} <button type="button" class="btn" data-a="p" aria-label="Page before">←</button> <button type="button" class="btn" data-a="n" aria-label="Next page">→</button></span></div><div class="pvpage" tabindex="0"></div></div>`;
+    const show = async () => { $('.pvn', app).textContent = `Page ${n} of ${doc.numPages}`; const box = $('.pvpage', app), w = Math.min(box.clientWidth - 12, 900), k = n; const c = await P.show(doc, n, w / 595 * Math.min(2.5, Math.max(1.5, window.devicePixelRatio || 1))); if (k !== n || !box.isConnected) return; box.innerHTML = ''; c.style.width = w + 'px'; c.setAttribute('role', 'img'); c.setAttribute('aria-label', `Page ${n}`); box.appendChild(c); box.scrollTop = 0; };
+    $('[data-a=x]', app).onclick = back; $('[data-a=p]', app).onclick = () => { if (n > 1) { n--; show(); } }; $('[data-a=n]', app).onclick = () => { if (n < doc.numPages) { n++; show(); } }; G.look.live($('.pvpage', app), show); show();
   };
 })();

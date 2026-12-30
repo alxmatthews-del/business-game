@@ -176,7 +176,9 @@
   A.scales = o => { const t = (o.t || 0) * 12; const r = Math.max(-24, Math.min(24, t)) * Math.PI / 180, dx = 70 * Math.cos(r), dy = 70 * Math.sin(r), pan = (x, y, col) => ln(`M${x} ${y} L${x - 25} ${y + 56} M${x} ${y} L${x + 25} ${y + 56}`, '#FFE9B0', 3) + p(`M${x - 30} ${y + 54} H${x + 30} Q${x + 24} ${y + 76} ${x} ${y + 76} Q${x - 24} ${y + 76} ${x - 30} ${y + 54}Z`, col, `stroke="${INK}" stroke-width="4" stroke-linejoin="round"`); return svg('0 0 206 170', ln('M103 26 V150', '#C98B4A', 11) + rc(62, 146, 82, 16, 7, '#C98B4A', `stroke="${INK}" stroke-width="4"`) + ln(`M${103 - dx} ${34 - dy} L${103 + dx} ${34 + dy}`, '#C98B4A', 10) + pan(103 - dx, 34 - dy, '#FF5A45') + pan(103 + dx, 34 + dy, '#5AA9F0') + c(103, 30, 11, '#FFC928', `stroke="${INK}" stroke-width="4"`)); };
   A.none = () => svg('0 0 10 10', '');
 
-  G.A = A; G.KCOL = K; G.INK = INK;
+  G.A = A; G.INK = INK;
+  /* charts use named colours, so they change with dark mode. The values are in css/theme.css */
+  G.KCOL = Object.fromEntries(Object.keys(K).map(k => [k, k === 'vari' ? 'var(--c-vari)' : `var(--${k}-t)`])); G.CINK = 'var(--c-ink)';
   G.art = (name, o) => (A[name] || A.none)(o || {});
   G.canopy = canopy; G.svg = svg; G.artkit = { p, c, el, rc, ln, shade, glow };
 })();

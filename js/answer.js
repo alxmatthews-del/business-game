@@ -164,7 +164,7 @@
 
   /* ---------------- exam training: one kind of question by itself ---------------- */
   G.examMenu = function () {
-    const app = document.getElementById('app'), mark = id => G.S.done[id] ? '<span class="d">Done</span>' : (G.S.cur && G.S.cur.n === id) || (G.S.parked && G.S.parked[id]) ? '<span class="d" style="background:#B65F00">Halfway</span>' : '', row = id => `<button type="button" class="nbtn" data-n="${id}"><span>${G.nights[id].menu || G.nights[id].title}</span>${mark(id)}</button>`;
+    const app = document.getElementById('app'), mark = id => G.S.done[id] ? '<span class="d">Done</span>' : (G.S.cur && G.S.cur.n === id) || (G.S.parked && G.S.parked[id]) ? '<span class="d" style="background:var(--amber)">Halfway</span>' : '', row = id => `<button type="button" class="nbtn" data-n="${id}"><span>${G.nights[id].menu || G.nights[id].title}</span>${mark(id)}</button>`;
     app.innerHTML = `<div class="scr"><div class="sheet"><header><h2>Exam training</h2><button type="button" class="btn" data-a="x" style="padding:9px 18px 11px;min-height:46px">Back</button></header><div class="body">${G.TRAIN.map(t => `<div class="tcard"><div class="h"><b>${t.name}</b>${MARKS[t.cmd] ? `<span class="lvn">Level ${open(t.cmd)} of 3 open</span>` : ''}</div>${t.ids.map(row).join('')}</div>`).join('')}</div></div></div>`;
     $('[data-a=x]', app).onclick = () => G.map();
     $$('[data-n]', app).forEach(b => b.onclick = () => G.open(b.dataset.n));

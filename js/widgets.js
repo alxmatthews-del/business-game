@@ -216,7 +216,7 @@
     const box = $('.ansbox', ctx.inn), show = () => { box.textContent = v; ctx.main('Check my answer', check, v === '' || v === '−'); };
     const press = k => { if (k === 'back') v = v.slice(0, -1); else if (k === '−') v = v[0] === '−' ? v.slice(1) : '−' + v; else if (k === '.' && v.includes('.')) return; else if (v.length < 8) v += k; G.snd('tick'); show(); };
     const off = key(ctx, k => { if (/^[0-9.]$/.test(k)) { press(k); return true; } if (k === '-') { press('−'); return true; } if (k === 'Backspace') { press('back'); return true; } if (k === 'Enter' && v) { check(); return true; } });
-    const check = () => { const n = parseFloat(v.replace('−', '-')), r = o.check(n); if (r === true) { off(); $('.pad', ctx.inn).remove(); box.style.background = '#DDF6E6'; o.done(n); } else { jolt(box); G.snd('no'); setFb(ctx, 'no', r); v = ''; box.textContent = ''; ctx.main('Check my answer', check, true); } };
+    const check = () => { const n = parseFloat(v.replace('−', '-')), r = o.check(n); if (r === true) { off(); $('.pad', ctx.inn).remove(); box.style.background = 'var(--okbg)'; o.done(n); } else { jolt(box); G.snd('no'); setFb(ctx, 'no', r); v = ''; box.textContent = ''; ctx.main('Check my answer', check, true); } };
     const p = $('.pad', ctx.inn); p.insertAdjacentHTML('afterend', ''); $$('button', p).forEach(b => b.onclick = () => press(b.dataset.k));
     box.onclick = () => press('back'); box.title = 'Tap to rub out'; show();
   };
@@ -290,7 +290,7 @@
       const bin = $('.bin', ctx.inn);
       G.dnd({ cards: () => $$('.card', ctx.inn), spots: () => [bin], one: true, drop: c => {
         const o = l.opts[c.dataset.i];
-        if (o.ok) { bin.innerHTML = `<span>${T(o.t)}</span>`; bin.style.background = '#DDF6E6'; $('.tray', ctx.inn).remove(); st.i++; ctx.save(st); G.snd('ok'); setFb(ctx, 'yes', (l.mark ? `**${l.mark}** ` : '') + (o.why || '')); ctx.main(st.i >= n && !s.write ? 'See full answer' : 'Next sentence', show); }
+        if (o.ok) { bin.innerHTML = `<span>${T(o.t)}</span>`; bin.style.background = 'var(--okbg)'; $('.tray', ctx.inn).remove(); st.i++; ctx.save(st); G.snd('ok'); setFb(ctx, 'yes', (l.mark ? `**${l.mark}** ` : '') + (o.why || '')); ctx.main(st.i >= n && !s.write ? 'See full answer' : 'Next sentence', show); }
         else { st.miss++; ctx.save(st); if (s.ph === 'play') ctx.slip(); c.classList.add('used'); c.style.opacity = .35; jolt(c); G.snd('no'); setFb(ctx, 'no', o.why); }
       } });
     };

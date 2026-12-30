@@ -208,7 +208,7 @@
       else G.S.lastVisit = G.day();
       G.save();
     }
-    app.innerHTML = `<div class="scr play">${hud('Payday', 1)}<section class="stage clear"></section><section class="panel"><div class="in">${G.sayHTML(typeof pay.up === 'function' ? pay.up() : pay.up)}<div class="slate" style="background:#FFF6D8;box-shadow:inset 0 0 0 3px #E0A114"><p class="kicker">Remember this</p>${G.sayHTML(pay.line, 'big')}</div>${G.sayHTML(`{g:+${gbp(c.earned)}|added to your savings|You earn game money for right answers. New questions, and old ones you still remember, pay the most.}`, 'center')}</div><div class="foot"><button type="button" class="btn" data-a="stop">Stop here</button><div class="r"><button type="button" class="btn main" data-a="more">${n && n.training ? 'More training' : 'Next round'}</button></div></div></section></div>`;
+    app.innerHTML = `<div class="scr play">${hud('Payday', 1)}<section class="stage clear"></section><section class="panel"><div class="in">${G.sayHTML(typeof pay.up === 'function' ? pay.up() : pay.up)}<div class="slate" style="background:var(--fact);box-shadow:inset 0 0 0 3px var(--l-gold2)"><p class="kicker">Remember this</p>${G.sayHTML(pay.line, 'big')}</div>${G.sayHTML(`{g:+${gbp(c.earned)}|added to your savings|You earn game money for right answers. New questions, and old ones you still remember, pay the most.}`, 'center')}</div><div class="foot"><button type="button" class="btn" data-a="stop">Stop here</button><div class="r"><button type="button" class="btn main" data-a="more">${n && n.training ? 'More training' : 'Next round'}</button></div></div></section></div>`;
     $('[data-a=home]', app).onclick = $('[data-a=stop]', app).onclick = () => { G.S.cur = null; G.save(); G.home(); };
     $('[data-a=more]', app).onclick = () => { G.S.cur = null; G.save(); if (n && n.training) G.examMenu(); else G.play(); };
     $('[data-a=snd]', app).onclick = () => { G.setSound(!G.S.set.sound); $('[data-a=snd]', app).innerHTML = G.S.set.sound ? G.ICON.on : G.ICON.off; };
@@ -242,7 +242,7 @@
   const sw = (id, isOn, name) => `<button type="button" class="sw" role="switch" aria-checked="${!!isOn}" data-sw="${id}" aria-label="${name}"><span>${name}</span><i></i></button>`;
   const flip = (b, fn) => b.onclick = () => { const v = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', v); G.snd('tick'); fn(v); G.save(); };
   G.map = function () {
-    sheet('Topics', `<button type="button" class="btn main xtr" data-a="exam">Exam training</button>` + built().map(t => { const ns = nightsOf(t.id); return `<div class="tcard"><div class="h"><b>${t.id.length > 3 ? '' : t.id + ' '}${t.name}</b>${sw(t.id, G.S.mock[t.id], 'On my mock')}</div>${ns.map(n => `<button type="button" class="nbtn" data-n="${n.id}"><span>${label(n)}: ${n.title}</span>${G.S.done[n.id] ? '<span class="d">Done</span>' : (G.S.cur && G.S.cur.n === n.id) || (G.S.parked && G.S.parked[n.id]) ? '<span class="d" style="background:#B65F00">Halfway</span>' : ''}</button>`).join('')}</div>`; }).join(''));
+    sheet('Topics', `<button type="button" class="btn main xtr" data-a="exam">Exam training</button>` + built().map(t => { const ns = nightsOf(t.id); return `<div class="tcard"><div class="h"><b>${t.id.length > 3 ? '' : t.id + ' '}${t.name}</b>${sw(t.id, G.S.mock[t.id], 'On my mock')}</div>${ns.map(n => `<button type="button" class="nbtn" data-n="${n.id}"><span>${label(n)}: ${n.title}</span>${G.S.done[n.id] ? '<span class="d">Done</span>' : (G.S.cur && G.S.cur.n === n.id) || (G.S.parked && G.S.parked[n.id]) ? '<span class="d" style="background:var(--amber)">Halfway</span>' : ''}</button>`).join('')}</div>`; }).join(''));
     $('[data-a=exam]', app).onclick = G.examMenu;
     $$('[data-sw]', app).forEach(b => flip(b, v => { G.S.mock[b.dataset.sw] = v; }));
     $$('[data-n]', app).forEach(b => b.onclick = () => G.open(b.dataset.n));
@@ -251,14 +251,15 @@
   /* ---------------- settings ---------------- */
   G.settings = function () {
     const s = G.S.set, row = (id, name, about) => `<div class="setrow"><div><b>${name}</b><p>${about}</p></div>${sw(id, s[id], '')}</div>`;
-    sheet('Settings', row('sound', 'Sound', 'Rain and small sounds.') + row('calm', 'Reduce motion', 'Stops things moving.') + row('big', 'Bigger text', 'Makes the words larger.') + row('timer', 'Show a clock', 'Shows how long you take on each question. There’s no time limit.') +
+    sheet('Settings', G.look.pick() + row('sound', 'Sound', 'Rain and small sounds.') + row('calm', 'Reduce motion', 'Stops things moving.') + row('big', 'Bigger text', 'Makes the words larger.') + row('timer', 'Show a clock', 'Shows how long you take on each question. There’s no time limit.') +
       (G.app ? G.app.how() : '') + `<div class="setcol"><b>Move your progress</b><p>Copy this code. Paste it in Settings on your other device or app.</p><p>It moves everything except your exam papers and your handwriting. Those stay on this device. Add your papers again on the other one.</p><textarea class="code" readonly aria-label="Your save code">${G.exportCode()}</textarea><button type="button" class="btn main" data-a="copy">Copy my code</button></div>
        <div class="setcol"><b>Do you have a code from another device?</b><textarea class="code" data-a="in" aria-label="Paste a save code" placeholder="Paste it here"></textarea><button type="button" class="btn" data-a="load">Load this code</button><p class="msg"></p></div>
        <div class="setcol"><b>Start again</b><p>This deletes your progress on this device.</p><button type="button" class="btn" data-a="wipe">Delete my progress</button></div>`);
     $$('[data-sw]', app).forEach(b => flip(b, v => { s[b.dataset.sw] = v; if (b.dataset.sw === 'sound') G.setSound(v); document.body.classList.toggle('calm', G.calm()); document.body.classList.toggle('bigtext', !!s.big); G.world.refresh(); }));
+    G.look.bind();
     $('[data-a=copy]', app).onclick = () => { const t = $('.code', app); t.select(); t.setSelectionRange(0, 1e6); const ok = () => G.toast('Copied!'), byHand = () => { let y = false; t.focus(); t.select(); t.setSelectionRange(0, 1e6); try { y = document.execCommand('copy'); } catch (e) { y = false; } if (y) ok(); else G.toast('Hold on the code, then tap Copy'); }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t.value).then(ok, byHand); else byHand(); };
     if (G.app) G.app.bind();
-    $('[data-a=load]', app).onclick = () => { const v = $('[data-a=in]', app).value; if (G.importCode(v)) { G.toast('Loaded. Welcome back!'); G.home(); } else $('.msg', app).innerHTML = '<b>That code isn’t complete.</b> Copy the whole thing and try again.'; };
+    $('[data-a=load]', app).onclick = () => { const v = $('[data-a=in]', app).value; if (G.importCode(v)) { G.look.start(); G.toast('Loaded. Welcome back!'); G.home(); } else $('.msg', app).innerHTML = '<b>That code isn’t complete.</b> Copy the whole thing and try again.'; };
     let sure = false; $('[data-a=wipe]', app).onclick = e => { if (!sure) { sure = true; e.target.textContent = 'Tap again to delete everything'; return; } G.wipe(); paintAwning(); G.home(); };
   };
 
@@ -268,6 +269,6 @@
   /* ---------------- start ---------------- */
   const paintAwning = () => { const a = G.S.awn, n = parseInt(a.slice(1), 16), m = v => Math.round(v + (255 - v) * .8); document.documentElement.style.setProperty('--awn1', a); document.documentElement.style.setProperty('--awn2', `rgb(${m(n >> 16)},${m(n >> 8 & 255)},${m(n & 255)})`); };
   G.paintAwning = paintAwning;
-  G.load(); paintAwning(); G.world.start(); G.home();
+  G.load(); G.look.start(); paintAwning(); G.world.start(); G.home();
   window.addEventListener('pagehide', G.save);
 })();

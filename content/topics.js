@@ -19,10 +19,10 @@
   const NAMES = ['Drip Drop', 'Puddle & Co', 'Big Splash', 'Under Cover'], COL = ['#FF5A45', '#2F7DE1', '#7C4DBB', '#1E9E77'];
   G.W.naming = (s, ctx) => {
     ctx.stage.classList.add('clear'); G.S.name = G.S.name || NAMES[0]; G.world.view('step', $('.stage').getBoundingClientRect().bottom - 20, 0, 0);
-    ctx.inn.innerHTML = G.sayHTML('Name your stall. Tap one, or type your own.') + `<div class="tray">${NAMES.map(n => `<button type="button" class="btn nm" style="font-size:18px;padding:10px 15px 12px;min-height:46px">${n}</button>`).join('')}</div><input class="name" maxlength="16" value="${G.esc(G.S.name)}" aria-label="Stall name"><div class="tray">${COL.map(c => `<button type="button" class="co" data-c="${c}" aria-label="awning colour" style="width:54px;height:54px;border-radius:50%;border:5px solid ${G.S.awn === c ? 'var(--ink)' : '#fff'};background:${c};box-shadow:0 4px 0 rgba(16,48,59,.3)"></button>`).join('')}</div>`;
+    ctx.inn.innerHTML = G.sayHTML('Name your stall. Tap one, or type your own.') + `<div class="tray">${NAMES.map(n => `<button type="button" class="btn nm" style="font-size:18px;padding:10px 15px 12px;min-height:46px">${n}</button>`).join('')}</div><input class="name" maxlength="16" value="${G.esc(G.S.name)}" aria-label="Stall name"><div class="tray">${COL.map(c => `<button type="button" class="co" data-c="${c}" aria-label="awning colour" style="width:54px;height:54px;border-radius:50%;border:5px solid ${G.S.awn === c ? 'var(--ink)' : 'var(--card)'};background:${c};box-shadow:0 4px 0 rgba(16,48,59,.3)"></button>`).join('')}</div>`;
     const inp = $('.name', ctx.inn), put = () => { G.S.name = inp.value.trim() || NAMES[0]; G.save(); G.world.refresh(); };
     inp.oninput = put; $$('.nm', ctx.inn).forEach(b => b.onclick = () => { inp.value = b.textContent; put(); G.snd('drop'); });
-    $$('.co', ctx.inn).forEach(b => b.onclick = () => { G.S.awn = b.dataset.c; G.paintAwning(); put(); G.snd('drop'); $$('.co', ctx.inn).forEach(x => x.style.borderColor = x === b ? 'var(--ink)' : '#fff'); });
+    $$('.co', ctx.inn).forEach(b => b.onclick = () => { G.S.awn = b.dataset.c; G.paintAwning(); put(); G.snd('drop'); $$('.co', ctx.inn).forEach(x => x.style.borderColor = x === b ? 'var(--ink)' : 'var(--card)'); });
     ctx.main('That’s my stall', () => { put(); ctx.next(); });
   };
   /* a short hello, played once */
