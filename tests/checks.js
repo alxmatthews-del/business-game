@@ -13,8 +13,8 @@ const times = (a, n) => { let t = 0; for (let i = 0; i < n; i++) t += Math.round
 const get = (d, re) => { const x = d.filter(q => re.test(q.t)); if (x.length !== 1) throw new Error(`${x.length} labels match ${re} in ${d.map(q => q.t).join(', ')}`); return x[0].n; };
 const LONG = {
   pct: d => { const a = get(d, /last year|before/), ch = add(get(d, /this year|now/), -a); let n = 0; while (Math.abs(a * n / 100 - Math.abs(ch)) > 1e-9 && n < 1000) n++; return ch < 0 ? -n : n; },
-  'fx-calc': d => { const each = get(d, /for £1/), want = get(d, /price of/); let n = 0; while (Math.round(n * each * 100) < Math.round(want * 100)) n++; return n; },
-  'c15-fx': d => { const each = get(d, /for £1/), want = get(d, /price of/); let n = 0; while (Math.round(n * each * 100) < Math.round(want * 100)) n++; return n; },
+  'fx-calc': d => { const each = get(d, /for each £1/), want = get(d, /price of/); let n = 0; while (Math.round(n * each * 100) < Math.round(want * 100)) n++; return n; },
+  'c15-fx': d => { const each = get(d, /for each £1/), want = get(d, /price of/); let n = 0; while (Math.round(n * each * 100) < Math.round(want * 100)) n++; return n; },
   'wage-calc': d => { const h = get(d, /each week/); return add(times(get(d, /new law/), h), -times(get(d, /hour now/), h)); },
   'tariff-calc': d => { const p = Math.round(get(d, /before the tariff/) * 100), pc = get(d, /^tariff$/); let n = 0; for (let i = 0; i < 100 + pc; i++) n += p; return n / 10000; },
   'eth-calc': d => times(Math.round(get(d, /extra/) * 100), get(d, /sold/)) / 100,

@@ -216,29 +216,29 @@ Averages are practised in Topic Practice.
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Owners (shareholders) | “Everybody has an opinion” (1.5.1) step 2, 3, 9 | Name the stakeholder (1.5.1 step 6); What stakeholders want (1.5.1 step 10); Spot the conflict (1.5.1 step 12) |
-| Employees | “Everybody has an opinion” (1.5.1) step 3, 4, 9 | Name the stakeholder (1.5.1 step 6); Spot the conflict (1.5.1 step 12) |
-| Customers | “Everybody has an opinion” (1.5.1) step 3, 4, 9 | Name the stakeholder (1.5.1 step 6) |
-| Managers | “Everybody has an opinion” (1.5.1) step 3 | Name the stakeholder (1.5.1 step 6) |
-| Suppliers | “Everybody has an opinion” (1.5.1) step 5, 7 | Name the stakeholder (1.5.1 step 6); What stakeholders want (1.5.1 step 10) |
-| Local community | “Everybody has an opinion” (1.5.1) step 4, 5, 9 | Name the stakeholder (1.5.1 step 6); What stakeholders want (1.5.1 step 10); Explain: community (1.5.1 step 15); Case: stakeholders (case study step 3) |
-| Pressure groups | “Everybody has an opinion” (1.5.1) step 5, 9 | Name the stakeholder (1.5.1 step 6); Spot the conflict (1.5.1 step 12) |
-| The government | “Everybody has an opinion” (1.5.1) step 5 | Name the stakeholder (1.5.1 step 6) |
-| How a business affects stakeholders | “Everybody has an opinion” (1.5.1) step 4, 7, 9 | Who affects who? (1.5.1 step 8); Explain: community (1.5.1 step 15) |
-| How stakeholders affect a business | “Everybody has an opinion” (1.5.1) step 8, 9 | Who affects who? (1.5.1 step 8) |
-| Conflicts between stakeholders | “Everybody has an opinion” (1.5.1) step 4, 7, 9 | Spot the conflict (1.5.1 step 12) |
+| Owners (shareholders) | “Who cares about your shop?” (1.5.1) step 2, 3, 9 | Name the stakeholder (1.5.1 step 6); What stakeholders want (1.5.1 step 10); Spot the conflict (1.5.1 step 12) |
+| Employees | “Who cares about your shop?” (1.5.1) step 3, 4, 9 | Name the stakeholder (1.5.1 step 6); Spot the conflict (1.5.1 step 12) |
+| Customers | “Who cares about your shop?” (1.5.1) step 3, 4, 9 | Name the stakeholder (1.5.1 step 6) |
+| Managers | “Who cares about your shop?” (1.5.1) step 3 | Name the stakeholder (1.5.1 step 6) |
+| Suppliers | “Who cares about your shop?” (1.5.1) step 5, 7 | Name the stakeholder (1.5.1 step 6); What stakeholders want (1.5.1 step 10) |
+| Local community | “Who cares about your shop?” (1.5.1) step 4, 5, 9 | Name the stakeholder (1.5.1 step 6); What stakeholders want (1.5.1 step 10); Explain: community (1.5.1 step 15); Case: stakeholders (case study step 3) |
+| Pressure groups | “Who cares about your shop?” (1.5.1) step 5, 9 | Name the stakeholder (1.5.1 step 6); Spot the conflict (1.5.1 step 12) |
+| The government | “Who cares about your shop?” (1.5.1) step 5 | Name the stakeholder (1.5.1 step 6) |
+| How a business affects stakeholders | “Who cares about your shop?” (1.5.1) step 4, 7, 9 | Who affects who? (1.5.1 step 8); Explain: community (1.5.1 step 15) |
+| How stakeholders affect a business | “Who cares about your shop?” (1.5.1) step 8, 9 | Who affects who? (1.5.1 step 8) |
+| Conflicts between stakeholders | “Who cares about your shop?” (1.5.1) step 4, 7, 9 | Spot the conflict (1.5.1 step 12) |
 
 ### 1.5.2 Technology and business
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| E-commerce | “Sorry, cash only” (1.5.2) step 2, 8 | Types of technology (1.5.2 step 3); Good and bad of technology (1.5.2 step 11); Discuss: selling online (1.5.2 step 14) |
-| Social media | “Sorry, cash only” (1.5.2) step 2, 7, 8 | Types of technology (1.5.2 step 3); Good and bad of technology (1.5.2 step 11) |
-| Digital communication | “Sorry, cash only” (1.5.2) step 2, 5 | Types of technology (1.5.2 step 3); Technology and costs (1.5.2 step 10) |
-| Payment systems | “Sorry, cash only” (1.5.2) step 1, 2, 8 | Types of technology (1.5.2 step 3); Good and bad of technology (1.5.2 step 11) |
-| Effect on sales | “Sorry, cash only” (1.5.2) step 4, 8 | Good and bad of technology (1.5.2 step 11); Discuss: selling online (1.5.2 step 14) |
-| Effect on costs | “Sorry, cash only” (1.5.2) step 4, 5 | Technology and costs (1.5.2 step 10); Discuss: selling online (1.5.2 step 14) |
-| Effect on the marketing mix | “Sorry, cash only” (1.5.2) step 6 | Technology and the mix (1.4.3 step 8) |
+| E-commerce | “Cash only” (1.5.2) step 2, 8 | Types of technology (1.5.2 step 3); Good and bad of technology (1.5.2 step 11); Discuss: selling online (1.5.2 step 14) |
+| Social media | “Cash only” (1.5.2) step 2, 7, 8 | Types of technology (1.5.2 step 3); Good and bad of technology (1.5.2 step 11) |
+| Digital communication | “Cash only” (1.5.2) step 2, 5 | Types of technology (1.5.2 step 3); Technology and costs (1.5.2 step 10) |
+| Payment systems | “Cash only” (1.5.2) step 1, 2, 8 | Types of technology (1.5.2 step 3); Good and bad of technology (1.5.2 step 11) |
+| Effect on sales | “Cash only” (1.5.2) step 4, 8 | Good and bad of technology (1.5.2 step 11); Discuss: selling online (1.5.2 step 14) |
+| Effect on costs | “Cash only” (1.5.2) step 4, 5 | Technology and costs (1.5.2 step 10); Discuss: selling online (1.5.2 step 14) |
+| Effect on the marketing mix | “Cash only” (1.5.2) step 6 | Technology and the mix (1.4.3 step 8) |
 
 ### 1.5.3 Legislation and business
 
@@ -257,20 +257,20 @@ Averages are practised in Topic Practice.
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Unemployment | “Where did everybody go?” (1.5.4 part 1) step 2, 8 | Jobs, incomes and prices (1.5.4a step 9); Explain: unemployment (1.5.4a step 13); What changed? (1.5.4b step 10) |
-| Consumer income | “Where did everybody go?” (1.5.4 part 1) step 3, 8 | When incomes fall (1.5.4a step 4); Jobs, incomes and prices (1.5.4a step 9) |
-| Inflation | “Where did everybody go?” (1.5.4 part 1) step 5, 7, 8 | Jobs, incomes and prices (1.5.4a step 9); Percentage change (1.5.4a step 10); What changed? (1.5.4b step 10) |
-| Interest rates | “The pound has the wobbles” (1.5.4 part 2) step 2, 3, 4, 9 | Interest rates and tax (1.5.4b step 13); Discuss: interest rates (1.5.4b step 15); What changed? (1.5.4b step 10) |
-| Taxation | “The pound has the wobbles” (1.5.4 part 2) step 5, 9 | Interest rates and tax (1.5.4b step 13); What changed? (1.5.4b step 10) |
-| Exchange rates | “The pound has the wobbles” (1.5.4 part 2) step 6, 7, 8, 9 | Swap dollars for pounds (1.5.4b step 11); Strong pound: who wins? (1.5.4b step 12); What changed? (1.5.4b step 10); Case: exchange rate (case study step 4); Case: state an effect (case study step 5) |
+| Unemployment | “Why are sales falling?” (1.5.4 part 1) step 2, 8 | Jobs, incomes and prices (1.5.4a step 9); Explain: unemployment (1.5.4a step 13); What changed? (1.5.4b step 10) |
+| Consumer income | “Why are sales falling?” (1.5.4 part 1) step 3, 8 | When incomes fall (1.5.4a step 4); Jobs, incomes and prices (1.5.4a step 9) |
+| Inflation | “Why are sales falling?” (1.5.4 part 1) step 5, 7, 8 | Jobs, incomes and prices (1.5.4a step 9); Percentage change (1.5.4a step 10); What changed? (1.5.4b step 10) |
+| Interest rates | “Interest rates and the pound” (1.5.4 part 2) step 2, 3, 4, 9 | Interest rates and tax (1.5.4b step 13); Discuss: interest rates (1.5.4b step 15); What changed? (1.5.4b step 10) |
+| Taxation | “Interest rates and the pound” (1.5.4 part 2) step 5, 9 | Interest rates and tax (1.5.4b step 13); What changed? (1.5.4b step 10) |
+| Exchange rates | “Interest rates and the pound” (1.5.4 part 2) step 6, 7, 8, 9 | Swap dollars for pounds (1.5.4b step 11); Strong pound: who wins? (1.5.4b step 12); What changed? (1.5.4b step 10); Case: exchange rate (case study step 4); Case: state an effect (case study step 5) |
 
 ### 1.5.5 External influences
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Responding to technology | “Which way is the wind blowing?” (1.5.5) step 3, 6, 8 | Which influence? (1.5.5 step 4); Choose a response (1.5.5 step 12); Case: evaluate (case study step 10) |
-| Responding to law | “Which way is the wind blowing?” (1.5.5) step 3, 5, 8 | Which influence? (1.5.5 step 4); Choose a response (1.5.5 step 12); A new wage law (1.5.5 step 10); Case: outline (case study step 7) |
-| Responding to the economy | “Which way is the wind blowing?” (1.5.5) step 3, 7, 8 | Which influence? (1.5.5 step 4); Good times, bad times (1.5.5 step 7); Choose a response (1.5.5 step 12); Explain: a response (1.5.5 step 14) |
+| Responding to technology | “Changes you can’t control” (1.5.5) step 3, 6, 8 | Which influence? (1.5.5 step 4); Choose a response (1.5.5 step 12); Case: evaluate (case study step 10) |
+| Responding to law | “Changes you can’t control” (1.5.5) step 3, 5, 8 | Which influence? (1.5.5 step 4); Choose a response (1.5.5 step 12); A new wage law (1.5.5 step 10); Case: outline (case study step 7) |
+| Responding to the economy | “Changes you can’t control” (1.5.5) step 3, 7, 8 | Which influence? (1.5.5 step 4); Good times, bad times (1.5.5 step 7); Choose a response (1.5.5 step 12); Explain: a response (1.5.5 step 14) |
 
 ## 2.1 Growing and going global
 
@@ -526,7 +526,7 @@ Each one is built from pieces, watched line by line, done with help, then done a
 | Gross profit margin % = gross profit ÷ sales revenue × 100 | – | – |
 | Net profit margin % = net profit ÷ sales revenue × 100 | – | – |
 | Average rate of return % = average annual profit ÷ cost of investment × 100 | – | – |
-| Percentage change = change ÷ original × 100 | “Where did everybody go?” (1.5.4 part 1) | Percentage change (1.5.4a step 10); Formula: percentage change (regular customers) |
+| Percentage change = change ÷ original × 100 | “Why are sales falling?” (1.5.4 part 1) | Percentage change (1.5.4a step 10); Formula: percentage change (regular customers) |
 | Average = total ÷ how many | – | – |
 | Market share % = your sales ÷ total market sales × 100 | – | – |
 
@@ -541,7 +541,7 @@ Each one is built from pieces, watched line by line, done with help, then done a
 | Calculate | “The jeans rescue” (case study); “Silver Steps” (case study); “Did we make money?” (1.3.2 part 1); “How many must I sell?” (1.3.2 part 2); “How safe is my stall?” (1.3.2 part 3); “What does borrowing cost?” (1.3.2 part 4) and 30 more |
 | Outline | “The jeans rescue” (case study); “Silver Steps” (case study); “The toastie van” (case study); “Cat’s Cradle” (case study); “Wobbly Board” (case study); “Squeaky Soles” (case study) and 5 more |
 | Explain | “Where do ideas come from?” (1.1.1); “Is it worth the risk?” (1.1.2); “Why would anyone pay that?” (1.1.3); “What do customers want?” (1.2.1); “Ask before you make” (1.2.2 part 1); “Who is it for?” (1.2.3) and 26 more |
-| Discuss | “Can you trust it?” (1.2.2 part 2); “Money for something big” (1.3.4 part 2); “Using a famous name” (1.4.1 part 2); “Mr Croke wants a plan” (1.4.4); “Sorry, cash only” (1.5.2); “The pound has the wobbles” (1.5.4 part 2) and 11 more |
+| Discuss | “Can you trust it?” (1.2.2 part 2); “Money for something big” (1.3.4 part 2); “Using a famous name” (1.4.1 part 2); “Mr Croke wants a plan” (1.4.4); “Cash only” (1.5.2); “Interest rates and the pound” (1.5.4 part 2) and 11 more |
 | Analyse | “The jeans rescue” (case study); “Silver Steps” (case study); “Squeaky Soles” (case study); “Analyse” (case study); “Analyse practice” (case study) |
 | Justify | “The toastie van” (case study); “Cat’s Cradle” (case study); “Amara’s big decision” (case study); “Big Crunch” (case study); “Snug” (case study); “Justify” (case study) and 2 more |
 | Evaluate | “Wobbly Board” (case study); “Amara’s big decision” (case study); “Wibble” (case study); “Evaluate” (case study); “Evaluate practice” (case study) |
