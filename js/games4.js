@@ -25,16 +25,16 @@
       draw(); G.setFb(ctx, nb || nq ? 'yes' : 'hint', `Your ${was === 1 ? 'shop' : was + ' shops'} made **${gbp(made)}**. ${nq ? s.fbBuy : nb ? `${nb === 1 ? 'One new shop opens.' : nb + ' new shops open.'}` : 'Nothing new opened.'}`);
     };
     const end = () => {
-      paint(); const n = shops(); ctx.inn.innerHTML = `<div class="data">${T(`{q:${n} shops|open now}`)}${T(`{q:${st.nb}|you built}`)}${T(`{q:${st.nq * s.gain}|you bought}`)}</div>`; ctx.count('');
+      paint(); const n = shops(); ctx.inn.innerHTML = `<div class="data">${T(`{q:${n} shop${n === 1 ? '' : 's'}|open now}`)}${T(`{q:${st.nb}|you built}`)}${T(`{q:${st.nq * s.gain}|you bought}`)}</div>`; ctx.count('');
       if (n >= s.goal) return ctx.right(s.yes(n, st.nb, st.nq * s.gain), ctx.inn.firstElementChild);
-      G.snd('no'); st.n++; G.setFb(ctx, 'no', `**${n} shops.** You need ${s.goal}. ` + (!st.nq ? s.noBuy : !st.nb ? s.noBuild : s.noBoth)); ctx.main('Try again', () => { const n1 = st.n; Object.assign(st, fresh(), { n: n1 }); ctx.save(st); draw(); });
+      G.snd('no'); st.n++; G.setFb(ctx, 'no', `You have **${n} shop${n === 1 ? '' : 's'}**. You need ${s.goal}. ` + (!st.nq ? s.noBuy : !st.nb ? s.noBuild : s.noBoth)); ctx.main('Try again', () => { const n1 = st.n; Object.assign(st, fresh(), { n: n1 }); ctx.save(st); draw(); });
     };
     G.chartOn(ctx.stage, paint); if (st.y > s.years) Object.assign(st, fresh()); draw();
   };
 
   /* s: places:[{id,t,x,y,a}] on a sea, bloc:{t,x,y,rx,ry}, rounds:[{to, say, from:{id:[make, ship, tariff]}, ok, yes, no:{id}}] */
   W.trade = (s, ctx) => {
-    const st = ctx.sub || { i: 0, at: null }, R = s.rounds; ctx.panel.parentNode.classList.add('charty'); if (st.i >= R.length) Object.assign(st, { i: 0, at: null }); let over = false;
+    const st = ctx.sub || { i: 0, at: null }, R = s.rounds; ctx.turns(R.length); ctx.panel.parentNode.classList.add('charty'); if (st.i >= R.length) Object.assign(st, { i: 0, at: null }); let over = false;
     const at = id => s.places.find(q => q.id === id), sum = c => c[0] + c[1] + c[2];
     const paint = () => {
       let box = $('.chartbox', ctx.stage); if (!box) { ctx.stage.innerHTML = '<div class="chartbox" style="background:#8EC2F7;padding:0;overflow:hidden"></div>'; box = $('.chartbox', ctx.stage); }
@@ -47,9 +47,9 @@
       box.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" font-weight="700" role="img" aria-label="Map with ${s.places.map(p => p.t).join(', ')}">${g}</svg>`; $$('.spot', box).forEach(e => e.addEventListener('click', () => look(e.dataset.id)));
     };
     const cost = () => { const q = R[st.i], v = q.from[st.at]; return v ? `<div class="data tr3">${T(`{v:${gbp(v[0])}|to make}`)}<span class="op">+</span>${T(`{v:${gbp(v[1])}|to ship}`)}<span class="op">+</span>${T(`{v:${gbp(v[2])}|tariff}`)}<span class="op">=</span>${T(`{t:${gbp(sum(v))}|each one}`)}</div>` : ''; };
-    const draw = () => { const q = R[st.i], F = s.places.filter(p => q.from[p.id]); ctx.count(`${st.i + 1} of ${R.length}`); ctx.inn.innerHTML = say(q.say) + `<div class="opts three">${F.map(p => `<button type="button" class="opt ${st.at === p.id ? 'sel' : ''}" data-id="${p.id}" style="justify-content:center;text-align:center;font-size:16.5px;padding:8px 5px">${p.t}</button>`).join('')}</div>` + cost(); $$('.opt', ctx.inn).forEach(b => b.onclick = () => look(b.dataset.id)); ctx.main('Make it here', test, !st.at); };
+    const draw = () => { const q = R[st.i], F = s.places.filter(p => q.from[p.id]); ctx.count(`${st.i + 1} of ${R.length}`); ctx.inn.innerHTML = say(q.say) + `<div class="opts three">${F.map(p => `<button type="button" class="opt ${st.at === p.id ? 'sel' : ''}" data-id="${p.id}" style="justify-content:center;text-align:center;font-size:16.5px;padding:8px 5px">${p.t}</button>`).join('')}</div>` + cost(); $$('.opt', ctx.inn).forEach(b => b.onclick = () => look(b.dataset.id)); ctx.main('Make them here', test, !st.at); };
     const look = id => { if (over || !R[st.i].from[id]) return; st.at = id; ctx.save(st); G.snd('tick'); paint(); draw(); };
-    const test = () => { const q = R[st.i]; if (st.at !== q.ok) { G.snd('no'); draw(); return G.setFb(ctx, 'no', q.no[st.at]); }
+    const test = () => { const q = R[st.i]; if (st.at !== q.ok) { ctx.slip(); G.snd('no'); draw(); return G.setFb(ctx, 'no', q.no[st.at]); }
       over = true; G.snd('ok'); ctx.inn.innerHTML = cost(); const yes = q.yes; st.i++; ctx.save(st);
       if (st.i >= R.length) { ctx.count(''); return ctx.right(yes + (s.yes ? ' ' + s.yes : ''), ctx.inn.firstElementChild); } G.setFb(ctx, 'yes', yes); ctx.main('Next order', () => { over = false; st.at = null; ctx.save(st); paint(); draw(); }); };
     G.chartOn(ctx.stage, paint); draw();
