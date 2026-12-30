@@ -2,12 +2,12 @@
    It only looks after the game's own files. Progress and papers are kept somewhere else, and nothing here can reach them.
    The list below is written by: node tests/app-files.js   (run it before every release) */
 const FILES = {
-  'index.html': '85effb255a3105a8',
+  'index.html': '775b80afa4d14b9a',
   'manifest.webmanifest': 'e0bd992bc85ff983',
   'icons/icon-180.png': '04952b8142ca49c0',
   'css/fonts.css': 'bb1aa69a095a93cd',
   'css/game.css': '95611963fc90af08',
-  'css/exam.css': '5a3f4a2e49077b14',
+  'css/exam.css': 'ceb4446f6d4ab0ee',
   'js/maths.js': '7a1ba728aa874517',
   'js/art.js': '231aba5a366eb403',
   'js/art2.js': '842be0126cb619dd',
@@ -33,6 +33,7 @@ const FILES = {
   'js/graphs.js': 'b0eae6d9eef7d388',
   'js/reader.js': 'adcdf7d993c2d249',
   'js/book.js': '1acc760aa50b5df5',
+  'js/ink.js': 'f74a1b60cfa45701',
   'content/topics.js': '075532aee86bde70',
   'content/answers.js': '656ebe764c4f920f',
   'content/topic-1-1.js': 'a41e28465fd6e0e5',
@@ -51,16 +52,16 @@ const FILES = {
   'content/mock-paper-1.js': '1b0e6bfb2bf1eeea',
   'content/stories.js': 'ee33ca64c5d7310a',
   'js/papers.js': 'e0f2a95b0f59e882',
-  'js/practice.js': '2311106b9c72928d',
-  'js/exam.js': '64766191eac542c7',
-  'js/flow.js': '5cb146fa8c061c7d',
+  'js/practice.js': '5d1b258614ca53ee',
+  'js/exam.js': '5965ba6ea2fc458f',
+  'js/flow.js': '4387ed62d5b96d11',
   'js/app.js': 'b2a4551c719c10cd',
   'lib/pdf.min.js': '978fd1b2d134a98e',
   'lib/pdf.worker.min.js': '38cde5311957b86b',
   'icons/icon-192.png': '1cfa46971818b7a4',
   'icons/icon-512.png': '18b59fd4a4c96c64'
 };
-const VERSION = 'a5c8ed36d9';
+const VERSION = '58283a0a32';
 const PRE = 'rainy-day-money-', NAME = PRE + VERSION, HERE = self.registration.scope;
 
 const hex = b => Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 16);

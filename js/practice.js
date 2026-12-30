@@ -191,7 +191,10 @@
     askView();
   }
   const skipBtn = () => ['Skip this question', () => { G.snd('tick'); const c = cur(); nextQ(c.t, c.f); }];
-  const extras = () => [Q.real && ['See it in the paper', seePaper], skipBtn()];
+  /* squared paper beside the question */
+  const wkDoc = () => `p${cur().id}.${cur().seed}`, workBtn = () => ['Working out', () => G.ink.pad(wkDoc(), words(Q))];
+  const workShot = () => { const on = el.inn; G.ink.shot(wkDoc()).then(c => { if (!c || !on.isConnected) return; const b = h('<div class="slate wksh"><b>Your working out</b><img alt="Your working out"></div>'); $('img', b).src = c.toDataURL('image/png'); on.appendChild(b); G.ui.refit(el); }).catch(() => 0); };
+  const extras = () => [workBtn(), Q.real && ['See it in the paper', seePaper], skipBtn()];
   async function seePaper() { G.pop('<h3>In your paper</h3><div class="ppic">Opening…</div>'); try { const c = await P.crop(meta(Q.id).p, meta(Q.id).n); const d = $('#pop .ppic'); if (d) { d.innerHTML = ''; c.forEach(x => { const b = h('<button type="button" class="xfig" data-zoom="1"><span class="xin"><img alt="This question in your paper"></span><small>Tap to zoom</small></button>'); $('img', b).src = x.toDataURL('image/png'); d.appendChild(b); }); zoom(d); } } catch (e) { const d = $('#pop .ppic'); if (d) d.textContent = 'I couldn’t open that page. Try closing the game and opening it again.'; } }
 
   const parse = s => { const t = String(s).replace(/[£$€%,\s]/g, '').replace(/[−–]/g, '-').replace(/[a-z]+$/i, ''); return /^\(?-?\d*\.?\d+\)?$/.test(t) ? (/^\(/.test(t) ? -1 : 1) * parseFloat(t.replace(/[()]/g, '')) : null; };
@@ -254,7 +257,7 @@
       if (!full && vals.length === 1) { const m = (q.wrong || []).find(w => G.numRight(parse(c.a[0]), w[0], { tol: .02 })); if (m) html += `<div class="steps"><div class="s"><em>What you did</em><span>${T(m[1])}</span></div><div class="s"><em>What to change</em><span>${T(m[2])}</span></div></div>`; }
       html += work(q) + (q.gg && q.html ? `<div class="xg">${q.html(4)}</div>` : '') + (q.real ? scheme(q) : '') + (q.end && full ? `<p class="job">${esc(q.end)}</p>` : '');
     }
-    el.inn.innerHTML = html; zoom(el.inn);
+    el.inn.innerHTML = html; zoom(el.inn); workShot();
     if (!full && q.kind === 'num' && q.m === 2) { el.inn.insertAdjacentHTML('beforeend', `<div class="slate">${say('Did you write the **right sum** in your working? If you did, you still get 1 mark.', 'small')}<div class="opts two"><button type="button" class="opt" data-w="1">Yes, 1 mark</button><button type="button" class="opt" data-w="0">No</button></div></div>`); $$('[data-w]', el.inn).forEach(b => b.onclick = () => finish(+b.dataset.w)); main(null); }
     else main('Next', () => finish(got));
     G.ui.refit(el);
@@ -264,7 +267,7 @@
     const c = cur(), q = Q; c.k = c.k || 0; const mine = c.pap ? 'Your answer is on paper.' : c.a || '';
     if (!c.k) {
       frame('Compare', true); scene('ok', 'Compare the two answers.');
-      el.inn.innerHTML = `<p class="qq sm">${esc(q.q)} ${marksTxt(q.m)}</p><div class="cmp"><div class="slate ansm"><b>Your answer</b>${mine.split(/\n+/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('')}</div><div>${scheme(q)}</div></div>` + (q.real && q.ms && q.m <= 3 && q.m > 1 ? '<p class="job">The mark scheme shows a few good answers. Your answer only needs to be like <b>one</b> of them.</p>' : ''); zoom(el.inn); main('Mark my answer', () => { c.k = 1; c.tk = []; keep(); selfMark(); }); G.ui.refit(el); return;
+      el.inn.innerHTML = `<p class="qq sm">${esc(q.q)} ${marksTxt(q.m)}</p><div class="cmp"><div class="slate ansm"><b>Your answer</b>${mine.split(/\n+/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('')}</div><div>${scheme(q)}</div></div>` + (q.real && q.ms && q.m <= 3 && q.m > 1 ? '<p class="job">The mark scheme shows a few good answers. Your answer only needs to be like <b>one</b> of them.</p>' : ''); zoom(el.inn); workShot(); main('Mark my answer', () => { c.k = 1; c.tk = []; keep(); selfMark(); }); G.ui.refit(el); return;
     }
     const see = () => row(['See both answers again', () => { c.k = 0; keep(); selfMark(); }]);
     if (q.m <= 3) {

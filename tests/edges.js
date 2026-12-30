@@ -33,5 +33,12 @@ const [,, size = 'app', prof] = process.argv, [w, h, ...safe] = SIZE[size], bad 
       await p.evaluate(() => { const b = Array.from(document.querySelectorAll('.xbar .xb')).find(b => /Questions/.test(b.innerText)); if (b) b.click(); }); await look(`exam question list ${q} ${sec}`);
     }
   } catch (e) { bad.add(q + sec + ' STUCK ' + e.message.split('\n')[0]); }
+  /* writing on the pages, squared paper, Check now, Quick go */
+  for (const q of ps) try {
+    const base = { sec: 'A', id: 2, at: 0, a: { '1a': ['A'] }, w: {}, pap: {}, flag: {}, used: 0, timer: 1, ph: 'do', chk: 1, ck: {}, mk: { '1a': 0 }, tk: {}, own: {}, nt: {} };
+    if (q !== 'm1') { await go('write on pages ' + q, ([q, b]) => { G.S.past = { sits: { t: Object.assign({}, b, { p: q, wr: 1 }) }, log: [], cur: 't' }; G.examView(); }, [q, base]); await p.waitForTimeout(700); await look('write on pages, open ' + q); }
+    await go('squared paper ' + q, ([q, b]) => { G.S.past = { sits: { t: Object.assign({}, b, { p: q }) }, log: [], cur: 't' }; G.examView(); document.querySelector('[data-a=wk]').click(); }, [q, base]); await p.waitForTimeout(300); await look('squared paper, open ' + q); await tap('[data-a=shut]');
+    await go('check now ' + q, () => { document.querySelector('[data-a=chk]').click(); }); await go('paper: how ' + q, async q => { await G.pastPapers(); document.querySelector(`[data-p="${q}"]`).click(); document.querySelector('[data-s="B"]').click(); }, q); await go('paper: where ' + q, () => document.querySelector('[data-m=chk]').click()); await go('quick go', async () => { await G.pastPapers(); document.querySelector('[data-q="10"]').click(); });
+  } catch (e) { bad.add('new ' + q + ' STUCK ' + e.message.split('\n')[0]); }
   console.log(`${size}: ${n} screens, ${bad.size} problems`); Array.from(bad).slice(0, 25).forEach(b => console.log('  ' + b.replace(/\n/g, ' '))); await x.close(); process.exit(bad.size ? 1 : 0);
 })();

@@ -41,5 +41,7 @@ These need Node and Playwright.
     node tests/edges.js app             nothing under the notch or bottom bar (app, appside, appmini, appipad)
     node tests/practice-flow.js          skipping, stopping, reopening, coming back another day
     node tests/exam.js phone right       sits and marks a whole practice paper
+    node tests/check-now.js phone right Check now, Practice or Real exam, and Quick go
+    node tests/ink.js ipad PROFILE      a pretend Pencil, fingers and palms: writing, saving, zooming
     node tests/papers.js FOLDER phone    adds a folder of your own PDFs and plays them
     node tests/exam.js phone right FOLDER   sits every real paper in that folder

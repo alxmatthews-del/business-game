@@ -37,7 +37,7 @@ function inspect() {
   /* ---- a whole paper in Practice ---- */
   const papers = (await p.evaluate(real => real ? G.papers.order().filter(G.papers.has) : Object.keys(G.MOCKP), !!prof)).filter((_, i) => i % pn === pi);
   for (const id of papers) {
-    at = id; await p.evaluate(() => G.pastPapers()); await tap(`[data-p="${id}"]`); const sec = await p.evaluate(id => G.exam.open(id, 'ABC') ? 'ABC' : 'A', id); await tap(`[data-s="${sec}"]`); await tap('[data-m="chk"]');
+    at = id; await p.evaluate(() => G.pastPapers()); await tap(`[data-p="${id}"]`); const sec = await p.evaluate(id => G.exam.open(id, 'ABC') ? 'ABC' : 'A', id); await tap(`[data-s="${sec}"]`); await tap('[data-m="chk"]'); await tap('[data-w="type"]');
     const L = await p.evaluate(([id, sec]) => G.exam.list(id, sec), [id, sec]), pre = prof ? `r:${id}:` : `m:${id}-`, skip = L.filter((n, i) => i % 9 === 4), late = L.filter((n, i) => i % 9 === 7); let exp = 0, max = 0, done = 0;
     for (const n of L) {
       at = `${id} ${n}`; const k = await info(pre + n), q = `.xq[data-n="${n}"] `;
@@ -58,7 +58,7 @@ function inspect() {
   }
   /* ---- a real exam changed to Practice halfway ---- */
   if (!pi) {
-    const id = papers[0]; at = id + ' change'; await p.evaluate(() => { G.S.past.sits = {}; G.pastPapers(); }); await tap(`[data-p="${id}"]`); await tap('[data-s="A"]'); await tap('[data-m="real"]'); const none = !await p.$('[data-a=chk]'); await tap('[data-a=all]'); await tap('[data-a=sw]'); say(none && !!await p.$('[data-a=chk]'), 'a real exam has no Check now, and can change to Practice');
+    const id = papers[0]; at = id + ' change'; await p.evaluate(() => { G.S.past.sits = {}; G.pastPapers(); }); await tap(`[data-p="${id}"]`); await tap('[data-s="A"]'); await tap('[data-m="real"]'); await tap('[data-w="type"]'); const none = !await p.$('[data-a=chk]'); await tap('[data-a=all]'); await tap('[data-a=sw]'); say(none && !!await p.$('[data-a=chk]'), 'a real exam has no Check now, and can change to Practice');
   }
   /* ---- Quick go ---- */
   for (const m of [5, 10, 15]) {

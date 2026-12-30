@@ -603,7 +603,7 @@ New questions written for this game, by topic and marks. Graph questions make ne
 
 ## Past Papers
 
-Whole papers that look like the real exam: white page, no hints, marking at the end. Real papers only appear from PDFs added on your own device. The game knows 16 of them by page number and position only.
+Whole papers that look like the real exam: white page, no hints. **Practice** puts “Check now” on every question. **Real exam** hides it, and you mark at the end. **Quick go** gives 5, 10 or 15 minutes of questions, checked one at a time. You can write on the real pages with an Apple Pencil, type, or use your own paper. Writing is saved on the device only. Real papers only appear from PDFs added on your own device. The game knows 16 of them by page number and position only.
 
 ### Practice Paper 1, written for this game
 
