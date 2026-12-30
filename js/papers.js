@@ -93,6 +93,8 @@
     [].concat(q.s || [], q.q || [], q.o || [], (q.f || []).map(f => [f[0], f[2], f[4]])).forEach(([p, a, b]) => { by[p] = by[p] ? [Math.min(by[p][0], a), Math.max(by[p][1], b)] : [a, b]; });
     const out = []; for (const p of Object.keys(by)) out.push(await P.draw(doc, +p, 2, [36, Math.max(0, by[p][0] - 6), 562, by[p][1] + 8])); return out;
   };
+  /* the matching part of the real mark scheme page */
+  P.cropScheme = async function (id, n) { const w = G.PWHERE[id], doc = await P.doc(w.a), out = []; if (!doc) throw new Error('missing'); for (const [p, a, b] of w.qs[n].a) { const v = (await doc.getPage(p)).getViewport({ scale: 1 }); out.push(await P.draw(doc, p, 2, [30, Math.max(0, a - 12), v.width - 30, Math.min(v.height, b + 10)])); } return out; };
   P.clear = async () => { for (const k of Object.keys(P.files).concat(P.other.map(o => o.id))) await del('files', k); for (const k of Object.keys(P.cuts).concat('list')) await del('cuts', k); P.files = {}; P.cuts = {}; P.other = []; Object.keys(docs).forEach(k => { docs[k].destroy(); delete docs[k]; }); };
 
   /* ---------------- the "Add my papers" page ---------------- */

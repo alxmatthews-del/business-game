@@ -41,7 +41,7 @@
   const pct = (a, b) => { const e = (b - a) / a * 100, whole = Math.abs(M.r2(e) - e) < 1e-9 && Number.isInteger(M.r2(e)); return { v: M.r2(Math.abs(e)), whole }; };
   const BY = { bars: 'top of the bar', line: 'dot' };
 
-  const GR = { kinds: {} }; G.graph = GR;
+  const GR = { kinds: {}, plot }; G.graph = GR;
   const add = (id, name, topics, make) => { GR.kinds[id] = { name, topics, make }; };
 
   /* ---------------- break-even chart ---------------- */

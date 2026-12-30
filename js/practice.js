@@ -68,7 +68,7 @@
         const who = s.data.map(d => d.why).join(' '); q.stem = [G.plain(s.why)]; q.html = () => G.xtable('Information', [['What it is', 'Number']].concat(s.data.map(d => [G.cap(d.t), d.v])), null, 0); q.about = who; q.ask = `You’re finding one number. ${s.unit === '%' ? 'It’s a percentage: how many out of every 100.' : s.unit === '£' ? 'It’s money, so your answer is in pounds (£).' : `Your answer is a number of ${s.unit}.`}`;
         q.unit = s.unit === '£' ? '' : s.unit || ''; q.pre = s.unit === '£' ? '£' : ''; q.ans = G.M.r2(s.ans); q.tol = s.tol; q.neg = s.ans < 0 || /minus|loss/.test(s.ask); q.wrong = (s.mistakes || []).filter(z => z && isFinite(z.v)).map(z => [z.v, G.plain(z.did), z.fix]); q.start = G.plain(s.first); q.work = (s.help || []).map(z => [z.done, z.say]); q.dp = Number.isInteger(G.M.r2(s.ans)) || q.pre === '£' && Math.abs(s.ans * 100 % 100) < 1e-6 ? 0 : 2; if (q.dp && !/decimal/.test(q.q)) q.q = q.q.replace(/^Calculate /, 'Calculate, to 2 decimal places, ').replace(/\.$/, '.'); q.end = G.plain(s.end || '');
       }
-    } else if (kind === 'm') { Object.assign(q, G.MOCK.make(key), { id, name: 'New question', real: false }); if (q.optsRaw) options(q, q.optsRaw, seed); }
+    } else if (kind === 'm') { Object.assign(q, G.MOCK.make(key), { id, name: 'New question', real: false }); if (q.optsRaw) options(q, q.optsRaw, seed); if (q.bank) { q.start = G.starterOf({ t: q.bank.paras[0][0], k: 0, p: 0 }) + '…'; if (q.cs) q.sent = useful(q.cs, q.bank); } }
     else if (kind === 'g') {
       const f = S().f, t = S().t || null, r0 = G.rng(seed); let g, i = 0; do g = G.graph.make(key, Math.floor(r0.f() * 4e9), t && G.graph.kinds[key].topics.includes(t) ? t : undefined); while ((/^[12]$/.test(f) && g.marks !== +f || (f === 'calc' && g.marks !== 2) || (t && !g.topics.includes(t))) && ++i < 300);
       Object.assign(q, { name: 'New question', stem: g.stem, q: g.q, m: g.marks, c: g.cmd === 'Calculate' ? 'C' : g.cmd === 'Complete' ? 'T' : 'I', t: g.topics, r: g.round, kind: g.kind, ans: g.ans, opts: g.opts, pre: g.pre || '', unit: g.unit || '', dp: g.dp || 0, neg: g.neg, wrong: g.wrong, work: g.work, steps: g.steps, html: g.draw, gg: 1, g: g.graph, ask: askGraph(g) });
@@ -78,7 +78,7 @@
     return q;
   };
   const askGraph = g => g.kind === 'two' ? 'Two numbers are missing. Work out what they should be.' : g.avg ? 'Add the numbers up. Then share them out equally.' : /percentage (in|de)crease/.test(g.q) ? 'How big is the change, out of every 100?' : /^Identify/.test(g.q) ? 'Just find it. There’s no sum to do.' : 'Read what you need first. Then do one sum.';
-  function options(q, list, seed) { const L = G.rng((seed || 1) + 77).shuffle(list); q.kind = 'mc'; q.opts = L.map(o => G.plain(o.t)); q.why = L.map(o => o.why); q.ans = L.map((o, i) => o.ok ? 'ABCDE'[i] : '').filter(Boolean); }
+  function options(q, list, seed) { const L = seed === 0 ? list : G.rng((seed || 1) + 77).shuffle(list); q.kind = 'mc'; q.opts = L.map(o => G.plain(o.t)); q.why = L.map(o => o.why); q.ans = L.map((o, i) => o.ok ? 'ABCDE'[i] : '').filter(Boolean); }
   /* sentences of a story that hold a detail the model answer uses */
   function useful(cs, b) { if (!cs) return []; const L = [].concat(...cs.paras.map(G.sentences)), out = new Set(), D = b.paras.flat().join(' ').match(/~[^~]+~/g) || []; D.forEach(d => { const w = d.toLowerCase().replace(/[^a-z0-9£%,.$ ]/g, '').split(/\s+/).map(x => x.replace(/[.,]$/, '')).filter(x => x.length > 3 || /\d/.test(x)); let best = -1, top = 0; L.forEach((s, i) => { const t = s.toLowerCase(), k = w.reduce((a, x) => a + (t.includes(x) ? /\d/.test(x) ? 2 : 1 : 0), 0); if (k > top) { top = k; best = i; } }); if (best >= 0 && top >= Math.min(2, w.length)) out.add(best); }); return Array.from(out).sort((a, b) => a - b); }
 
@@ -111,7 +111,7 @@
   const pieces = (cs, lit) => {
     const out = []; let k = 0; cs.paras.forEach(p => { let cur = []; G.sentences(p).forEach(s => { const n = cur.reduce((a, x) => a + x.s.split(' ').length, 0); if (n && n + s.split(' ').length > 32) { out.push(cur); cur = []; } cur.push({ s, i: k++ }); }); if (cur.length) out.push(cur); });
     const cards = out.map(c => ({ on: lit && c.some(x => lit.includes(x.i)), html: `<p>${c.map(x => lit && lit.includes(x.i) ? `<mark class="h-u">${esc(x.s)}</mark>` : esc(x.s)).join(' ')}</p>` }));
-    if (cs.info) cards.push({ html: G.infoHTML({ info: cs.info }), on: 0 }); (cs.figs || []).forEach(f => cards.push({ html: figHTML(f), on: 0 })); return cards;
+    if (cs.info) cards.push({ html: G.infoHTML({ info: cs.info }), on: 0 }); if (cs.html) cards.push({ html: `<div class="xg">${cs.html()}</div>`, on: 0 }); (cs.figs || []).forEach(f => cards.push({ html: figHTML(f), on: 0 })); return cards;
   };
   function swiper(el, cards, from) {
     el.innerHTML = `<div class="swipe" tabindex="0" aria-label="The story, in ${cards.length} pieces">${cards.map((c, i) => `<div class="swc"><small>${i + 1} of ${cards.length}</small>${c.html}</div>`).join('')}</div><div class="swn"><button type="button" class="btn" data-s="-1" aria-label="Back one">←</button><span class="dots2">${cards.map(() => '<i></i>').join('')}</span><button type="button" class="btn" data-s="1" aria-label="Next piece">→</button></div>`;
@@ -277,9 +277,11 @@
   /* a fair starting mark from the tick-list, using the teacher's limits */
   G.suggest = (c, m, tk) => { const L = G.TICK[FULL[c]], n = L.length; let v = Math.round(m * tk.length / n), cap = ''; const has = re => L.some((s, i) => re.test(s) && tk.includes(i)); if (c === 'D' && !has(/linked steps/) && v > 3) { v = 3; cap = 'Without enough linked steps, 3 is usually the most.'; } if (c === 'A' && !has(/case study details/) && v > 3) { v = 3; cap = 'Without case study details, 3 is usually the most.'; } return { n: v, cap }; };
 
+  /* remember a mark. Low marks come back after 1, 3 and 7 days. again: the same answer, marked a second time */
+  G.prac.note = (id, got, m, again) => { const s = S(), d = G.day(), L = s.log[id] = s.log[id] || { n: 0, got: 0, max: 0 }, first = !L.n, low = got < m * .6; if (!again || first) L.n++; L.got = got; L.max = m; L.day = d; if (low) L.back = [d + 1, d + 3, d + 7]; else if (L.back) { L.back = L.back.filter(x => x > d); if (!L.back.length || got === m) delete L.back; } return { first, low }; };
+  G.practise = (t, f) => begin(t, f || 'mix');
   function finish(got, how) {
-    const c = cur(), s = S(), id = c.id, m = Q.m, d = G.day(), L = s.log[id] = s.log[id] || { n: 0, got: 0, max: 0 }; const first = !L.n, low = got < m * .6;
-    L.n++; L.got = got; L.max = m; L.day = d; if (low) L.back = [d + 1, d + 3, d + 7]; else if (L.back) { L.back = L.back.filter(x => x > d); if (!L.back.length || got === m) delete L.back; }
+    const c = cur(), s = S(), { first, low } = G.prac.note(c.id, got, Q.m);
     const pay = got ? (first ? 2 : 1) + Math.ceil(got / 2) : 1; c.ph = 'done'; c.got = got; c.pay = pay; c.low = low; s.n = (s.n || 0) + 1; s.set = (s.set || 0) + 1; G.earn(pay, $('.mdots,.mkv,.mrow', app) || $('.panel', app)); keep(); setTimeout(doneView, how || G.calm() ? 0 : 380);
   }
   function doneView() {
