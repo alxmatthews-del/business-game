@@ -45,24 +45,25 @@
   W.luck = (s, ctx) => {
     const base = ctx.r.int(1, 999999), st = ctx.sub || { i: 0, cash: s.cash, run: 0 }, D = s.days, sizes = s.sizes || [0, 20, 40];
     /* likely days usually come good, so careful choices nearly always pay off */
-    const weather = () => { const good = D.map((d, i) => d.c >= 7 ? i : -1).filter(i => i >= 0); for (let k = 0; k < 400; k++) { const r = G.rng(base + st.run * 101 + k * 13), w = D.map(d => r.f() < d.c / 10); if (good.filter(i => w[i]).length >= good.length - 1 && D.every((d, i) => d.c > 2 || !w[i])) return w; } return D.map(d => d.c >= 7); };
+    const weather = () => { const good = D.map((d, i) => d.c >= 7 ? i : -1).filter(i => i >= 0); for (let k = 0; k < 400; k++) { const r = G.rng(base + st.run * 101 + k * 13), w = D.map(d => r.f() < d.c / 10); if (good.filter(i => w[i]).length >= good.length - 1 && D.every((d, i) => d.c > 3 || !w[i])) return w; } return D.map(d => d.c >= 7); };
     const drops = c => `<div class="drops" role="img" aria-label="${c} in 10 chance of rain">${Array.from({ length: 10 }, (_, i) => `<svg viewBox="0 0 20 26" width="20" height="26"><path d="M10 1C15 9 19 13 19 17a9 8.5 0 0 1-18 0C1 13 5 9 10 1Z" fill="${i < c ? '#2F7DE1' : '#fff'}" stroke="#1C4F96" stroke-width="2"/></svg>`).join('')}</div>`;
     const day = () => {
+      if (!st.on) { ctx.count(''); G.pic(ctx.stage, [{ a: 'you', x: 24, h: 84 }, { a: 'cloud', x: 72, h: 46, y: 34 }]); ctx.inn.innerHTML = say(`You have ${gbp(s.cash)}. Each day, choose how much to risk. If it rains, you **win** that much. If it stays dry, you **lose** it.`) + say(`To win, finish day ${D.length} with **${gbp(s.goal)} or more**.`); ctx.main('Start day 1', () => { st.on = 1; ctx.save(st); day(); }); return; }
       const d = D[st.i]; ctx.count(`Day ${st.i + 1} of ${D.length}`); G.pic(ctx.stage, [{ a: 'you', x: 24, h: 84 }, { a: d.c >= 5 ? 'cloud' : 'sun', x: 72, h: 46, y: 34 }]);
-      ctx.inn.innerHTML = `<div class="data">${T(`{c:${gbp(st.cash)}|your money}`)}${T(`{i:${d.c} in 10|chance of rain}`)}</div>` + drops(d.c) + say(d.t) + `<div class="opts three">${sizes.map((z, i) => `<button type="button" class="opt" data-i="${i}" style="flex-direction:column;text-align:center;gap:3px;padding:9px 4px;font-size:17px"><span>${['Stay home', 'Small spot', 'Big spot'][i]}</span>${G.TF(z ? `{l:${gbp(z)}|at risk}` : '{q:£0|at risk}')}</button>`).join('')}</div>`; ctx.main(null);
+      ctx.inn.innerHTML = `<div class="data">${T(`{c:${gbp(st.cash)}|your money}`)}${T(`{i:${d.c} in 10|chance of rain}`)}</div>` + drops(d.c) + say(d.t || 'How much do you risk today?') + G.how('If it rains, you win that much. If it’s dry, you lose it. Tap one.') + `<div class="opts three">${sizes.map((z, i) => `<button type="button" class="opt" data-i="${i}" style="flex-direction:column;text-align:center;gap:3px;padding:9px 4px;font-size:17px"><span>${['No risk', 'Small risk', 'Big risk'][i]}</span>${G.TF(z ? `{l:${gbp(z)}|to risk}` : '{q:£0|to risk}')}</button>`).join('')}</div>`; ctx.main(null);
       $$('.opt', ctx.inn).forEach(b => b.onclick = () => go(d, sizes[+b.dataset.i]));
     };
     const go = (d, z) => {
       const rain = weather()[st.i], was = st.cash; st.cash += rain ? z : -z; st.i++; ctx.save(st); G.snd(rain ? 'pour' : 'tick');
       G.pic(ctx.stage, [{ a: rain ? 'cloud' : 'sun', x: 26, h: 46, y: 32, cap: rain ? 'It rained' : 'It stayed dry' }, z && rain ? { a: 'crowd', x: 70, h: 46 } : { a: 'you', x: 70, h: 84, m: z ? 'sad' : 'ok' }]);
-      ctx.inn.innerHTML = slate(z ? `{c:${gbp(was)}|you had} ${rain ? '+' : '−'} {${rain ? 'g' : 'l'}:${gbp(z)}|${rain ? 'you made' : 'you lost'}} = {c:${gbp(st.cash)}|you have now}` : `{c:${gbp(st.cash)}|still yours}`);
-      G.setFb(ctx, z && !rain ? 'no' : 'yes', z ? rain ? 'The risk paid off. That’s your **reward**.' : 'Nobody came. That’s the **risk** you took.' : rain ? 'Nothing lost. But no risk, so no reward.' : 'Good call. You lost nothing.');
+      ctx.inn.innerHTML = slate(z ? `{c:${gbp(was)}|you had} ${rain ? '+' : '−'} {${rain ? 'g' : 'l'}:${gbp(z)}|${rain ? 'you won' : 'you lost'}} = {c:${gbp(st.cash)}|you have now}` : `{c:${gbp(st.cash)}|you have now, no change}`);
+      G.setFb(ctx, z && !rain ? 'no' : 'yes', z ? rain ? `It rained, so people bought umbrellas. That’s your **reward**.` : `It stayed dry, so nobody bought an umbrella. That’s the **risk** you took.` : rain ? 'It rained, but you didn’t risk any money. So you didn’t win any.' : 'It stayed dry. You didn’t risk any money, so you didn’t lose any.');
       ctx.main(st.i < D.length ? 'Next day' : 'See how you did', st.i < D.length ? day : end);
     };
     const end = () => {
-      const win = st.cash >= s.goal; G.pic(ctx.stage, [{ a: 'cat', x: 50, h: 92, m: win ? 'happy' : 'sly', arm: win ? 'cheer' : null, say: win ? 'You read those chances well.' : 'So that’s risk.' }]);
-      ctx.inn.innerHTML = slate(`{c:${gbp(s.cash)}|at the start} → {c:${gbp(st.cash)}|at the end}`) + say(win ? s.yes : st.cash === s.cash ? 'You took no risks, so you got no reward. Try again, and risk more when rain is **likely**.' : 'Try again. Risk more when rain is **likely**, and less when it isn’t.');
-      if (win) ctx.right(null, $('.slate', ctx.inn)); else ctx.main('New week', () => { st.i = 0; st.cash = s.cash; st.run++; ctx.save(st); day(); });
+      const win = st.cash >= s.goal; G.pic(ctx.stage, [{ a: 'cat', x: 50, h: 92, m: win ? 'happy' : 'sly', arm: win ? 'cheer' : null, say: win ? 'We did it!' : 'Not this time.' }]);
+      ctx.inn.innerHTML = slate(`{c:${gbp(s.cash)}|at the start} → {c:${gbp(st.cash)}|at the end}`) + say(win ? s.yes : `You needed ${gbp(s.goal)}. Risk **more** when rain is likely (8 or 9 in 10). Risk **£0** when it isn’t.`);
+      if (win) ctx.right(null, $('.slate', ctx.inn)); else ctx.main('Try again', () => { st.i = 0; st.cash = s.cash; st.run++; ctx.save(st); day(); });
     };
     if (st.i >= D.length) { st.i = 0; st.cash = s.cash; } day();
   };

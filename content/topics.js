@@ -19,15 +19,15 @@
   /* a short hello, played once */
   const intro = { id: 'intro', title: 'Say hello', topic: 'intro', part: 1, parts: 1, round: 'Welcome',
     steps: [
-      { ph: 'learn', type: 'talk', pic: ['cloud', { a: 'lighthouse', h: 78 }, 'cloud'], say: 'This is **Mizzle**. It has rained here for a hundred years.' },
-      { ph: 'learn', type: 'talk', pic: [{ a: 'you', arm: 'wave', cap: 'You' }, { a: 'crate', cap: 'Umbrellas to sell' }], say: 'You sell umbrellas from one tiny stall. You want to grow it into a **global brand**.' },
+      { ph: 'learn', type: 'talk', pic: ['cloud', { a: 'lighthouse', h: 78 }, 'cloud'], say: 'This is **Mizzle**, a made-up town where it rains nearly every day.' },
+      { ph: 'learn', type: 'talk', pic: [{ a: 'you', arm: 'wave', cap: 'You' }, { a: 'crate', cap: 'Umbrellas to sell' }], say: 'You sell umbrellas from one small stall. You want it to grow into a big business.' },
       { ph: 'learn', type: 'naming' },
-      { ph: 'learn', type: 'talk', pic: [{ a: 'cat', m: 'sly', say: 'I hate rain. I love money.', h: 94 }], say: 'This is **Tuppence**. She’ll help you. Stuck? Tap **I don’t get it** at any time.' },
-      { ph: 'learn', type: 'talk', pic: [{ a: 'grimble', cap: 'Grimble', x: 27 }, { a: 'olive', cap: 'Olive', x: 73 }], say: 'You’ll pay two people. **Grimble** owns your spot, so he wants **rent**. **Olive** makes your umbrellas.' },
-      { ph: 'learn', type: 'talk', pic: [{ chip: '{f:£30|rent for tonight|You pay Grimble £30 for your spot, even if nobody buys.}', x: 50, y: 42 }], say: 'Every number has a label. Tap a number, or a **[[key word]]**, to see what it means. Try it!' }
+      { ph: 'learn', type: 'talk', pic: [{ a: 'cat', m: 'sly', say: 'Hello! I’ll help you.', h: 94 }], say: 'This is **Tuppence**. If you don’t understand something, tap **I don’t get it**. She’ll explain it another way.' },
+      { ph: 'learn', type: 'talk', pic: [{ a: 'grimble', cap: 'Grimble', x: 27 }, { a: 'olive', cap: 'Olive', x: 73 }], say: 'You’ll pay two people. **Grimble** owns the place where your stall is, so you pay him **rent**. **Olive** makes your umbrellas.' },
+      { ph: 'learn', type: 'talk', pic: [{ chip: '{f:£30|rent for tonight|You pay Grimble £30 to use his land, even if nobody buys an umbrella.}', x: 50, y: 42 }], say: 'Every number has a label. Tap a number, or a **[[key word]]**, to see what it means. Try it!' }
     ],
-    ways: [{ s: [{ pic: [{ a: 'cat', m: 'happy' }], say: 'You run a stall. You learn one idea, then use it straight away. That’s the whole game.' }] }],
-    pay: { up: 'Your stall is open. Time for your first night of trading.', line: 'Every night, you’ll learn **one idea** and use it.' } };
+    ways: [{ s: [{ pic: [{ a: 'cat', m: 'happy' }], say: 'You run a stall that sells umbrellas. In each round, you learn one idea. Then you use it.' }] }],
+    pay: { up: 'Your stall is open. You’re ready for your first round.', line: 'In each round, you learn **one idea** and use it.' } };
   const count = {}; intro.steps.forEach(s => { count[s.ph] = (count[s.ph] || 0) + 1; s.key = s.ph + count[s.ph]; });
   G.nights.intro = intro; G.words['key word'] = 'An important word for the exam. You can tap it whenever you see it.';
 })();

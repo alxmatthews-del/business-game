@@ -16,7 +16,7 @@
   /* bins [[id, title, small words, picture], …], cards [[words, bin, why], …] */
   K.sort = (say, bins, cards, yes, trap, o) => A({ type: 'sort', say, bins: bins.map(q => ({ id: q[0], t: q[1], s: q[2], a: q[3], o: q[4] })), cards: cards.map(q => ({ t: q[0], bin: q[1], why: q[2] })), yes, trap }, o);
   /* things {id: 'words'}, rounds [[who, what they say, right id, why, hint, only these ids], …] */
-  K.give = (say, things, rounds, yes, o) => A({ type: 'give', say, things: Object.keys(things).map(id => typeof things[id] === 'string' ? { id, t: things[id] } : A({ id }, things[id])), rounds: rounds.map(q => ({ who: q[0], ask: q[1], ok: q[2], why: q[3], hint: q[4] || `Listen again: “${q[1]}”`, only: q[5] })), yes, nextWord: 'Next one' }, o);
+  K.give = (say, things, rounds, yes, o) => A({ type: 'give', say, things: Object.keys(things).map(id => typeof things[id] === 'string' ? { id, t: things[id] } : A({ id }, things[id])), rounds: rounds.map(q => ({ who: q[0], ask: q[1], ok: q[2], why: q[3], hint: q[4] || `Read it again: “${q[1]}”`, only: q[5] })), yes, nextWord: 'Next one' }, o);
   /* a few from a bigger set, each with the right card and two others to choose between */
   K.some = (r, things, pool, n, k) => { const ids = Object.keys(things); return r.sample(pool, n).map(q => [q[0], q[1], q[2], q[3], q[4], [q[2]].concat(r.sample(ids.filter(i => i !== q[2]), (k || 3) - 1))]); };
   /* a story told one line at a time: [[big words or a sum, meaning, picture], …] */
