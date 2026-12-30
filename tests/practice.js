@@ -20,6 +20,10 @@ function inspect() {
   if (odd) o.push('odd text: ' + odd[0]);
   const c = document.querySelector('.hud .ct');
   if (c && c.scrollWidth > c.clientWidth + 2) o.push('header cut off: ' + c.textContent);
+  const sd = document.querySelector('.hud .ib[data-a=snd]'); if (c && sd && c.textContent) { const g = document.createRange(); g.selectNodeContents(c); if (g.getBoundingClientRect().right > sd.getBoundingClientRect().left + 1) o.push('header hidden behind a button: ' + c.textContent); }
+  /* words the same colour as what is behind them */
+  const rgb = v => (v.match(/[\d.]+/g) || []).map(Number), lum = v => { const [r, g, b] = v.map(x => { x /= 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+  panel.querySelectorAll('*').forEach(e => { if (e.closest('svg') || !Array.from(e.childNodes).some(t => t.nodeType === 3 && t.data.trim()) || !e.getClientRects().length) return; const f = rgb(getComputedStyle(e).color); let q = e, k = null; while (q && !k) { const st = getComputedStyle(q), v = rgb(st.backgroundColor); if (st.backgroundImage !== 'none') return; if (v.length === 3 || v[3] > .9) k = v.slice(0, 3); q = q.parentElement; } if (!k) return; const x = lum(f.slice(0, 3)), y = lum(k); if ((Math.max(x, y) + .05) / (Math.min(x, y) + .05) < 2) o.push('words you can’t see: ' + e.className + ' ' + e.textContent.slice(0, 40)); });
   return o;
 }
 
@@ -46,7 +50,7 @@ function inspect() {
       if (q.cs && !(await p.$('.csopen'))) bad.push(id + ': no case study button'); /* what it opens is checked by tests/stories.js */
       await look('ask');
       await p.click('[data-a=help]');
-      for (let i = 0; i < 9; i++) { await look('hint ' + (i + 1)); const t = await label(); await main(); if (/try now/.test(t)) break; }
+      for (let i = 0; i < 9; i++) { await look('hint ' + (i + 1)); const t = await label(); await main(); if (/Try the question/.test(t)) break; }
       if (q.kind === 'mc') {
         const L = 'ABCDE'.slice(0, q.opts.length).split(''), pick = mode === 'right' ? q.ans : L.filter(l => !q.ans.includes(l)).slice(0, q.ans.length);
         for (const l of pick) await p.click('.opt[data-l="' + l + '"]');

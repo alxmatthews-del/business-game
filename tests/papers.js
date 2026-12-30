@@ -52,7 +52,7 @@ function inspect() {
       const q = await p.evaluate(id => { const s = G.S.prac, m = G.qMeta(id); s.t = m.t[0]; s.f = 'mix'; s.cur = { t: s.t, f: 'mix', id, seed: 5, ph: '', a: null }; G.pracView(); const q = G.question(id, 5); return { kind: q.kind, ans: q.ans, m: q.m, cs: !!q.cs, words: q.q.length, ms: q.ms.length }; }, id);
       if (q.words < 12 || !q.ms) bad.push(id + ': no words or no mark scheme');
       if (q.cs && !(await p.$('.csopen'))) bad.push(id + ': no case study button');
-      await look('ask'); await p.click('[data-a=help]'); for (let i = 0; i < 9; i++) { await look('hint ' + (i + 1)); const t = await label(); await main(); if (/try now/.test(t)) break; }
+      await look('ask'); await p.click('[data-a=help]'); for (let i = 0; i < 9; i++) { await look('hint ' + (i + 1)); const t = await label(); await main(); if (/Try the question/.test(t)) break; }
       if (q.kind === 'mc') { for (const l of q.ans) await p.click('.opt[data-l="' + l + '"]'); await main(); await look('marks'); await main(); }
       else if (q.kind !== 'write') { const v = [].concat(q.ans), ins = await p.$$('.numrow input'); for (let i = 0; i < ins.length; i++) await ins[i].fill(String(v[i])); await main(); await look('marks'); await main(); }
       else { await p.fill('.answ textarea', 'One point. This is because of this. As a result, that.'); await main(); await look('compare'); await main(); if (q.m <= 3) for (let i = 0; i < q.m; i++) await p.click('[data-y="1"]'); else { for (const c of await p.$$('.check')) await c.click(); await main(); } await look('mark'); await main(); }

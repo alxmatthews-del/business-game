@@ -163,7 +163,7 @@
     book = G.book.attach({ scr: $('.scr', app), panel: el.panel, inn: el.inn, cs: q.cs, c, see, hi, fit: () => { if (c.bo !== undefined) S().bo = c.bo; G.ui.refit(el); keep(); }, lit: () => L[id] ? q.sent || [] : [], unlit: () => { delete L[id]; }, q: { marks: q.m, short: `<p>${esc(q.real || q.gg ? q.q : G.plain(q.q))}</p>`, full: words(q) + (q.opts ? `<ul class="bko">${q.opts.map((o, i) => `<li><b>${'ABCDE'[i]}</b> ${esc(o)}</li>`).join('')}</ul>` : '') + pics(q) } });
   }
   function frame(sub, flat, see) {
-    const c = cur(), k = (S().set || 0) % 5; el = G.ui.shell(`${c.t ? c.t + ' ' : ''}${c.f === 'back' ? 'Try again' : c.f === 'dgi' ? 'Short questions' : c.f === 'calc' ? 'Calculations' : fname(c.f)}`, (k + .3) / 5); $('.ct', app).textContent = sub || `${k + 1} of 5`;
+    const c = cur(), k = (S().set || 0) % 5; el = G.ui.shell(`${c.t ? c.t + ' ' : ''}${sub && c.t && innerWidth < 700 ? '' : c.f === 'back' ? 'Try again' : c.f === 'dgi' ? 'Short questions' : c.f === 'calc' ? 'Calculations' : fname(c.f)}`, (k + .3) / 5); $('.ct', app).textContent = sub || `${k + 1} of 5`;
     G.world.view('step', $('.stage', app).getBoundingClientRect().bottom - 20, -900 + 220 * k, .36); if (flat !== false) $('.scr', app).classList.add('flat'); $('.scr', app).classList.add('prac'); G.ui.observe(el); document.body.classList.toggle('calm', G.calm());
     $('[data-a=home]', app).onclick = () => { keep(); G.practice(); }; $('[data-a=home]', app).setAttribute('aria-label', 'Save and go back'); $('[data-a=help]', app).onclick = () => { c.hp = 1; keep(); helpView(); }; if (sub !== 'Done' && sub !== '5 of 5') withStory(see);
   }
@@ -252,7 +252,7 @@
     const see = () => row(['See both answers again', () => { c.k = 0; keep(); selfMark(); }]);
     if (q.m <= 3) {
       const L = STEP[q.c] || STEP.X, i = (c.tk || []).length; frame('Your marks', true); scene('ok');
-      el.inn.innerHTML = `<div class="mrows">${L.slice(0, i + 1).map((s, j) => `<div class="mrow ${j < i ? (c.tk[j] ? 'y' : 'n') : ''}"><b>Mark ${j + 1}</b><span>${T(s)}</span>${j < i ? `<i>${c.tk[j] ? '✓' : '–'}</i>` : ''}</div>`).join('')}</div>` + (i < L.length ? `<p class="qq sm">Does your answer have this?</p><div class="opts two"><button type="button" class="opt" data-y="1">Yes</button><button type="button" class="opt" data-y="0">No</button></div>` : '') + (i >= L.length ? `<div class="slate lose"><b>How people lose marks on this kind of question</b><p>${T(LOSE[q.c] || '')}</p></div>` : '');
+      el.inn.innerHTML = `<div class="mrows">${L.slice(0, i + 1).map((s, j) => `<div class="mrow ${j < i ? (c.tk[j] ? 'y' : 'nt') : ''}"><b>Mark ${j + 1}</b><span>${T(s)}</span>${j < i ? `<i>${c.tk[j] ? '✓' : '–'}</i>` : ''}</div>`).join('')}</div>` + (i < L.length ? `<p class="qq sm">Does your answer have this?</p><div class="opts two"><button type="button" class="opt" data-y="1">Yes</button><button type="button" class="opt" data-y="0">No</button></div>` : '') + (i >= L.length ? `<div class="slate lose"><b>How people lose marks on this kind of question</b><p>${T(LOSE[q.c] || '')}</p></div>` : '');
       $$('[data-y]', el.inn).forEach(b => b.onclick = () => { c.tk.push(+b.dataset.y); keep(); G.snd(+b.dataset.y ? 'ok' : 'tick'); selfMark(); });
       see(); if (i >= L.length) { let n = c.tk.reduce((a, b) => a + b, 0); if (/[XO]/.test(q.c) && !c.tk[0]) n = 0; main('Save my mark', () => finish(n)); } else main(null); G.ui.refit(el); return;
     }
