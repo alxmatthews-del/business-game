@@ -14,6 +14,7 @@ The link needs GitHub Pages: Settings, then Pages, then choose the `main` branch
 
 - `content/` has one file for each topic.
 - `js/` has the game itself. `css/` has how it looks.
+- `css/theme.css` has every colour twice: once for light, once for dark. Never write a colour anywhere else, or it will stay bright at night. `js/look.js` chooses which to use and turns real paper pages dark. Photos keep their own colours.
 - `lib/` has pdf.js, which reads the PDFs you add. Its licence is next to it.
 - `sw.js` keeps the game on your device for offline use and updates it. It never touches progress or papers. **Run `node tests/app-files.js` before every release**, or devices won't see the update.
 - `COVERAGE.md` lists every syllabus item and where the game teaches and tests it.
@@ -43,5 +44,7 @@ These need Node and Playwright.
     node tests/exam.js phone right       sits and marks a whole practice paper
     node tests/check-now.js phone right Check now, Practice or Real exam, and Quick go
     node tests/ink.js ipad PROFILE      a pretend Pencil, fingers and palms: writing, saving, zooming
+    node tests/dark.js phone            light, dark and auto: remembered, no white flash, ink still saved as black
+    DARK=out/ node -r ./tests/dark-watch.js tests/play.js phone    any other test, in the dark, listing anything bright or hard to read
     node tests/papers.js FOLDER phone    adds a folder of your own PDFs and plays them
     node tests/exam.js phone right FOLDER   sits every real paper in that folder
