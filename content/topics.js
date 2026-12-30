@@ -2,11 +2,20 @@
 (function () {
   const G = window.G, { $, $$ } = G;
   G.TOPICS = [
-    { id: '1.1', name: 'The idea' }, { id: '1.2', name: 'Finding customers' }, { id: '1.3', name: 'Money' }, { id: '1.4', name: 'Opening properly' }, { id: '1.5', name: 'The outside world' },
+    { id: '1.1', name: 'Enterprise and entrepreneurship', about: 'New ideas, risk and reward', subs: { '1.1.1': 'New business ideas', '1.1.2': 'Risk and reward', '1.1.3': 'What businesses and entrepreneurs do' } },
+    { id: '1.2', name: 'Spotting a business opportunity', about: 'Customers, research and competitors', subs: { '1.2.1': 'Customer needs', '1.2.2': 'Market research', '1.2.3': 'Market segments and market maps', '1.2.4': 'Competitors' } },
+    { id: '1.3', name: 'Putting a business idea into practice', about: 'Money, break-even and cash flow', subs: { '1.3.1': 'Aims and objectives', '1.3.2': 'Revenue, costs and profit', '1.3.3': 'Cash and cash flow', '1.3.4': 'Sources of finance' } },
+    { id: '1.4', name: 'Making the business effective', about: 'Ownership, location, marketing mix and plans', subs: { '1.4.1': 'Types of ownership and franchises', '1.4.2': 'Business location', '1.4.3': 'The marketing mix', '1.4.4': 'Business plans' } },
+    { id: '1.5', name: 'Understanding external influences', about: 'Stakeholders, technology, law and the economy', subs: { '1.5.1': 'Stakeholders', '1.5.2': 'Technology and business', '1.5.3': 'The law and business', '1.5.4': 'The economy and business', '1.5.5': 'Dealing with outside changes' } },
     { id: 'theme1', name: 'Theme 1: practice paper' },
-    { id: '2.1', name: 'Growing and going global' }, { id: '2.2', name: 'Marketing' }, { id: '2.3', name: 'Making and selling' }, { id: '2.4', name: 'Finance' }, { id: '2.5', name: 'Hiring a team' },
+    { id: '2.1', name: 'Growing the business', about: 'Growth, globalisation and ethics', subs: { '2.1.1': 'Business growth', '2.1.2': 'Changing aims and objectives', '2.1.3': 'Globalisation', '2.1.4': 'Ethics and the environment' } },
+    { id: '2.2', name: 'Making marketing decisions', about: 'Product, price, promotion and place', subs: { '2.2.1': 'Product', '2.2.2': 'Price', '2.2.3': 'Promotion', '2.2.4': 'Place', '2.2.5': 'Using the whole marketing mix' } },
+    { id: '2.3', name: 'Making operational decisions', about: 'Production, suppliers, quality and sales', subs: { '2.3.1': 'Production', '2.3.2': 'Stock and suppliers', '2.3.3': 'Quality', '2.3.4': 'The sales process' } },
+    { id: '2.4', name: 'Making financial decisions' }, { id: '2.5', name: 'Making human resource decisions' },
     { id: 'theme2', name: 'Theme 2: the big one' }
   ];
+  /* '1.3' or '1.3.2' to its name */
+  G.topicName = t => { const x = G.TOPICS.find(y => y.id === String(t).slice(0, 3)); return !x ? '' : t.length > 3 ? (x.subs || {})[t] || '' : x.name; };
   const NAMES = ['Drip Drop', 'Puddle & Co', 'Big Splash', 'Under Cover'], COL = ['#FF5A45', '#2F7DE1', '#7C4DBB', '#1E9E77'];
   G.W.naming = (s, ctx) => {
     ctx.stage.classList.add('clear'); G.S.name = G.S.name || NAMES[0]; G.world.view('step', $('.stage').getBoundingClientRect().bottom - 20, 0, 0);

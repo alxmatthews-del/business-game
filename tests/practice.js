@@ -18,9 +18,12 @@ function inspect() {
   if (m) { const r = m.getBoundingClientRect(); if (r.bottom > innerHeight + 1 || r.top < 0) o.push('main button off screen'); }
   const odd = panel.innerText.match(/.{0,20}(undefined|NaN|\[object|\*\*|\bnull\b).{0,20}/);
   if (odd) o.push('odd text: ' + odd[0]);
-  const c = document.querySelector('.hud .ct');
-  if (c && c.scrollWidth > c.clientWidth + 2) o.push('header cut off: ' + c.textContent);
-  const sd = document.querySelector('.hud .ib[data-a=snd]'); if (c && sd && c.textContent) { const g = document.createRange(); g.selectNodeContents(c); if (g.getBoundingClientRect().right > sd.getBoundingClientRect().left + 1) o.push('header hidden behind a button: ' + c.textContent); }
+  const sd = document.querySelector('.hud .ib[data-a=snd]');
+  document.querySelectorAll('.prog .ct, .prog .lt').forEach(c => {
+    if (!c.textContent || !c.getClientRects().length) return;
+    if (c.scrollWidth > c.clientWidth + 2 && getComputedStyle(c).display !== 'inline') o.push('header cut off: ' + c.textContent);
+    const g = document.createRange(); g.selectNodeContents(c); if (sd && g.getBoundingClientRect().right > sd.getBoundingClientRect().left + 1) o.push('header hidden behind a button: ' + c.textContent);
+  });
   /* words the same colour as what is behind them */
   const rgb = v => (v.match(/[\d.]+/g) || []).map(Number), lum = v => { const [r, g, b] = v.map(x => { x /= 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
   panel.querySelectorAll('*').forEach(e => { if (e.closest('svg') || !Array.from(e.childNodes).some(t => t.nodeType === 3 && t.data.trim()) || !e.getClientRects().length) return; const f = rgb(getComputedStyle(e).color); let q = e, k = null; while (q && !k) { const st = getComputedStyle(q), v = rgb(st.backgroundColor); if (st.backgroundImage !== 'none') return; if (v.length === 3 || v[3] > .9) k = v.slice(0, 3); q = q.parentElement; } if (!k) return; const x = lum(f.slice(0, 3)), y = lum(k); if ((Math.max(x, y) + .05) / (Math.min(x, y) + .05) < 2) o.push('words you can’t see: ' + e.className + ' ' + e.textContent.slice(0, 40)); });

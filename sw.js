@@ -6,7 +6,7 @@ const FILES = {
   'manifest.webmanifest': 'e0bd992bc85ff983',
   'icons/icon-180.png': '04952b8142ca49c0',
   'css/fonts.css': 'bb1aa69a095a93cd',
-  'css/game.css': 'b46849ff779b902f',
+  'css/game.css': '95611963fc90af08',
   'css/exam.css': '212443bb22eaf6e8',
   'js/maths.js': '7a1ba728aa874517',
   'js/art.js': '231aba5a366eb403',
@@ -30,10 +30,10 @@ const FILES = {
   'js/calcs.js': '29c8b33b5022d234',
   'js/short.js': '67a3c745fba9bee2',
   'js/answer.js': '326dcfba8d126726',
-  'js/graphs.js': '6a68ba89e7c61dab',
+  'js/graphs.js': 'b0eae6d9eef7d388',
   'js/reader.js': 'adcdf7d993c2d249',
   'js/book.js': '1acc760aa50b5df5',
-  'content/topics.js': '9feb3f88459aa6c1',
+  'content/topics.js': '075532aee86bde70',
   'content/answers.js': '656ebe764c4f920f',
   'content/topic-1-1.js': 'a41e28465fd6e0e5',
   'content/topic-1-2.js': 'f039815eb955221d',
@@ -45,22 +45,22 @@ const FILES = {
   'content/topic-2-2.js': '00855541b7ef23c8',
   'content/topic-2-3.js': 'dadd67f7cb41230e',
   'content/training.js': '2c30819f389cb77a',
-  'content/practice.js': 'ef2e7d2014bd4441',
+  'content/practice.js': 'ac5e26783342118a',
   'content/papers-where.js': 'a29172e7790e474b',
-  'content/papers-help.js': 'd89b304e013a6b60',
+  'content/papers-help.js': 'cf761b8fccacc5d3',
   'content/mock-paper-1.js': '1b0e6bfb2bf1eeea',
   'content/stories.js': 'ee33ca64c5d7310a',
-  'js/papers.js': '6025437ace923c0a',
-  'js/practice.js': '649bca8a37fedd1b',
+  'js/papers.js': 'e0f2a95b0f59e882',
+  'js/practice.js': '2311106b9c72928d',
   'js/exam.js': 'cecdbbe14ab2aba6',
-  'js/flow.js': '5d629dfd1b8f8f81',
+  'js/flow.js': '5cb146fa8c061c7d',
   'js/app.js': 'b2a4551c719c10cd',
   'lib/pdf.min.js': '978fd1b2d134a98e',
   'lib/pdf.worker.min.js': '38cde5311957b86b',
   'icons/icon-192.png': '1cfa46971818b7a4',
   'icons/icon-512.png': '18b59fd4a4c96c64'
 };
-const VERSION = '1cbc6cac64';
+const VERSION = '957cae1c18';
 const PRE = 'rainy-day-money-', NAME = PRE + VERSION, HERE = self.registration.scope;
 
 const hex = b => Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 16);

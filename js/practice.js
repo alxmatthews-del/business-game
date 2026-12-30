@@ -25,14 +25,20 @@
     G.XQ.forEach(q => { META['n:' + q.id] = { t: q.t, r: q.r, c: q.c, m: q.m }; });
     Object.keys(G.graph.kinds).forEach(k => { META['g:' + k] = { t: G.graph.kinds[k].topics, r: '', c: 'C', m: 0, g: k !== 'avg', avg: k === 'avg', mk: k === 'map' ? [1] : /cash|avg/.test(k) ? [2] : [1, 2] }; });
     (G.MOCK ? G.MOCK.list() : []).forEach(q => { if (q.t && !q.skip) META['m:' + q.id] = { t: q.t, r: q.r, c: q.c, m: q.m, g: !!q.fig }; });
+    tidyMeta(META); tidyMeta(realMeta);
   };
+  /* smaller topics ('1.3.2') for each question. A question that covers two is in both */
+  const SUBG = { be: ['1.3.2'], cash: ['1.3.3'], pie: ['1.2.4', '2.2.1'], map: ['1.2.3'], life: ['2.2.1'], stock: ['2.3.2'], fx: ['1.5.4', '2.1.3'], infl: ['1.5.4'], rate: ['1.5.4', '1.3.2'] };
+  const subsOf = (id, m) => { const f = G.PSUB[id]; if (f) return f.split(','); if (id[0] === 'g') return SUBG[id.slice(2)] || G.graph.subs(id.slice(2)); return Array.from(new Set((m.rs || [m.r]).map(r => r.slice(0, 5)))); };
+  const tidyMeta = o => Object.keys(o).forEach(id => { const m = o[id]; m.u = subsOf(id, m); m.t = Array.from(new Set(m.t.concat(m.u.map(x => x.slice(0, 3))))); });
   const realMeta = {}; Object.keys(G.PWHERE).forEach(p => Object.keys(G.PWHERE[p].qs).forEach(n => { const q = G.PWHERE[p].qs[n], hp = G.PHELP[p][n]; realMeta[`r:${p}:${n}`] = { t: Array.from(new Set(hp[0].split(',').map(x => x.trim().slice(0, 3)))), rs: hp[0].split(',').map(x => x.trim()), c: q.c, m: q.m, g: !!q.g, nb: q.nb, p, n }; }));
+  const has = (m, t) => !t || (t.length > 3 ? m.u.includes(t) : m.t.includes(t)); /* t: '1.3' or '1.3.2' */
   const meta = id => { build(); return id[0] === 'r' ? realMeta[id] : META[id]; };
   G.qMeta = meta;
   const isReal = id => id[0] === 'r', ready = id => !isReal(id) || (!realMeta[id].nb && P.has(realMeta[id].p) && !!P.cuts[realMeta[id].p].qs[realMeta[id].n]);
   const wantsAvg = id => { if (!isReal(id)) return !!META[id].avg; const m = realMeta[id]; return m.c === 'C' && P.has(m.p) && /\b(average|mean)\b/i.test(P.cuts[m.p].qs[m.n].q); };
   const FILT = { mix: () => true, graph: m => m.g, calc: m => m.mk ? m.mk.includes(2) : m.c === 'C' || m.c === 'T', dgi: m => /[FGI]/.test(m.c) && m.m === 1 && !m.g, avg: (m, id) => wantsAvg(id) };
-  const fits = (id, t, f) => { const m = meta(id); if (t ? !m.t.includes(t) : !m.t.some(x => TOP.includes(x))) return false; if (FILT[f]) return !!FILT[f](m, id); return m.mk ? m.mk.includes(+f) : m.m === +f; };
+  const fits = (id, t, f) => { const m = meta(id); if (t ? !has(m, t) : !m.t.some(x => TOP.includes(x))) return false; if (FILT[f]) return !!FILT[f](m, id); return m.mk ? m.mk.includes(+f) : m.m === +f; };
   const allIds = () => { build(); return Object.keys(realMeta).concat(Object.keys(META)); };
   const pool = (t, f, src) => allIds().filter(id => ready(id) && (src === 'real' ? isReal(id) : src === 'new' ? !isReal(id) : true) && fits(id, t, f));
   G.prac = { pool, meta, fits, allIds, ready };
@@ -52,7 +58,7 @@
   G.examAsk = t => { t = G.plain(t); const r = SUMQ.find(x => x[0].test(t)); return (r ? t.replace(r[0], r[1]) : t).replace(/\?/, '.').replace(/\.\.$/, '.'); };
   G.question = function (id, seed) {
     const m = meta(id); if (!m) return null; const kind = id[0], key = id.slice(2);
-    let q = { id, t: m.t, r: m.r, c: m.c, m: m.m, real: isReal(id), stem: [], figs: [] };
+    let q = { id, t: m.t, u: m.u, r: m.r, c: m.c, m: m.m, real: isReal(id), stem: [], figs: [] };
     if (kind === 'r') {
       if (!ready(id)) return null; const w = G.PWHERE[m.p].qs[m.n], cut = P.cuts[m.p], c = cut.qs[m.n], hp = G.PHELP[m.p][m.n], cs = G.book.real(m.p, secOf(m.n));
       Object.assign(q, { name: `${paperName(m.p)}, question ${m.n[0]}(${m.n.slice(1)})`, stem: c.stem, q: c.q, opts: c.opts, ms: c.ms, af: c.af && cut.figs[c.af], figs: (c.f || []).map((k, i) => Object.assign({ hi: i ? null : w.h }, cut.figs[k])), ask: hp[1], start: hp[2], sent: hp[3] || [], where: hp[4], g: !!w.g });
@@ -75,8 +81,8 @@
       }
     } else if (kind === 'm') { Object.assign(q, G.MOCK.make(key), { id, name: 'New question', real: false }); if (q.optsRaw) options(q, q.optsRaw, seed); if (q.bank) { q.start = G.starterOf({ t: q.bank.paras[0][0], k: 0, p: 0 }) + '…'; if (q.cs) q.sent = useful(q.cs, q.bank); } }
     else if (kind === 'g') {
-      const f = S().f, t = S().t || null, r0 = G.rng(seed); let g, i = 0; do g = G.graph.make(key, Math.floor(r0.f() * 4e9), t && G.graph.kinds[key].topics.includes(t) ? t : undefined); while ((/^[12]$/.test(f) && g.marks !== +f || (f === 'calc' && g.marks !== 2) || (t && !g.topics.includes(t))) && ++i < 300);
-      Object.assign(q, { name: 'New question', stem: g.stem, q: g.q, m: g.marks, c: g.cmd === 'Calculate' ? 'C' : g.cmd === 'Complete' ? 'T' : 'I', t: g.topics, r: g.round, kind: g.kind, ans: g.ans, opts: g.opts, pre: g.pre || '', unit: g.unit || '', dp: g.dp || 0, neg: g.neg, wrong: g.wrong, work: g.work, steps: g.steps, html: g.draw, gg: 1, g: g.graph, ask: askGraph(g) });
+      const f = S().f, tt = S().t || null, t = tt && tt.slice(0, 3), r0 = G.rng(seed), sub = z => (z.keep || z.round).slice(0, 5); let g, i = 0; do g = G.graph.make(key, Math.floor(r0.f() * 4e9), t && G.graph.kinds[key].topics.includes(t) ? t : undefined); while ((/^[12]$/.test(f) && g.marks !== +f || (f === 'calc' && g.marks !== 2) || (t && !g.topics.includes(t)) || (tt && tt.length > 3 && !SUBG[key] && sub(g) !== tt)) && ++i < 600);
+      Object.assign(q, { name: 'New question', stem: g.stem, q: g.q, m: g.marks, c: g.cmd === 'Calculate' ? 'C' : g.cmd === 'Complete' ? 'T' : 'I', t: g.topics, u: SUBG[key] ? m.u.filter(x => g.topics.includes(x.slice(0, 3))) : [sub(g)], r: g.round, kind: g.kind, ans: g.ans, opts: g.opts, pre: g.pre || '', unit: g.unit || '', dp: g.dp || 0, neg: g.neg, wrong: g.wrong, work: g.work, steps: g.steps, html: g.draw, gg: 1, g: g.graph, ask: askGraph(g) });
     }
     if (m.rs) q.r = m.rs.find(x => G.nights[x]) || '';
     if (q.kind === 'mc') q.pick = q.ans.length;
@@ -104,7 +110,9 @@
   const md = s => T(s), marksTxt = m => `(${m} mark${m === 1 ? '' : 's'})`;
   const figHTML = (f, hi) => `<button type="button" class="xfig" data-zoom="1" aria-label="Make it bigger"><span class="xin"><img src="${f.d}" alt="A graph or table from your paper">${hi && f.hi ? f.hi.map(b => `<i class="xhi" style="left:${((b[0] - f.x) / f.w * 100).toFixed(1)}%;top:${((b[1] - f.y) / f.h * 100).toFixed(1)}%;width:${((b[2] - b[0]) / f.w * 100).toFixed(1)}%;height:${((b[3] - b[1]) / f.h * 100).toFixed(1)}%"></i>`).join('') : ''}</span><small>Tap to zoom</small></button>`;
   const pics = (q, st, hi) => (q.html ? `<div class="xg">${q.html(st || 0)}</div>` : '') + (q.info ? G.infoHTML(q) : '') + q.figs.map(f => figHTML(f, hi)).join('');
-  const tagRow = q => `<div class="qtag"><span class="${q.real ? 'real' : 'new'}">${q.real ? 'Real question' : 'New question'}</span>${q.real ? `<span class="src">${esc(q.name)}</span>` : ''}<b>${q.m} mark${q.m === 1 ? '' : 's'}</b></div>`;
+  /* the topic a question belongs to, by name. If it covers two, the one that was chosen */
+  const subLine = q => { const t = (cur() || {}).t, u = q.u && (q.u.find(x => t && x.startsWith(t)) || q.u.find(x => G.topicName(x)) || q.u[0]); return u && G.topicName(u) ? `<p class="qtop">${u} ${G.topicName(u)}</p>` : ''; };
+  const tagRow = q => `${subLine(q)}<div class="qtag"><span class="${q.real ? 'real' : 'new'}">${q.real ? 'Real question' : 'New question'}</span>${q.real ? `<span class="src">${esc(q.name)}</span>` : ''}<b>${q.m} mark${q.m === 1 ? '' : 's'}</b></div>`;
   const words = (q, ink) => { const line = (s, a, b) => { const t = q.real || q.gg ? s : G.plain(s); return ink ? G.inkQuestion(t, a, b) : esc(t); }; return (q.stem.length ? `<div class="qstem">${q.stem.map(s => `<p>${line(s, false, false)}</p>`).join('')}</div>` : '') + `<p class="qq">${splitQ(q.q).map(s => line(s, true, true)).join('<br>')} <span class="${ink ? 'h-m' : 'mk'}">${marksTxt(q.m)}</span></p>`; };
   const splitQ = s => s.split(/\s(?=Option [12]\b(?! or| \())/);
   G.qParts = { figHTML, pics, words, tagRow, splitQ, marksTxt };
@@ -113,26 +121,35 @@
   G.zoomPics = zoom;
 
   /* ---------------- choosing ---------------- */
-  const tname = t => (G.TOPICS.find(x => x.id === t) || {}).name || '';
+  const tfull = t => t ? `${t} ${G.topicName(t)}` : 'All topics', topicOf = t => G.TOPICS.find(x => x.id === t);
   const MK = [['1', '1 mark'], ['2', '2 marks'], ['3', '3 marks'], ['6', '6 marks'], ['9', '9 marks'], ['12', '12 marks']], KIND = [['graph', 'Graphs'], ['calc', 'Calculations'], ['avg', 'Averages'], ['dgi', 'Define, Give, Identify']];
-  const fname = f => f === 'mix' ? 'Mixed questions' : (MK.concat(KIND).find(x => x[0] === f) || ['', ''])[1];
-  const qs = n => `${n} question${n === 1 ? '' : 's'}`;
+  const fname = f => f === 'mix' ? 'Mixed marks' : (MK.concat(KIND).find(x => x[0] === f) || ['', ''])[1];
+  const qs = n => `${n}\u00a0question${n === 1 ? '' : 's'}`;
   /* the weakest topic so far, from marks here and answers in the game */
   G.weakTopic = () => { const L = S().log, score = {}; TOP.forEach(t => { score[t] = [0, 0]; }); Object.keys(L).forEach(id => { const m = meta(id); if (m) m.t.forEach(t => { if (score[t]) { score[t][0] += L[id].got; score[t][1] += L[id].max; } }); }); Object.keys(G.S.skills).forEach(k => { const t = G.skills[k] && G.skills[k].topic, s = G.S.skills[k]; if (score[t]) { score[t][0] += s.r * 2; score[t][1] += (s.r + s.w) * 2; } }); const on = TOP.filter(t => G.S.mock[t] !== false), seen = on.filter(t => score[t][1] >= 4); return (seen.length ? seen : on.length ? on : TOP).sort((a, b) => (score[a][0] + 1) / (score[a][1] + 2) - (score[b][0] + 1) / (score[b][1] + 2))[0]; };
   G.practice = async function () {
     G.ui.stop(); await P.load(); if (P.stale) { G.ui.sheet('Topic practice', '<p class="say">The game has been updated, so it’s sorting your papers again. It only does this once. It can take up to a minute.</p><p class="job pt" aria-live="polite"></p>'); await P.tidy((i, n) => { const e = $('.pt', app); if (e) e.textContent = `Paper ${i + 1} of ${n}`; }); }
     const n = P.count(), c = S().cur, weak = G.weakTopic(), back = dueNow();
-    G.ui.sheet('Topic practice', `<p class="job">There’s no timer, and you can stop at any time. If you’re stuck, tap <b>I don’t get it</b>.</p>` + (c ? `<button type="button" class="btn main xtr" data-a="on">Carry on: ${c.t || 'mixed'}, ${fname(c.f).toLowerCase()}</button>` : '') + `<button type="button" class="btn ${c ? '' : 'main'} xtr" data-a="pick">Choose a topic for me<small>Your weakest topic so far: ${weak}</small></button>` + (back.length ? `<button type="button" class="nbtn" data-a="back"><span>Try these again: ${qs(back.length)}</span><span class="d" style="background:#B65F00">Today</span></button>` : '')
-      + `<div class="tcard"><div class="h"><b>Choose a topic</b></div>${TOP.map(t => `<button type="button" class="nbtn" data-t="${t}"><span>${t}: ${qs(pool(t, 'mix', 'all').length)}<br><small>${tname(t)}</small></span></button>`).join('')}<button type="button" class="nbtn" data-t=""><span>All topics: ${qs(pool(null, 'mix', 'all').length)}</span></button></div>`
+    G.ui.sheet('Topic practice', `<p class="job">There’s no timer, and you can stop at any time. If you’re stuck, tap <b>I don’t get it</b>.</p>` + (c ? `<button type="button" class="btn main xtr" data-a="on">Carry on<small>${tfull(c.t)}</small></button>` : '') + `<button type="button" class="btn ${c ? '' : 'main'} xtr" data-a="pick">Choose a topic for me<small>Your weakest so far: ${tfull(weak)}</small></button>` + (back.length ? `<button type="button" class="nbtn" data-a="back"><span>Try these again: ${qs(back.length)}</span><span class="d" style="background:#B65F00">Today</span></button>` : '')
+      + `<div class="tcard"><div class="h"><b>Choose a topic</b></div>${TOP.map(t => `<button type="button" class="nbtn" data-t="${t}"><span><b>${tfull(t)}</b>: ${qs(pool(t, 'mix', 'all').length)}<br><small>${topicOf(t).about}</small></span></button>`).join('')}<button type="button" class="nbtn" data-t=""><span><b>All topics</b>: ${qs(pool(null, 'mix', 'all').length)}</span></button></div>`
       + `<div class="tcard"><div class="h"><b>My papers</b></div><p class="job">${n ? `${n} paper${n === 1 ? '' : 's'} added. Real questions are mixed in and labelled.` : 'These are all new questions, written like the real exam. Add your past papers to get the real ones too.'}</p><button type="button" class="btn" data-a="add">${n ? 'See my papers' : 'Add my papers'}</button></div>`);
-    $$('[data-t]', app).forEach(b => b.onclick = () => marks(b.dataset.t || null)); $('[data-a=add]', app).onclick = () => P.page(G.practice);
+    $$('[data-t]', app).forEach(b => b.onclick = () => b.dataset.t ? smaller(b.dataset.t) : marks(null)); $('[data-a=add]', app).onclick = () => P.page(G.practice);
     if (c) $('[data-a=on]', app).onclick = resume; if (back.length) $('[data-a=back]', app).onclick = () => begin(null, 'back');
-    $('[data-a=pick]', app).onclick = () => { G.toast(`${weak} ${tname(weak)}`); begin(weak, 'mix'); };
+    $('[data-a=pick]', app).onclick = () => { G.toast(tfull(weak)); begin(weak, 'mix'); };
   };
+  /* the parts of one topic, by name */
+  function smaller(t) {
+    const src = P.count() ? S().src : 'all', n = pool(t, 'mix', src).length, x = topicOf(t);
+    G.ui.sheet(tfull(t), `<p class="job">${x.about}.</p>` + srcBar(src) + `<button type="button" class="btn main xtr" data-u="${t}" ${n ? '' : 'disabled'}>All of ${t}<small>${qs(n)}</small></button><p class="kicker">Or choose a smaller topic</p><div class="tcard">${Object.keys(x.subs).map(u => { const k = pool(u, 'mix', src).length; return `<button type="button" class="nbtn" data-u="${u}" ${k ? '' : 'disabled'}><span><b>${tfull(u)}</b>: ${k ? qs(k) : 'none yet'}</span></button>`; }).join('')}</div>`, G.practice);
+    $$('[data-u]', app).forEach(b => b.onclick = () => marks(b.dataset.u)); srcOn(() => smaller(t));
+  }
+  const srcBar = src => P.count() ? `<div class="seg" role="group" aria-label="Which questions">${[['all', 'Real and new'], ['real', 'Real only'], ['new', 'New only']].map(x => `<button type="button" data-src="${x[0]}" class="${src === x[0] ? 'on' : ''}">${x[1]}</button>`).join('')}</div>` : '';
+  const srcOn = again => $$('[data-src]', app).forEach(b => b.onclick = () => { S().src = b.dataset.src; G.save(); G.snd('tick'); again(); });
   function marks(t) {
     const src = P.count() ? S().src : 'all', tile = ([f, name]) => { const k = pool(t, f, src).length; return `<button type="button" class="opt pk" data-f="${f}" ${k ? '' : 'disabled'}>${name}<span>${k ? qs(k) : 'None yet'}</span></button>`; };
-    G.ui.sheet(t ? `${t} ${tname(t)}` : 'All topics', `<button type="button" class="btn main xtr" data-f="mix">Mixed questions<small>${qs(pool(t, 'mix', src).length)}</small></button>${P.count() ? `<div class="seg" role="group" aria-label="Which questions">${[['all', 'Real and new'], ['real', 'Real only'], ['new', 'New only']].map(x => `<button type="button" data-src="${x[0]}" class="${src === x[0] ? 'on' : ''}">${x[1]}</button>`).join('')}</div>` : ''}<p class="kicker">Or choose by marks</p><div class="opts two">${MK.map(tile).join('')}</div><p class="kicker">Or choose by type</p><div class="opts two">${KIND.map(tile).join('')}</div>`, G.practice);
-    $$('[data-f]', app).forEach(b => b.onclick = () => begin(t, b.dataset.f)); $$('[data-src]', app).forEach(b => b.onclick = () => { S().src = b.dataset.src; G.save(); G.snd('tick'); marks(t); });
+    const all = pool(t, 'mix', src).length;
+    G.ui.sheet(tfull(t), srcBar(src) + `<button type="button" class="btn main xtr" data-f="mix" ${all ? '' : 'disabled'}>Mixed marks<small>${qs(all)}</small></button><p class="kicker">Or choose by marks</p><div class="opts two">${MK.map(tile).join('')}</div><p class="kicker">Or choose by type</p><div class="opts two">${KIND.map(tile).join('')}</div>`, () => t ? smaller(t.slice(0, 3)) : G.practice());
+    $$('[data-f]', app).forEach(b => b.onclick = () => begin(t, b.dataset.f)); srcOn(() => marks(t));
   }
 
   /* ---------------- which question next ---------------- */
@@ -163,7 +180,7 @@
     book = G.book.attach({ scr: $('.scr', app), panel: el.panel, inn: el.inn, cs: q.cs, c, see, hi, fit: () => { if (c.bo !== undefined) S().bo = c.bo; G.ui.refit(el); keep(); }, lit: () => L[id] ? q.sent || [] : [], unlit: () => { delete L[id]; }, q: { marks: q.m, short: `<p>${esc(q.real || q.gg ? q.q : G.plain(q.q))}</p>`, full: words(q) + (q.opts ? `<ul class="bko">${q.opts.map((o, i) => `<li><b>${'ABCDE'[i]}</b> ${esc(o)}</li>`).join('')}</ul>` : '') + pics(q) } });
   }
   function frame(sub, flat, see) {
-    const c = cur(), k = (S().set || 0) % 5; el = G.ui.shell(`${c.t ? c.t + ' ' : ''}${sub && c.t && innerWidth < 700 ? '' : c.f === 'back' ? 'Try again' : c.f === 'dgi' ? 'Short questions' : c.f === 'calc' ? 'Calculations' : c.f === 'mix' && innerWidth < 700 ? (c.t ? 'mixed' : 'Mixed') : fname(c.f)}`, (k + .3) / 5); $('.ct', app).textContent = sub || `${k + 1} of 5`;
+    const c = cur(), k = (S().set || 0) % 5; el = G.ui.shell(`${sub ? '' : `Question ${k + 1} of 5`}`, (k + .3) / 5); if (sub) $('.lt', app).textContent = sub === 'Done' ? `Question ${(k + 4) % 5 + 1} of 5 done` : sub === '5 of 5' ? '5 questions done' : sub;
     G.world.view('step', $('.stage', app).getBoundingClientRect().bottom - 20, -900 + 220 * k, .36); if (flat !== false) $('.scr', app).classList.add('flat'); $('.scr', app).classList.add('prac'); G.ui.observe(el); document.body.classList.toggle('calm', G.calm());
     $('[data-a=home]', app).onclick = () => { keep(); G.practice(); }; $('[data-a=home]', app).setAttribute('aria-label', 'Save and go back'); $('[data-a=help]', app).onclick = () => { c.hp = 1; keep(); helpView(); }; if (sub !== 'Done' && sub !== '5 of 5') withStory(see);
   }

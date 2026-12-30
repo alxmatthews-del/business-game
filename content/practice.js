@@ -133,6 +133,11 @@
     'prod-mcq': 'It makes one group, then another. Pick the method.', 'robo-mcq': 'Pick how a machine makes things better, not just faster.', 'sup-mcq': 'Pick what happens when materials come late.', 'qual-mcq': 'Pick what’s bad about finding mistakes so late.', 'sale-mcq': 'Pick the reply that keeps the customer.', 'c23-method': 'Look at how many are made at a time.'
   };
   /* which round teaches the idea behind each case study question */
+  /* the smaller topics of a question that covers more than one, or that sits in a case study round */
+  G.PSUB = {
+    'b:t1-justify': '1.4.2,1.5.2', 'b:t1-justify-b': '1.2.4,1.4.3', 'b:c11-evaluate': '1.1.3,1.3.2', 'b:x1-evaluate': '2.2.2,1.3.2', 'b:x2-analyse': '1.2.4,2.2.5', 'b:x2-justify': '2.1.1,2.2.5',
+    's:c12-pct': '1.2.2', 's:c14-be': '1.3.2,1.4.2', 's:c21-pct': '2.1.1', 's:c22-pct': '2.2.1', 's:c22-profit': '1.3.2,2.2.2', 'm:m1-5c': '1.5.2,1.4.3', 'm:m1-7e': '1.4.2,1.3.2'
+  };
   G.PROUND = {
     'c11-state': '1.1.2', 'c12-give': '1.2.2a', 'c12-identify': '1.2.4', 'c14-state': '1.4.1a', 'c15-state': '1.5.4b', 'c21-state': '2.1.1b', 'c23-state': '2.3.2a', 'c22-give': '2.2.3a',
     'c11-outline': '1.1.3', 'c12-outline': '1.2.4', 'c13-outline': '1.3.3b', 'c14-outline': '1.4.2', 'c15-outline': '1.5.3', 'c21-outline': '2.1.4', 'c23-outline': '2.3.3', 'c22-outline': '2.2.1b',

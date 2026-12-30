@@ -191,6 +191,8 @@
     return { graph: 0, avg: 1, cmd: 'Calculate', marks: 2, topics: [a[0]], round: a[1], dp: whole ? 0 : 2, stem: [`The table shows ${lc(a[2])}.`], q: `Calculate${whole ? '' : ', to 2 decimal places,'} the average ${a[11]}.`, kind: 'num', pre: a[9] ? '£' : '', unit: a[9] ? '' : a[10], ans: whole ? Math.round(e) : av, html: st => table(a[2], rows, vs.map((_, i) => `${i + 1},1`), st), steps: [`The left side is the **${a[3].toLowerCase()}**. The right side is the number you need: **${a[4].toLowerCase()}**.`, `You need every number in the right-hand column. There are **${n}**.`, `Add them up: ${f(sum)}. Then ÷ ${n}.`], work: [[`${vs.map(f).join(' + ')} = ${f(sum)}`, 'Add them all up.'], [`${f(sum)} ÷ ${n} = ${show}`, `Divide the total by ${n}, because there are ${n} numbers.` + (whole ? '' : ' ' + pcSay)]], wrong: [[sum, `You added them: ${f(sum)}. Good first step.`, `Now ÷ ${n}, because there are ${n} numbers.`], [M.r2(sum / (n - 1)), `You divided by ${n - 1}.`, `Count again. There are **${n}** numbers.`], [vs.slice().sort((x, y) => x - y)[Math.floor(n / 2)], 'You picked the middle number.', 'Here, average means **add them all, then divide**.']] };
   });
 
+  /* the smaller topics that bar charts, line graphs and averages can be about */
+  GR.subs = kind => Array.from(new Set((kind === 'avg' ? AV : LOT.filter(l => kind !== 'line' || l[8])).map(l => l[1].slice(0, 5))));
   /* builds one finished question. t: the topic you want, if it can be about more than one */
   GR.make = function (kind, seed, t) {
     const k = GR.kinds[kind], r = G.rng(seed), q = k.make(r, t); q.graphKind = kind; q.name = k.name;

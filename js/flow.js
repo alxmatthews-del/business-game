@@ -62,6 +62,9 @@
     G.unpop(); app.innerHTML = `<div class="scr play">${hud(leftText, frac)}<section class="stage"></section><section class="panel"><div class="in"></div><div class="foot"><button type="button" class="btn quiet" data-a="help">I don’t get it</button><div class="r"></div></div></section></div>`;
     $('[data-a=home]', app).onclick = () => { G.save(); G.home(); };
     $('[data-a=snd]', app).onclick = e => { G.setSound(!G.S.set.sound); const b = $('[data-a=snd]', app); b.innerHTML = G.S.set.sound ? G.ICON.on : G.ICON.off; b.setAttribute('aria-label', 'Sound ' + (G.S.set.sound ? 'on' : 'off')); };
+    /* two labels at the top: if both don't fit, only the one about this screen stays */
+    const t = $('.prog .t', app), lt = $('.lt', t), ct = $('.ct', t), fit2 = () => { t.classList.remove('tight'); t.classList.toggle('tight', !!ct.textContent && lt.scrollWidth + ct.scrollWidth + 8 > t.clientWidth); };
+    new MutationObserver(fit2).observe(ct, { childList: true, characterData: true, subtree: true });
     return { stage: $('.stage', app), inn: $('.in', app), foot: $('.foot', app), panel: $('.panel', app) };
   }
   const waysAll = n => n.ways || [];

@@ -278,51 +278,51 @@ Averages are practised in Topic Practice.
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Organic growth: new products | “Bigger than Mizzle” (2.1.1 part 1) step 2, 3, 4, 9 | Ways to grow (2.1.1a step 6); Organic or external? (2.1.1a step 8); Growing a business (2.1.1a step 10) |
-| Organic growth: new markets | “Bigger than Mizzle” (2.1.1 part 1) step 3, 4, 9 | Ways to grow (2.1.1a step 6); Organic or external? (2.1.1a step 8) |
-| External growth: merger | “Bigger than Mizzle” (2.1.1 part 1) step 5, 7 | Ways to grow (2.1.1a step 6); Organic or external? (2.1.1a step 8); Growing a business (2.1.1a step 10) |
-| External growth: takeover | “Bigger than Mizzle” (2.1.1 part 1) step 5, 7, 9 | Ways to grow (2.1.1a step 6); Organic or external? (2.1.1a step 8); Growing a business (2.1.1a step 10); Explain: takeover (2.1.1a step 15); Case: which topic (case study step 8); Case: justify (case study step 10) |
-| Public limited companies | “Ring the bell” (2.1.1 part 2) step 6, 7, 8 | Public limited companies (2.1.1b step 11); Discuss: drawbacks of a plc (2.1.1b step 14) |
-| Internal finance: retained profit | “Ring the bell” (2.1.1 part 2) step 3, 9 | Money for growth (2.1.1b step 5); Internal or external finance? (2.1.1b step 10); Case: state a source (case study step 4) |
-| Internal finance: selling assets | “Ring the bell” (2.1.1 part 2) step 2, 3, 9 | Money for growth (2.1.1b step 5); Internal or external finance? (2.1.1b step 10) |
-| External finance: loan | “Ring the bell” (2.1.1 part 2) step 4, 9 | Money for growth (2.1.1b step 5); Internal or external finance? (2.1.1b step 10); Case: justify (case study step 10) |
-| External finance: share capital | “Ring the bell” (2.1.1 part 2) step 4, 8, 9 | Money for growth (2.1.1b step 5); Internal or external finance? (2.1.1b step 10) |
-| Stock market flotation | “Ring the bell” (2.1.1 part 2) step 6, 7 | Internal or external finance? (2.1.1b step 10); Public limited companies (2.1.1b step 11); Discuss: drawbacks of a plc (2.1.1b step 14) |
+| Organic growth: new products | “Ways to grow” (2.1.1 part 1) step 2, 3, 4, 9 | Ways to grow (2.1.1a step 6); Organic or external? (2.1.1a step 8); Growing a business (2.1.1a step 10) |
+| Organic growth: new markets | “Ways to grow” (2.1.1 part 1) step 3, 4, 9 | Ways to grow (2.1.1a step 6); Organic or external? (2.1.1a step 8) |
+| External growth: merger | “Ways to grow” (2.1.1 part 1) step 5, 7 | Ways to grow (2.1.1a step 6); Organic or external? (2.1.1a step 8); Growing a business (2.1.1a step 10) |
+| External growth: takeover | “Ways to grow” (2.1.1 part 1) step 5, 7, 9 | Ways to grow (2.1.1a step 6); Organic or external? (2.1.1a step 8); Growing a business (2.1.1a step 10); Explain: takeover (2.1.1a step 15); Case: which topic (case study step 8); Case: justify (case study step 10) |
+| Public limited companies | “Money to grow” (2.1.1 part 2) step 6, 7, 8 | Public limited companies (2.1.1b step 11); Discuss: drawbacks of a plc (2.1.1b step 14) |
+| Internal finance: retained profit | “Money to grow” (2.1.1 part 2) step 3, 9 | Money for growth (2.1.1b step 5); Internal or external finance? (2.1.1b step 10); Case: state a source (case study step 4) |
+| Internal finance: selling assets | “Money to grow” (2.1.1 part 2) step 2, 3, 9 | Money for growth (2.1.1b step 5); Internal or external finance? (2.1.1b step 10) |
+| External finance: loan | “Money to grow” (2.1.1 part 2) step 4, 9 | Money for growth (2.1.1b step 5); Internal or external finance? (2.1.1b step 10); Case: justify (case study step 10) |
+| External finance: share capital | “Money to grow” (2.1.1 part 2) step 4, 8, 9 | Money for growth (2.1.1b step 5); Internal or external finance? (2.1.1b step 10) |
+| Stock market flotation | “Money to grow” (2.1.1 part 2) step 6, 7 | Internal or external finance? (2.1.1b step 10); Public limited companies (2.1.1b step 11); Discuss: drawbacks of a plc (2.1.1b step 14) |
 
 ### 2.1.2 Changes in aims and objectives
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Why they change: market conditions | “It stopped raining” (2.1.2) step 3, 5, 8 | Why aims change (2.1.2 step 4); Explain: a change of aim (2.1.2 step 14) |
-| Why they change: technology | “It stopped raining” (2.1.2) step 3 | Why aims change (2.1.2 step 4) |
-| Why they change: performance | “It stopped raining” (2.1.2) step 3, 8 | Why aims change (2.1.2 step 4); Changing aims (2.1.2 step 10); Explain: a change of aim (2.1.2 step 14) |
-| Why they change: law | “It stopped raining” (2.1.2) step 3, 8 | Why aims change (2.1.2 step 4) |
-| Why they change: internal reasons | “It stopped raining” (2.1.2) step 3 | Why aims change (2.1.2 step 4) |
-| How they change: survival or growth | “It stopped raining” (2.1.2) step 1, 5, 6, 8 | Growing or surviving? (2.1.2 step 7); Changing aims (2.1.2 step 10); Explain: a change of aim (2.1.2 step 14) |
-| How they change: entering or leaving markets | “It stopped raining” (2.1.2) step 5, 6, 8 | Growing or surviving? (2.1.2 step 7); Changing aims (2.1.2 step 10) |
-| How they change: size of the workforce | “It stopped raining” (2.1.2) step 6, 8 | Growing or surviving? (2.1.2 step 7) |
-| How they change: product range | “It stopped raining” (2.1.2) step 5, 6, 8 | Growing or surviving? (2.1.2 step 7); Changing aims (2.1.2 step 10) |
+| Why they change: market conditions | “Changing your aims” (2.1.2) step 3, 5, 8 | Why aims change (2.1.2 step 4); Explain: a change of aim (2.1.2 step 14) |
+| Why they change: technology | “Changing your aims” (2.1.2) step 3 | Why aims change (2.1.2 step 4) |
+| Why they change: performance | “Changing your aims” (2.1.2) step 3, 8 | Why aims change (2.1.2 step 4); Changing aims (2.1.2 step 10); Explain: a change of aim (2.1.2 step 14) |
+| Why they change: law | “Changing your aims” (2.1.2) step 3, 8 | Why aims change (2.1.2 step 4) |
+| Why they change: internal reasons | “Changing your aims” (2.1.2) step 3 | Why aims change (2.1.2 step 4) |
+| How they change: survival or growth | “Changing your aims” (2.1.2) step 1, 5, 6, 8 | Growing or surviving? (2.1.2 step 7); Changing aims (2.1.2 step 10); Explain: a change of aim (2.1.2 step 14) |
+| How they change: entering or leaving markets | “Changing your aims” (2.1.2) step 5, 6, 8 | Growing or surviving? (2.1.2 step 7); Changing aims (2.1.2 step 10) |
+| How they change: size of the workforce | “Changing your aims” (2.1.2) step 6, 8 | Growing or surviving? (2.1.2 step 7) |
+| How they change: product range | “Changing your aims” (2.1.2) step 5, 6, 8 | Growing or surviving? (2.1.2 step 7); Changing aims (2.1.2 step 10) |
 
 ### 2.1.3 Business and globalisation
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Imports | “A ship full of rivals” (2.1.3 part 1) step 1, 3, 9 | Imports and exports (2.1.3a step 4); Global trade (2.1.3a step 13) |
-| Exports | “A ship full of rivals” (2.1.3 part 1) step 3, 9 | Imports and exports (2.1.3a step 4); Explain: tariffs (2.1.3a step 15) |
-| Changing location | “A ship full of rivals” (2.1.3 part 1) step 5, 9 | Global words (2.1.3a step 8); Global trade (2.1.3a step 13) |
-| Multinationals | “A ship full of rivals” (2.1.3 part 1) step 5 | Global words (2.1.3a step 8) |
-| Tariffs | “A ship full of rivals” (2.1.3 part 1) step 6, 9 | Add a tariff (2.1.3a step 11); Global words (2.1.3a step 8); Global trade (2.1.3a step 13); Explain: tariffs (2.1.3a step 15) |
-| Trade blocs | “A ship full of rivals” (2.1.3 part 1) step 7, 9 | Global words (2.1.3a step 8); Global trade (2.1.3a step 13) |
-| Competing with e-commerce | “Umbrellas for Sunland” (2.1.3 part 2) step 2, 3, 7 | Selling abroad online (2.1.3b step 3); Competing abroad (2.1.3b step 8); Case: justify (case study step 10) |
-| Changing the marketing mix abroad | “Umbrellas for Sunland” (2.1.3 part 2) step 4, 6, 7 | Changing the mix abroad (2.1.3b step 5); Competing abroad (2.1.3b step 8); Discuss: a new mix abroad (2.1.3b step 13) |
+| Imports | “Buying and selling abroad” (2.1.3 part 1) step 1, 3, 9 | Imports and exports (2.1.3a step 4); Global trade (2.1.3a step 13) |
+| Exports | “Buying and selling abroad” (2.1.3 part 1) step 3, 9 | Imports and exports (2.1.3a step 4); Explain: tariffs (2.1.3a step 15) |
+| Changing location | “Buying and selling abroad” (2.1.3 part 1) step 5, 9 | Global words (2.1.3a step 8); Global trade (2.1.3a step 13) |
+| Multinationals | “Buying and selling abroad” (2.1.3 part 1) step 5 | Global words (2.1.3a step 8) |
+| Tariffs | “Buying and selling abroad” (2.1.3 part 1) step 6, 9 | Add a tariff (2.1.3a step 11); Global words (2.1.3a step 8); Global trade (2.1.3a step 13); Explain: tariffs (2.1.3a step 15) |
+| Trade blocs | “Buying and selling abroad” (2.1.3 part 1) step 7, 9 | Global words (2.1.3a step 8); Global trade (2.1.3a step 13) |
+| Competing with e-commerce | “Competing abroad” (2.1.3 part 2) step 2, 3, 7 | Selling abroad online (2.1.3b step 3); Competing abroad (2.1.3b step 8); Case: justify (case study step 10) |
+| Changing the marketing mix abroad | “Competing abroad” (2.1.3 part 2) step 4, 6, 7 | Changing the mix abroad (2.1.3b step 5); Competing abroad (2.1.3b step 8); Discuss: a new mix abroad (2.1.3b step 13) |
 
 ### 2.1.4 Ethics, the environment and business
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Ethics against profit | “The seagull problem” (2.1.4) step 2, 3, 6, 7, 10 | Ethics or environment? (2.1.4 step 5); Trade-offs (2.1.4 step 11); The cost of being fair (2.1.4 step 13) |
-| The environment against profit | “The seagull problem” (2.1.4) step 4, 7, 10 | Ethics or environment? (2.1.4 step 5); Trade-offs (2.1.4 step 11); The cost of being fair (2.1.4 step 13); Case: greener packets (case study step 5) |
-| Pressure groups and the marketing mix | “The seagull problem” (2.1.4) step 8, 10 | Pressure on the four Ps (2.1.4 step 9); Discuss: pressure groups (2.1.4 step 16); Case: outline (case study step 6) |
+| Ethics against profit | “Doing the right thing” (2.1.4) step 2, 3, 6, 7, 10 | Ethics or environment? (2.1.4 step 5); Trade-offs (2.1.4 step 11); The cost of being fair (2.1.4 step 13) |
+| The environment against profit | “Doing the right thing” (2.1.4) step 4, 7, 10 | Ethics or environment? (2.1.4 step 5); Trade-offs (2.1.4 step 11); The cost of being fair (2.1.4 step 13); Case: greener packets (case study step 5) |
+| Pressure groups and the marketing mix | “Doing the right thing” (2.1.4) step 8, 10 | Pressure on the four Ps (2.1.4 step 9); Discuss: pressure groups (2.1.4 step 16); Case: outline (case study step 6) |
 
 ## 2.2 Marketing
 
@@ -330,51 +330,51 @@ Averages are practised in Topic Practice.
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Design mix: function | “Not just any umbrella” (2.2.1 part 1) step 2, 3, 5, 8 | The design mix (2.2.1a step 4); Design and difference (2.2.1a step 10) |
-| Design mix: aesthetics | “Not just any umbrella” (2.2.1 part 1) step 3, 5, 8 | The design mix (2.2.1a step 4); Design and difference (2.2.1a step 10); Case: which topic (case study step 9) |
-| Design mix: cost | “Not just any umbrella” (2.2.1 part 1) step 3, 5, 8 | The design mix (2.2.1a step 4); Design and difference (2.2.1a step 10) |
-| Product life cycle: every phase | “Your umbrella grows old” (2.2.1 part 2) step 2, 3, 4, 8 | Phases of the life cycle (2.2.1b step 5); Read a life cycle (2.2.1b step 9); Life cycle questions (2.2.1b step 11); Case: life cycle phase (case study step 4) |
-| Extension strategies | “Your umbrella grows old” (2.2.1 part 2) step 6, 8 | Extension strategies (2.2.1b step 7); Life cycle questions (2.2.1b step 11); Explain: extending a life (2.2.1b step 14); Case: outline (case study step 5) |
-| Differentiation | “Not just any umbrella” (2.2.1 part 1) step 6, 7 | Design and difference (2.2.1a step 10); Explain: standing out (2.2.1a step 14) |
+| Design mix: function | “Designing a product” (2.2.1 part 1) step 2, 3, 5, 8 | The design mix (2.2.1a step 4); Design and difference (2.2.1a step 10) |
+| Design mix: aesthetics | “Designing a product” (2.2.1 part 1) step 3, 5, 8 | The design mix (2.2.1a step 4); Design and difference (2.2.1a step 10); Case: which topic (case study step 9) |
+| Design mix: cost | “Designing a product” (2.2.1 part 1) step 3, 5, 8 | The design mix (2.2.1a step 4); Design and difference (2.2.1a step 10) |
+| Product life cycle: every phase | “How sales change over time” (2.2.1 part 2) step 2, 3, 4, 8 | Phases of the life cycle (2.2.1b step 5); Read a life cycle (2.2.1b step 9); Life cycle questions (2.2.1b step 11); Case: life cycle phase (case study step 4) |
+| Extension strategies | “How sales change over time” (2.2.1 part 2) step 6, 8 | Extension strategies (2.2.1b step 7); Life cycle questions (2.2.1b step 11); Explain: extending a life (2.2.1b step 14); Case: outline (case study step 5) |
+| Differentiation | “Designing a product” (2.2.1 part 1) step 6, 7 | Design and difference (2.2.1a step 10); Explain: standing out (2.2.1a step 14) |
 
 ### 2.2.2 Price
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Pricing strategies | “What’s it worth?” (2.2.2) step 2, 3, 8 | High or low price (2.2.2 step 4); Pricing questions (2.2.2 step 11); Compare two prices (2.2.2 step 10); Discuss: low prices (2.2.2 step 14); Case: the new price (case study step 6); Case: evaluate (case study step 11) |
-| Influence of technology | “What’s it worth?” (2.2.2) step 5, 7 | What pushes the price (2.2.2 step 6); Pricing questions (2.2.2 step 11) |
-| Influence of competition | “What’s it worth?” (2.2.2) step 5, 8 | What pushes the price (2.2.2 step 6); Pricing questions (2.2.2 step 11); Case: evaluate (case study step 11) |
-| Influence of market segments | “What’s it worth?” (2.2.2) step 5, 8 | What pushes the price (2.2.2 step 6) |
-| Influence of the life cycle | “What’s it worth?” (2.2.2) step 5, 8 | What pushes the price (2.2.2 step 6) |
+| Pricing strategies | “Choosing a price” (2.2.2) step 2, 3, 8 | High or low price (2.2.2 step 4); Pricing questions (2.2.2 step 11); Compare two prices (2.2.2 step 10); Discuss: low prices (2.2.2 step 14); Case: the new price (case study step 6); Case: evaluate (case study step 11) |
+| Influence of technology | “Choosing a price” (2.2.2) step 5, 7 | What pushes the price (2.2.2 step 6); Pricing questions (2.2.2 step 11) |
+| Influence of competition | “Choosing a price” (2.2.2) step 5, 8 | What pushes the price (2.2.2 step 6); Pricing questions (2.2.2 step 11); Case: evaluate (case study step 11) |
+| Influence of market segments | “Choosing a price” (2.2.2) step 5, 8 | What pushes the price (2.2.2 step 6) |
+| Influence of the life cycle | “Choosing a price” (2.2.2) step 5, 8 | What pushes the price (2.2.2 step 6) |
 
 ### 2.2.3 Promotion
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Advertising | “Tell everybody” (2.2.3 part 1) step 3, 5, 8 | Kinds of promotion (2.2.3a step 4); Is the promotion worth it? (2.2.3a step 10) |
-| Sponsorship | “Tell everybody” (2.2.3 part 1) step 3, 8 | Kinds of promotion (2.2.3a step 4); Promotion questions (2.2.3a step 12) |
-| Product trials | “Tell everybody” (2.2.3 part 1) step 3, 6 | Kinds of promotion (2.2.3a step 4); Explain: product trials (2.2.3a step 14) |
-| Special offers | “Tell everybody” (2.2.3 part 1) step 3, 8 | Kinds of promotion (2.2.3a step 4) |
-| Branding | “Tell everybody” (2.2.3 part 1) step 3 | Kinds of promotion (2.2.3a step 4); Promotion questions (2.2.3a step 12) |
-| Choosing for each segment | “Tell everybody” (2.2.3 part 1) step 6, 8 | Promotion for each group (2.2.3a step 7); Case: state a method (case study step 7) |
-| Targeted online advertising | “Pip gets famous” (2.2.3 part 2) step 4, 6, 8 | Online promotion (2.2.3b step 5); Online: good and bad (2.2.3b step 7); Online promotion questions (2.2.3b step 10) |
-| Viral advertising | “Pip gets famous” (2.2.3 part 2) step 2, 3, 4, 6 | Online promotion (2.2.3b step 5); Online: good and bad (2.2.3b step 7); Online promotion questions (2.2.3b step 10); Discuss: social media (2.2.3b step 14) |
-| E-newsletters | “Pip gets famous” (2.2.3 part 2) step 4, 6 | Online promotion (2.2.3b step 5); Online: good and bad (2.2.3b step 7) |
+| Advertising | “Ways to promote” (2.2.3 part 1) step 3, 5, 8 | Kinds of promotion (2.2.3a step 4); Is the promotion worth it? (2.2.3a step 10) |
+| Sponsorship | “Ways to promote” (2.2.3 part 1) step 3, 8 | Kinds of promotion (2.2.3a step 4); Promotion questions (2.2.3a step 12) |
+| Product trials | “Ways to promote” (2.2.3 part 1) step 3, 6 | Kinds of promotion (2.2.3a step 4); Explain: product trials (2.2.3a step 14) |
+| Special offers | “Ways to promote” (2.2.3 part 1) step 3, 8 | Kinds of promotion (2.2.3a step 4) |
+| Branding | “Ways to promote” (2.2.3 part 1) step 3 | Kinds of promotion (2.2.3a step 4); Promotion questions (2.2.3a step 12) |
+| Choosing for each segment | “Ways to promote” (2.2.3 part 1) step 6, 8 | Promotion for each group (2.2.3a step 7); Case: state a method (case study step 7) |
+| Targeted online advertising | “Promoting online” (2.2.3 part 2) step 4, 6, 8 | Online promotion (2.2.3b step 5); Online: good and bad (2.2.3b step 7); Online promotion questions (2.2.3b step 10) |
+| Viral advertising | “Promoting online” (2.2.3 part 2) step 2, 3, 4, 6 | Online promotion (2.2.3b step 5); Online: good and bad (2.2.3b step 7); Online promotion questions (2.2.3b step 10); Discuss: social media (2.2.3b step 14) |
+| E-newsletters | “Promoting online” (2.2.3 part 2) step 4, 6 | Online promotion (2.2.3b step 5); Online: good and bad (2.2.3b step 7) |
 
 ### 2.2.4 Place
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Retailers | “Shop or click?” (2.2.4) step 2, 4, 6, 8 | Retailer or e-tailer (2.2.4 step 3); Place questions (2.2.4 step 7) |
-| E-tailers | “Shop or click?” (2.2.4) step 2, 4, 6, 8 | Retailer or e-tailer (2.2.4 step 3); Place questions (2.2.4 step 7); Shop or website? (2.2.4 step 10); Explain: selling online (2.2.4 step 14) |
+| Retailers | “Shop or online?” (2.2.4) step 2, 4, 6, 8 | Retailer or e-tailer (2.2.4 step 3); Place questions (2.2.4 step 7) |
+| E-tailers | “Shop or online?” (2.2.4) step 2, 4, 6, 8 | Retailer or e-tailer (2.2.4 step 3); Place questions (2.2.4 step 7); Shop or website? (2.2.4 step 10); Explain: selling online (2.2.4 step 14) |
 
 ### 2.2.5 Using the marketing mix to make decisions
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| How each part affects the others | “All four Ps at once” (2.2.5) step 2, 7 | One P changes another (2.2.5 step 3); The whole mix (2.2.5 step 9) |
-| Building a competitive advantage | “All four Ps at once” (2.2.5) step 4, 5, 7 | The whole mix (2.2.5 step 9); Where’s the advantage? (2.2.5 step 6); Discuss: winning with the mix (2.2.5 step 13) |
-| Making decisions with the whole mix | “All four Ps at once” (2.2.5) step 2, 7 | One P changes another (2.2.5 step 3); Discuss: winning with the mix (2.2.5 step 13); Case: evaluate (case study step 11) |
+| How each part affects the others | “Using all four Ps” (2.2.5) step 2, 7 | One P changes another (2.2.5 step 3); The whole mix (2.2.5 step 9) |
+| Building a competitive advantage | “Using all four Ps” (2.2.5) step 4, 5, 7 | The whole mix (2.2.5 step 9); Where’s the advantage? (2.2.5 step 6); Discuss: winning with the mix (2.2.5 step 13) |
+| Making decisions with the whole mix | “Using all four Ps” (2.2.5) step 2, 7 | One P changes another (2.2.5 step 3); Discuss: winning with the mix (2.2.5 step 13); Case: evaluate (case study step 11) |
 
 ## 2.3 Making and selling
 
@@ -382,52 +382,52 @@ Averages are practised in Topic Practice.
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| What operations is for | “Ten thousand umbrellas” (2.3.1 part 1) step 2, 3 | Making things (2.3.1a step 12) |
-| Job production | “Ten thousand umbrellas” (2.3.1 part 1) step 4, 6, 7, 10 | Job, batch or flow? (2.3.1a step 5); Good and bad points (2.3.1a step 13); Making things (2.3.1a step 12) |
-| Batch production | “Ten thousand umbrellas” (2.3.1 part 1) step 4, 6, 7, 10 | Job, batch or flow? (2.3.1a step 5); Good and bad points (2.3.1a step 13); Making things (2.3.1a step 12) |
-| Flow production | “Ten thousand umbrellas” (2.3.1 part 1) step 4, 6, 7, 10 | Job, batch or flow? (2.3.1a step 5); Good and bad points (2.3.1a step 13); Making things (2.3.1a step 12); Explain: flow production (2.3.1a step 16) |
-| Effect on productivity, costs and prices | “Ten thousand umbrellas” (2.3.1 part 1) step 8, 9 | Making things (2.3.1a step 12); Explain: flow production (2.3.1a step 16) |
-| Technology: cost | “The robot arm” (2.3.1 part 2) step 2, 6, 8 | What did it change? (2.3.1b step 3); Does the machine help? (2.3.1b step 7); What the machine saves (2.3.1b step 10); Technology in the workshop (2.3.1b step 12) |
-| Technology: productivity | “The robot arm” (2.3.1 part 2) step 2, 6, 8 | What did it change? (2.3.1b step 3); Does the machine help? (2.3.1b step 7); Discuss: using robots (2.3.1b step 14) |
-| Technology: quality | “The robot arm” (2.3.1 part 2) step 2, 8 | What did it change? (2.3.1b step 3); Does the machine help? (2.3.1b step 7); Technology in the workshop (2.3.1b step 12) |
-| Technology: flexibility | “The robot arm” (2.3.1 part 2) step 2, 6, 8 | What did it change? (2.3.1b step 3); Does the machine help? (2.3.1b step 7); Technology in the workshop (2.3.1b step 12); Discuss: using robots (2.3.1b step 14) |
+| What operations is for | “Three ways to make things” (2.3.1 part 1) step 2, 3 | Making things (2.3.1a step 12) |
+| Job production | “Three ways to make things” (2.3.1 part 1) step 4, 6, 7, 10 | Job, batch or flow? (2.3.1a step 5); Good and bad points (2.3.1a step 13); Making things (2.3.1a step 12) |
+| Batch production | “Three ways to make things” (2.3.1 part 1) step 4, 6, 7, 10 | Job, batch or flow? (2.3.1a step 5); Good and bad points (2.3.1a step 13); Making things (2.3.1a step 12) |
+| Flow production | “Three ways to make things” (2.3.1 part 1) step 4, 6, 7, 10 | Job, batch or flow? (2.3.1a step 5); Good and bad points (2.3.1a step 13); Making things (2.3.1a step 12); Explain: flow production (2.3.1a step 16) |
+| Effect on productivity, costs and prices | “Three ways to make things” (2.3.1 part 1) step 8, 9 | Making things (2.3.1a step 12); Explain: flow production (2.3.1a step 16) |
+| Technology: cost | “Machines and technology” (2.3.1 part 2) step 2, 6, 8 | What did it change? (2.3.1b step 3); Does the machine help? (2.3.1b step 7); What the machine saves (2.3.1b step 10); Technology in the workshop (2.3.1b step 12) |
+| Technology: productivity | “Machines and technology” (2.3.1 part 2) step 2, 6, 8 | What did it change? (2.3.1b step 3); Does the machine help? (2.3.1b step 7); Discuss: using robots (2.3.1b step 14) |
+| Technology: quality | “Machines and technology” (2.3.1 part 2) step 2, 8 | What did it change? (2.3.1b step 3); Does the machine help? (2.3.1b step 7); Technology in the workshop (2.3.1b step 12) |
+| Technology: flexibility | “Machines and technology” (2.3.1 part 2) step 2, 6, 8 | What did it change? (2.3.1b step 3); Does the machine help? (2.3.1b step 7); Technology in the workshop (2.3.1b step 12); Discuss: using robots (2.3.1b step 14) |
 
 ### 2.3.2 Working with suppliers
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Managing stock: too little and too much | “The empty shelf” (2.3.2 part 1) step 2, 3 | Too little or too much? (2.3.2a step 11); Explain: too much stock (2.3.2a step 15) |
-| Reading bar gate stock graphs | “The empty shelf” (2.3.2 part 1) step 4, 5, 7, 9 | Lines on a stock graph (2.3.2a step 6); Read a stock graph (2.3.2a step 8) |
-| Stock graphs: maximum stock | “The empty shelf” (2.3.2 part 1) step 5, 9 | Lines on a stock graph (2.3.2a step 6); Read a stock graph (2.3.2a step 8) |
-| Stock graphs: reorder level | “The empty shelf” (2.3.2 part 1) step 5, 9 | Lines on a stock graph (2.3.2a step 6); Read a stock graph (2.3.2a step 8); When to reorder (2.3.2a step 13) |
-| Stock graphs: buffer (minimum) stock | “The empty shelf” (2.3.2 part 1) step 5, 9 | Lines on a stock graph (2.3.2a step 6); When to reorder (2.3.2a step 13) |
-| Stock graphs: lead time and order size | “The empty shelf” (2.3.2 part 1) step 7, 9 | Read a stock graph (2.3.2a step 8); When to reorder (2.3.2a step 13) |
-| Just in time | “Who do you trust?” (2.3.2 part 2) step 2, 3 | Just in time: good or bad? (2.3.2b step 4); Stock and suppliers (2.3.2b step 12); Case: state a risk (case study step 7) |
-| Procurement: quality | “Who do you trust?” (2.3.2 part 2) step 5, 8 | What makes a good supplier? (2.3.2b step 6); Discuss: a cheaper supplier (2.3.2b step 14) |
-| Procurement: delivery | “Who do you trust?” (2.3.2 part 2) step 5, 7, 8 | What makes a good supplier? (2.3.2b step 6); The cost of an order (2.3.2b step 10); Case: which topic (case study step 8) |
-| Procurement: availability | “Who do you trust?” (2.3.2 part 2) step 5, 8 | What makes a good supplier? (2.3.2b step 6) |
-| Procurement: cost | “Who do you trust?” (2.3.2 part 2) step 5, 8 | What makes a good supplier? (2.3.2b step 6); The cost of an order (2.3.2b step 10); Discuss: a cheaper supplier (2.3.2b step 14) |
-| Procurement: trust | “Who do you trust?” (2.3.2 part 2) step 5, 8 | What makes a good supplier? (2.3.2b step 6) |
-| Effects on costs, reputation and customer satisfaction | “Who do you trust?” (2.3.2 part 2) step 7, 8 | Stock and suppliers (2.3.2b step 12); Discuss: a cheaper supplier (2.3.2b step 14) |
+| Managing stock: too little and too much | “Managing stock” (2.3.2 part 1) step 2, 3 | Too little or too much? (2.3.2a step 11); Explain: too much stock (2.3.2a step 15) |
+| Reading bar gate stock graphs | “Managing stock” (2.3.2 part 1) step 4, 5, 7, 9 | Lines on a stock graph (2.3.2a step 6); Read a stock graph (2.3.2a step 8) |
+| Stock graphs: maximum stock | “Managing stock” (2.3.2 part 1) step 5, 9 | Lines on a stock graph (2.3.2a step 6); Read a stock graph (2.3.2a step 8) |
+| Stock graphs: reorder level | “Managing stock” (2.3.2 part 1) step 5, 9 | Lines on a stock graph (2.3.2a step 6); Read a stock graph (2.3.2a step 8); When to reorder (2.3.2a step 13) |
+| Stock graphs: buffer (minimum) stock | “Managing stock” (2.3.2 part 1) step 5, 9 | Lines on a stock graph (2.3.2a step 6); When to reorder (2.3.2a step 13) |
+| Stock graphs: lead time and order size | “Managing stock” (2.3.2 part 1) step 7, 9 | Read a stock graph (2.3.2a step 8); When to reorder (2.3.2a step 13) |
+| Just in time | “Choosing a supplier” (2.3.2 part 2) step 2, 3 | Just in time: good or bad? (2.3.2b step 4); Stock and suppliers (2.3.2b step 12); Case: state a risk (case study step 7) |
+| Procurement: quality | “Choosing a supplier” (2.3.2 part 2) step 5, 8 | What makes a good supplier? (2.3.2b step 6); Discuss: a cheaper supplier (2.3.2b step 14) |
+| Procurement: delivery | “Choosing a supplier” (2.3.2 part 2) step 5, 7, 8 | What makes a good supplier? (2.3.2b step 6); The cost of an order (2.3.2b step 10); Case: which topic (case study step 8) |
+| Procurement: availability | “Choosing a supplier” (2.3.2 part 2) step 5, 8 | What makes a good supplier? (2.3.2b step 6) |
+| Procurement: cost | “Choosing a supplier” (2.3.2 part 2) step 5, 8 | What makes a good supplier? (2.3.2b step 6); The cost of an order (2.3.2b step 10); Discuss: a cheaper supplier (2.3.2b step 14) |
+| Procurement: trust | “Choosing a supplier” (2.3.2 part 2) step 5, 8 | What makes a good supplier? (2.3.2b step 6) |
+| Effects on costs, reputation and customer satisfaction | “Choosing a supplier” (2.3.2 part 2) step 7, 8 | Stock and suppliers (2.3.2b step 12); Discuss: a cheaper supplier (2.3.2b step 14) |
 
 ### 2.3.3 Managing quality
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Quality control | “Wonky Wednesday” (2.3.3) step 2, 5, 7 | Control or assurance? (2.3.3 step 4); Quality questions (2.3.3 step 11); Case: outline (case study step 5) |
-| Quality assurance | “Wonky Wednesday” (2.3.3) step 2, 3, 5, 7 | Control or assurance? (2.3.3 step 4); Quality questions (2.3.3 step 11); Explain: quality assurance (2.3.3 step 13); Case: justify (case study step 11) |
-| Effect on cost and competitive advantage | “Wonky Wednesday” (2.3.3) step 6, 7 | What mistakes cost (2.3.3 step 9); Why quality pays (2.3.3 step 10); Quality questions (2.3.3 step 11); Case: a year of waste (case study step 6) |
+| Quality control | “Checking quality” (2.3.3) step 2, 5, 7 | Control or assurance? (2.3.3 step 4); Quality questions (2.3.3 step 11); Case: outline (case study step 5) |
+| Quality assurance | “Checking quality” (2.3.3) step 2, 3, 5, 7 | Control or assurance? (2.3.3 step 4); Quality questions (2.3.3 step 11); Explain: quality assurance (2.3.3 step 13); Case: justify (case study step 11) |
+| Effect on cost and competitive advantage | “Checking quality” (2.3.3) step 6, 7 | What mistakes cost (2.3.3 step 9); Why quality pays (2.3.3 step 10); Quality questions (2.3.3 step 11); Case: a year of waste (case study step 6) |
 
 ### 2.3.4 The sales process
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Product knowledge | “Wake up, Pip!” (2.3.4) step 3, 7 | The sales process (2.3.4 step 4); Good service or bad? (2.3.4 step 10); Explain: product knowledge (2.3.4 step 13) |
-| Speed and efficiency | “Wake up, Pip!” (2.3.4) step 3, 7 | The sales process (2.3.4 step 4); Good service or bad? (2.3.4 step 10) |
-| Customer engagement | “Wake up, Pip!” (2.3.4) step 3, 7 | The sales process (2.3.4 step 4); Good service or bad? (2.3.4 step 10) |
-| Responding to feedback | “Wake up, Pip!” (2.3.4) step 3 | The sales process (2.3.4 step 4); Good service or bad? (2.3.4 step 10); Good service (2.3.4 step 11) |
-| After-sales service | “Wake up, Pip!” (2.3.4) step 3, 5, 7 | The sales process (2.3.4 step 4); Good service or bad? (2.3.4 step 10); Good service (2.3.4 step 11) |
-| Why good service matters | “Wake up, Pip!” (2.3.4) step 6 | Good service (2.3.4 step 11); Explain: product knowledge (2.3.4 step 13) |
+| Product knowledge | “Good customer service” (2.3.4) step 3, 7 | The sales process (2.3.4 step 4); Good service or bad? (2.3.4 step 10); Explain: product knowledge (2.3.4 step 13) |
+| Speed and efficiency | “Good customer service” (2.3.4) step 3, 7 | The sales process (2.3.4 step 4); Good service or bad? (2.3.4 step 10) |
+| Customer engagement | “Good customer service” (2.3.4) step 3, 7 | The sales process (2.3.4 step 4); Good service or bad? (2.3.4 step 10) |
+| Responding to feedback | “Good customer service” (2.3.4) step 3 | The sales process (2.3.4 step 4); Good service or bad? (2.3.4 step 10); Good service (2.3.4 step 11) |
+| After-sales service | “Good customer service” (2.3.4) step 3, 5, 7 | The sales process (2.3.4 step 4); Good service or bad? (2.3.4 step 10); Good service (2.3.4 step 11) |
+| Why good service matters | “Good customer service” (2.3.4) step 6 | Good service (2.3.4 step 11); Explain: product knowledge (2.3.4 step 13) |
 
 ## 2.4 Finance (not built yet)
 
@@ -553,9 +553,9 @@ Opened from the button on the topic map. Every model answer is counted against i
 | Lesson | What it trains | Questions |
 |---|---|---|
 | How the papers work | How the papers work | Exam timing; Which section is it in? |
-| Linked steps: because, as a result | Linked steps | Pick the connective; One point or two? |
+| Linked steps: because, as a result | Linked steps | Choose the joining words; One point or two? |
 | Using the case study: what counts | Using the case study | Counts or doesn’t count; Copied or used? |
-| Working, units and 2 decimal places | Calculate | Break-even, exam style; Write it to 2 decimal places; Calculate to 2 decimal places; Pick the unit |
+| Working, units and 2 decimal places | Calculate | Break-even, exam style; Write it to 2 decimal places; Calculate to 2 decimal places; Choose the unit |
 | State and Outline: Paws Up | State and Outline | State practice; Outline practice |
 | State and Outline: Brightside | State and Outline again | Copied or used?; State practice; Outline practice |
 | How to do it | Explain | Start with the point; One point or two? |
@@ -569,7 +569,7 @@ Opened from the button on the topic map. Every model answer is counted against i
 | Practice: Squeaky Soles | Justify practice | Justify practice |
 | How to do it: Paws Up | Evaluate | Evaluate practice |
 | Practice: Brightside | Evaluate practice | Evaluate practice |
-| Exam tricks: way or benefit, and getting unstuck | Exam tricks | Way or benefit?; Start with the point |
+| Exam tips: way or benefit, and what to do if you’re stuck | Exam tips | Way or benefit?; Start with the point |
 
 ## Topic Practice
 
@@ -577,14 +577,14 @@ New questions written for this game, by topic and marks. Graph questions make ne
 
 | Topic | 1 mark | 2 marks | 3 marks | 6 marks | 9 marks | 12 marks | Graphs | Calculations | Averages | Define, Give, Identify | Real, from your papers |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1.1 | 11 | 9 | 4 | 3 | 1 | 1 | 2 | 5 | 1 | 4 | 31 |
-| 1.2 | 20 | 11 | 6 | 6 | 1 | 1 | 4 | 4 | 1 | 4 | 51 |
-| 1.3 | 17 | 30 | 6 | 2 | 1 | 4 | 5 | 26 | 1 | 5 | 69 |
-| 1.4 | 16 | 13 | 4 | 4 | 5 | 2 | 2 | 8 | 1 | 4 | 44 |
-| 1.5 | 22 | 16 | 7 | 3 | 1 | 1 | 5 | 11 | 1 | 4 | 49 |
-| 2.1 | 18 | 11 | 3 | 3 | 3 | 1 | 3 | 8 | 1 | 4 | 42 |
-| 2.2 | 22 | 14 | 4 | 5 | 1 | 3 | 4 | 10 | 1 | 4 | 49 |
-| 2.3 | 18 | 13 | 4 | 2 | 1 | 1 | 3 | 10 | 1 | 4 | 56 |
+| Enterprise and entrepreneurship | 11 | 9 | 4 | 3 | 1 | 1 | 2 | 5 | 1 | 4 | 31 |
+| Spotting a business opportunity | 20 | 11 | 6 | 6 | 1 | 1 | 4 | 4 | 1 | 4 | 51 |
+| Putting a business idea into practice | 17 | 32 | 6 | 2 | 1 | 4 | 5 | 28 | 1 | 5 | 68 |
+| Making the business effective | 16 | 13 | 4 | 4 | 5 | 2 | 2 | 8 | 1 | 4 | 45 |
+| Understanding external influences | 22 | 16 | 7 | 3 | 1 | 1 | 5 | 11 | 1 | 4 | 51 |
+| Growing the business | 18 | 11 | 3 | 3 | 3 | 1 | 3 | 8 | 1 | 4 | 42 |
+| Making marketing decisions | 22 | 14 | 4 | 5 | 1 | 3 | 4 | 10 | 1 | 4 | 49 |
+| Making operational decisions | 18 | 13 | 4 | 2 | 1 | 1 | 3 | 10 | 1 | 4 | 56 |
 
 | Graph or table the game draws | Topics |
 |---|---|
