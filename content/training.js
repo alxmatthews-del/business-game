@@ -159,10 +159,10 @@
         [K.way('x-discuss', [[P('dice', { h: 48 })], 'Discuss is two rows of dominoes, with a gap between. Four dominoes in each row: a point, then three steps.'], [[P('dice', { h: 48 }), P('cat')], 'Lots of dominoes scattered on the floor knock nothing over. That’s a list of points with no **links**.'])],
         '**Discuss**: two paragraphs, three linked steps in each, and keep using the key term.'),
       T('x-discuss2', 'Discuss: two ideas joined', 'When it joins two ideas', [
-        intro([P('gamp', { h: 66, o: { badge: 1 } }), P('tag', { h: 40 })], 'Some questions join **two** ideas, like branding **and** adding value. Show you know both, and how they **connect**.'),
-        K.tap([P('chat', { h: 54 })], 'Say what each one is. Then join them.', [['Branding', 'gamp', 'A name, logo or look that people know.'], ['Added value', 'tag', 'When customers pay more than it cost to make.'], ['The join', 'dice', 'People trust the brand. **As a result**, they’ll pay more. That’s added value.']]),
+        intro([P('gamp', { h: 66, o: { badge: 1 } }), P('tag', { h: 40 })], 'Some questions join **two** ideas, like brand image **and** high prices. Show you know both, and how they **connect**.'),
+        K.tap([P('chat', { h: 54 })], 'Say what each one is. Then join them.', [['Brand image', 'gamp', 'What people think of when they hear the name.'], ['High prices', 'tag', 'Charging more than most rivals do.'], ['The join', 'dice', 'People trust the brand. **As a result**, they’ll pay more for it.']]),
         ...K.ask('x-discuss'), K.talk(cat('Try another?'), 'Next, a **[[Discuss]]** from any topic that’s on your mock. Two paragraphs. Three linked steps each.', { ph: 'prove' }), { ph: 'prove', make: any('Discuss', 1) }],
-        [K.way('x-discuss', [[P('gamp', { h: 66, o: { badge: 1 } })], 'Two plain umbrellas, both the same. One has a badge that everybody loves.'], [[P('gamp', { h: 66, o: { badge: 1 } }), P('tag', { h: 40 })], 'People pay more for the badge. The badge is **branding**. The extra money is **added value**.'])],
+        [K.way('x-discuss', [[P('gamp', { h: 66, o: { badge: 1 } })], 'Two plain umbrellas, both the same. One has a badge that everybody loves.'], [[P('gamp', { h: 66, o: { badge: 1 } }), P('tag', { h: 40 })], 'People pay more for the badge. The badge is the **brand**. The extra money is the **high price**.'])],
         'Two ideas in one question? Explain **both**, then show how one leads to the other.'),
 
       T('x-analyse1', 'Analyse', 'How to do it: Paws Up', [
