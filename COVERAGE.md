@@ -577,11 +577,11 @@ New questions written for this game, by topic and marks. Graph questions make ne
 
 | Topic | 1 mark | 2 marks | 3 marks | 6 marks | 9 marks | 12 marks | Graphs | Calculations | Averages | Define, Give, Identify | Real, from your papers |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1.1 | 11 | 9 | 3 | 3 | 1 | 1 | 2 | 5 | 1 | 4 | 22 |
-| 1.2 | 19 | 9 | 5 | 5 | 1 | 1 | 3 | 4 | 1 | 4 | 38 |
-| 1.3 | 14 | 25 | 5 | 2 | 1 | 3 | 5 | 21 | 1 | 4 | 40 |
-| 1.4 | 15 | 12 | 3 | 2 | 3 | 1 | 2 | 8 | 1 | 4 | 27 |
-| 1.5 | 21 | 14 | 5 | 2 | 1 | 1 | 5 | 11 | 1 | 4 | 30 |
+| 1.1 | 11 | 9 | 4 | 3 | 1 | 1 | 2 | 5 | 1 | 4 | 22 |
+| 1.2 | 20 | 11 | 6 | 6 | 1 | 1 | 4 | 4 | 1 | 4 | 38 |
+| 1.3 | 17 | 29 | 6 | 2 | 1 | 4 | 5 | 25 | 1 | 5 | 40 |
+| 1.4 | 16 | 13 | 4 | 4 | 5 | 2 | 2 | 8 | 1 | 4 | 27 |
+| 1.5 | 22 | 16 | 7 | 3 | 1 | 1 | 5 | 11 | 1 | 4 | 30 |
 | 2.1 | 18 | 11 | 3 | 3 | 3 | 1 | 3 | 8 | 1 | 4 | 26 |
 | 2.2 | 22 | 14 | 4 | 5 | 1 | 3 | 4 | 10 | 1 | 4 | 34 |
 | 2.3 | 18 | 13 | 4 | 2 | 1 | 1 | 3 | 10 | 1 | 4 | 40 |
@@ -600,6 +600,44 @@ New questions written for this game, by topic and marks. Graph questions make ne
 | Inflation graph | 1.5 |
 | Interest rate graph | 1.5, 1.3 |
 | Averages | 1.1, 1.2, 1.3, 1.4, 1.5, 2.1, 2.2, 2.3 |
+
+## Past Papers
+
+Whole papers that look like the real exam: white page, no hints, marking at the end. Real papers only appear from PDFs added on your own device. The game knows 11 of them by page number and position only.
+
+### Practice Paper 1, written for this game
+
+Section A: 35 marks, about 41 minutes. Section B: 30 marks, about 35 minutes. Section C: 25 marks, about 29 minutes. 4 calculations.
+
+| Question | Kind | Marks | Topic |
+|---|---|---|---|
+| 1(a) | Multiple choice | 1 | 1.3 |
+| 1(b) | Multiple choice | 1 | 1.4 |
+| 1(c) | Explain | 3 | 1.1 |
+| 1(d) | Explain | 3 | 1.5 |
+| 2(a) | Multiple choice | 2 | 1.2 |
+| 2(b) | Multiple choice | 2 | 1.5 |
+| 2(c) | Complete the table | 2 | 1.3 |
+| 2(d) | Explain | 3 | 1.4 |
+| 2(e) | Explain | 3 | 1.2 |
+| 3(a) | Multiple choice | 1 | 1.5 |
+| 3(b) | Calculate | 2 | 1.3 |
+| 3(c) | Explain | 3 | 1.3 |
+| 3(d) | Explain | 3 | 1.5 |
+| 3(e) | Discuss | 6 | 1.4 |
+| 4(a) | Outline | 2 | 1.2 |
+| 4(b) | Analyse | 6 | 1.2 |
+| 5(a) | Calculate | 2 | 1.3 |
+| 5(b) | Calculate | 2 | 1.3 |
+| 5(c) | Analyse | 6 | 1.5, 1.4 |
+| 6(a) | State | 1 | 1.3 |
+| 6(b) | Outline | 2 | 1.4 |
+| 6(c) | Justify | 9 | 1.4 |
+| 7(a) | Define | 1 | 1.3 |
+| 7(b) | Identify | 1 | 1.2 |
+| 7(c) | Outline | 2 | 1.5 |
+| 7(d) | Justify | 9 | 1.4 |
+| 7(e) | Evaluate | 12 | 1.4, 1.3 |
 
 ## Case studies
 
