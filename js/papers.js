@@ -27,7 +27,9 @@
     if (old.length) { P.stale = old; }
     return P;
   })());
-  P.has = id => !!(P.cuts[id] && P.cuts[id].v === CUT);
+  /* June 2025 could be used as a mock, so it stays out of sight until the switch in My papers is on. The PDFs are kept. */
+  P.off = id => /^25-/.test(id) && !G.S.set.j25;
+  P.has = id => !!(P.cuts[id] && P.cuts[id].v === CUT) && !P.off(id);
   P.count = () => Object.keys(G.PWHERE).filter(P.has).length;
 
   /* ---------------- the PDF reader ---------------- */
@@ -113,11 +115,13 @@
   /* ---------------- the "Add my papers" page ---------------- */
   P.page = async function (back) {
     await P.load(); const sheet = G.ui.sheet;
-    const have = f => !!P.files[f], L = P.order(), n = P.count(), qs = L.filter(P.has).reduce((a, id) => a + Object.keys(P.cuts[id].qs).length, 0);
+    const have = f => !!P.files[f], L = P.order().filter(id => !P.off(id)), late = P.order().some(id => /^25-/.test(id) && have(G.PWHERE[id].q)), n = P.count(), qs = L.filter(P.has).reduce((a, id) => a + Object.keys(P.cuts[id].qs).length, 0);
     sheet('My papers', `<div class="setcol addp"><b>${n ? `${n} paper${n === 1 ? '' : 's'} added: ${qs} real questions` : 'Add your past papers'}</b><p>${n ? 'They’re saved on this device only. You can add more at any time.' : 'Save the PDFs on this device first. Then tap the button and pick them **all together**. The game sorts them for you.'.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</p><label class="btn main addb">${n ? 'Add more papers' : 'Choose my PDFs'}<input type="file" accept="application/pdf,.pdf" multiple aria-label="Choose PDF papers"></label><div class="pgs" hidden><div class="bar"><i></i></div><p class="pt" aria-live="polite"></p></div><div class="msg" aria-live="polite"></div></div>`
       + `<div class="tcard"><div class="h"><b>Papers this game knows</b></div>${L.map(id => { const w = G.PWHERE[id], a = have(w.q), b = have(w.a); return `<div class="prow"><b>${NAME(id)}</b><span class="${a ? 'on' : ''}">${a ? '✓ Questions' : 'Questions: not added'}</span><span class="${b ? 'on' : ''}">${b ? '✓ Mark scheme' : 'Mark scheme: not added'}</span></div>`; }).join('')}</div>`
+      + `<div class="setrow"><div><b>Show June 2025</b><p>${late ? 'You’ve added it. ' : ''}It’s hidden, because it might be your mock. Turn this on after your mocks.</p></div>${G.ui.sw('j25', G.S.set.j25, '')}</div>`
       + (P.other.length ? `<div class="tcard"><div class="h"><b>Other papers</b></div><p class="job">The game can’t sort these into questions, but you can read them here.</p>${P.other.map(o => `<button type="button" class="nbtn" data-o="${o.id}"><span>${G.esc(o.name)}${o.ok ? '' : '<br><small>I couldn’t find 1BS0 in this one. Check it’s the right course.</small>'}</span><span class="d">Read</span></button>`).join('')}</div>` : '')
       + (Object.keys(P.files).length || P.other.length ? `<div class="setcol"><b>Take them off this device</b><p>This removes the PDFs from the game. Your progress stays.</p><button type="button" class="btn" data-a="clr">Remove my papers</button></div>` : ''), back);
+    G.ui.flip($('[data-sw=j25]', app), v => { G.S.set.j25 = v; G.save(); P.page(back); });
     const inp = $('input[type=file]', app), box = $('.pgs', app), msg = $('.msg', app);
     if (!P.ok) msg.innerHTML = '<p><b>This browser won’t keep files.</b> You can still use papers until you close the game. Private browsing is the usual reason.</p>';
     inp.onchange = async () => {

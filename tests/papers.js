@@ -25,8 +25,13 @@ function inspect() {
   await p.click('[data-a=prac]'); await p.click('[data-a=add]');
   const files = fs.readdirSync(dir).filter(f => /\.pdf$/i.test(f)).map(f => path.join(dir, f)), t = Date.now();
   await p.setInputFiles('input[type=file]', files); await p.waitForSelector('.msg.good', { timeout: 100000 });
-  const all = await p.evaluate(names => Object.values(G.PWHERE).filter(w => names.includes(w.q)).length, files.map(f => path.basename(f))), n = await p.evaluate(() => G.papers.count());
+  const all = await p.evaluate(names => Object.keys(G.PWHERE).filter(id => names.includes(G.PWHERE[id].q) && !G.papers.off(id)).length, files.map(f => path.basename(f))), n = await p.evaluate(() => G.papers.count());
   say(n === all, `${files.length} PDFs added together in ${Math.round((Date.now() - t) / 1000)}s: ${n} of ${all} papers sorted`);
+  /* June 2025 is kept but hidden, until its switch is on */
+  if (files.some(f => /2025\d{4}\.pdf$/.test(f))) {
+    const see = () => p.evaluate(() => [G.papers.count(), G.prac.allIds().filter(i => /^r:25/.test(i) && G.prac.ready(i)).length]), a = await see(); await p.click('[data-sw=j25]'); await p.waitForTimeout(200); const b = await see(); await p.click('[data-sw=j25]'); await p.waitForTimeout(200); const c = await see();
+    say(a[1] === 0 && b[0] === a[0] + 2 && b[1] > 50 && c[0] === a[0] && c[1] === 0, `June 2025 hidden, then shown (${b[1]} questions), then hidden again`);
+  }
   /* close it, open it again */
   await p.close(); p = await ctx.newPage(); watch(p); await p.goto(url);
   await p.evaluate(() => G.papers.load()); say(await p.evaluate(() => G.papers.count()) === all, 'still there after closing and opening');
