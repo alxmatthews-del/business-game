@@ -6,7 +6,7 @@ const FILES = {
   'manifest.webmanifest': 'e0bd992bc85ff983',
   'icons/icon-180.png': '04952b8142ca49c0',
   'css/fonts.css': 'bb1aa69a095a93cd',
-  'css/game.css': 'dc669e64a1fff1e4',
+  'css/game.css': 'fa0d8bc41b7c8a46',
   'css/exam.css': '212443bb22eaf6e8',
   'js/maths.js': '7a1ba728aa874517',
   'js/art.js': '231aba5a366eb403',
@@ -18,7 +18,7 @@ const FILES = {
   'js/core.js': 'aad5954d0ea4d649',
   'js/sound.js': 'c1fb2365f0f3da76',
   'js/world.js': 'd1c0df60dc885e3d',
-  'js/widgets.js': '55f762a942e3f004',
+  'js/widgets.js': '7b1e996f6cadf5f9',
   'js/charts.js': '342350c5089b5592',
   'js/games.js': 'db11575b85a2ce53',
   'js/games2.js': '6711b9526d2bd358',
@@ -60,7 +60,7 @@ const FILES = {
   'icons/icon-192.png': '1cfa46971818b7a4',
   'icons/icon-512.png': '18b59fd4a4c96c64'
 };
-const VERSION = '8e5694bdfb';
+const VERSION = '0f037c1356';
 const PRE = 'rainy-day-money-', NAME = PRE + VERSION, HERE = self.registration.scope;
 
 const hex = b => Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 16);
