@@ -25,7 +25,7 @@ Averages are practised in Topic Practice.
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
 | Risk: business failure | “Is it worth the risk?” (1.1.2) step 3 | Risk or reward (1.1.2 step 8); Name the risk or reward (1.1.2 step 10) |
-| Risk: losing money | “Is it worth the risk?” (1.1.2) step 2, 3, 7 | Risk or reward (1.1.2 step 8); Name the risk or reward (1.1.2 step 10); Explain: losing money (1.1.2 step 13); Case: state one risk (case study step 5) |
+| Risk: losing money | “Is it worth the risk?” (1.1.2) step 2, 3, 7 | Risk or reward (1.1.2 step 8); Name the risk or reward (1.1.2 step 10); Explain: losing money (1.1.2 step 13); Case: state one risk (case study step 4) |
 | Risk: lack of security | “Is it worth the risk?” (1.1.2) step 3, 4 | Risk or reward (1.1.2 step 8); Name the risk or reward (1.1.2 step 10) |
 | Reward: success | “Is it worth the risk?” (1.1.2) step 5 | Risk or reward (1.1.2 step 8); Name the risk or reward (1.1.2 step 10) |
 | Reward: profit | “Is it worth the risk?” (1.1.2) step 5, 7 | Risk or reward (1.1.2 step 8); Name the risk or reward (1.1.2 step 10); Two rewards (1.1.2 step 11) |
@@ -37,12 +37,12 @@ Averages are practised in Topic Practice.
 |---|---|---|
 | Making goods and services | “Why would anyone pay that?” (1.1.3) step 2 | Goods or services (1.1.3 step 2) |
 | Meeting customer needs | “Why would anyone pay that?” (1.1.3) step 3; “Where do ideas come from?” (1.1.1) step 7 | Why ideas appear (1.1.1 step 8) |
-| Adding value: what it means | “Why would anyone pay that?” (1.1.3) step 4, 8 | Value added (1.1.3 step 11); Case: value added (case study step 7); Explain: adding value (1.1.3 step 13) |
+| Adding value: what it means | “Why would anyone pay that?” (1.1.3) step 4, 8 | Value added (1.1.3 step 11); Case: value added (case study step 5); Explain: adding value (1.1.3 step 13) |
 | Adding value: convenience | “Why would anyone pay that?” (1.1.3) step 5, 8 | Ways to add value (1.1.3 step 10) |
 | Adding value: branding | “Why would anyone pay that?” (1.1.3) step 5 | Ways to add value (1.1.3 step 10); Explain: adding value (1.1.3 step 13) |
 | Adding value: quality | “Why would anyone pay that?” (1.1.3) step 5, 8 | Ways to add value (1.1.3 step 10) |
 | Adding value: design | “Why would anyone pay that?” (1.1.3) step 5, 8 | Ways to add value (1.1.3 step 10) |
-| Adding value: unique selling points | “Why would anyone pay that?” (1.1.3) step 5, 6, 8 | Ways to add value (1.1.3 step 10); What a USP is (1.1.3 step 12); Case: outline (case study step 9) |
+| Adding value: unique selling points | “Why would anyone pay that?” (1.1.3) step 5, 6, 8 | Ways to add value (1.1.3 step 10); What a USP is (1.1.3 step 12); Case: outline (case study step 7) |
 | What entrepreneurs do: organise resources | “Why would anyone pay that?” (1.1.3) step 7 | What entrepreneurs do (1.1.3 step 9) |
 | What entrepreneurs do: make decisions | “Why would anyone pay that?” (1.1.3) step 7 | What entrepreneurs do (1.1.3 step 9) |
 | What entrepreneurs do: take risks | “Why would anyone pay that?” (1.1.3) step 7; “Is it worth the risk?” (1.1.2) step 7 | What entrepreneurs do (1.1.3 step 9) |
@@ -64,7 +64,7 @@ Averages are practised in Topic Practice.
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
 | What research is for | “Ask before you make” (1.2.2 part 1) step 2 | Why do research (1.2.2a step 11); Discuss: market research (1.2.2b step 14) |
-| Primary: survey | “Ask before you make” (1.2.2 part 1) step 5, 9 | Primary or secondary (1.2.2a step 8); Pick the method (1.2.2a step 10); Case: state one method (case study step 5) |
+| Primary: survey | “Ask before you make” (1.2.2 part 1) step 5, 9 | Primary or secondary (1.2.2a step 8); Pick the method (1.2.2a step 10); Case: state one method (case study step 4) |
 | Primary: questionnaire | “Ask before you make” (1.2.2 part 1) step 5 | Spot the secondary research (1.2.2a step 13); Primary or secondary (1.2.2a step 8) |
 | Primary: focus group | “Ask before you make” (1.2.2 part 1) step 5, 9 | Primary or secondary (1.2.2a step 8); Pick the method (1.2.2a step 10); Explain: focus groups (1.2.2a step 15) |
 | Primary: observation | “Ask before you make” (1.2.2 part 1) step 5, 6 | Primary or secondary (1.2.2a step 8); Pick the method (1.2.2a step 10); Spot the secondary research (1.2.2a step 13) |
@@ -72,7 +72,7 @@ Averages are practised in Topic Practice.
 | Secondary: market reports | “Ask before you make” (1.2.2 part 1) step 7, 9 | Primary or secondary (1.2.2a step 8); Spot the secondary research (1.2.2a step 13) |
 | Secondary: government reports | “Ask before you make” (1.2.2 part 1) step 7, 9 | Primary or secondary (1.2.2a step 8); Spot the secondary research (1.2.2a step 13); Pick the method (1.2.2a step 10) |
 | Qualitative data | “Can you trust it?” (1.2.2 part 2) step 2 | Numbers or opinions (1.2.2b step 3); Which is qualitative (1.2.2b step 10); Finish the data sentence (1.2.2b step 11) |
-| Quantitative data | “Can you trust it?” (1.2.2 part 2) step 2 | Numbers or opinions (1.2.2b step 3); Which is qualitative (1.2.2b step 10); Finish the data sentence (1.2.2b step 11); Case: percentage (case study step 6) |
+| Quantitative data | “Can you trust it?” (1.2.2 part 2) step 2 | Numbers or opinions (1.2.2b step 3); Which is qualitative (1.2.2b step 10); Finish the data sentence (1.2.2b step 11); Case: percentage (case study step 5) |
 | Using social media for research | “Can you trust it?” (1.2.2 part 2) step 7 | Social media for research (1.2.2b step 12) |
 | Reliable data | “Can you trust it?” (1.2.2 part 2) step 4, 5, 6, 8 | Can you trust it (1.2.2b step 9); Finish the data sentence (1.2.2b step 11) |
 
@@ -96,9 +96,9 @@ Averages are practised in Topic Practice.
 | Strengths and weaknesses: price | “Fenn opens next door” (1.2.4) step 2, 3 | What are they comparing? (1.2.4 step 9); Read a table of rivals (1.2.4 step 10); Strengths and weaknesses (1.2.4 step 11) |
 | Strengths and weaknesses: quality | “Fenn opens next door” (1.2.4) step 2, 3 | What are they comparing? (1.2.4 step 9); Read a table of rivals (1.2.4 step 10); Strengths and weaknesses (1.2.4 step 11) |
 | Strengths and weaknesses: location | “Fenn opens next door” (1.2.4) step 2, 3 | What are they comparing? (1.2.4 step 9); Strengths and weaknesses (1.2.4 step 11) |
-| Strengths and weaknesses: product range | “Fenn opens next door” (1.2.4) step 2, 3 | What are they comparing? (1.2.4 step 9); Read a table of rivals (1.2.4 step 10); Strengths and weaknesses (1.2.4 step 11); Case: identify a strength (case study step 7) |
+| Strengths and weaknesses: product range | “Fenn opens next door” (1.2.4) step 2, 3 | What are they comparing? (1.2.4 step 9); Read a table of rivals (1.2.4 step 10); Strengths and weaknesses (1.2.4 step 11); Case: identify a strength (case study step 6) |
 | Strengths and weaknesses: customer service | “Fenn opens next door” (1.2.4) step 2, 8 | What are they comparing? (1.2.4 step 9); Strengths and weaknesses (1.2.4 step 11); What to do about a rival (1.2.4 step 12) |
-| How rivals change decisions | “Fenn opens next door” (1.2.4) step 4, 5, 6, 7, 8 | What to do about a rival (1.2.4 step 12); Explain: a new rival (1.2.4 step 14); Case: analyse (case study step 13) |
+| How rivals change decisions | “Fenn opens next door” (1.2.4) step 4, 5, 6, 7, 8 | What to do about a rival (1.2.4 step 12); Explain: a new rival (1.2.4 step 14); Case: analyse (case study step 11) |
 
 ## 1.3 Money
 
@@ -128,8 +128,8 @@ Averages are practised in Topic Practice.
 | Total costs | “Did we make money?” (1.3.2 part 1) step 6, 7 | Total costs (1.3.2a step 14) |
 | Profit and loss | “Did we make money?” (1.3.2 part 1) step 7, 8, 10 | Profit or loss (1.3.2a step 9); Profit, exam style (1.3.2a step 16); Formula: profit (1.3.2a step 15) |
 | Interest | “What does borrowing cost?” (1.3.2 part 4) step 2, 4, 5, 7 | What interest means (1.3.2d step 9); Interest % (1.3.2d step 6); Spot the slip: interest (1.3.2d step 12); Interest, exam style (1.3.2d step 13) |
-| Break-even level of output | “How many must I sell?” (1.3.2 part 2) step 2, 4, 5, 6, 10 | What each one leaves (1.3.2b step 11); Break-even units (1.3.2b step 7); Spot the slip: break-even (1.3.2b step 15); Break-even, exam style (1.3.2b step 16); Case: break-even (case study step 6) |
-| Margin of safety | “How safe is my stall?” (1.3.2 part 3) step 7, 8 | Margin of safety (1.3.2c step 9); Case: margin of safety (case study step 8) |
+| Break-even level of output | “How many must I sell?” (1.3.2 part 2) step 2, 4, 5, 6, 10 | What each one leaves (1.3.2b step 11); Break-even units (1.3.2b step 7); Spot the slip: break-even (1.3.2b step 15); Break-even, exam style (1.3.2b step 16); Case: break-even (case study step 4) |
+| Margin of safety | “How safe is my stall?” (1.3.2 part 3) step 7, 8 | Margin of safety (1.3.2c step 9); Case: margin of safety (case study step 6) |
 | Reading break-even charts | “How safe is my stall?” (1.3.2 part 3) step 2, 3, 4, 5, 6 | Read the chart (1.3.2c step 11); Read profit off a chart (1.3.2c step 15) |
 | What changes in price, cost and sales do to the chart | “How safe is my stall?” (1.3.2 part 3) step 10 | What moves break-even (1.3.2c step 13) |
 
@@ -152,8 +152,8 @@ Averages are practised in Topic Practice.
 | Short-term: trade credit | “Money for a small gap” (1.3.4 part 1) step 4, 5, 6 | Overdraft or trade credit (1.3.4a step 7); Short-term finance (1.3.4a step 8) |
 | Long-term: personal savings | “Money for something big” (1.3.4 part 2) step 2 | Match the source (1.3.4b step 7); All eight sources (1.3.4b step 8) |
 | Long-term: venture capital | “Money for something big” (1.3.4 part 2) step 4 | Match the source (1.3.4b step 7); All eight sources (1.3.4b step 8); Pick the best source (1.3.4b step 9) |
-| Long-term: share capital | “Money for something big” (1.3.4 part 2) step 3, 4 | Match the source (1.3.4b step 7); Loan or shares (1.3.4b step 10); Case: justify (case study step 15) |
-| Long-term: loan | “Money for something big” (1.3.4 part 2) step 2 | Match the source (1.3.4b step 7); Loan or shares (1.3.4b step 10); Case: justify (case study step 15) |
+| Long-term: share capital | “Money for something big” (1.3.4 part 2) step 3, 4 | Match the source (1.3.4b step 7); Loan or shares (1.3.4b step 10); Case: justify (case study step 11) |
+| Long-term: loan | “Money for something big” (1.3.4 part 2) step 2 | Match the source (1.3.4b step 7); Loan or shares (1.3.4b step 10); Case: justify (case study step 11) |
 | Long-term: retained profit | “Money for something big” (1.3.4 part 2) step 2 | Match the source (1.3.4b step 7); All eight sources (1.3.4b step 8); Pick the best source (1.3.4b step 9) |
 | Long-term: crowdfunding | “Money for something big” (1.3.4 part 2) step 4 | Match the source (1.3.4b step 7); Discuss: crowdfunding (1.3.4b step 12) |
 | Short-term or long-term? | “Money for a small gap” (1.3.4 part 1) step 2; “Money for something big” (1.3.4 part 2) step 5 | Short-term or long-term (1.3.4a step 10); All eight sources (1.3.4b step 8) |
@@ -165,7 +165,7 @@ Averages are practised in Topic Practice.
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
 | Limited liability | “Who pays if it goes wrong?” (1.4.1 part 1) step 3, 4, 8 | Limited or unlimited (1.4.1a step 9); Types of business (1.4.1a step 10); Which type fits best? (1.4.1a step 12); Explain: limited company (1.4.1a step 14) |
-| Unlimited liability | “Who pays if it goes wrong?” (1.4.1 part 1) step 2, 3, 8 | Limited or unlimited (1.4.1a step 9); What must the owner pay? (1.4.1a step 11); Types of business (1.4.1a step 10); Case: state a drawback (case study step 5) |
+| Unlimited liability | “Who pays if it goes wrong?” (1.4.1 part 1) step 2, 3, 8 | Limited or unlimited (1.4.1a step 9); What must the owner pay? (1.4.1a step 11); Types of business (1.4.1a step 10); Case: state a drawback (case study step 4) |
 | Sole trader: good and bad | “Who pays if it goes wrong?” (1.4.1 part 1) step 4, 7, 8 | Who owns it? (1.4.1a step 5); Types of business (1.4.1a step 10); Which type fits best? (1.4.1a step 12) |
 | Partnership: good and bad | “Who pays if it goes wrong?” (1.4.1 part 1) step 4, 6, 8 | Who owns it? (1.4.1a step 5); Types of business (1.4.1a step 10); Which type fits best? (1.4.1a step 12); Case: type of business (case study step 3) |
 | Private limited company: good and bad | “Who pays if it goes wrong?” (1.4.1 part 1) step 4, 6, 8 | Who owns it? (1.4.1a step 5); Types of business (1.4.1a step 10); Which type fits best? (1.4.1a step 12); Explain: limited company (1.4.1a step 14) |
@@ -179,7 +179,7 @@ Averages are practised in Topic Practice.
 | Near labour | “Where should we go?” (1.4.2) step 2, 3 | What does it need to be near? (1.4.2 step 9) |
 | Near materials | “Where should we go?” (1.4.2) step 2, 8 | What does it need to be near? (1.4.2 step 9); Where does it belong? (1.4.2 step 5); Choose from a table (1.4.2 step 10) |
 | Near competitors | “Where should we go?” (1.4.2) step 2 | What does it need to be near? (1.4.2 step 9); Choose from a table (1.4.2 step 10) |
-| Type of business | “Where should we go?” (1.4.2) step 5, 8 | Where does it belong? (1.4.2 step 5); Choose from a table (1.4.2 step 10); Case: justify (case study step 12) |
+| Type of business | “Where should we go?” (1.4.2) step 5, 8 | Where does it belong? (1.4.2 step 5); Choose from a table (1.4.2 step 10); Case: justify (case study step 10) |
 | The internet: online or a real building | “Where should we go?” (1.4.2) step 6, 7 | The internet and location (1.4.2 step 12); Where does it belong? (1.4.2 step 5) |
 
 ### 1.4.3 The marketing mix
@@ -249,7 +249,7 @@ Averages are practised in Topic Practice.
 | Employment law: recruitment | “No refunds!” (1.5.3) step 5, 8 | Employment law (1.5.3 step 6) |
 | Employment law: pay | “No refunds!” (1.5.3) step 5, 8 | Employment law (1.5.3 step 6); Explain: law and costs (1.5.3 step 14); A new wage law (1.5.5 step 10) |
 | Employment law: discrimination | “No refunds!” (1.5.3) step 5, 8 | Employment law (1.5.3 step 6) |
-| Employment law: health and safety | “No refunds!” (1.5.3) step 5, 7, 8 | Employment law (1.5.3 step 6); Which law? (1.5.3 step 9); Case: outline (case study step 8) |
+| Employment law: health and safety | “No refunds!” (1.5.3) step 5, 7, 8 | Employment law (1.5.3 step 6); Which law? (1.5.3 step 9); Case: outline (case study step 7) |
 | The cost of following the law | “No refunds!” (1.5.3) step 7 | Follow it or break it (1.5.3 step 10); Explain: law and costs (1.5.3 step 14); A new wage law (1.5.5 step 10) |
 | What happens if you break it | “No refunds!” (1.5.3) step 7 | Follow it or break it (1.5.3 step 10); Which law? (1.5.3 step 9) |
 
@@ -262,14 +262,14 @@ Averages are practised in Topic Practice.
 | Inflation | “Where did everybody go?” (1.5.4 part 1) step 5, 7, 8 | Jobs, incomes and prices (1.5.4a step 9); Percentage change (1.5.4a step 10); What changed? (1.5.4b step 10) |
 | Interest rates | “The pound has the wobbles” (1.5.4 part 2) step 2, 3, 4, 9 | Interest rates and tax (1.5.4b step 13); Discuss: interest rates (1.5.4b step 15); What changed? (1.5.4b step 10) |
 | Taxation | “The pound has the wobbles” (1.5.4 part 2) step 5, 9 | Interest rates and tax (1.5.4b step 13); What changed? (1.5.4b step 10) |
-| Exchange rates | “The pound has the wobbles” (1.5.4 part 2) step 6, 7, 8, 9 | Swap dollars for pounds (1.5.4b step 11); Strong pound: who wins? (1.5.4b step 12); What changed? (1.5.4b step 10); Case: exchange rate (case study step 5); Case: state an effect (case study step 6) |
+| Exchange rates | “The pound has the wobbles” (1.5.4 part 2) step 6, 7, 8, 9 | Swap dollars for pounds (1.5.4b step 11); Strong pound: who wins? (1.5.4b step 12); What changed? (1.5.4b step 10); Case: exchange rate (case study step 4); Case: state an effect (case study step 5) |
 
 ### 1.5.5 External influences
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Responding to technology | “Which way is the wind blowing?” (1.5.5) step 3, 6, 8 | Which influence? (1.5.5 step 4); Choose a response (1.5.5 step 12); Case: evaluate (case study step 13) |
-| Responding to law | “Which way is the wind blowing?” (1.5.5) step 3, 5, 8 | Which influence? (1.5.5 step 4); Choose a response (1.5.5 step 12); A new wage law (1.5.5 step 10); Case: outline (case study step 8) |
+| Responding to technology | “Which way is the wind blowing?” (1.5.5) step 3, 6, 8 | Which influence? (1.5.5 step 4); Choose a response (1.5.5 step 12); Case: evaluate (case study step 10) |
+| Responding to law | “Which way is the wind blowing?” (1.5.5) step 3, 5, 8 | Which influence? (1.5.5 step 4); Choose a response (1.5.5 step 12); A new wage law (1.5.5 step 10); Case: outline (case study step 7) |
 | Responding to the economy | “Which way is the wind blowing?” (1.5.5) step 3, 7, 8 | Which influence? (1.5.5 step 4); Good times, bad times (1.5.5 step 7); Choose a response (1.5.5 step 12); Explain: a response (1.5.5 step 14) |
 
 ## 2.1 Growing and going global
@@ -281,11 +281,11 @@ Averages are practised in Topic Practice.
 | Organic growth: new products | “Bigger than Mizzle” (2.1.1 part 1) step 2, 3, 4, 9 | Ways to grow (2.1.1a step 6); Organic or external? (2.1.1a step 8); Growing a business (2.1.1a step 10) |
 | Organic growth: new markets | “Bigger than Mizzle” (2.1.1 part 1) step 3, 4, 9 | Ways to grow (2.1.1a step 6); Organic or external? (2.1.1a step 8) |
 | External growth: merger | “Bigger than Mizzle” (2.1.1 part 1) step 5, 7 | Ways to grow (2.1.1a step 6); Organic or external? (2.1.1a step 8); Growing a business (2.1.1a step 10) |
-| External growth: takeover | “Bigger than Mizzle” (2.1.1 part 1) step 5, 7, 9 | Ways to grow (2.1.1a step 6); Organic or external? (2.1.1a step 8); Growing a business (2.1.1a step 10); Explain: takeover (2.1.1a step 15); Case: which topic (case study step 10); Case: justify (case study step 12) |
+| External growth: takeover | “Bigger than Mizzle” (2.1.1 part 1) step 5, 7, 9 | Ways to grow (2.1.1a step 6); Organic or external? (2.1.1a step 8); Growing a business (2.1.1a step 10); Explain: takeover (2.1.1a step 15); Case: which topic (case study step 8); Case: justify (case study step 10) |
 | Public limited companies | “Ring the bell” (2.1.1 part 2) step 6, 7, 8 | Public limited companies (2.1.1b step 11); Discuss: drawbacks of a plc (2.1.1b step 14) |
 | Internal finance: retained profit | “Ring the bell” (2.1.1 part 2) step 3, 9 | Money for growth (2.1.1b step 5); Internal or external finance? (2.1.1b step 10); Case: state a source (case study step 4) |
 | Internal finance: selling assets | “Ring the bell” (2.1.1 part 2) step 2, 3, 9 | Money for growth (2.1.1b step 5); Internal or external finance? (2.1.1b step 10) |
-| External finance: loan | “Ring the bell” (2.1.1 part 2) step 4, 9 | Money for growth (2.1.1b step 5); Internal or external finance? (2.1.1b step 10); Case: justify (case study step 12) |
+| External finance: loan | “Ring the bell” (2.1.1 part 2) step 4, 9 | Money for growth (2.1.1b step 5); Internal or external finance? (2.1.1b step 10); Case: justify (case study step 10) |
 | External finance: share capital | “Ring the bell” (2.1.1 part 2) step 4, 8, 9 | Money for growth (2.1.1b step 5); Internal or external finance? (2.1.1b step 10) |
 | Stock market flotation | “Ring the bell” (2.1.1 part 2) step 6, 7 | Internal or external finance? (2.1.1b step 10); Public limited companies (2.1.1b step 11); Discuss: drawbacks of a plc (2.1.1b step 14) |
 
@@ -313,7 +313,7 @@ Averages are practised in Topic Practice.
 | Multinationals | “A ship full of rivals” (2.1.3 part 1) step 5 | Global words (2.1.3a step 8) |
 | Tariffs | “A ship full of rivals” (2.1.3 part 1) step 6, 9 | Add a tariff (2.1.3a step 11); Global words (2.1.3a step 8); Global trade (2.1.3a step 13); Explain: tariffs (2.1.3a step 15) |
 | Trade blocs | “A ship full of rivals” (2.1.3 part 1) step 7, 9 | Global words (2.1.3a step 8); Global trade (2.1.3a step 13) |
-| Competing with e-commerce | “Umbrellas for Sunland” (2.1.3 part 2) step 2, 3, 7 | Selling abroad online (2.1.3b step 3); Competing abroad (2.1.3b step 8); Case: justify (case study step 12) |
+| Competing with e-commerce | “Umbrellas for Sunland” (2.1.3 part 2) step 2, 3, 7 | Selling abroad online (2.1.3b step 3); Competing abroad (2.1.3b step 8); Case: justify (case study step 10) |
 | Changing the marketing mix abroad | “Umbrellas for Sunland” (2.1.3 part 2) step 4, 6, 7 | Changing the mix abroad (2.1.3b step 5); Competing abroad (2.1.3b step 8); Discuss: a new mix abroad (2.1.3b step 13) |
 
 ### 2.1.4 Ethics, the environment and business
@@ -321,7 +321,7 @@ Averages are practised in Topic Practice.
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
 | Ethics against profit | “The seagull problem” (2.1.4) step 2, 3, 6, 7, 10 | Ethics or environment? (2.1.4 step 5); Trade-offs (2.1.4 step 11); The cost of being fair (2.1.4 step 13) |
-| The environment against profit | “The seagull problem” (2.1.4) step 4, 7, 10 | Ethics or environment? (2.1.4 step 5); Trade-offs (2.1.4 step 11); The cost of being fair (2.1.4 step 13); Case: greener packets (case study step 7) |
+| The environment against profit | “The seagull problem” (2.1.4) step 4, 7, 10 | Ethics or environment? (2.1.4 step 5); Trade-offs (2.1.4 step 11); The cost of being fair (2.1.4 step 13); Case: greener packets (case study step 5) |
 | Pressure groups and the marketing mix | “The seagull problem” (2.1.4) step 8, 10 | Pressure on the four Ps (2.1.4 step 9); Discuss: pressure groups (2.1.4 step 16); Case: outline (case study step 6) |
 
 ## 2.2 Marketing
@@ -331,19 +331,19 @@ Averages are practised in Topic Practice.
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
 | Design mix: function | “Not just any umbrella” (2.2.1 part 1) step 2, 3, 5, 8 | The design mix (2.2.1a step 4); Design and difference (2.2.1a step 10) |
-| Design mix: aesthetics | “Not just any umbrella” (2.2.1 part 1) step 3, 5, 8 | The design mix (2.2.1a step 4); Design and difference (2.2.1a step 10); Case: which topic (case study step 11) |
+| Design mix: aesthetics | “Not just any umbrella” (2.2.1 part 1) step 3, 5, 8 | The design mix (2.2.1a step 4); Design and difference (2.2.1a step 10); Case: which topic (case study step 9) |
 | Design mix: cost | “Not just any umbrella” (2.2.1 part 1) step 3, 5, 8 | The design mix (2.2.1a step 4); Design and difference (2.2.1a step 10) |
 | Product life cycle: every phase | “Your umbrella grows old” (2.2.1 part 2) step 2, 3, 4, 8 | Phases of the life cycle (2.2.1b step 5); Read a life cycle (2.2.1b step 9); Life cycle questions (2.2.1b step 11); Case: life cycle phase (case study step 4) |
-| Extension strategies | “Your umbrella grows old” (2.2.1 part 2) step 6, 8 | Extension strategies (2.2.1b step 7); Life cycle questions (2.2.1b step 11); Explain: extending a life (2.2.1b step 14); Case: outline (case study step 6) |
+| Extension strategies | “Your umbrella grows old” (2.2.1 part 2) step 6, 8 | Extension strategies (2.2.1b step 7); Life cycle questions (2.2.1b step 11); Explain: extending a life (2.2.1b step 14); Case: outline (case study step 5) |
 | Differentiation | “Not just any umbrella” (2.2.1 part 1) step 6, 7 | Design and difference (2.2.1a step 10); Explain: standing out (2.2.1a step 14) |
 
 ### 2.2.2 Price
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Pricing strategies | “What’s it worth?” (2.2.2) step 2, 3, 8 | High or low price (2.2.2 step 4); Pricing questions (2.2.2 step 11); Compare two prices (2.2.2 step 10); Discuss: low prices (2.2.2 step 14); Case: the new price (case study step 8); Case: evaluate (case study step 13) |
+| Pricing strategies | “What’s it worth?” (2.2.2) step 2, 3, 8 | High or low price (2.2.2 step 4); Pricing questions (2.2.2 step 11); Compare two prices (2.2.2 step 10); Discuss: low prices (2.2.2 step 14); Case: the new price (case study step 6); Case: evaluate (case study step 11) |
 | Influence of technology | “What’s it worth?” (2.2.2) step 5, 7 | What pushes the price (2.2.2 step 6); Pricing questions (2.2.2 step 11) |
-| Influence of competition | “What’s it worth?” (2.2.2) step 5, 8 | What pushes the price (2.2.2 step 6); Pricing questions (2.2.2 step 11); Case: evaluate (case study step 13) |
+| Influence of competition | “What’s it worth?” (2.2.2) step 5, 8 | What pushes the price (2.2.2 step 6); Pricing questions (2.2.2 step 11); Case: evaluate (case study step 11) |
 | Influence of market segments | “What’s it worth?” (2.2.2) step 5, 8 | What pushes the price (2.2.2 step 6) |
 | Influence of the life cycle | “What’s it worth?” (2.2.2) step 5, 8 | What pushes the price (2.2.2 step 6) |
 
@@ -356,7 +356,7 @@ Averages are practised in Topic Practice.
 | Product trials | “Tell everybody” (2.2.3 part 1) step 3, 6 | Kinds of promotion (2.2.3a step 4); Explain: product trials (2.2.3a step 14) |
 | Special offers | “Tell everybody” (2.2.3 part 1) step 3, 8 | Kinds of promotion (2.2.3a step 4) |
 | Branding | “Tell everybody” (2.2.3 part 1) step 3 | Kinds of promotion (2.2.3a step 4); Promotion questions (2.2.3a step 12) |
-| Choosing for each segment | “Tell everybody” (2.2.3 part 1) step 6, 8 | Promotion for each group (2.2.3a step 7); Case: state a method (case study step 9) |
+| Choosing for each segment | “Tell everybody” (2.2.3 part 1) step 6, 8 | Promotion for each group (2.2.3a step 7); Case: state a method (case study step 7) |
 | Targeted online advertising | “Pip gets famous” (2.2.3 part 2) step 4, 6, 8 | Online promotion (2.2.3b step 5); Online: good and bad (2.2.3b step 7); Online promotion questions (2.2.3b step 10) |
 | Viral advertising | “Pip gets famous” (2.2.3 part 2) step 2, 3, 4, 6 | Online promotion (2.2.3b step 5); Online: good and bad (2.2.3b step 7); Online promotion questions (2.2.3b step 10); Discuss: social media (2.2.3b step 14) |
 | E-newsletters | “Pip gets famous” (2.2.3 part 2) step 4, 6 | Online promotion (2.2.3b step 5); Online: good and bad (2.2.3b step 7) |
@@ -374,7 +374,7 @@ Averages are practised in Topic Practice.
 |---|---|---|
 | How each part affects the others | “All four Ps at once” (2.2.5) step 2, 7 | One P changes another (2.2.5 step 3); The whole mix (2.2.5 step 9) |
 | Building a competitive advantage | “All four Ps at once” (2.2.5) step 4, 5, 7 | The whole mix (2.2.5 step 9); Where’s the advantage? (2.2.5 step 6); Discuss: winning with the mix (2.2.5 step 13) |
-| Making decisions with the whole mix | “All four Ps at once” (2.2.5) step 2, 7 | One P changes another (2.2.5 step 3); Discuss: winning with the mix (2.2.5 step 13); Case: evaluate (case study step 13) |
+| Making decisions with the whole mix | “All four Ps at once” (2.2.5) step 2, 7 | One P changes another (2.2.5 step 3); Discuss: winning with the mix (2.2.5 step 13); Case: evaluate (case study step 11) |
 
 ## 2.3 Making and selling
 
@@ -402,9 +402,9 @@ Averages are practised in Topic Practice.
 | Stock graphs: reorder level | “The empty shelf” (2.3.2 part 1) step 5, 9 | Lines on a stock graph (2.3.2a step 6); Read a stock graph (2.3.2a step 8); When to reorder (2.3.2a step 13) |
 | Stock graphs: buffer (minimum) stock | “The empty shelf” (2.3.2 part 1) step 5, 9 | Lines on a stock graph (2.3.2a step 6); When to reorder (2.3.2a step 13) |
 | Stock graphs: lead time and order size | “The empty shelf” (2.3.2 part 1) step 7, 9 | Read a stock graph (2.3.2a step 8); When to reorder (2.3.2a step 13) |
-| Just in time | “Who do you trust?” (2.3.2 part 2) step 2, 3 | Just in time: good or bad? (2.3.2b step 4); Stock and suppliers (2.3.2b step 12); Case: state a risk (case study step 9) |
+| Just in time | “Who do you trust?” (2.3.2 part 2) step 2, 3 | Just in time: good or bad? (2.3.2b step 4); Stock and suppliers (2.3.2b step 12); Case: state a risk (case study step 7) |
 | Procurement: quality | “Who do you trust?” (2.3.2 part 2) step 5, 8 | What makes a good supplier? (2.3.2b step 6); Discuss: a cheaper supplier (2.3.2b step 14) |
-| Procurement: delivery | “Who do you trust?” (2.3.2 part 2) step 5, 7, 8 | What makes a good supplier? (2.3.2b step 6); The cost of an order (2.3.2b step 10); Case: which topic (case study step 10) |
+| Procurement: delivery | “Who do you trust?” (2.3.2 part 2) step 5, 7, 8 | What makes a good supplier? (2.3.2b step 6); The cost of an order (2.3.2b step 10); Case: which topic (case study step 8) |
 | Procurement: availability | “Who do you trust?” (2.3.2 part 2) step 5, 8 | What makes a good supplier? (2.3.2b step 6) |
 | Procurement: cost | “Who do you trust?” (2.3.2 part 2) step 5, 8 | What makes a good supplier? (2.3.2b step 6); The cost of an order (2.3.2b step 10); Discuss: a cheaper supplier (2.3.2b step 14) |
 | Procurement: trust | “Who do you trust?” (2.3.2 part 2) step 5, 8 | What makes a good supplier? (2.3.2b step 6) |
@@ -414,8 +414,8 @@ Averages are practised in Topic Practice.
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Quality control | “Wonky Wednesday” (2.3.3) step 2, 5, 7 | Control or assurance? (2.3.3 step 4); Quality questions (2.3.3 step 11); Case: outline (case study step 7) |
-| Quality assurance | “Wonky Wednesday” (2.3.3) step 2, 3, 5, 7 | Control or assurance? (2.3.3 step 4); Quality questions (2.3.3 step 11); Explain: quality assurance (2.3.3 step 13); Case: justify (case study step 14) |
+| Quality control | “Wonky Wednesday” (2.3.3) step 2, 5, 7 | Control or assurance? (2.3.3 step 4); Quality questions (2.3.3 step 11); Case: outline (case study step 5) |
+| Quality assurance | “Wonky Wednesday” (2.3.3) step 2, 3, 5, 7 | Control or assurance? (2.3.3 step 4); Quality questions (2.3.3 step 11); Explain: quality assurance (2.3.3 step 13); Case: justify (case study step 11) |
 | Effect on cost and competitive advantage | “Wonky Wednesday” (2.3.3) step 6, 7 | What mistakes cost (2.3.3 step 9); Why quality pays (2.3.3 step 10); Quality questions (2.3.3 step 11); Case: a year of waste (case study step 6) |
 
 ### 2.3.4 The sales process

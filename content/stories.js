@@ -30,4 +30,9 @@
      Every other step keeps its name, so a round saved halfway still opens in the right place. */
   Object.values(B).filter(b => b.n).forEach(b => { b.text = b.n.map(n => G.nights[n].steps.filter(s => s.type === 'read').map(s => s.text)).flat(); });
   Object.keys(R).forEach(n => { const N = G.nights[n]; let first = 1; N.steps = N.steps.filter(s => s.type !== 'read' || (first && (first = 0, 1))).map(s => s.type === 'read' ? { type: 'read', book: R[n], key: s.key, ph: s.ph, pic: s.pic } : s); });
+  /* with the reading in one place, a few steps change places so the same kind of activity never comes twice in a row.
+     Done here, after the steps have their keys, so a round saved halfway still opens. */
+  [['case-1.3', 'c13-topic', 'c13-be'], ['case-1.5', 'c15-outline', 'versus'], ['case-2.1', 'c21-outline', 'c21-cost'], ['case-2.3', 'c23-waste', 'c23-outline']].forEach(([n, a, b]) => {
+    const L = G.nights[n].steps, i = L.findIndex(s => s.q === a), j = L.findIndex(s => s.q === b || s.type === b); [L[i], L[j]] = [L[j], L[i]];
+  });
 })();

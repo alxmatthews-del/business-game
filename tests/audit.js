@@ -22,12 +22,12 @@
     const id = c ? `${c.n}/${e ? e.k || e.q || e.v || (e.w && 'way ' + e.w.join('#')) : ''}${e && e.q ? ':' + (e.why || '') : ''}` : 'home';
     const add = (kind, msg, n) => out.push({ kind, id, tag, msg, n: n || 0 });
     const st = $('.stage'), inn = $('.in'), pan = $('.panel'), w = innerWidth, h = innerHeight; if (!pan) return out;
-    const isRead = !!$('.read', inn), fb = $$('.fb', inn).map(readable).join(' '), panel = readable(inn), stage = st ? readable(st) : '';
+    const isRead = !!$('.read', inn) || inn.classList.contains('bkt'), fb = $$('.fb', inn).map(readable).join(' '), panel = readable(inn), stage = st ? readable(st) : '';
     const n = words(panel) + words(stage) - words(fb), nf = words(fb);
     if (!isRead) { if (n > 34) add('words', `${n} words: ${stage} || ${panel}`, n); if (nf > 34) add('feedback', `${nf} words: ${fb}`, nf); }
     const m = document.body.innerText.match(/undefined|NaN|\[object|\{[a-z]:|\[\[|\]\]|\*\*|Infinity|null/); if (m) add('junk', `“${m[0]}” in ${panel.slice(0, 120)}`);
     $$('.kw').forEach(k => { if (!G.word(k.dataset.w)) add('meaning', `no meaning for “${k.dataset.w}”`); });
-    if (inn.scrollHeight - inn.clientHeight > 6) add('scroll', `${inn.scrollHeight - inn.clientHeight}px hidden`, inn.scrollHeight - inn.clientHeight);
+    if (!inn.classList.contains('bkt') && inn.scrollHeight - inn.clientHeight > 6) /* a case study page is meant to scroll */ add('scroll', `${inn.scrollHeight - inn.clientHeight}px hidden`, inn.scrollHeight - inn.clientHeight);
     const fit = (sel, root) => $$(sel, root).filter(vis).forEach(x => {
       const r = x.getBoundingClientRect();
       if (r.left < -1 || r.right > w + 1) add('offside', `${sel} “${x.textContent.trim().slice(0, 30)}” ${Math.round(r.left)}..${Math.round(r.right)} of ${w}`);
