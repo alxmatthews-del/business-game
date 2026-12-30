@@ -20,7 +20,7 @@
   /* a few from a bigger set, each with the right card and two others to choose between */
   K.some = (r, things, pool, n, k) => { const ids = Object.keys(things); return r.sample(pool, n).map(q => [q[0], q[1], q[2], q[3], q[4], [q[2]].concat(r.sample(ids.filter(i => i !== q[2]), (k || 3) - 1))]); };
   /* a story told one line at a time: [[big words or a sum, meaning, picture], …] */
-  K.worked = (why, rows, o) => A({ type: 'worked', why, rows: rows.map(q => ({ sum: q[0], say: q[1], pic: q[2] })) }, o);
+  K.worked = (why, rows, o) => A({ type: 'worked', why, rows: rows.map(q => typeof q[2] === 'function' ? { sum: q[0], say: q[1], draw: q[2] } : { sum: q[0], say: q[1], pic: q[2] }) }, o);
   /* links [[role, hint, mark, right, why right, wrong, why wrong], …]  write [role, prompt, start, model, [ticks]] */
   K.chain = (cmd, marks, q, pic, links, write, o) => A({ type: 'chain', cmd, marks, q, pic, links: links.map(l => ({ role: l[0], hint: l[1], mark: l[2], opts: [{ t: l[3], ok: 1, why: l[4] }, { t: l[5], why: l[6] }].concat(l[7] ? [{ t: l[7], why: l[8] }] : []) })), write: write && A({ role: write[0], prompt: write[1], start: write[2], model: write[3], check: write[4] }, write[5]) }, o);
   K.write = (cmd, marks, q, pic, prompt, start, model, check, o) => A({ type: 'write', cmd, marks, q, pic, prompt, start, model, check }, o);

@@ -75,7 +75,7 @@
     const seen = ctx.sub || []; let cur = null;
     const draw = () => {
       const it = cur === null ? null : s.items[cur];
-      G.pic(ctx.stage, it ? (it.pic || [{ a: it.a, o: it.o, m: it.m, h: isWho(it.a) ? 92 : 66 }]) : s.pic);
+      if (it && it.draw) G.chartOn(ctx.stage, () => it.draw(ctx.stage)); else if (!it) G.scene(ctx, s); else G.pic(ctx.stage, it.pic || [{ a: it.a, o: it.o, m: it.m, h: isWho(it.a) ? 92 : 66 }]);
       ctx.inn.innerHTML = say(it ? it.say : s.say) + `<div class="opts pics ${s.items.length === 4 || s.items.length === 2 ? 'two' : 'three'}">` + s.items.map((x, i) => `<button type="button" class="opt ${i === cur ? 'sel' : ''} ${seen.includes(i) && i !== cur ? 'ok' : ''}" data-i="${i}">${s.nopic ? '' : G.art(x.a, x.o)}<span>${x.t}</span></button>`).join('') + '</div>';
       $$('.opt svg', ctx.inn).forEach(v => v.style.height = s.items.length > 4 ? 'min(44px,6vh)' : 'min(56px,7.5vh)');
       $$('.opt', ctx.inn).forEach(b => b.onclick = () => { cur = +b.dataset.i; if (!seen.includes(cur)) seen.push(cur); ctx.save(seen); G.snd('drop'); draw(); });
@@ -189,7 +189,7 @@
     let i = ctx.sub || 0; const n = s.rows.length;
     const draw = () => {
       const row = s.rows[i - 1], old = s.rows[i - 2];
-      G.scene(ctx, s, row && row.pic);
+      if (row && row.draw) G.chartOn(ctx.stage, () => row.draw(ctx.stage)); else G.scene(ctx, s, row && row.pic);
       if (i === 0) ctx.inn.innerHTML = say(s.why) + (s.data ? `<div class="data">${s.data.map(T).join('')}</div>` : '');
       else ctx.inn.innerHTML = (old ? `<div class="slate sum old">${T(old.sum)}</div>` : '') + `<div class="slate sum">${T(row.sum)}</div>` + say(row.say);
       ctx.count(i ? `Line ${i} of ${n}` : `${n} short line${n > 1 ? 's' : ''}`);

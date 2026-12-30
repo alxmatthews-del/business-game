@@ -143,16 +143,18 @@
   };
 
   /* ---------- pick a set of things inside a limit ----------
-     items:[{id,t,d:{money:10},give}], caps:[{id,t,max,k,unit}], rules:[{ok(on),say}], art, btn, yes */
+     items:[{id,t,s,d:{money:10},give}], caps:[{id,t,max,k,unit}], mins:[{id,t,min,no}], rules:[{ok(on),say}], art, btn, yes */
   W.pick = (s, ctx) => {
     const st = ctx.sub || { on: {}, last: null }, show1 = (c, n) => c.unit === '£' ? gbp(n) : `${n} ${n === 1 ? c.unit.replace(/s$/, '') : c.unit}`;
     const used = c => s.items.filter(q => st.on[q.id]).reduce((a, q) => a + ((q.d || {})[c.id] || 0), 0);
+    const goals = () => (s.mins || []).map(c => T(`{${used(c) >= c.min ? 'g' : 'q'}:${Math.max(0, Math.min(c.min, used(c)))} of ${c.min}|${c.t}}`)).join('');
     const draw = () => {
       G.pic(ctx.stage, typeof s.art === 'function' ? s.art(st.on) : s.art || s.pic); if (st.last) $$('.sp .im', ctx.stage).forEach(e => { e.style.animation = 'none'; });
-      ctx.inn.innerHTML = say(s.say) + (s.caps ? `<div class="data">${s.caps.map(c => T(`{${used(c) > c.max ? 'l' : c.k || 'c'}:${show1(c, c.max - used(c)).replace('-', '−')}|${c.t}}`)).join('')}</div>` : '') + `<div class="opts two">${s.items.map(q => `<button type="button" class="opt pk ${st.on[q.id] ? 'ok' : ''}" data-i="${q.id}" aria-pressed="${!!st.on[q.id]}"><b>${G.TF(q.t)}</b>${s.caps && q.d ? `<span>${s.caps.map(c => show1(c, q.d[c.id] || 0)).join(', ')}</span>` : q.s ? `<span>${G.TF(q.s)}</span>` : ''}</button>`).join('')}</div>`;
+      ctx.inn.innerHTML = say(s.say) + (s.caps ? `<div class="data">${s.caps.map(c => T(`{${used(c) > c.max ? 'l' : c.k || 'c'}:${show1(c, c.max - used(c)).replace('-', '−')}|${c.t}}`)).join('')}${goals()}</div>` : '') + `<div class="opts two">${s.items.map(q => `<button type="button" class="opt pk ${st.on[q.id] ? 'ok' : ''}" data-i="${q.id}" aria-pressed="${!!st.on[q.id]}"><b>${G.TF(q.t)}</b>${q.s ? `<span>${G.TF(q.s)}</span>` : s.caps && q.d ? `<span>${s.caps.map(c => show1(c, q.d[c.id] || 0)).join(', ')}</span>` : ''}</button>`).join('')}</div>`;
       $$('.opt', ctx.inn).forEach(b => b.onclick = () => { const id = b.dataset.i, q = s.items.find(x => x.id === id); st.on[id] = !st.on[id]; st.last = id; ctx.save(st); G.snd('coin'); draw(); if (st.on[id] && q.give) G.setFb(ctx, 'hint', q.give); });
       ctx.main(s.btn || 'Go', () => {
         const over = (s.caps || []).find(c => used(c) > c.max); if (over) { G.snd('no'); return G.setFb(ctx, 'no', `That’s ${show1(over, used(over) - over.max)} too much. Take something out.`); }
+        const low = (s.mins || []).find(c => used(c) < c.min); if (low && s.rules.every(q => q.first !== 1 || q.ok(st.on))) { G.snd('no'); return G.setFb(ctx, 'no', low.no); }
         const bad = s.rules.find(q => !q.ok(st.on)); if (bad) { G.snd('no'); return G.setFb(ctx, 'no', typeof bad.say === 'function' ? bad.say(st.on) : bad.say); }
         $$('.opt', ctx.inn).forEach(b => { b.disabled = true; }); ctx.right(typeof s.yes === 'function' ? s.yes(st.on) : s.yes, $('.opts', ctx.inn));
       });
