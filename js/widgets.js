@@ -51,7 +51,9 @@
   /* info: {cols:['You','Fenn'], rows:[['Price','£9','£6'], …]} is a small table to read from */
   const info = s => s.info ? `<table class="cf info"><tr><th></th>${s.info.cols.map(c => `<th>${T(c)}</th>`).join('')}</tr>${s.info.rows.map(r => `<tr>${r.map(c => `<td>${T(c)}</td>`).join('')}</tr>`).join('')}</table>` : '';
   G.infoHTML = info;
-  G.infoHTML = info;
+  /* what to press, in a few words. Left out when the question already says it. */
+  const how = (t, s) => s && /\b(tap|drag|pick|choose|move|build)\b/i.test(G.plain(s)) ? '' : `<p class="how">${T(t)}</p>`;
+  G.how = how;
   const nums = s => info(s) + (s.data && !s.data[0].k ? `<div class="data">${s.data.map(T).join('')}</div>` : '');
   G.numsHTML = nums;
   const fbHTML = (kind, html) => `<div class="fb ${kind}" role="status"><span class="ic">${kind === 'yes' ? G.ICON.tick : G.ICON.look}</span><div>${html}</div></div>`;
@@ -67,8 +69,8 @@
   W.guess = (s, ctx) => {
     G.scene(ctx, s);
     const pics = s.opts.every(o => o.a);
-    ctx.inn.innerHTML = say(s.say) + nums(s) + `<div class="opts ${pics ? 'pics ' + (s.opts.length === 3 ? 'three' : 'two') : ''}">` + s.opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o.a ? G.art(o.a, o.o) : ''}<span>${T(o.t)}</span></button>`).join('') + '</div>';
-    $$('.opt', ctx.inn).forEach(b => b.onclick = () => { const o = s.opts[b.dataset.i]; G.snd('drop'); $$('.opt', ctx.inn).forEach(x => x.classList.toggle('dim', x !== b)); b.classList.add('sel'); $$('.opt.dim', ctx.inn).forEach(x => x.style.display = 'none'); setFb(ctx, 'hint', o.fb); ctx.main(s.main || 'Let’s find out', ctx.next); });
+    ctx.inn.innerHTML = say(s.say) + nums(s) + how('Tap what you think. It’s OK to guess.', s.say) + `<div class="opts ${pics ? 'pics ' + (s.opts.length === 3 ? 'three' : 'two') : ''}">` + s.opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o.a ? G.art(o.a, o.o) : ''}<span>${T(o.t)}</span></button>`).join('') + '</div>';
+    $$('.opt', ctx.inn).forEach(b => b.onclick = () => { const o = s.opts[b.dataset.i]; G.snd('drop'); $$('.opt', ctx.inn).forEach(x => x.classList.toggle('dim', x !== b)); b.classList.add('sel'); $$('.opt.dim', ctx.inn).forEach(x => x.style.display = 'none'); setFb(ctx, 'hint', o.fb); ctx.main(s.main || 'Next', ctx.next); });
   };
 
   W.explore = (s, ctx) => {
@@ -76,7 +78,7 @@
     const draw = () => {
       const it = cur === null ? null : s.items[cur];
       if (it && it.draw) G.chartOn(ctx.stage, () => it.draw(ctx.stage)); else if (!it) G.scene(ctx, s); else G.pic(ctx.stage, it.pic || [{ a: it.a, o: it.o, m: it.m, h: isWho(it.a) ? 92 : 66 }]);
-      ctx.inn.innerHTML = say(it ? it.say : s.say) + `<div class="opts pics ${s.items.length === 4 || s.items.length === 2 ? 'two' : 'three'}">` + s.items.map((x, i) => `<button type="button" class="opt ${i === cur ? 'sel' : ''} ${seen.includes(i) && i !== cur ? 'ok' : ''}" data-i="${i}">${s.nopic ? '' : G.art(x.a, x.o)}<span>${x.t}</span></button>`).join('') + '</div>';
+      ctx.inn.innerHTML = say(it ? it.say : s.say) + (it ? seen.length < s.items.length ? how('Tap the next one.') : '' : how('Tap each one.', s.say)) + `<div class="opts pics ${s.items.length === 4 || s.items.length === 2 ? 'two' : 'three'}">` + s.items.map((x, i) => `<button type="button" class="opt ${i === cur ? 'sel' : ''} ${seen.includes(i) && i !== cur ? 'ok' : ''}" data-i="${i}">${s.nopic ? '' : G.art(x.a, x.o)}<span>${x.t}</span></button>`).join('') + '</div>';
       $$('.opt svg', ctx.inn).forEach(v => v.style.height = s.items.length > 4 ? 'min(44px,6vh)' : 'min(56px,7.5vh)');
       $$('.opt', ctx.inn).forEach(b => b.onclick = () => { cur = +b.dataset.i; if (!seen.includes(cur)) seen.push(cur); ctx.save(seen); G.snd('drop'); draw(); });
       ctx.main('Next', ctx.next, seen.length < s.items.length);
@@ -88,12 +90,12 @@
   W.gap = (s, ctx) => {
     G.scene(ctx, s); let miss = 0;
     const parts = s.say.split('___'), order = ctx.r.shuffle(s.words.map((w, i) => i));
-    ctx.inn.innerHTML = `<p class="say">${T(parts[0])}<button type="button" class="slot">?</button>${T(parts[1])}</p><div class="tray">${order.map(i => `<button type="button" class="card" data-i="${i}">${s.words[i]}</button>`).join('')}</div>`;
+    ctx.inn.innerHTML = `<p class="say">${T(parts[0])}<button type="button" class="slot">?</button>${T(parts[1])}</p>${how('Tap the missing word.')}<div class="tray">${order.map(i => `<button type="button" class="card" data-i="${i}">${s.words[i]}</button>`).join('')}</div>`;
     const slot = $('.slot', ctx.inn);
     G.dnd({ cards: () => $$('.card', ctx.inn), spots: () => [slot], one: true, drop: c => {
       const i = +c.dataset.i;
       if (i === (s.ok || 0)) { slot.textContent = s.words[i]; slot.classList.add('full'); slot.style.background = 'var(--profit)'; $('.tray', ctx.inn).remove(); G.snd('ok'); ctx.right(s.yes, slot, miss); }
-      else { miss++; c.classList.add('used'); c.style.opacity = .35; jolt(c); G.snd('no'); if (ctx.isQ && miss >= 1) ctx.wrong({ did: `You chose “${s.words[i]}”.`, why: s.no && s.no[i] ? s.no[i] : 'It is a real business word, so it sounds right.', fix: s.fix || s.yes }); else setFb(ctx, 'no', s.no && s.no[i] ? s.no[i] : 'Not that one. Try another word.'); }
+      else { miss++; c.classList.add('used'); c.style.opacity = .35; jolt(c); G.snd('no'); if (ctx.isQ && miss >= 1) ctx.wrong({ did: `You chose “${s.words[i]}”.`, why: s.no && s.no[i] ? s.no[i] : 'It is a real business word, so it sounds right.', fix: s.fix || `The missing word is **${s.words[s.ok || 0]}**. ${s.yes}` }); else setFb(ctx, 'no', s.no && s.no[i] ? s.no[i] : 'That’s not the word. Try another one.'); }
     } });
   };
 
@@ -101,23 +103,23 @@
   W.mcq = (s, ctx) => {
     G.scene(ctx, s);
     const idx = s.keep ? s.opts.map((o, i) => i) : ctx.r.shuffle(s.opts.map((o, i) => i)), pics = s.opts.every(o => o.a), need = s.opts.filter(o => o.ok).length, picked = [];
-    ctx.inn.innerHTML = (s.kick ? `<p class="kicker">${T(s.kick)}</p>` : '') + say(s.say) + nums(s) + `<div class="opts ${pics ? 'pics ' + (idx.length === 3 ? 'three' : 'two') : s.two ? 'two' : ''}">` + idx.map((i, k) => `<button type="button" class="opt" data-i="${i}">${s.exam ? `<span class="l">${'ABCDE'[k]}</span>` : ''}${s.opts[i].a ? G.art(s.opts[i].a, s.opts[i].o) : ''}<span>${T(s.opts[i].t).replace(/<\/?button[^>]*>/g, m => m[1] === '/' ? '</span>' : '<span class="n ' + ((m.match(/k-\w/) || [''])[0]) + '">')}</span></button>`).join('') + '</div>';
+    ctx.inn.innerHTML = (s.kick ? `<p class="kicker">${T(s.kick)}</p>` : '') + say(s.say) + nums(s) + how(need > 1 ? `Tap ${need} answers, then check them.` : 'Tap one answer.', need > 1 ? '' : s.say) + `<div class="opts ${pics ? 'pics ' + (idx.length === 3 ? 'three' : 'two') : s.two ? 'two' : ''}">` + idx.map((i, k) => `<button type="button" class="opt" data-i="${i}">${s.exam ? `<span class="l">${'ABCDE'[k]}</span>` : ''}${s.opts[i].a ? G.art(s.opts[i].a, s.opts[i].o) : ''}<span>${T(s.opts[i].t).replace(/<\/?button[^>]*>/g, m => m[1] === '/' ? '</span>' : '<span class="n ' + ((m.match(/k-\w/) || [''])[0]) + '">')}</span></button>`).join('') + '</div>';
     const all = $$('.opt', ctx.inn);
     all.forEach(b => b.onclick = () => {
       if (b.disabled) return; const o = s.opts[b.dataset.i];
-      if (need > 1) { if (picked.includes(b)) { picked.splice(picked.indexOf(b), 1); b.classList.remove('sel'); } else { picked.push(b); b.classList.add('sel'); } G.snd('tick'); ctx.main('Check', () => { const bad = picked.find(q => !s.opts[q.dataset.i].ok); all.forEach(q => { q.disabled = true; }); if (!bad) { picked.forEach(q => q.classList.add('ok')); ctx.right(s.yes, b); } else { bad.classList.add('no'); const w = s.opts[bad.dataset.i]; ctx.wrong({ did: `You picked “${G.plain(w.t)}”.`, why: w.why, fix: w.fix || s.fix }); } }, picked.length !== need); return; }
+      if (need > 1) { if (picked.includes(b)) { picked.splice(picked.indexOf(b), 1); b.classList.remove('sel'); } else { picked.push(b); b.classList.add('sel'); } G.snd('tick'); ctx.main('Check my answers', () => { const bad = picked.find(q => !s.opts[q.dataset.i].ok); all.forEach(q => { q.disabled = true; }); if (!bad) { picked.forEach(q => q.classList.add('ok')); ctx.right(s.yes, b); } else { bad.classList.add('no'); const w = s.opts[bad.dataset.i]; ctx.wrong({ did: `You picked “${G.plain(w.t)}”.`, why: w.why, fix: w.fix || s.fix }); } }, picked.length !== need); return; }
       all.forEach(q => { q.disabled = true; if (q !== b) q.classList.add('dim'); });
       if (o.ok) { b.classList.add('ok'); ctx.right(o.fb || s.yes, b); }
-      else { b.classList.add('no'); if (ctx.isQ) ctx.wrong({ did: `You picked “${G.plain(o.t)}”.`, why: o.why || 'It is easy to mix up.', fix: o.fix || s.fix }); else { G.snd('no'); setFb(ctx, 'no', o.fb || o.fix || o.why); setTimeout(() => { all.forEach(q => { q.classList.remove('dim'); if (q !== b) q.disabled = false; }); b.classList.remove('no'); b.classList.add('dim'); }, 500); } }
+      else { b.classList.add('no'); if (ctx.isQ) ctx.wrong({ did: `You picked “${G.plain(o.t)}”.`, why: o.why || 'These answers look alike.', fix: o.fix || s.fix }); else { G.snd('no'); setFb(ctx, 'no', o.fb || o.fix || o.why); setTimeout(() => { all.forEach(q => { q.classList.remove('dim'); if (q !== b) q.disabled = false; }); b.classList.remove('no'); b.classList.add('dim'); }, 500); } }
     });
-    if (need > 1) ctx.main('Check', null, true);
+    if (need > 1) ctx.main('Check my answers', null, true);
   };
 
   /* sort cards into bins, one card at a time */
   W.sort = (s, ctx) => {
     const cards = s.keep ? s.cards : ctx.r.shuffle(s.cards), st = ctx.sub || { i: 0, miss: 0 };
     G.scene(ctx, s);
-    ctx.inn.innerHTML = say(s.say) + `<div class="tray" style="min-height:74px"></div><div class="bins">${s.bins.map(b => `<button type="button" class="bin ${b.k ? 'k k-' + b.k : ''}" data-id="${b.id}">${b.a ? G.art(b.a, b.o) : ''}<span>${b.t}</span>${b.s ? `<small>${b.s}</small>` : ''}</button>`).join('')}</div>`;
+    ctx.inn.innerHTML = say(s.say) + how('Tap the card, then tap the right box.') + `<div class="tray" style="min-height:74px"></div><div class="bins">${s.bins.map(b => `<button type="button" class="bin ${b.k ? 'k k-' + b.k : ''}" data-id="${b.id}">${b.a ? G.art(b.a, b.o) : ''}<span>${b.t}</span>${b.s ? `<small>${b.s}</small>` : ''}</button>`).join('')}</div>`;
     const tray = $('.tray', ctx.inn), bins = $$('.bin', ctx.inn);
     const dd = G.dnd({ cards: () => $$('.card', tray), spots: () => bins, drop: (c, b) => {
       const card = cards[st.i];
@@ -125,7 +127,7 @@
       else { st.miss++; st.last = card; st.put = b.textContent; ctx.save(st); jolt(c); G.snd('no'); setFb(ctx, 'no', card.why); }
     } });
     const show = () => {
-      if (st.i >= cards.length) { tray.innerHTML = ''; tray.style.display = 'none'; bins.forEach(b => b.disabled = true); const lim = Math.max(1, Math.floor(cards.length / 4)); if (ctx.isQ && st.miss > lim) ctx.wrong({ did: `${st.miss} cards bounced back. One was “${G.plain(st.last.t)}”.`, why: s.trap || 'Some of these look alike.', fix: st.last.why }); else ctx.right(s.yes, bins[0], st.miss); return; }
+      if (st.i >= cards.length) { tray.innerHTML = ''; tray.style.display = 'none'; bins.forEach(b => b.disabled = true); const lim = Math.max(1, Math.floor(cards.length / 4)); if (ctx.isQ && st.miss > lim) ctx.wrong({ did: `You put ${st.miss} cards in the wrong box. One was “${G.plain(st.last.t)}”.`, why: s.trap || 'Some of these look alike.', fix: `“${G.plain(st.last.t)}” goes in **${G.plain((s.bins.find(b => b.id === st.last.bin) || {}).t || '')}**. ${st.last.why}` }); else ctx.right(s.yes, bins[0], st.miss); return; }
       const c = cards[st.i]; tray.innerHTML = `<button type="button" class="card">${c.a ? G.art(c.a, c.o) : ''}<span>${c.t}</span></button>`; dd.refresh(); ctx.count(`${cards.length - st.i} to sort`);
     };
     show();
@@ -138,11 +140,11 @@
       const q = rounds[st.i];
       G.pic(ctx.stage, [{ a: q.who, m: q.m || 'ok', say: q.ask, x: 50, h: 94, fx: 'walk', wet: q.wet, d: 0 }].concat(q.pic || []));
       const th = s.fixed ? s.things : ctx.r.shuffle(s.things.filter(x => !q.only || q.only.includes(x.id)));
-      ctx.inn.innerHTML = say(s.say) + `<div class="tray">${th.map(x => `<button type="button" class="card ${x.k ? 'k k-' + x.k : ''}" data-id="${x.id}" ${x.k ? '' : ''}>${x.a ? G.art(x.a, x.o) : ''}<span>${x.t}</span></button>`).join('')}</div>`;
+      ctx.inn.innerHTML = say(s.say) + how('Tap the right card.', s.say) + `<div class="tray">${th.map(x => `<button type="button" class="card ${x.k ? 'k k-' + x.k : ''}" data-id="${x.id}" ${x.k ? '' : ''}>${x.a ? G.art(x.a, x.o) : ''}<span>${x.t}</span></button>`).join('')}</div>`;
       ctx.count(`${st.i + 1} of ${rounds.length}`); ctx.main(null);
       const spot = $('.sp.who', ctx.stage);
       G.dnd({ cards: () => $$('.card', ctx.inn), spots: () => [spot], one: true, drop: c => {
-        if (c.dataset.id === q.ok) { G.pic(ctx.stage, [{ a: q.who, m: 'happy', arm: 'cheer', say: q.thanks || 'Yes! Thank you.', x: 50, h: 94, d: 0 }]); G.snd('ok'); $$('.card', ctx.inn).forEach(x => { x.classList.add('used'); if (x !== c) x.style.display = 'none'; }); st.i++; ctx.save(st); setFb(ctx, 'yes', q.why); if (st.i >= rounds.length) { if (ctx.isQ && st.miss > Math.floor(rounds.length / 3)) ctx.wrong({ did: `“${st.bad}” was handed back.`, why: s.trap || 'These ideas are close together.', fix: st.why }); else ctx.right(rounds.length > 1 ? s.yes : null, c, st.miss); } else ctx.main('Next customer', show); if (s.nextWord && st.i < rounds.length) ctx.main(s.nextWord, show); }
+        if (c.dataset.id === q.ok) { G.pic(ctx.stage, [{ a: q.who, m: 'happy', arm: 'cheer', say: q.thanks || 'Yes! Thank you.', x: 50, h: 94, d: 0 }]); G.snd('ok'); $$('.card', ctx.inn).forEach(x => { x.classList.add('used'); if (x !== c) x.style.display = 'none'; }); st.i++; ctx.save(st); setFb(ctx, 'yes', q.why); if (st.i >= rounds.length) { if (ctx.isQ && st.miss > Math.floor(rounds.length / 3)) ctx.wrong({ did: `“${st.bad}” was the wrong card.`, why: s.trap || 'These ideas are close together.', fix: st.why }); else ctx.right(rounds.length > 1 ? s.yes : null, c, st.miss); } else ctx.main('Next person', show); if (s.nextWord && st.i < rounds.length) ctx.main(s.nextWord, show); }
         else { st.miss++; st.bad = c.textContent.trim(); st.why = q.no && q.no[c.dataset.id] || q.hint || q.why; ctx.save(st); jolt(c); G.snd('no'); c.classList.add('used'); c.style.opacity = .35; setFb(ctx, 'no', st.why); }
       } });
     };
@@ -152,11 +154,11 @@
   /* put things in order: tap or drag each one into the next space */
   W.order = (s, ctx) => {
     G.scene(ctx, s); let at = 0, miss = 0; const cards = ctx.r.shuffle(s.items.map((x, i) => i));
-    ctx.inn.innerHTML = say(s.say) + `<div class="steps ord">${s.items.map((x, i) => `<div class="s"><em>${s.nums ? s.nums[i] : i + 1}</em><button type="button" class="slot" style="width:100%;min-height:46px" data-i="${i}"></button></div>`).join('')}</div><div class="tray">${cards.map(i => `<button type="button" class="card" style="font-size:17px" data-i="${i}">${s.items[i].t}</button>`).join('')}</div>`;
+    ctx.inn.innerHTML = say(s.say) + how('Tap the one that comes first. Then the next.', s.say) + `<div class="steps ord">${s.items.map((x, i) => `<div class="s"><em>${s.nums ? s.nums[i] : i + 1}</em><button type="button" class="slot" style="width:100%;min-height:46px" data-i="${i}"></button></div>`).join('')}</div><div class="tray">${cards.map(i => `<button type="button" class="card" style="font-size:17px" data-i="${i}">${s.items[i].t}</button>`).join('')}</div>`;
     const slots = $$('.slot', ctx.inn), hot = () => slots.forEach((q, i) => { q.style.display = ''; q.parentNode.style.display = i <= at ? '' : 'none'; q.classList.toggle('hot', i === at); }); hot();
     G.dnd({ cards: () => $$('.card', ctx.inn), spots: () => slots, one: true, oneSpot: () => slots[at], drop: c => {
       const i = +c.dataset.i;
-      if (i === at) { slots[at].textContent = s.items[i].t; slots[at].classList.add('full'); slots[at].style.background = 'var(--profit)'; c.remove(); at++; G.snd('drop'); setFb(ctx, 'yes', s.items[i].yes); if (at >= s.items.length) { $('.tray', ctx.inn).remove(); if (ctx.isQ && miss > 2) ctx.wrong({ did: 'A few steps went in too early.', why: 'They all happen, so the order is easy to swap.', fix: s.fix || s.yes }); else ctx.right(s.yes, slots[at - 1], miss); } else hot(); }
+      if (i === at) { slots[at].textContent = s.items[i].t; slots[at].classList.add('full'); slots[at].style.background = 'var(--profit)'; c.remove(); at++; G.snd('drop'); setFb(ctx, 'yes', s.items[i].yes); if (at >= s.items.length) { $('.tray', ctx.inn).remove(); if (ctx.isQ && miss > 2) ctx.wrong({ did: 'You put a few steps in too early.', why: 'All the steps happen, so it’s easy to mix up the order.', fix: s.fix || s.yes }); else ctx.right(s.yes, slots[at - 1], miss); } else hot(); }
       else { miss++; jolt(c); G.snd('no'); setFb(ctx, 'no', s.items[i].no || 'That comes later. What has to happen first?'); }
     } });
   };
@@ -169,7 +171,7 @@
     G.pic(ctx.stage, s.pic || f.pic || [{ a: 'cat', m: 'sly', h: 86 }]);
     const ids = ctx.r.shuffle(slots.map(x => x.s).concat(extra.map(x => x.id)));
     const get = id => piece(f, id) || extra.find(x => x.id === id);
-    ctx.inn.innerHTML = say(s.say || (s.recall ? `From memory: build the formula for **${f.name.toLowerCase()}**.` : `Drag the pieces to build **${f.name.toLowerCase()}**.`)) +
+    ctx.inn.innerHTML = say(s.say || (s.recall ? `How do you work out **${f.name.toLowerCase()}**? Build the sum from memory.` : `How do you work out **${f.name.toLowerCase()}**? Build the sum.`)) + how(`Tap a card, then tap its space.${extra.length ? extra.length > 1 ? ` You won’t need ${extra.length} of them.` : ' You won’t need one of them.' : ''}`) +
       `<div class="slate formula"><span class="n k-${f.k}" style="font-size:19px"><b>${f.name}</b></span><span class="op">=</span>${line.map(x => x === '(' ? '<span class="grp"><span class="op">(</span>' : x === ')' ? '<span class="op">)</span></span>' : x.s ? `<button type="button" class="slot" data-s="${x.s}">${s.recall ? '?' : piece(f, x.s).clue || '?'}</button>` : `<span class="op">${x}</span>`).join('')}</div><div class="tray${ids.length > 3 ? ' tight' : ''}">${ids.map(id => `<button type="button" class="card k k-${get(id).k}" data-id="${id}">${get(id).t}</button>`).join('')}</div>`;
     const same = (a, b) => a === b || (f.same || []).some(g => g.includes(a) && g.includes(b) && !slotEl(a, b));
     const slotEl = () => false;
@@ -179,7 +181,7 @@
         /* price x quantity and quantity x price are both right: swap the labels over */
         if (id !== want) { const other = $$('.slot:not(.full)', ctx.inn).find(q => q.dataset.s === id); if (other) other.dataset.s = want; }
         sl.dataset.s = id; sl.textContent = piece(f, id).t; sl.classList.add('full', 'k-' + piece(f, id).k); c.remove(); left--; G.snd('drop'); setFb(ctx, 'yes', piece(f, id).say);
-        if (!left) { $('.tray', ctx.inn).remove(); G.snd('ok'); if (ctx.isQ && miss > 1) ctx.wrong({ did: 'Some pieces went in the wrong space.', why: 'The pieces all belong to this story, so they are easy to mix up.', fix: f.means }); else ctx.right(f.means, sl, miss); }
+        if (!left) { $('.tray', ctx.inn).remove(); G.snd('ok'); if (ctx.isQ && miss > 1) ctx.wrong({ did: 'You put some cards in the wrong space.', why: 'All the cards are about money, so they’re easy to mix up.', fix: f.means }); else ctx.right(f.means, sl, miss); }
       } else { miss++; jolt(c); G.snd('no'); const w = (f.wrong || {})[id + '>' + want] || (get(id).no) || `This space needs ${piece(f, want).hint || piece(f, want).say}`; setFb(ctx, 'no', w); }
     } });
   };
@@ -192,14 +194,17 @@
       if (row && row.draw) G.chartOn(ctx.stage, () => row.draw(ctx.stage)); else G.scene(ctx, s, row && row.pic);
       if (i === 0) ctx.inn.innerHTML = say(s.why) + (s.data ? `<div class="data">${s.data.map(T).join('')}</div>` : '');
       else ctx.inn.innerHTML = (old ? `<div class="slate sum old">${T(old.sum)}</div>` : '') + `<div class="slate sum">${T(row.sum)}</div>` + say(row.say);
-      ctx.count(i ? `Line ${i} of ${n}` : `${n} short line${n > 1 ? 's' : ''}`);
-      ctx.main(i === 0 ? 'Show line 1' : i < n ? `Show line ${i + 1}` : (s.main || 'Got it'), () => { if (i >= n) return ctx.next(); i++; ctx.save(i); G.snd('drop'); draw(); });
+      ctx.count(i ? `Step ${i} of ${n}` : `Example: ${n} step${n > 1 ? 's' : ''}`);
+      if (i >= n && !s.main) return ctx.main('Next', ctx.next); ctx.main(i === 0 ? 'Show step 1' : i < n ? `Show step ${i + 1}` : s.main, () => { if (i >= n) return ctx.next(); i++; ctx.save(i); G.snd('drop'); draw(); });
     };
     draw();
   };
 
   /* ---------- calculations ---------- */
   const near = (a, b, tol) => Math.abs(a - b) <= (tol || .005);
+  /* what the answer should look like */
+  const form = s => s.form || (s.unit === '£' ? 'Your answer: a number in £.' : s.unit === '%' ? 'Your answer: a %.' : s.unit ? `Your answer: a number of ${s.unit}.` : 'Your answer: a number.') + (s.neg ? ` ${s.neg}` : '');
+  G.formOf = form;
   const showAns = (v, u) => u === '£' ? gbp(v) : u === '%' ? G.num(v) + '%' : G.num(v) + (u ? ' ' + u : '');
   G.showAns = showAns;
   const key = (ctx, fn) => { const f = e => { if (!ctx.inn.isConnected) return document.removeEventListener('keydown', f); if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return; if (fn(e.key)) e.preventDefault(); }; document.addEventListener('keydown', f); return () => document.removeEventListener('keydown', f); };
@@ -208,10 +213,10 @@
   G.askNumber = function (ctx, o) { /* o: html, unit, check(n) -> true | message, done */
     let v = '';
     ctx.inn.innerHTML = o.html + `<div class="ask">${o.unit === '£' ? '<span>£</span>' : ''}<span class="ansbox" aria-live="polite"></span>${o.unit && o.unit !== '£' ? `<span>${o.unit}</span>` : ''}</div><div class="pad num">${['1', '2', '3', '4', '5', '−', '6', '7', '8', '9', '0', '.'].map(k => `<button type="button" data-k="${k}" class="${k === '−' ? 'o' : ''}">${k === '−' ? '<span aria-label="minus">−</span>' : k}</button>`).join('')}</div>`;
-    const box = $('.ansbox', ctx.inn), show = () => { box.textContent = v; ctx.main('Check', check, v === '' || v === '−'); };
+    const box = $('.ansbox', ctx.inn), show = () => { box.textContent = v; ctx.main('Check my answer', check, v === '' || v === '−'); };
     const press = k => { if (k === 'back') v = v.slice(0, -1); else if (k === '−') v = v[0] === '−' ? v.slice(1) : '−' + v; else if (k === '.' && v.includes('.')) return; else if (v.length < 8) v += k; G.snd('tick'); show(); };
     const off = key(ctx, k => { if (/^[0-9.]$/.test(k)) { press(k); return true; } if (k === '-') { press('−'); return true; } if (k === 'Backspace') { press('back'); return true; } if (k === 'Enter' && v) { check(); return true; } });
-    const check = () => { const n = parseFloat(v.replace('−', '-')), r = o.check(n); if (r === true) { off(); $('.pad', ctx.inn).remove(); box.style.background = '#DDF6E6'; o.done(n); } else { jolt(box); G.snd('no'); setFb(ctx, 'no', r); v = ''; box.textContent = ''; ctx.main('Check', check, true); } };
+    const check = () => { const n = parseFloat(v.replace('−', '-')), r = o.check(n); if (r === true) { off(); $('.pad', ctx.inn).remove(); box.style.background = '#DDF6E6'; o.done(n); } else { jolt(box); G.snd('no'); setFb(ctx, 'no', r); v = ''; box.textContent = ''; ctx.main('Check my answer', check, true); } };
     const p = $('.pad', ctx.inn); p.insertAdjacentHTML('afterend', ''); $$('button', p).forEach(b => b.onclick = () => press(b.dataset.k));
     box.onclick = () => press('back'); box.title = 'Tap to rub out'; show();
   };
@@ -221,26 +226,26 @@
   W.calc = (s, ctx) => {
     const st = ctx.sub || { p: 0, i: 0 };
     const help = s.help && (s.guided || ctx.guided);
-    const intro = () => { G.scene(ctx, s); ctx.inn.innerHTML = (s.kick ? `<p class="kicker">${T(s.kick)}</p>` : '') + say(s.why) + `<div class="data">${s.data.map(d => T(chip(d))).join('')}</div>`; ctx.main(help ? 'Do it with me' : 'Work it out', () => { st.p = 1; ctx.save(st); go(); }); };
+    const intro = () => { G.scene(ctx, s); ctx.inn.innerHTML = (s.kick ? `<p class="kicker">${T(s.kick)}</p>` : '') + say(s.why) + `<div class="data">${s.data.map(d => T(chip(d))).join('')}</div><p class="say ques">${T(s.ask)}</p>` + (s.note ? say(s.note, 'small') : '') + how(form(s)); ctx.main(help ? 'Do it step by step' : 'Open the calculator', () => { st.p = 1; ctx.save(st); go(); }); };
     const go = () => help ? guided() : alone();
     function guided() {
       const q = s.help[st.i];
       if (!q) { G.scene(ctx, s); ctx.inn.innerHTML = `<div class="slate sum">${T(s.help[s.help.length - 1].done)}</div>` + say(s.end); return ctx.right(null, ctx.inn.firstElementChild); }
-      const prev = s.help[st.i - 1]; ctx.count(`Line ${st.i + 1} of ${s.help.length}`);
-      G.askNumber(ctx, { unit: q.unit, html: say(q.ask) + `<div class="slate sum">${T(q.sum)} <span class="op">=</span> <b>?</b></div>`, check: n => near(n, q.ans, q.tol) ? true : (q.no && q.no(n)) || q.hint, done: () => { G.snd('drop'); ctx.inn.innerHTML = `<div class="slate sum">${T(q.done)}</div>` + say(q.say); st.i++; ctx.save(st); if (st.i >= s.help.length) { ctx.inn.innerHTML += ''; ctx.main('What does it mean?', guided); } else ctx.main('Next line', guided); } });
+      const prev = s.help[st.i - 1]; ctx.count(`Step ${st.i + 1} of ${s.help.length}`);
+      G.askNumber(ctx, { unit: q.unit, html: say(q.ask) + `<div class="slate sum">${T(q.sum)} <span class="op">=</span> <b>?</b></div>`, check: n => near(n, q.ans, q.tol) ? true : (q.no && q.no(n)) || q.hint, done: () => { G.snd('drop'); ctx.inn.innerHTML = `<div class="slate sum">${T(q.done)}</div>` + say(q.say); st.i++; ctx.save(st); if (st.i >= s.help.length) { ctx.inn.innerHTML += ''; ctx.main('What does it mean?', guided); } else ctx.main('Next step', guided); } });
     }
     function alone() {
       let tk = [], res = null; if (!s.chart) ctx.flat();
       G.scene(ctx, s); ctx.count('');
-      ctx.inn.innerHTML = say(s.ask) + `<div class="data noexplain">${s.data.map((d, i) => T(chip(d)).replace('<button', `<button data-i="${i}"`)).join('')}</div><div class="disp" aria-live="polite"></div><div class="pad">${[['7'], ['8'], ['9'], ['÷', 'o'], ['(', 'o'], ['4'], ['5'], ['6'], ['×', 'o'], [')', 'o'], ['1'], ['2'], ['3'], ['−', 'o'], ['⌫', 'bk'], ['0'], ['.'], ['=', 'eq'], ['+', 'o'], ['C', 'bk']].map(k => `<button type="button" data-k="${k[0]}" class="${k[1] || ''}" ${k[0] === '⌫' ? 'aria-label="rub out"' : k[0] === 'C' ? 'aria-label="clear"' : ''}>${k[0]}</button>`).join('')}</div>`;
+      ctx.inn.innerHTML = say(s.ask, 'ques') + (s.note ? say(s.note, 'small') : '') + how(form(s)) + `<div class="data noexplain">${s.data.map((d, i) => T(chip(d)).replace('<button', `<button data-i="${i}"`)).join('')}</div><div class="disp" aria-live="polite"></div><div class="pad">${[['7'], ['8'], ['9'], ['÷', 'o'], ['(', 'o'], ['4'], ['5'], ['6'], ['×', 'o'], [')', 'o'], ['1'], ['2'], ['3'], ['−', 'o'], ['⌫', 'bk'], ['0'], ['.'], ['=', 'eq'], ['+', 'o'], ['C', 'bk']].map(k => `<button type="button" data-k="${k[0]}" class="${k[1] || ''}" ${k[0] === '⌫' ? 'aria-label="rub out"' : k[0] === 'C' ? 'aria-label="clear"' : ''}>${k[0]}</button>`).join('')}</div>`;
       const disp = $('.disp', ctx.inn), map = { '÷': '/', '×': '*', '−': '-', '+': '+', '(': '(', ')': ')' };
       const val = () => { const out = []; tk.forEach(q => { if (q.op) out.push(map[q.op]); else out.push(parseFloat(q.v)); }); return G.evalTokens(out); };
-      const show = () => { const v = val(); disp.innerHTML = tk.length ? tk.map(q => q.chip ? `<span class="n k-${q.chip.k}"><b>${q.chip.v}</b><i>${q.chip.t}</i></span>` : q.op ? `<span class="op">${q.op}</span>` : `<span>${q.v}</span>`).join('') + (res !== null ? `<span class="res">= ${s.unit === '£' ? gbp(G.M.r2(res)) : G.num(res)}</span>` : '') : `<span class="ph">Tap a label, then ÷ × − +</span>`; ctx.main('Check', check, v === null); };
+      const show = () => { const v = val(); disp.innerHTML = tk.length ? tk.map(q => q.chip ? `<span class="n k-${q.chip.k}"><b>${q.chip.v}</b><i>${q.chip.t}</i></span>` : q.op ? `<span class="op">${q.op}</span>` : `<span>${q.v}</span>`).join('') + (res !== null ? `<span class="res">= ${s.unit === '£' ? gbp(G.M.r2(res)) : G.num(res)}</span>` : '') : `<span class="ph">Tap numbers and signs to make your sum</span>`; ctx.main('Check my answer', check, v === null); };
       const press = k => {
         const lastT = tk[tk.length - 1];
         if (res !== null && k !== '=' && k !== '⌫' && k !== 'C') { if (map[k]) tk = [{ v: String(res) }]; else if (k !== '=') tk = []; res = null; }
         if (k === 'C') { tk = []; res = null; } else if (k === '⌫') { if (res !== null) res = null; else { const l = tk[tk.length - 1]; if (l && l.v && !l.chip && l.v.length > 1) l.v = l.v.slice(0, -1); else tk.pop(); } }
-        else if (k === '=') { const v = val(); if (v !== null) res = v; else G.toast('That sum isn’t finished yet.'); }
+        else if (k === '=') { const v = val(); if (v !== null) res = v; else G.toast('Your sum isn’t finished yet.'); }
         else if (map[k]) tk.push({ op: k });
         else { const l = tk[tk.length - 1]; if (l && l.v !== undefined && !l.chip) { if (!(k === '.' && l.v.includes('.')) && l.v.length < 9) l.v += k; } else tk.push({ v: k === '.' ? '0.' : k }); }
         G.snd('tick'); show();
@@ -251,7 +256,7 @@
       function check() {
         const v = val(); if (v === null) return; off(); $$('.pad,.data', ctx.inn).forEach(x => x.remove()); disp.innerHTML = `<span class="ph">Your answer</span><span class="res">${showAns(G.M.r2(v), s.unit)}</span>`; ctx.count('');
         if (near(v, s.ans, s.tol)) ctx.right(s.end, disp);
-        else { const m = (s.mistakes || []).find(q => q && isFinite(q.v) && !near(q.v, s.ans, s.tol) && near(v, q.v, .02)); ctx.wrong(m ? m : { did: `You got ${showAns(G.M.r2(v), s.unit)}. The sum was close, but a step slipped.`, why: 'There are a few numbers here, so it’s easy to use one in the wrong place.', fix: s.first }); }
+        else { const m = (s.mistakes || []).find(q => q && isFinite(q.v) && !near(q.v, s.ans, s.tol) && near(v, q.v, .02)); const right = ` The right answer is **${showAns(G.M.r2(s.ans), s.unit)}**.`; ctx.wrong(m ? Object.assign({}, m, { fix: m.fix + right }) : { did: `You got ${showAns(G.M.r2(v), s.unit)}. That isn’t the answer.`, why: s.data.length > 2 ? 'There are a few numbers here, so it’s easy to use one in the wrong place.' : 'It’s easy to pick the wrong sign: ÷, ×, − or +.', fix: s.first + right }); }
       }
       show();
     }
@@ -263,7 +268,7 @@
     G.scene(ctx, s);
     ctx.inn.innerHTML = say(s.say) + `<div class="opts">${s.rows.map((r, i) => `<button type="button" class="opt" data-i="${i}" style="justify-content:center"><span class="sum" style="font-size:19px">${T(r).replace(/<button/g, '<span').replace(/<\/button>/g, '</span>')}</span></button>`).join('')}</div>`;
     const all = $$('.opt', ctx.inn);
-    all.forEach(b => b.onclick = () => { all.forEach(q => { q.disabled = true; if (q !== b) q.classList.add('dim'); }); if (+b.dataset.i === s.bad) { b.classList.add('ok'); ctx.right(s.yes, b); } else { b.classList.add('no'); ctx.wrong({ did: 'You tapped a line that is right.', why: s.trap || 'It looks different from the others.', fix: s.fix }); } });
+    all.forEach(b => b.onclick = () => { all.forEach(q => { q.disabled = true; if (q !== b) q.classList.add('dim'); }); if (+b.dataset.i === s.bad) { b.classList.add('ok'); ctx.right(s.yes, b); } else { b.classList.add('no'); ctx.wrong({ did: 'You tapped a line that is correct.', why: s.trap || 'It’s easy to miss the mistake in another line.', fix: s.fix }); } });
   };
 
   /* ---------- long answers ---------- */

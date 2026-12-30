@@ -98,21 +98,26 @@
   const raw0 = (e, n) => (n && e.k && n.steps.find(x => x.key === e.k)) || {};
 
   function make(el, s, r, e, c, n, skill, isQ) {
-    const right = $('.r', el.foot); let settled = false;
+    const right = $('.r', el.foot); let settled = false, turns = 0;
     const x = {
       stage: el.stage, inn: el.inn, panel: el.panel, r, isQ, sub: c.sub, guided: !!e.g, cur: c, night: n, step: s,
       save: v => { x.sub = v; c.sub = v; G.save(); },
       count: t => { const q = $('.ct', app); if (q && !(G.S.set.timer && s.ph === 'prove')) q.textContent = t || ''; },
-      main: (t, fn, off) => { if (t === null) { right.innerHTML = ''; return; } let b = $('.btn.main', right); if (!b) { right.innerHTML = '<button type="button" class="btn main"></button>'; b = $('.btn.main', right); } b.textContent = t; b.disabled = !!off; b.onclick = fn; },
+      main: (t, fn, off) => { if (t === null) { right.innerHTML = ''; return; } let b = $('.btn.main', right); if (!b) { right.innerHTML = '<button type="button" class="btn main"></button>'; b = $('.btn.main', right); } const on = fn === x.next; if (on) b.dataset.next = 1; else delete b.dataset.next; b.textContent = on && t === 'Next' ? comingUp(c, n) : t; b.disabled = !!off; b.onclick = fn; },
+      /* games: how many choices there are, and each wrong one */
+      turns: t => { turns = t; }, slip: () => { c.slips = (c.slips || 0) + 1; },
       alt: (t, fn) => { $$('.altb', el.inn).forEach(q => q.remove()); if (t) { const b = h(`<button type="button" class="btn quiet altb" style="align-self:center;margin:-6px 0">${t}</button>`); b.onclick = fn; el.inn.appendChild(b); } },
       flat: () => el.panel.parentNode.classList.add('flat'),
       next: () => advance(),
       right: (msg, from, miss) => {
-        if (settled) return; settled = true; G.snd('ok');
+        if (settled) return; settled = true;
+        /* a game is not won by tapping at random: too many wrong choices means play it again, or skip it */
+        if (s.ph === 'play' && !isQ && turns && (c.slips || 0) > Math.max(1, Math.floor(turns / 4))) { const k = c.slips; G.snd('no'); x.count(''); x.inn.innerHTML = G.sayHTML(`You got to the end, but you made **${k} wrong choices**. You need **${Math.max(1, Math.floor(turns / 4))} or fewer** to win.`); x.main('Play it again', () => { c.sub = null; c.slips = 0; G.save(); G.run(); }); x.alt('Skip this game', () => advance()); return; }
+        G.snd('ok');
         if (msg) G.setFb(x, 'yes', msg);
         if (isQ) score(skill, true, e, c, from);
         else if (s.ph === 'play') { const m = c.again ? 2 : 10; c.earned += m; G.earn(m, from); }
-        x.main('Next', () => advance()); x.count('');
+        x.main('Next', x.next); x.count('');
       },
       wrong: m => {
         if (settled) return; settled = true; G.snd('no'); if (isQ) score(skill, false, e, c); miss3(x, m, e, c, n, skill);
@@ -121,12 +126,19 @@
     return x;
   }
 
-  function advance() { const c = G.S.cur; if (!c) return G.home(); c.at++; c.sub = null; G.save(); G.run(); }
+  function advance() { const c = G.S.cur; if (!c) return G.home(); c.at++; c.sub = null; c.slips = 0; G.save(); G.run(); }
+  /* the button says what is coming */
+  const ASKS = /^(mcq|gap|sort|give|order|spot|build|answer|chain|write|charttap|bartap|table|calc|versus|weak)$/;
+  function comingUp(c, n) {
+    const e = c.q[c.at + 1]; if (!e) return 'Finish'; if (e.v) return 'Finish the round'; if (e.w) return 'Next'; if (e.q) return 'Next question';
+    const raw = n && n.steps.find(q => q.key === e.k); if (!raw) return 'Next'; if (raw.q && !raw.type) return raw.guided ? 'Try one' : 'Next question';
+    return raw.ph === 'play' ? 'Play the game' : raw.type === 'worked' ? 'See an example' : ASKS.test(raw.type) ? 'Next question' : 'Next';
+  }
 
   /* ---------------- getting it wrong ---------------- */
   function miss3(x, m, e, c, n, skill) {
     const old = x.inn.innerHTML; x.count('');
-    x.inn.innerHTML = `<div class="steps"><div class="s"><em>What happened</em><span>${T(m.did)}</span></div>${m.why ? `<div class="s"><em>Why it’s easy to do</em><span>${T(m.why)}</span></div>` : ''}<div class="s"><em>Change this</em><span>${T(m.fix || '')}</span></div></div>`;
+    x.inn.innerHTML = `<div class="steps"><div class="s"><em>What you did</em><span>${T(m.did)}</span></div>${m.why ? `<div class="s"><em>Why it’s an easy mistake</em><span>${T(m.why)}</span></div>` : ''}<div class="s"><em>What to change</em><span>${T(m.fix || '')}</span></div></div>`;
     const id = skill && (skill.as || skill.id), ins = [], add = (o) => ins.push(o);
     const third = e.why === 'fixed' || e.g;
     if (skill && !third) {
@@ -137,7 +149,7 @@
       if (!later && !(x.step.marks >= 6) && c.n !== 'visit' && c.n !== 'mix') { const end = c.q.length - 1; const spot = Math.max(c.at + 1 + ins.length, lastProve(c, n, end)); c.q.splice(spot, 0, { q: id, seed: G.seed(), why: 'later' }); }
       G.save();
     }
-    x.main(skill && !third ? 'Show me another way' : 'OK, next', () => advance());
+    x.main(skill && !third ? (ins[0].w ? 'Explain it again' : 'Try another one') : 'Next', x.next);
   }
   /* the comeback question goes just before the final exam-style one, if there is still room */
   const lastProve = (c, n, end) => { for (let i = end - 1; i > c.at; i--) { const q = c.q[i]; if (q.k && n && n.steps[n.steps.length - 1].key === q.k) return i; } return end; };
@@ -164,23 +176,23 @@
       $('.ct', app).textContent = `Another way: ${i + 1} of ${way.s.length}`; G.pic(el.stage, s.pic);
       el.inn.innerHTML = (s.sum ? `<div class="slate sum">${T(s.sum)}</div>` : '') + G.sayHTML(s.say);
       $('[data-a=help]', app).onclick = () => { G.S.ways[key] = (G.S.ways[key] || 0) + 1; const o = pickWay(way.for && way.for[0], n); if (o && o.join('#') !== key) showWay(o, done, c); else { i = 0; draw(); } };
-      const r = $('.r', el.foot); r.innerHTML = '<button type="button" class="btn main"></button>'; const b = $('.btn', r); b.textContent = i < way.s.length - 1 ? 'Next' : 'Got it'; b.onclick = () => { if (++i >= way.s.length) { G.S.ways[key] = (G.S.ways[key] || 0) + 1; G.save(); done(); } else draw(); };
+      const r = $('.r', el.foot); r.innerHTML = '<button type="button" class="btn main"></button>'; const b = $('.btn', r); b.textContent = i < way.s.length - 1 ? 'Next' : c ? comingUp(c, G.nights[c.n]) : 'Back to the question'; b.onclick = () => { if (++i >= way.s.length) { G.S.ways[key] = (G.S.ways[key] || 0) + 1; G.save(); done(); } else draw(); };
       requestAnimationFrame(() => G.fitPic(el.stage));
     };
     draw();
   }
-  function help(skill, n, c, s) { const w = pickWay(skill ? (skill.as || skill.id) : s.idea, n || (skill && skillNight(skill.id))); if (!w) return G.toast('Tap any bold word to see what it means.'); showWay(w, () => G.run(), null); }
+  function help(skill, n, c, s) { const w = pickWay(skill ? (skill.as || skill.id) : s.idea, n || (skill && skillNight(skill.id))); if (!w) return G.toast('Tap any underlined word to see what it means.'); showWay(w, () => G.run(), null); }
 
   /* ---------------- hello, goodbye, payday ---------------- */
   function special(e, c, n) {
     const left = c.q.length - c.at - 1;
     if (e.v === 'hi') {
       const el = shell(`${left} steps left`, .04); G.world.view('step', $('.stage', app).getBoundingClientRect().bottom - 20, -420, .3); observe(el);
-      const who = G.NAMES[c.who]; G.pic(el.stage, [{ a: c.who, m: 'happy', umb: ['sky', 'dot'], say: c.n === 'mix' ? 'Quiet night! Test me?' : 'Hello again!', h: 94, fx: 'walk' }]);
-      el.inn.innerHTML = G.sayHTML(c.n === 'mix' ? `**${who}** stops for a chat. Help with a few mixed questions.` : `**${who}** is a regular customer. Remembering old ideas earns you **more**.`);
-      $('[data-a=help]', app).style.visibility = 'hidden'; $('.r', el.foot).innerHTML = '<button type="button" class="btn main">Serve them</button>'; $('.r .btn', app).onclick = advance; requestAnimationFrame(() => G.fitPic(el.stage)); return;
+      const who = G.NAMES[c.who]; G.pic(el.stage, [{ a: c.who, m: 'happy', umb: ['sky', 'dot'], say: c.n === 'mix' ? 'Can you help me?' : 'Hello again!', h: 94, fx: 'walk' }]);
+      el.inn.innerHTML = G.sayHTML(c.n === 'mix' ? `**${who}** has a few questions from different topics.` : `**${who}** has questions about things you learned before. Right answers earn **extra money**.`);
+      $('[data-a=help]', app).style.visibility = 'hidden'; $('.r', el.foot).innerHTML = '<button type="button" class="btn main">First question</button>'; $('.r .btn', app).onclick = advance; requestAnimationFrame(() => G.fitPic(el.stage)); return;
     }
-    if (e.v === 'bye') return payday(c, null, { line: 'Remembering something days later is what makes it stick.', up: `${G.NAMES[c.who]} leaves happy, under a new umbrella.` });
+    if (e.v === 'bye') return payday(c, null, { line: 'Answering again a few days later helps you remember it in the exam.', up: `All done. ${G.NAMES[c.who]} says thank you.` });
     if (e.v === 'pay') return payday(c, n, n.pay);
   }
   /* the new thing on the street, with as much of the stall as will fit */
@@ -193,7 +205,7 @@
       else G.S.lastVisit = G.day();
       G.save();
     }
-    app.innerHTML = `<div class="scr play">${hud('Payday', 1)}<section class="stage clear"></section><section class="panel"><div class="in">${G.sayHTML(typeof pay.up === 'function' ? pay.up() : pay.up)}<div class="slate" style="background:#FFF6D8;box-shadow:inset 0 0 0 3px #E0A114"><p class="kicker">Remember this</p>${G.sayHTML(pay.line, 'big')}</div>${G.sayHTML(`{g:+${gbp(c.earned)}|into your savings|You earn money by understanding things. New ideas and old ones you remember pay the most.}`, 'center')}</div><div class="foot"><button type="button" class="btn" data-a="stop">Stop here</button><div class="r"><button type="button" class="btn main" data-a="more">${n && n.training ? 'More training' : 'One more'}</button></div></div></section></div>`;
+    app.innerHTML = `<div class="scr play">${hud('Payday', 1)}<section class="stage clear"></section><section class="panel"><div class="in">${G.sayHTML(typeof pay.up === 'function' ? pay.up() : pay.up)}<div class="slate" style="background:#FFF6D8;box-shadow:inset 0 0 0 3px #E0A114"><p class="kicker">Remember this</p>${G.sayHTML(pay.line, 'big')}</div>${G.sayHTML(`{g:+${gbp(c.earned)}|added to your savings|You earn game money for right answers. New questions, and old ones you still remember, pay the most.}`, 'center')}</div><div class="foot"><button type="button" class="btn" data-a="stop">Stop here</button><div class="r"><button type="button" class="btn main" data-a="more">${n && n.training ? 'More training' : 'Next round'}</button></div></div></section></div>`;
     $('[data-a=home]', app).onclick = $('[data-a=stop]', app).onclick = () => { G.S.cur = null; G.save(); G.home(); };
     $('[data-a=more]', app).onclick = () => { G.S.cur = null; G.save(); if (n && n.training) G.examMenu(); else G.play(); };
     $('[data-a=snd]', app).onclick = () => { G.setSound(!G.S.set.sound); $('[data-a=snd]', app).innerHTML = G.S.set.sound ? G.ICON.on : G.ICON.off; };
@@ -206,11 +218,11 @@
   G.home = function () {
     clearInterval(tick); document.body.classList.toggle('calm', G.calm()); document.body.classList.toggle('bigtext', !!G.S.set.big);
     const p = G.pick(); let t = '';
-    if (p.go === 'intro') t = 'Learn GCSE Business by running one.';
+    if (p.go === 'intro') t = 'Learn GCSE Business by running your own shop.';
     else if (p.go === 'resume') { const c = G.S.cur, n = G.nights[c.n], left = c.q.length - c.at - 1; t = `Carry on: ${n ? n.title : 'a regular customer'}<br>${left} step${left === 1 ? '' : 's'} left`; }
-    else if (p.go === 'visit') t = 'Next: a regular customer is back';
+    else if (p.go === 'visit') t = 'Next: quick questions on things you learned before';
     else if (p.go === 'night') { const n = G.nights[p.id]; t = `Next: ${n.title}<br>${label(n)}`; }
-    else t = 'Everything switched on is done!<br>Next: a quick mixed round';
+    else t = 'You’ve finished every round!<br>Next: 4 mixed questions';
     app.innerHTML = `<div class="scr home"><div class="top"><div class="minis">${G.S.started ? `<button type="button" class="mini" data-a="map">${G.ICON.map}Topics</button>` : ''}<button type="button" class="mini" data-a="set">${G.ICON.cog}Settings</button></div><div class="minis"><button type="button" class="mini" data-a="snd" aria-label="Sound ${G.S.set.sound ? 'on' : 'off'}">${G.S.set.sound ? G.ICON.on : G.ICON.off}</button>${G.S.started ? `<div class="purse"><b>${gbp(G.S.jar)}</b>saved</div>` : ''}</div></div><h1 class="logo" style="pointer-events:none">Rainy Day<br><span>Money</span></h1><div style="flex:1;pointer-events:none"></div><div class="bot" style="pointer-events:none"><p class="nextup">${t}</p><button type="button" class="playbtn pulse" data-a="play" style="pointer-events:auto">Play</button>${G.S.started && G.practice ? `<div class="minis two" style="pointer-events:auto"><button type="button" class="mini big" data-a="prac">Topic practice</button>${G.pastPapers ? '<button type="button" class="mini big" data-a="past">Past papers</button>' : ''}</div>` : ''}</div></div>`;
     $('[data-a=play]', app).onclick = () => { G.snd('ok'); G.play(); };
     if ($('[data-a=map]', app)) $('[data-a=map]', app).onclick = G.map; $('[data-a=set]', app).onclick = G.settings;

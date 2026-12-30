@@ -76,6 +76,7 @@ b,strong{font-weight:750}
 .say{font-size:var(--say);line-height:1.42;margin:0;font-weight:450;text-wrap:pretty}
 .say.big{font-size:calc(var(--say) + 4px)}
 .say.small{font-size:calc(var(--say) - 3px)}
+.say.ques{font-weight:700}.how{margin:-3px 0 0;font-size:16px;font-weight:600;line-height:1.35;color:#33616c}
 .kicker{font-size:15px;font-weight:700;color:#3f646c;margin:0}
 .foot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:62px}
 .foot .r{display:flex;gap:10px;margin-left:auto}
