@@ -78,6 +78,8 @@
       return `<button type="button" class="n k-${kind}" data-k="${kind}" data-v="${G.esc(val)}" data-l="${G.esc(lab)}"${why ? ` data-why="${G.esc(why)}"` : ''}><b>${val}</b>${lab ? `<i>${lab}</i>` : ''}</button>`;
     });
   };
+  /* the same words and numbers, for use inside a button (nothing in it can be tapped by itself) */
+  G.TF = s => G.T(s).replace(/<button type="button" class="(n k-|kw)/g, '<span class="$1').replace(/<\/button>/g, '</span>');
   G.plain = s => String(s || '').replace(MARK, (m, b, k, kind, val, lab) => b ? G.plain(b) : (k ? k.split('|')[0] : val + (lab ? ' ' + lab : '')));
   G.word = function (key) {
     key = key.toLowerCase();

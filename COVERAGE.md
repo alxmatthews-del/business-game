@@ -3,46 +3,46 @@
 This list is made by `node tests/coverage.js`. It checks that every place below really exists in the game.
 Questions also come back later as “regular customers”, after 1, 3 and 7 days.
 
-**Not built yet:** 1.1 The idea, 1.2 Finding customers, 1.4 Opening properly, 1.5 The outside world, 2.1 Growing and going global, 2.2 Marketing, 2.3 Making and selling, 2.4 Finance, 2.5 Hiring a team.
+**Not built yet:** 1.2 Finding customers, 1.4 Opening properly, 1.5 The outside world, 2.1 Growing and going global, 2.2 Marketing, 2.3 Making and selling, 2.4 Finance, 2.5 Hiring a team.
 
-## 1.1 The idea (not built yet)
+## 1.1 The idea
 
 ### 1.1.1 Dynamic nature of business
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Why new ideas appear: new technology | – | – |
-| Why new ideas appear: what people want changes | – | – |
-| Why new ideas appear: products go out of date | – | – |
-| Original ideas | – | – |
-| Adapting ideas that already exist | – | – |
+| Why new ideas appear: new technology | “Where do ideas come from?” (1.1.1) step 2, 4 | What changed? (1.1.1 step 4); Why ideas appear (1.1.1 step 8); Explain: new ideas (1.1.1 step 12) |
+| Why new ideas appear: what people want changes | “Where do ideas come from?” (1.1.1) step 2, 4, 7 | What changed? (1.1.1 step 4); Why ideas appear (1.1.1 step 8) |
+| Why new ideas appear: products go out of date | “Where do ideas come from?” (1.1.1) step 2, 3 | What changed? (1.1.1 step 4); Why ideas appear (1.1.1 step 8); Define: obsolete (1.1.1 step 10) |
+| Original ideas | “Where do ideas come from?” (1.1.1) step 5 | Original or adapted (1.1.1 step 9) |
+| Adapting ideas that already exist | “Where do ideas come from?” (1.1.1) step 5, 6, 7 | Original or adapted (1.1.1 step 9); Case: what kind of idea (case study step 3) |
 
 ### 1.1.2 Risk and reward
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Risk: business failure | – | – |
-| Risk: losing money | – | – |
-| Risk: lack of security | – | – |
-| Reward: success | – | – |
-| Reward: profit | – | – |
-| Reward: independence | – | – |
+| Risk: business failure | “Is it worth the risk?” (1.1.2) step 3 | Risk or reward (1.1.2 step 8); Name the risk or reward (1.1.2 step 10) |
+| Risk: losing money | “Is it worth the risk?” (1.1.2) step 2, 3, 7 | Risk or reward (1.1.2 step 8); Name the risk or reward (1.1.2 step 10); Explain: one risk (1.1.2 step 13); Case: state one risk (case study step 5) |
+| Risk: lack of security | “Is it worth the risk?” (1.1.2) step 3, 4 | Risk or reward (1.1.2 step 8); Name the risk or reward (1.1.2 step 10) |
+| Reward: success | “Is it worth the risk?” (1.1.2) step 5 | Risk or reward (1.1.2 step 8); Name the risk or reward (1.1.2 step 10) |
+| Reward: profit | “Is it worth the risk?” (1.1.2) step 5, 7 | Risk or reward (1.1.2 step 8); Name the risk or reward (1.1.2 step 10); Two rewards (1.1.2 step 11) |
+| Reward: independence | “Is it worth the risk?” (1.1.2) step 5 | Risk or reward (1.1.2 step 8); Name the risk or reward (1.1.2 step 10); Two rewards (1.1.2 step 11) |
 
 ### 1.1.3 The role of business enterprise
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Making goods and services | – | – |
-| Meeting customer needs | – | – |
-| Adding value: what it means | – | – |
-| Adding value: convenience | – | – |
-| Adding value: branding | – | – |
-| Adding value: quality | – | – |
-| Adding value: design | – | – |
-| Adding value: unique selling points | – | – |
-| What entrepreneurs do: organise resources | – | – |
-| What entrepreneurs do: make decisions | – | – |
-| What entrepreneurs do: take risks | – | – |
+| Making goods and services | “Why would anyone pay that?” (1.1.3) step 2 | Goods or services (1.1.3 step 2) |
+| Meeting customer needs | “Why would anyone pay that?” (1.1.3) step 3; “Where do ideas come from?” (1.1.1) step 7 | Why ideas appear (1.1.1 step 8) |
+| Adding value: what it means | “Why would anyone pay that?” (1.1.3) step 4, 8 | Value added (1.1.3 step 11); Case: value added (case study step 7); Explain: adding value (1.1.3 step 13) |
+| Adding value: convenience | “Why would anyone pay that?” (1.1.3) step 5, 8 | Ways to add value (1.1.3 step 10) |
+| Adding value: branding | “Why would anyone pay that?” (1.1.3) step 5 | Ways to add value (1.1.3 step 10); Explain: adding value (1.1.3 step 13) |
+| Adding value: quality | “Why would anyone pay that?” (1.1.3) step 5, 8 | Ways to add value (1.1.3 step 10) |
+| Adding value: design | “Why would anyone pay that?” (1.1.3) step 5, 8 | Ways to add value (1.1.3 step 10) |
+| Adding value: unique selling points | “Why would anyone pay that?” (1.1.3) step 5, 6, 8 | Ways to add value (1.1.3 step 10); What a USP is (1.1.3 step 12); Case: outline (case study step 9) |
+| What entrepreneurs do: organise resources | “Why would anyone pay that?” (1.1.3) step 7 | What entrepreneurs do (1.1.3 step 9) |
+| What entrepreneurs do: make decisions | “Why would anyone pay that?” (1.1.3) step 7 | What entrepreneurs do (1.1.3 step 9) |
+| What entrepreneurs do: take risks | “Why would anyone pay that?” (1.1.3) step 7; “Is it worth the risk?” (1.1.2) step 7 | What entrepreneurs do (1.1.3 step 9) |
 
 ## 1.2 Finding customers (not built yet)
 
@@ -524,16 +524,16 @@ Each one is built from pieces, watched line by line, done with help, then done a
 
 | Type | Where you practise it |
 |---|---|
-| Multiple choice | “What are you aiming for?” (1.3.1); “How many must I sell?” (1.3.2 part 2); “How safe is my stall?” (1.3.2 part 3); “What does borrowing cost?” (1.3.2 part 4); “Why is the tin empty?” (1.3.3 part 1); “Will the cash last?” (1.3.3 part 2) and 2 more |
-| Define | – |
+| Multiple choice | “Where do ideas come from?” (1.1.1); “Why would anyone pay that?” (1.1.3); “The jeans rescue” (case study); “What are you aiming for?” (1.3.1); “How many must I sell?” (1.3.2 part 2); “How safe is my stall?” (1.3.2 part 3) and 5 more |
+| Define | “Where do ideas come from?” (1.1.1) |
 | Give | – |
-| State | – |
+| State | “The jeans rescue” (case study) |
 | Identify | – |
 | Complete the table | “Will the cash last?” (1.3.3 part 2) |
-| Calculate | “Did we make money?” (1.3.2 part 1); “How many must I sell?” (1.3.2 part 2); “How safe is my stall?” (1.3.2 part 3); “What does borrowing cost?” (1.3.2 part 4); “The toastie van” (case study) |
-| Outline | “The toastie van” (case study) |
-| Explain | “What are you aiming for?” (1.3.1); “Why is the tin empty?” (1.3.3 part 1); “Will the cash last?” (1.3.3 part 2); “Money for a small gap” (1.3.4 part 1) |
-| Discuss | “Money for something big” (1.3.4 part 2) |
+| Calculate | “The jeans rescue” (case study); “Did we make money?” (1.3.2 part 1); “How many must I sell?” (1.3.2 part 2); “How safe is my stall?” (1.3.2 part 3); “What does borrowing cost?” (1.3.2 part 4); “The toastie van” (case study) |
+| Outline | “The jeans rescue” (case study); “The toastie van” (case study) |
+| Explain | “Where do ideas come from?” (1.1.1); “Is it worth the risk?” (1.1.2); “Why would anyone pay that?” (1.1.3); “What are you aiming for?” (1.3.1); “Why is the tin empty?” (1.3.3 part 1); “Will the cash last?” (1.3.3 part 2) and 1 more |
+| Discuss | “The jeans rescue” (case study); “Money for something big” (1.3.4 part 2) |
 | Analyse | – |
 | Justify | “The toastie van” (case study) |
 | Evaluate | – |
@@ -544,7 +544,7 @@ All the businesses in them are invented.
 
 | Topic | Case study |
 |---|---|
-| 1.1 | – |
+| 1.1 | The jeans rescue |
 | 1.2 | – |
 | 1.3 | The toastie van |
 | 1.4 | – |

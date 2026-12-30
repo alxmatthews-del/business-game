@@ -34,8 +34,8 @@
 
   /* £ formatting. Minus numbers get a real minus sign. */
   G.gbp = n => {
-    const a = Math.abs(n), s = Number.isInteger(a) ? a.toLocaleString('en-GB') : a.toFixed(2);
-    return (n < 0 ? '−£' : '£') + s;
+    const a = Math.abs(M.r2(n)), s = Number.isInteger(a) ? a.toLocaleString('en-GB') : a.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return (n < 0 && a ? '−£' : '£') + s;
   };
   G.num = n => (n < 0 ? '−' : '') + (Number.isInteger(n) ? Math.abs(n).toLocaleString('en-GB') : String(Math.abs(M.r2(n))));
 

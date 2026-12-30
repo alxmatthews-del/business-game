@@ -11,6 +11,7 @@ const add = (...a) => a.reduce((x, y) => x + Math.round(y * 100), 0) / 100;
 const times = (a, n) => { let t = 0; for (let i = 0; i < n; i++) t += Math.round(a * 100); return t / 100; };
 const get = (d, re) => { const x = d.filter(q => re.test(q.t)); if (x.length !== 1) throw new Error(`${x.length} labels match ${re} in ${d.map(q => q.t).join(', ')}`); return x[0].n; };
 const LONG = {
+  'value-calc': d => { let n = get(d, /price/); d.filter(x => !/price/.test(x.t)).forEach(x => { n = add(n, -x.n); }); return n; },
   'interest-exam': d => { const b = get(d, /^borrowed/), back = times(get(d, /a month/), get(d, /months/)); return add(back, -b) * 100 / b; },
   'c13-be': d => { const left = get(d, /price/) - get(d, /to make one/); let n = 0; while (n * left < get(d, /parking/)) n++; return n; },
   'chart-read': d => add(get(d, /^revenue/), -get(d, /^total costs/)),

@@ -266,7 +266,7 @@
   const CMD = { Explain: 'Give one reason, then two linked steps showing why it matters.', Outline: 'Make one point about this business, then add one linked step.', Discuss: 'Write about the effects in depth. Build linked chains.', Analyse: 'Break it down with linked chains that use the business in the text.', Justify: 'Pick one option. Argue for it, look at the other side, then conclude.', Evaluate: 'Weigh up both sides using the text, then reach a supported conclusion.', Calculate: 'Work out the number. Show your working.', State: 'Give a short fact. No reason needed.', Give: 'Write a short answer. No reason needed.', Identify: 'Find or name the right thing.', Define: 'Say exactly what the word means.' };
   G.CMD = CMD;
   Object.keys(CMD).forEach(k => { G.words[k.toLowerCase()] = CMD[k]; });
-  const qLine = s => `<p class="kicker"><button type="button" class="kw" data-w="${s.cmd.toLowerCase()}">${s.cmd}</button> ${s.q} <b>(${s.marks} marks)</b></p>`;
+  const qLine = s => `<p class="kicker"><button type="button" class="kw" data-w="${s.cmd.toLowerCase()}">${s.cmd}</button> ${s.q} <b>(${s.marks} mark${s.marks === 1 ? '' : 's'})</b></p>`;
   W.chain = (s, ctx) => {
     const st = ctx.sub || { i: 0, miss: 0 }, n = s.links.length;
     ctx.flat(); G.scene(ctx, s);
@@ -301,18 +301,18 @@
     function tick() {
       const mine = G.esc((ctx.sub && ctx.sub.txt || ta.value).trim()); ctx.count('Mark your own');
       ctx.inn.innerHTML = `<div class="slate" style="font-size:18px;line-height:1.45"><b>Yours:</b> ${mine}</div>` + G.sayHTML('Tick what yours has.', 'small') + `<div class="opts">${o.check.map(c => `<button type="button" class="check" role="checkbox" aria-checked="false"><span class="bx">${G.ICON.tick}</span><span>${T(c)}</span></button>`).join('')}</div>`;
-      const cs = $$('.check', ctx.inn); const u = () => ctx.main('Done', () => { const n = cs.filter(c => c.getAttribute('aria-checked') === 'true').length; if (n < cs.length) { const miss = cs.filter(c => c.getAttribute('aria-checked') !== 'true').map(c => c.textContent.trim())[0]; G.pop(`<h3>Good honest marking</h3><p>Next time, add this: <b>${miss}</b></p>`); } done(n, cs.length); });
+      const cs = $$('.check', ctx.inn); const u = () => ctx.main('Done', () => { const n = cs.filter(c => c.getAttribute('aria-checked') === 'true').length; if (n < cs.length && !(o.q && !n && ctx.isQ)) { const miss = cs.filter(c => c.getAttribute('aria-checked') !== 'true').map(c => c.textContent.trim())[0]; G.pop(`<h3>Good honest marking</h3><p>Next time, add this: <b>${miss}</b></p>`); } done(n, cs.length); });
       cs.forEach(c => c.onclick = () => { c.setAttribute('aria-checked', c.getAttribute('aria-checked') !== 'true'); G.snd('tick'); }); u();
     }
   };
-  W.write = (s, ctx) => { G.scene(ctx, s); if (!ctx.sub) ctx.sub = {}; G.write(ctx, Object.assign({ head: s.q ? qLine(s) : '' }, s), () => ctx.right(s.yes || 'You marked your own work. That’s a real exam skill.', ctx.inn.firstElementChild)); };
+  W.write = (s, ctx) => { G.scene(ctx, s); if (!ctx.sub) ctx.sub = {}; G.write(ctx, Object.assign({ head: s.q ? qLine(s) : '' }, s), n => n === 0 && ctx.isQ ? ctx.wrong({ did: 'You marked your own answer, and it needs more work.', why: 'Exam words take a few goes to stick.', fix: `Try to get this in: **${s.check[0]}**.` }) : ctx.right(s.yes || 'You marked your own work. That’s a real exam skill.', ctx.inn.firstElementChild)); };
 
   /* slider that shows cause and effect */
   W.slide = (s, ctx) => {
     let v = s.start, touched = false; const need = s.need;
-    ctx.inn.innerHTML = say(s.say, 'ask') + `<div class="sl"><div class="top"><span>${s.label}</span><span class="v"></span></div><input type="range" min="${s.min}" max="${s.max}" step="${s.step || 1}" value="${v}" style="--c:${s.col || 'var(--qty)'}" aria-label="${s.label}"></div><div class="out"></div>`;
+    ctx.inn.innerHTML = say(s.say) + `<div class="sl"><div class="top"><span>${s.label}</span><span class="v"></span></div><input type="range" min="${s.min}" max="${s.max}" step="${s.step || 1}" value="${v}" style="--c:${s.col || 'var(--qty)'}" aria-label="${s.label}"></div><div class="out"></div>`;
     const inp = $('input', ctx.inn), out = $('.out', ctx.inn), vv = $('.v', ctx.inn);
-    const upd = () => { v = +inp.value; vv.innerHTML = T(s.val(v)); const r = s.show(v); if (r.pic) { const sig = JSON.stringify(r.pic); if (sig !== upd.sig) { const first = !upd.sig; upd.sig = sig; G.pic(ctx.stage, r.pic); if (!first) $$('.sp .im', ctx.stage).forEach(e => e.style.animation = 'none'); } } out.innerHTML = r.sum ? `<div class="slate sum">${T(r.sum)}</div>` : ''; const top = $('.say.ask', ctx.inn); if (r.say && touched) top.innerHTML = T(r.say); else { top.innerHTML = T(s.say); if (r.say) out.innerHTML += say(r.say, 'small'); } const ok = need ? need(v) : touched; ctx.main(s.main || 'Next', ctx.next, !ok); };
+    const upd = () => { v = +inp.value; vv.innerHTML = T(s.val(v)); const r = s.show(v); if (r.pic) { const sig = JSON.stringify(r.pic); if (sig !== upd.sig) { const first = !upd.sig; upd.sig = sig; G.pic(ctx.stage, r.pic); if (!first) $$('.sp .im', ctx.stage).forEach(e => e.style.animation = 'none'); } } out.innerHTML = r.sum ? `<div class="slate sum">${T(r.sum)}</div>` : ''; const top = $('.say', ctx.inn); if (r.say && touched) top.innerHTML = T(r.say); else { top.innerHTML = T(s.say); if (r.say) out.innerHTML += say(r.say, 'small'); } const ok = need ? need(v) : touched; ctx.main(s.main || 'Next', ctx.next, !ok); };
     inp.oninput = () => { touched = true; upd(); }; upd();
   };
 
