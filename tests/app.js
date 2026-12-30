@@ -29,9 +29,11 @@ const release = () => execFileSync('node', [path.join(site, 'tests', 'app-files.
   } else await p.evaluate(() => { G.S.started = true; G.S.jar = 345; G.save(); });
   if (pdfs) { await p.evaluate(() => G.papers.page(G.home)); await p.setInputFiles('input[type=file]', fs.readdirSync(pdfs).filter(f => /\.pdf$/i.test(f)).slice(0, +process.env.N || 8).map(f => path.join(pdfs, f))); await p.waitForSelector('.msg.good', { timeout: 100000 }); }
   const n = await p.evaluate(async () => { await G.papers.load(); return G.papers.count(); });
+  const inks = () => p.evaluate(async () => (((await G.ink.load('xT'))[2]) || []).map(s => s.id + s.v.length).join()); await p.evaluate(() => G.ink.put('xT', 2, { id: 'a', t: 'p', c: '#111', v: [1, 2, .5, 3, 4, .5] }));
   /* close it, turn the internet off, open it again */
   await x.close(); await down(); await start(); await p.goto(URL); const off = await p.evaluate(async () => { await G.papers.load(); return { jar: G.S.jar, n: G.papers.count(), fonts: (await document.fonts.load('700 20px Lexend')).length }; });
   say(off.jar === 345 && off.fonts > 0, 'opens with the internet off, progress there'); if (pdfs) { say(off.n === n && n > 0, `${off.n} papers still there with the internet off`); const px = await p.evaluate(async () => { const id = G.papers.order().find(G.papers.has), box = document.createElement('div'); document.body.appendChild(box); await G.book.pages(box, G.book.real(id, 'B'), 1); const c = box.querySelector('canvas'), w = c && c.width; box.remove(); return w || 0; }); say(px > 100, 'a real page can be drawn with the internet off'); }
+  await p.evaluate(() => G.ink.put('xT', 2, { id: 'b', t: 'p', c: '#111', v: [1, 2, .5] })); say(await inks() === 'a6,b3', 'handwriting still there with the internet off, and new writing is saved');
   await p.goto(URL + 'index.html?from=icon'); say(await p.evaluate(() => !!G.S.jar), 'opens offline from any link to it');
   await p.evaluate(() => G.start('1.1.1')); say(await p.evaluate(() => !!document.querySelector('.panel')), 'a round plays offline');
   /* a new version, while a round is being played */
@@ -40,6 +42,7 @@ const release = () => execFileSync('node', [path.join(site, 'tests', 'app-files.
   await p.waitForTimeout(500); say(await p.evaluate(() => !G.newOne && !!document.querySelector('.panel')), 'an update never interrupts a round'); say(hits <= 4, `only what changed is downloaded (${hits} files)`);
   await p.evaluate(() => { G.home(); }).catch(() => 0); await p.waitForFunction(() => window.G && G.newOne && document.querySelector('.scr.home'), null, { timeout: 15000 });
   const af = await p.evaluate(async () => { await G.papers.load(); return { jar: G.S.jar, at: G.S.cur.at, n: G.papers.count(), keys: (await caches.keys()).length }; }); say(af.jar === 345 && af.at === 2 && af.n === n && af.keys === 1, `updated by itself: progress and ${af.n} papers kept`);
+  say(await inks() === 'a6,b3', 'handwriting kept after an update');
   /* just opening it is enough, too */
   await x.close(); fs.appendFileSync(f, '\nwindow.G.newOne = 2;\n'); release(); await start(); await p.goto(URL); await p.waitForFunction(() => window.G && G.newOne === 2, null, { timeout: 20000 }); say(true, 'opening the app is enough to update it');
   /* a release that is only half there must not break anything */
