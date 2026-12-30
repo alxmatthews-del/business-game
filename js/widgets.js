@@ -271,6 +271,7 @@
   G.CMD = CMD;
   Object.keys(CMD).forEach(k => { G.words[k.toLowerCase()] = CMD[k]; });
   const qLine = s => `<p class="kicker"><button type="button" class="kw" data-w="${s.cmd.toLowerCase()}">${s.cmd}</button> ${s.q} <b>(${s.marks} mark${s.marks === 1 ? '' : 's'})</b></p>`;
+  G.qLine = qLine;
   W.chain = (s, ctx) => {
     const st = ctx.sub || { i: 0, miss: 0 }, n = s.links.length;
     ctx.flat(); G.scene(ctx, s);

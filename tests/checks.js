@@ -16,6 +16,8 @@ const LONG = {
   'fx-calc': d => { const each = get(d, /for £1/), want = get(d, /price of/); let n = 0; while (Math.round(n * each * 100) < Math.round(want * 100)) n++; return n; },
   'c15-fx': d => { const each = get(d, /for £1/), want = get(d, /price of/); let n = 0; while (Math.round(n * each * 100) < Math.round(want * 100)) n++; return n; },
   'wage-calc': d => { const h = get(d, /each week/); return add(times(get(d, /new law/), h), -times(get(d, /hour now/), h)); },
+  't1-profit': d => { const n = get(d, /cleaned/); return add(times(get(d, /price/), n), -times(get(d, /products/), n), -get(d, /fixed/)); },
+  't1-be': d => { const left = add(get(d, /price/), -get(d, /products/)); let n = 0; while (n * left < get(d, /rent/)) n++; return n; },
   'liab-calc': d => add(get(d, /owes/), -get(d, /left in the business/)),
   'fran-royalty': d => { const penny = Math.round(get(d, /sales/) * 100), pc = get(d, /royalty/); let n = 0; for (let i = 0; i < pc; i++) n += penny; return n / 10000; },
   'plan-calc': d => add(times(get(d, /^price$/), get(d, /expects to sell/)), -get(d, /total costs/)),

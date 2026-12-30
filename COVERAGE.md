@@ -525,19 +525,19 @@ Each one is built from pieces, watched line by line, done with help, then done a
 
 | Type | Where you practise it |
 |---|---|
-| Multiple choice | “Where do ideas come from?” (1.1.1); “Why would anyone pay that?” (1.1.3); “The jeans rescue” (case study); “What do customers want?” (1.2.1); “Ask before you make” (1.2.2 part 1); “Can you trust it?” (1.2.2 part 2) and 23 more |
-| Define | “Where do ideas come from?” (1.1.1) |
+| Multiple choice | “Where do ideas come from?” (1.1.1); “Why would anyone pay that?” (1.1.3); “The jeans rescue” (case study); “What do customers want?” (1.2.1); “Ask before you make” (1.2.2 part 1); “Can you trust it?” (1.2.2 part 2) and 25 more |
+| Define | “Where do ideas come from?” (1.1.1); “Short and quick” (case study) |
 | Give | “Silver Steps” (case study) |
-| State | “The jeans rescue” (case study); “Cat’s Cradle” (case study); “Wobbly Board” (case study) |
+| State | “The jeans rescue” (case study); “Cat’s Cradle” (case study); “Wobbly Board” (case study); “Squeaky Soles” (case study) |
 | Identify | “Silver Steps” (case study) |
-| Complete the table | “Will the cash last?” (1.3.3 part 2) |
-| Calculate | “The jeans rescue” (case study); “Silver Steps” (case study); “Did we make money?” (1.3.2 part 1); “How many must I sell?” (1.3.2 part 2); “How safe is my stall?” (1.3.2 part 3); “What does borrowing cost?” (1.3.2 part 4) and 9 more |
-| Outline | “The jeans rescue” (case study); “Silver Steps” (case study); “The toastie van” (case study); “Cat’s Cradle” (case study); “Wobbly Board” (case study) |
-| Explain | “Where do ideas come from?” (1.1.1); “Is it worth the risk?” (1.1.2); “Why would anyone pay that?” (1.1.3); “What do customers want?” (1.2.1); “Ask before you make” (1.2.2 part 1); “Who is it for?” (1.2.3) and 12 more |
-| Discuss | “Can you trust it?” (1.2.2 part 2); “Money for something big” (1.3.4 part 2); “Somebody else’s sign” (1.4.1 part 2); “Mr Croke wants a plan” (1.4.4); “Sorry, cash only” (1.5.2); “The pound has the wobbles” (1.5.4 part 2) |
-| Analyse | “The jeans rescue” (case study); “Silver Steps” (case study) |
-| Justify | “The toastie van” (case study); “Cat’s Cradle” (case study) |
-| Evaluate | “Wobbly Board” (case study) |
+| Complete the table | “Will the cash last?” (1.3.3 part 2); “Short and quick” (case study); “Squeaky Soles” (case study) |
+| Calculate | “The jeans rescue” (case study); “Silver Steps” (case study); “Did we make money?” (1.3.2 part 1); “How many must I sell?” (1.3.2 part 2); “How safe is my stall?” (1.3.2 part 3); “What does borrowing cost?” (1.3.2 part 4) and 12 more |
+| Outline | “The jeans rescue” (case study); “Silver Steps” (case study); “The toastie van” (case study); “Cat’s Cradle” (case study); “Wobbly Board” (case study); “Squeaky Soles” (case study) |
+| Explain | “Where do ideas come from?” (1.1.1); “Is it worth the risk?” (1.1.2); “Why would anyone pay that?” (1.1.3); “What do customers want?” (1.2.1); “Ask before you make” (1.2.2 part 1); “Who is it for?” (1.2.3) and 13 more |
+| Discuss | “Can you trust it?” (1.2.2 part 2); “Money for something big” (1.3.4 part 2); “Somebody else’s sign” (1.4.1 part 2); “Mr Croke wants a plan” (1.4.4); “Sorry, cash only” (1.5.2); “The pound has the wobbles” (1.5.4 part 2) and 1 more |
+| Analyse | “The jeans rescue” (case study); “Silver Steps” (case study); “Squeaky Soles” (case study) |
+| Justify | “The toastie van” (case study); “Cat’s Cradle” (case study); “Amara’s big decision” (case study) |
+| Evaluate | “Wobbly Board” (case study); “Amara’s big decision” (case study) |
 
 ## Case studies
 
@@ -550,7 +550,7 @@ All the businesses in them are invented.
 | 1.3 | The toastie van |
 | 1.4 | Cat’s Cradle |
 | 1.5 | Wobbly Board |
-| All of Theme 1 | – |
+| All of Theme 1 | Short and quick; Squeaky Soles; Amara’s big decision |
 | 2.1 | – |
 | 2.2 | – |
 | 2.3 | – |

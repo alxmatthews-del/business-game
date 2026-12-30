@@ -21,7 +21,7 @@
     if (d.length) return { go: 'visit', skills: d.slice(0, 4) };
     return { go: 'mix' };
   };
-  const label = n => n.isCase ? 'Case study' : n.round + (n.parts > 1 ? `, part ${n.part} of ${n.parts}` : '');
+  const label = n => n.label ? n.label : n.isCase ? 'Case study' : n.round + (n.parts > 1 ? `, part ${n.part} of ${n.parts}` : '');
   G.nightLabel = label;
 
   /* ---------------- starting things ---------------- */
@@ -83,7 +83,7 @@
     let s, skill = null, r = G.rng(e.seed || 1);
     if (e.w) { return showWay(e.w, () => advance(), c); }
     if (e.q) { skill = G.skills[e.q]; s = skill.make(r, { guided: e.g }); s.ph = s.ph || (c.n === 'visit' || c.n === 'mix' ? 'visit' : 'prove'); }
-    else { const raw = n.steps.find(x => x.key === e.k); if (!raw) { c.at++; return G.run(); } if (raw.q && !raw.type) { skill = G.skills[raw.q]; s = Object.assign({}, skill.make(r, { guided: raw.guided }), { ph: raw.ph || 'prove' }); if (raw.guided) s.guided = true; } else s = raw.make ? Object.assign({ ph: raw.ph }, raw.make(r, c)) : raw; }
+    else { const raw = n.steps.find(x => x.key === e.k); if (!raw) { c.at++; return G.run(); } if (raw.q && !raw.type) { skill = G.skills[raw.or ? G.rng((e.seed || 1) * 3 + 1).pick([raw.q].concat(raw.or)) : raw.q]; s = Object.assign({}, skill.make(r, { guided: raw.guided }), { ph: raw.ph || 'prove' }); if (raw.guided) s.guided = true; } else s = raw.make ? Object.assign({ ph: raw.ph }, raw.make(r, c)) : raw; }
     const left = c.q.length - c.at - 1, el = shell(`${left} step${left === 1 ? '' : 's'} left`, c.at / (c.q.length - 1));
     G.world.view('step', $('.stage', app).getBoundingClientRect().bottom - 20, s.cam === undefined ? -900 : s.cam, s.ph === 'problem' ? .28 : .42);
     observe(el);
