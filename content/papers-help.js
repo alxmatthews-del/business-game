@@ -59,9 +59,9 @@
       '6c': ['2.2.2,2.2.3a', 'Pick the better way to make more profit: more adverts, or higher prices.', 'I think they should choose option…, because…', [1, 2, 3, 4]],
       '7a': ['2.1.1a', 'Say what a takeover is.', 'A takeover is when one business…'],
       '7b': ['2.2.3a', 'Read the chart: which age group buys most from the catalogue shop?', 'Find the tallest bar in that shop’s colour. Read the age under it.', [], 'Use the bottom chart (age). Check the key for the right colour.'],
-      '7c': ['2.2.4', 'Why does selling only online help the rival?', 'It has no shops to pay for, so…', [3]],
-      '7d': ['2.2.5', 'Pick the better way to beat rivals: lower prices, or faster delivery.', 'I think they should choose option…, because their biggest rival…', [2, 3, 6]],
-      '7e': ['2.1.1a', 'Was buying the other company a good idea? Look at both sides, then decide.', 'The takeover could help because…', [0, 1, 2, 3, 4, 5, 6]]
+      '7c': ['2.2.4', 'Why does selling only online help the rival?', 'It has no shops to pay for, so…', [4]],
+      '7d': ['2.2.5', 'Pick the better way to beat rivals: lower prices, or faster delivery.', 'I think they should choose option…, because their biggest rival…', [3, 4, 7]],
+      '7e': ['2.1.1a', 'Was buying the other company a good idea? Look at both sides, then decide.', 'The takeover could help because…', [1, 2, 3, 4, 5, 6, 7]]
     },
     '19-2': {
       '1a': ['2.2.1a', 'Pick one of the three parts of the design mix.', 'The three are function, aesthetics and… which one is missing?'],

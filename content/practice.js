@@ -140,10 +140,4 @@
     'c11-value': '1.1.3', 'c12-seg': '1.2.3', 'c12-pct': '1.5.4a', 'c13-be': '1.3.2b', 'c13-mos': '1.3.2c', 'c13-interest': '1.3.2d', 'c14-own': '1.4.1a', 'c14-be': '1.3.2b', 'c15-stake': '1.5.1', 'c15-fx': '1.5.4b',
     'c21-pct': '1.5.4a', 'c21-cost': '2.1.3a', 'c22-pct': '1.5.4a', 'c22-phase': '2.2.1b', 'c22-profit': '1.3.2a', 'c23-method': '2.3.1a', 'c23-left': '2.3.2a', 'c23-waste': '2.3.3'
   };
-  /* the invented stories, joined up for longer practice. extra: facts that were in a table or a sum */
-  G.PSTORY = {
-    c11: { t: 'Knee Patch', n: ['case-1.1'] }, c12: { t: 'Silver Steps', n: ['case-1.2'], x: ['Each class costs £6. There’s free tea after class.'], info: 'c12-outline' }, c13: { t: 'Toast Office', n: ['case-1.3'] }, c14: { t: 'Cat’s Cradle', n: ['case-1.4'], x: ['Each stay costs the owner £15.'] }, c15: { t: 'Wobbly Board', n: ['case-1.5'] },
-    t1: { t: 'Squeaky Soles', n: ['t1b'], x: ['Amara charges £12 a pair. Products cost her £4 a pair. Her fixed costs are £640 a month. Last month, she cleaned 110 pairs.'] }, t2: { t: 'Squeaky Soles', n: ['t1b', 't1c'], x: ['Amara still charges £12 a pair.'] },
-    c21: { t: 'Big Crunch', n: ['case-2.1'] }, c22: { t: 'Wibble', n: ['case-2.2'] }, c23: { t: 'Snug', n: ['case-2.3'], x: ['Snug has £20,000 in the bank.'] }, x1: { t: 'Paws Up', n: ['x-analyse1'] }, x2: { t: 'Brightside', n: ['x-analyse2'] }
-  };
 })();

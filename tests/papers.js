@@ -9,7 +9,7 @@ const url = 'file://' + path.join(__dirname, '..', 'index.html'), bad = [], say 
 function inspect() {
   document.getAnimations().forEach(a => { try { a.finish(); } catch (e) { /* endless ones */ } });
   const o = [], W = innerWidth, panel = document.querySelector('.panel'); if (!panel) return ['no panel'];
-  const lost = Array.from(panel.querySelectorAll('*')).filter(e => { if (e.closest('.swipe,svg,.sr')) return false; const r = e.getBoundingClientRect(); return r.width && (r.right > W + 1.5 || r.left < -1.5); });
+  const lost = Array.from(panel.querySelectorAll('*')).filter(e => { if (e.closest('svg,.sr')) return false; const r = e.getBoundingClientRect(); return r.width && (r.right > W + 1.5 || r.left < -1.5); });
   if (lost.length) o.push('too wide: ' + lost[0].tagName + '.' + lost[0].className);
   const m = document.querySelector('.foot .r .btn'); if (m) { const r = m.getBoundingClientRect(); if (r.bottom > innerHeight + 1) o.push('main button off screen'); }
   if (/(undefined|NaN|\[object|\bnull\b)/.test(panel.innerText)) o.push('odd text');
@@ -51,7 +51,7 @@ function inspect() {
     try {
       const q = await p.evaluate(id => { const s = G.S.prac, m = G.qMeta(id); s.t = m.t[0]; s.f = 'mix'; s.cur = { t: s.t, f: 'mix', id, seed: 5, ph: '', a: null }; G.pracView(); const q = G.question(id, 5); return { kind: q.kind, ans: q.ans, m: q.m, cs: !!q.cs, words: q.q.length, ms: q.ms.length }; }, id);
       if (q.words < 12 || !q.ms) bad.push(id + ': no words or no mark scheme');
-      if (q.cs) { await look('story'); for (let i = 0; i < 40 && !/question/.test(await label()); i++) { await main(); await p.waitForTimeout(60); } await main(); }
+      if (q.cs && !(await p.$('.csopen'))) bad.push(id + ': no case study button');
       await look('ask'); await p.click('[data-a=help]'); for (let i = 0; i < 9; i++) { await look('hint ' + (i + 1)); const t = await label(); await main(); if (/try now/.test(t)) break; }
       if (q.kind === 'mc') { for (const l of q.ans) await p.click('.opt[data-l="' + l + '"]'); await main(); await look('marks'); await main(); }
       else if (q.kind !== 'write') { const v = [].concat(q.ans), ins = await p.$$('.numrow input'); for (let i = 0; i < ins.length; i++) await ins[i].fill(String(v[i])); await main(); await look('marks'); await main(); }

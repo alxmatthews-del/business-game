@@ -38,12 +38,37 @@
   G.linesIn = inside;
   const tidy = s => s.replace(/\s+/g, ' ').replace(/\s+([,.;:?!])/g, '$1').trim();
   /* lines back into paragraphs: a bigger gap, a new page, a bullet or an option starts a new one */
-  const paras = L => { const out = []; let last = null; L.forEach(l => { const gap = last && l.p === last.p ? l.y - last.y : 99, fresh = !last || (l.p === last.p ? gap > 18.5 : !/[a-z,]$/.test(last.s)) || /^(Option \d|•)/.test(l.s) || (/^•/.test(last.s) && l.s.length < 3); if (fresh && !(last && last.s === '•')) out.push(l.s); else out[out.length - 1] += ' ' + l.s; last = l; }); return out.map(s => tidy(s.replace(/^•\s*/, ''))).filter(Boolean); };
+  const parasAt = L => { const out = []; let last = null; L.forEach(l => { const gap = last && l.p === last.p ? l.y - last.y : 99, fresh = !last || (l.p === last.p ? gap > 18.5 : !/[a-z,]$/.test(last.s)) || /^(Option \d|•)/.test(l.s) || (/^•/.test(last.s) && l.s.length < 3); if (fresh && !(last && last.s === '•')) out.push({ p: l.p, y: l.y, s: l.s }); else out[out.length - 1].s += ' ' + l.s; last = l; }); return out.map(o => Object.assign(o, { s: tidy(o.s.replace(/^•\s*/, '')) })).filter(o => o.s); };
+  const paras = L => parasAt(L).map(o => o.s);
   G.parasOf = paras;
   G.sentences = t => (t.match(/[^.!?]+(?:[.!?]+(?=[^\s’'”])[^.!?]*)*[.!?]*[’'”]?\s*/g) || [t]).map(s => s.trim()).filter(Boolean);
   const NOISE = /^(\(Source|\(Sources|© |Source:|Figure \d+:? ?$|Extract [AB]$|c$)/;
   /* a small raised c (as in the start of some surnames) sits on a line of its own: put it back */
-  G.cutCase = (pages, w) => paras(inside(pages, w).filter(l => !NOISE.test(l.s))).map(t => t.replace(/\bM (?=[A-Z][a-z]+’s)/g, 'Mc'));
+  const mc = t => t.replace(/\bM (?=[A-Z][a-z]+’s)/g, 'Mc');
+  G.cutCase = (pages, w) => paras(inside(pages, w).filter(l => !NOISE.test(l.s))).map(mc);
+  /* the whole case study, in the order it has on the page: headings (h), paragraphs (t), pictures and tables (b) with their captions, sources (s).
+     Every line that isn't an instruction ends up somewhere, so nothing is left out.
+     cs: t = boxes of text, p = pictures, f = tables and graphs */
+  const SKIP = /^(SECTION [A-C]$|Answer ALL|Read the following|Write your answers|Look at (the )?Figure|Pearson Edexcel|Issue \d|P\d{5}|Turn over|\d{1,2}$|c$)/;
+  G.cutStory = function (pages, cs) {
+    const box = (cs.p || []).map((b, i) => ({ k: 'p', i, b })).concat((cs.f || []).map((b, i) => ({ k: 'f', i, b }))).map(x => Object.assign(x, { p: x.b[0], y: x.b[2], end: x.b[4], c: [] }));
+    const body = inside(pages, cs.t).filter(l => !NOISE.test(l.s)), used = new Set(); body.forEach(l => l.c.forEach(c => used.add(c)));
+    const out = parasAt(body).map((o, i) => ({ k: 't', i, p: o.p, y: o.y })).concat(box), end = {}; let run = null;
+    [].concat(cs.t, cs.p || [], cs.f || []).forEach(b => { end[b[0]] = 0; });
+    Object.keys(end).map(Number).sort((a, b) => a - b).forEach(p => (pages[p] || []).forEach(l => {
+      l.c.filter(c => used.has(c)).length && (end[p] = Math.max(end[p], l.y));
+      const c = l.c.filter(c => !used.has(c) && l.y < 800 && /[A-Za-z]{2}/.test(c.s) && !SKIP.test(c.s) && !box.some(b => b.p === p && l.y > b.b[2] - 3 && l.y < b.b[4] + 3 && c.x > b.b[1] - 8 && c.r < b.b[3] + 8)); if (!c.length) return;
+      const s = tidy(mc(c.map(x => x.s).join(' '))), x0 = c[0].x, x1 = c[c.length - 1].r; end[p] = Math.max(end[p], l.y);
+      if (run && run.p === p && l.y - run.last < 14) { run.t += ' ' + s; run.last = l.y; return; }
+      const at = /adapted/.test(s) ? null : box.filter(b => b.p === p && l.y > b.b[4] - 4 && l.y - b.end < 44 && x0 < b.b[3] + 6 && x1 > b.b[1] - 6).sort((a, b) => b.end - a.end)[0];
+      run = null;
+      if (at) { const src = /^\(?(Source|©|photo)/i.test(s); at.end = l.y; at.c.push({ t: s, b: src ? 0 : 1 }); if (src) run = Object.assign(at.c[at.c.length - 1], { p, last: l.y }); }
+      else { const o = { k: /^\(?(Source|©|photo)/i.test(s) ? 's' : 'h', p, y: l.y, t: s }; out.push(o); if (o.k === 's') { run = o; o.last = l.y; } }
+    }));
+    box.forEach(b => { end[b.p] = Math.max(end[b.p], b.end, b.b[4]); });
+    out.sort((a, b) => a.p - b.p || a.y - b.y);
+    return { l: out.map(o => o.k === 't' ? { k: 't', i: o.i } : o.b ? { k: o.k, i: o.i, c: o.c.map(c => ({ t: c.t, b: c.b })) } : { k: o.k, t: o.t }), pg: Object.keys(end).map(Number).sort((a, b) => a - b).map(p => [p, Math.round(Math.min(800, end[p] + 14))]) };
+  };
   G.cutQuestion = function (pages, q) {
     const out = { stem: paras(inside(pages, q.s)).map(s => s.replace(/^[1-9]\s+(?=[A-Z])/, '')) };
     const L = inside(pages, q.q).map(l => Object.assign({}, l, { s: l.c.filter(c => !/^\(\d{1,2}\)$/.test(c.s)).map(c => c.s).join(' ') })).filter(l => l.s && !/^Select (one|two) answers?[.:]?$/.test(l.s));

@@ -91,6 +91,6 @@
   const caseOf = n => +n[0] >= 7 ? C : +n[0] >= 4 ? B : null;
   G.MOCK = {
     list: () => Object.keys(G.MOCKP).flatMap(p => Object.keys(G.MOCKP[p].qs).map(n => { const q = G.MOCKP[p].qs[n]; return { id: p + '-' + n, t: q.t, r: q.r, c: q.c, m: q.m, fig: q.fig, q: q.q, opts: (q.optsRaw || []).map(o => o.t) }; })),
-    make: key => { const [p, n] = key.split('-'), q = G.MOCKP[p].qs[n], c = caseOf(n); return Object.assign({ stem: [], figs: [], kind: 'write' }, q, { g: !!q.fig, model: q.bank && q.bank.paras, cs: c && !/^(5a|5b|7a|7b)$/.test(n) ? { title: c.title, paras: c.paras, figs: [], html: c.html } : undefined }); }
+    make: key => { const [p, n] = key.split('-'), q = G.MOCKP[p].qs[n], c = caseOf(n); return Object.assign({ stem: [], figs: [], kind: 'write' }, q, { g: !!q.fig, model: q.bank && q.bank.paras, cs: c ? G.book.story(p + (c === G.MOCKP[p].cs.C ? 'C' : 'B')) : undefined }); }
   };
 })();

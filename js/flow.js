@@ -91,7 +91,7 @@
     const W = G.W[s.type]; if (!W) { console.error('No activity called ' + s.type); return; }
     ctx = make(el, s, r, e, c, n, skill, isQ); G.now = { s, ctx, skill, e };
     document.body.classList.toggle('calm', G.calm());
-    W(s, ctx); if (n && n.isCase) G.evidence(ctx); refit(el); requestAnimationFrame(() => refit(el));
+    W(s, ctx); ctx.fit = () => refit(el); G.book.step(ctx, skill); refit(el); requestAnimationFrame(() => refit(el));
     $('[data-a=help]', app).onclick = () => help(skill, n, c, s);
     clearInterval(tick); if (G.S.set.timer && s.ph === 'prove') { const t0 = Date.now(); tick = setInterval(() => { const ct = $('.ct', app); if (!ct || !el.inn.isConnected) return clearInterval(tick); const q = Math.floor((Date.now() - t0) / 1000); ct.textContent = `Time ${Math.floor(q / 60)}:${String(q % 60).padStart(2, '0')}`; }, 1000); }
   };
@@ -219,7 +219,7 @@
     if (watch) watch.disconnect(); G.world.view('home', homeFloor(), 0, 0);
     if (!G.canStore) G.toast('This browser is blocking saves. Use a save code in Settings.');
   };
-  G.relayout = () => { if ($('.home', app)) G.world.view('home', homeFloor(), 0, 0); else if (G.S.cur && $('.play', app) && !$('textarea', app)) G.run(); };
+  G.relayout = () => { if ($('.home', app)) G.world.view('home', homeFloor(), 0, 0); else if (G.S.cur && $('.play', app) && !$('.prac', app) && !$('textarea', app)) G.run(); };
 
   /* ---------------- topic map ---------------- */
   G.open = id => { const c = G.S.cur; if (c && c.n === id && !c.paid) { fixCur(); G.run(); } else G.start(id); };

@@ -37,9 +37,8 @@
   const pool = (t, f, src) => allIds().filter(id => ready(id) && (src === 'real' ? isReal(id) : src === 'new' ? !isReal(id) : true) && fits(id, t, f));
   G.prac = { pool, meta, fits, allIds, ready };
 
-  /* the invented stories */
-  const storyKey = id => id === 't1-justify' || id === 't1-evaluate' ? 't2' : id.split('-')[0];
-  const story = id => { const k = storyKey(id), q = G.PSTORY[k]; if (!q || !/^(State|Outline|Analyse|Justify|Evaluate)$/.test((G.bank[id] || {}).cmd || 'State')) return null; const p = []; q.n.forEach(n => G.nights[n].steps.filter(s => s.type === 'read').forEach(s => s.text.map(x => typeof x === 'string' ? x : x.t).join('').split('\n').forEach(x => x.trim() && p.push(G.plain(x.trim()))))); (q.x || []).forEach(x => p.push(x)); return { title: q.t, paras: p, figs: [], info: G.skills[id] && G.skills[id].make(G.rng(3), {}).info || (q.info ? G.skills[q.info].make(G.rng(3), {}).info : null) }; };
+  /* the invented case studies are in content/stories.js. The page that shows them is js/book.js */
+  const story = id => /^(State|Outline|Analyse|Justify|Evaluate)$/.test((G.bank[id] || {}).cmd || 'State') ? G.book.story(G.book.keyOf(id)) : null;
 
   const secOf = n => +n[0] >= 7 ? 'C' : +n[0] >= 4 ? 'B' : 'A';
   const paperName = p => P.name(p);
@@ -49,9 +48,9 @@
     const m = meta(id); if (!m) return null; const kind = id[0], key = id.slice(2);
     let q = { id, t: m.t, r: m.r, c: m.c, m: m.m, real: isReal(id), stem: [], figs: [] };
     if (kind === 'r') {
-      if (!ready(id)) return null; const w = G.PWHERE[m.p].qs[m.n], cut = P.cuts[m.p], c = cut.qs[m.n], hp = G.PHELP[m.p][m.n], cs = cut.cs[secOf(m.n)];
+      if (!ready(id)) return null; const w = G.PWHERE[m.p].qs[m.n], cut = P.cuts[m.p], c = cut.qs[m.n], hp = G.PHELP[m.p][m.n], cs = G.book.real(m.p, secOf(m.n));
       Object.assign(q, { name: `${paperName(m.p)}, question ${m.n[0]}(${m.n.slice(1)})`, stem: c.stem, q: c.q, opts: c.opts, ms: c.ms, af: c.af && cut.figs[c.af], figs: (c.f || []).map((k, i) => Object.assign({ hi: i ? null : w.h }, cut.figs[k])), ask: hp[1], start: hp[2], sent: hp[3] || [], where: hp[4], g: !!w.g });
-      if (cs) q.cs = { title: 'The case study', paras: cs.t, figs: cs.f.map(k => cut.figs[k]) };
+      if (cs) q.cs = cs;
       q.kind = c.opts && Array.isArray(c.ans) && c.ans.length === m.m ? 'mc' : m.c === 'C' && typeof c.ans === 'number' ? 'num' : m.c === 'T' && Array.isArray(c.ans) && c.ans.length === 2 ? 'two' : 'write'; q.ans = c.ans;
       if (q.kind === 'num') { const ms = c.ms.join(' | '), a = ms.match(/Answer:\s*[^\d£$€]*([£$€]?)\s*[\d ,.]+\s*(%|[a-z]+)?/) || (/Answer:/.test(ms) ? [] : (ms.match(/=\s*[£$€]?\s*\d[\d ,.]*\s[A-Za-z]+/g) || []).slice(-1).map(x => ['', (x.match(/[£$€]/) || [''])[0], x.match(/[A-Za-z]+$/)[0].toLowerCase()])[0]) || []; q.pre = a[1] || ''; q.unit = a[2] === '%' || (!a[1] && !a[2] && /percentage|per cent/i.test(c.q)) ? '%' : /^(or|of|for)$/.test(a[2] || '') ? '' : a[2] || ''; if (/(without|include|omit)\s+(the\s+)?000/i.test(ms) && q.ans % 1000 === 0) q.alt = q.ans / 1000; }
       q.odd = c.q.length < 12 || /[\uFFFD\uE000-\uF8FF]/.test(c.q);
@@ -61,7 +60,7 @@
     } else if (kind === 'n') {
       const x = G.XQ.find(z => z.id === key); Object.assign(q, { name: 'New question', q: x.q, ask: x.ask }); if (x.opts) options(q, x.opts.map(o => ({ t: o[0], why: o[1], ok: o[2] })), seed); else Object.assign(q, { kind: 'write', good: x.good, start: x.start });
     } else if (kind === 's') {
-      const s = G.skills[key].make(G.rng(seed), {}); q.name = 'New question'; if (/^c\d\d/.test(key) && G.PSTORY[key.slice(0, 3)]) { if (s.type === 'mcq') q.cs = story(key.slice(0, 3) + '-x') || null; }
+      const s = G.skills[key].make(G.rng(seed), {}); q.name = 'New question'; if (/^c\d\d/.test(key) && s.type === 'mcq') q.cs = story(key);
       if (s.type === 'mcq') { q.q = G.plain(s.say); q.ask = G.PMC[key]; q.info = s.info; options(q, s.opts.map(o => ({ t: G.plain(o.t), why: o.fix || '', ok: o.ok ? 1 : 0 })), seed); }
       else {
         q.kind = 'num'; q.q = SUMQ[key] || G.plain(s.ask).replace(/^Find /, 'Calculate ').replace(/^How many (.+?) to break even\?/, 'Calculate how many $1 must be sold to break even.').replace(/^What’s /, 'Calculate ').replace(/^By how much would (.+?) fall (.+?)\?$/, 'Calculate how much $1 would fall $2.').replace(/^How /, 'Calculate how ').replace(/\?$/, '.');
@@ -107,20 +106,6 @@
   const bigPic = src => { const v = h(`<div class="zoomv" role="dialog" aria-label="Bigger picture"><div class="zoomin"><img src="${src}" alt=""></div><button type="button" class="btn main">Close</button></div>`); document.body.appendChild(v); $('.btn', v).onclick = () => v.remove(); $('.btn', v).focus(); };
   G.zoomPics = zoom;
 
-  /* a case study in small pieces to swipe through. lit: which sentences to colour */
-  const pieces = (cs, lit) => {
-    const out = []; let k = 0; cs.paras.forEach(p => { let cur = []; G.sentences(p).forEach(s => { const n = cur.reduce((a, x) => a + x.s.split(' ').length, 0); if (n && n + s.split(' ').length > 32) { out.push(cur); cur = []; } cur.push({ s, i: k++ }); }); if (cur.length) out.push(cur); });
-    const cards = out.map(c => ({ on: lit && c.some(x => lit.includes(x.i)), html: `<p>${c.map(x => lit && lit.includes(x.i) ? `<mark class="h-u">${esc(x.s)}</mark>` : esc(x.s)).join(' ')}</p>` }));
-    if (cs.info) cards.push({ html: G.infoHTML({ info: cs.info }), on: 0 }); if (cs.html) cards.push({ html: `<div class="xg">${cs.html()}</div>`, on: 0 }); (cs.figs || []).forEach(f => cards.push({ html: figHTML(f), on: 0 })); return cards;
-  };
-  function swiper(el, cards, from) {
-    el.innerHTML = `<div class="swipe" tabindex="0" aria-label="The story, in ${cards.length} pieces">${cards.map((c, i) => `<div class="swc"><small>${i + 1} of ${cards.length}</small>${c.html}</div>`).join('')}</div><div class="swn"><button type="button" class="btn" data-s="-1" aria-label="Back one">←</button><span class="dots2">${cards.map(() => '<i></i>').join('')}</span><button type="button" class="btn" data-s="1" aria-label="Next piece">→</button></div>`;
-    const s = $('.swipe', el), at = () => Math.round(s.scrollLeft / Math.max(1, s.clientWidth)), paint = () => { const i = at(); $$('.dots2 i', el).forEach((d, j) => d.classList.toggle('on', j === i)); $('[data-s="-1"]', el).disabled = i <= 0; $('[data-s="1"]', el).disabled = i >= cards.length - 1; if (el._on) el._on(i); };
-    const go = i => s.scrollTo({ left: i * s.clientWidth, behavior: G.calm() ? 'auto' : 'smooth' }); el._go = d => go(Math.max(0, Math.min(cards.length - 1, at() + d))); el._at = at;
-    s.addEventListener('scroll', () => { clearTimeout(s._t); s._t = setTimeout(paint, 40); }); $$('[data-s]', el).forEach(b => b.onclick = () => el._go(+b.dataset.s)); zoom(el); if (from) s.scrollLeft = from * s.clientWidth; paint();
-  }
-  G.storyPop = (cs, lit) => { G.pop(`<h3>${esc(cs.title)}</h3><div class="swh"></div>`); const cards = pieces(cs, lit); swiper($('#pop .swh'), cards, lit ? Math.max(0, cards.findIndex(c => c.on)) : 0); };
-
   /* ---------------- choosing ---------------- */
   const tname = t => (G.TOPICS.find(x => x.id === t) || {}).name || '';
   const MK = [['1', '1 mark'], ['2', '2 marks'], ['3', '3 marks'], ['6', '6 marks'], ['9', '9 marks'], ['12', '12 marks']], KIND = [['graph', 'Graphs'], ['calc', 'Calculations'], ['avg', 'Averages'], ['dgi', 'Define, Give, Identify']];
@@ -163,33 +148,34 @@
   const scene = (mood, line) => { G.pic(el.stage, [{ a: Q.id[0] === 'g' ? 'cat' : face[Math.abs(cur().seed) % face.length], m: mood || 'ok', umb: ['sky', 'dot'], say: line, h: 92 }]); requestAnimationFrame(() => G.fitPic(el.stage)); };
   const main = (t, fn, off) => { const r = $('.r', el.foot); if (!t) { r.innerHTML = ''; return; } r.innerHTML = '<button type="button" class="btn main"></button>'; const b = $('.btn', r); b.textContent = t; b.disabled = !!off; b.onclick = fn; };
   const row = (...bs) => { const r = h('<div class="qrow wrap"></div>'); bs.filter(Boolean).forEach(([t, fn]) => { const b = h(`<button type="button" class="btn quiet">${t}</button>`); b.onclick = fn; r.appendChild(b); }); el.inn.appendChild(r); return r; };
-  function frame(sub, flat) {
+  /* see: the question itself is on this screen. If not, the case study page shows it on top */
+  let book = null;
+  function withStory(see) {
+    book = null; if (!Q.cs) return; const c = cur(), L = S().lit = S().lit || {}, q = Q, id = c.id;
+    if (c.bo === undefined && S().bo && matchMedia('(min-width:700px) and (min-height:521px)').matches) c.bo = 1; /* it was open beside the last question */
+    const hi = f => { const x = q.figs.find(y => y.hi && y.d === f.d); return x ? x.hi : null; };
+    book = G.book.attach({ scr: $('.scr', app), panel: el.panel, inn: el.inn, cs: q.cs, c, see, hi, fit: () => { if (c.bo !== undefined) S().bo = c.bo; G.ui.refit(el); keep(); }, lit: () => L[id] ? q.sent || [] : [], unlit: () => { delete L[id]; }, q: { marks: q.m, short: `<p>${esc(q.real || q.gg ? q.q : G.plain(q.q))}</p>`, full: words(q) + (q.opts ? `<ul class="bko">${q.opts.map((o, i) => `<li><b>${'ABCDE'[i]}</b> ${esc(o)}</li>`).join('')}</ul>` : '') + pics(q) } });
+  }
+  function frame(sub, flat, see) {
     const c = cur(), k = (S().set || 0) % 5; el = G.ui.shell(`${c.t ? c.t + ' ' : ''}${c.f === 'back' ? 'Another go' : c.f === 'dgi' ? 'Quick ones' : c.f === 'calc' ? 'Sums' : fname(c.f)}`, (k + .3) / 5); $('.ct', app).textContent = sub || `${k + 1} of 5`;
     G.world.view('step', $('.stage', app).getBoundingClientRect().bottom - 20, -900 + 220 * k, .36); if (flat !== false) $('.scr', app).classList.add('flat'); $('.scr', app).classList.add('prac'); G.ui.observe(el); document.body.classList.toggle('calm', G.calm());
-    $('[data-a=home]', app).onclick = () => { keep(); G.practice(); }; $('[data-a=home]', app).setAttribute('aria-label', 'Save and go back'); $('[data-a=help]', app).onclick = () => { c.hp = 1; keep(); helpView(); };
+    $('[data-a=home]', app).onclick = () => { keep(); G.practice(); }; $('[data-a=home]', app).setAttribute('aria-label', 'Save and go back'); $('[data-a=help]', app).onclick = () => { c.hp = 1; keep(); helpView(); }; if (sub !== 'Done' && sub !== '5 of 5') withStory(see);
   }
   function view() {
     const c = cur(); G.ui.stop(); Q = G.question(c.id, c.seed); if (!Q) return nextQ(c.t, c.f);
     if (c.hp) return helpView();
     if (c.ph === 'mark') return markView(); if (c.ph === 'done') return doneView();
-    if (!c.ph && Q.cs) return storyView();
     askView();
   }
-  function storyView() {
-    frame('The story', false); scene('ok', Q.real ? 'This is a real one!' : 'Listen to this…'); const cards = pieces(Q.cs);
-    el.inn.innerHTML = `<div class="qtag"><span class="${Q.real ? 'real' : 'new'}">${Q.real ? 'Real case study' : 'New story'}</span><b>${esc(Q.cs.title)}</b></div><div class="swh"></div>`; const w = $('.swh', el.inn);
-    w._on = i => { const last = i >= cards.length - 1; main(last ? 'To the question' : 'Next', () => last ? (cur().ph = 'ask', keep(), view()) : w._go(1)); }; swiper(w, cards, 0);
-    row(['Skip to the question', () => { cur().ph = 'ask'; keep(); view(); }]); $('[data-a=help]', app).onclick = () => G.pop('<h3>What do I do?</h3><p>Read one small piece at a time. Swipe, or tap <b>Next</b>.</p><p>Look for numbers, problems, customers and rivals. You can open the story again later.</p>');
-  }
   const skipBtn = () => ['Skip this one', () => { G.snd('tick'); const c = cur(); nextQ(c.t, c.f); }];
-  const extras = () => [Q.cs && ['The story', () => G.storyPop(Q.cs)], Q.real && ['See it in the paper', seePaper], skipBtn()];
+  const extras = () => [Q.real && ['See it in the paper', seePaper], skipBtn()];
   async function seePaper() { G.pop('<h3>In your paper</h3><div class="ppic">Opening…</div>'); try { const c = await P.crop(meta(Q.id).p, meta(Q.id).n); const d = $('#pop .ppic'); if (d) { d.innerHTML = ''; c.forEach(x => { const b = h('<button type="button" class="xfig" data-zoom="1"><span class="xin"><img alt="This question in your paper"></span><small>Tap to zoom</small></button>'); $('img', b).src = x.toDataURL('image/png'); d.appendChild(b); }); zoom(d); } } catch (e) { const d = $('#pop .ppic'); if (d) d.textContent = 'I couldn’t open that page. Try closing the game and opening it again.'; } }
 
   const parse = s => { const t = String(s).replace(/[£$€%,\s]/g, '').replace(/[−–]/g, '-').replace(/[a-z]+$/i, ''); return /^\(?-?\d*\.?\d+\)?$/.test(t) ? (/^\(/.test(t) ? -1 : 1) * parseFloat(t.replace(/[()]/g, '')) : null; };
   G.parseNum = parse;
   G.numRight = (v, a, q) => v !== null && (Math.abs((q && q.real && q.unit === '%' ? Math.abs(v) : v) - a) <= Math.max(q && q.tol && !q.dp ? q.tol : .0051, 1e-9) || !!(q && q.alt && Math.abs(v - q.alt) < .0051));
   function askView() {
-    const c = cur(); c.ph = 'ask'; frame(null, true); scene(); const q = Q;
+    const c = cur(); c.ph = 'ask'; frame(null, true, 1); scene(); const q = Q;
     const show = q.odd ? `<div class="ppic xodd">Opening your paper…</div>` : words(q);
     const seen = q.html || q.figs.length || q.info, stem = q.stem.map(s => `<p>${esc(q.real || q.gg ? s : G.plain(s))}</p>`).join('');
     el.inn.innerHTML = tagRow(q) + (seen ? `<div class="fq"><div class="fl">${stem ? `<div class="qstem">${stem}</div>` : ''}${pics(q)}</div><div class="fr">${q.odd ? show : words(Object.assign({}, q, { stem: [] }))}<div class="answ"></div></div></div>` : show + '<div class="answ"></div>'); zoom(el.inn);
@@ -215,9 +201,9 @@
   }
   /* new written questions can also be built by dragging the sentences into order */
   function dragIt() {
-    const c = cur(), s = Object.assign({ type: 'answer', pic: null }, Q.bank); frame('In order', true); scene();
+    const c = cur(), s = Object.assign({ type: 'answer', pic: null }, Q.bank); frame('In order', true, 0); scene();
     const x = { stage: el.stage, inn: el.inn, panel: el.panel, r: G.rng(c.seed), isQ: false, sub: { v: 2, lv: 1, on: 1, i: 0, miss: 0, txt: [], got: [] }, cur: {}, night: null, step: s, save: v => { x.sub = v; }, count: t => { $('.ct', app).textContent = t || ''; }, main, alt: (t, fn) => { $$('.altb', el.inn).forEach(b => b.remove()); if (t) { const b = h(`<button type="button" class="btn quiet altb">${t}</button>`); b.onclick = fn; el.inn.appendChild(b); } }, flat: () => 0, next: () => view(), wrong: () => 0, right: (msg, from, miss) => { G.snd('ok'); G.setFb(x, 'yes', msg || 'That’s a full answer.'); main('Next', () => finish(miss ? Math.max(1, Math.ceil(Q.m / 2)) : Q.m, 'drag')); } };
-    if (Q.cs) { s.story = Q.cs.paras.map(esc).join('<br>'); } G.W.answer(s, x);
+    G.W.answer(s, x);
   }
 
   /* ---------------- marking ---------------- */
@@ -303,7 +289,11 @@
     if (q.steps) q.steps.slice(0, 3).forEach((s, i) => L.push([['Read the title', 'Read both axes', 'Find the point'][i], () => `<div class="xg">${q.html(i + 1)}</div>` + say(s, 'small')]));
     else if (q.figs.length && (q.where || q.figs[0].hi)) L.push(['Where to look', () => q.figs.map(f => figHTML(f, true)).join('') + say(esc(q.where || 'Look at the part in the yellow box.'), 'small')]);
     else if (q.html && q.kind === 'num') L.push(['Which numbers to use', () => pics(q) + say(q.about ? 'Say what each number **is** before you use it.' : 'Look at each row.', 'small')]);
-    if (q.cs && q.sent && q.sent.length) L.push(['Useful parts of the story', w => { const cards = pieces(q.cs, q.sent).filter(c => c.on); setTimeout(() => { const e = $('.swh', app); if (e) swiper(e, cards, 0); }, 0); return `<div class="swh"></div><p class="job"><mark class="h-u">Yellow</mark> parts are worth using.${q.where && !q.figs.length ? ' ' + esc(q.where) : ''}</p>`; }]);
+    if (q.cs && q.sent && q.sent.length) L.push(['Useful parts of the case study', () => {
+      const n = q.sent.length; S().lit = S().lit || {}; S().lit[q.id] = 1; keep(); if (book) book.paint();
+      setTimeout(() => { const b = $('[data-a=lit]', el.inn); if (!b || !book) return; b.onclick = () => { G.snd('tick'); book.useful(); }; if (book.on && !cur().hs) { cur().hs = 1; book.useful(); } }, 0);
+      return say(`I’ve marked **${n} useful part${n === 1 ? '' : 's'}** in yellow, on the whole case study. ${n === 1 ? 'It stays' : 'They stay'} there.`) + (q.where && !q.figs.length ? `<p class="job">${esc(q.where)}</p>` : '') + `<button type="button" class="btn" data-a="lit">Show me ${n === 1 ? 'it' : 'them'}</button>`;
+    }]);
     L.push([q.m >= 6 ? 'Your paragraph plan' : 'Your plan', () => `<ol class="plan big">${PLAN[q.c].map(p => `<li>${T(p)}</li>`).join('')}</ol>`]);
     L.push([q.kind === 'mc' ? 'A clue' : q.steps ? 'What to do now' : q.kind === 'num' ? 'How to start' : 'Your first few words', () => q.steps ? `<div class="xg">${q.html(3)}</div>` + say(q.steps[3]) : q.kind === 'mc' && !q.real ? clue(q) : `<div class="slate startr">${esc(q.start || PLAN[q.c][0])}</div>` + (q.kind === 'write' ? '<p class="job">Copy that. Then finish the sentence. One point and one linked step is a great start.</p>' : '')]);
     return L;

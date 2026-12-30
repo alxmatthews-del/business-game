@@ -6,12 +6,14 @@ const { chromium } = require('playwright'), path = require('path');
   const b = await chromium.launch(), p = await b.newPage(); let bad = 0; const say = (id, t) => { bad++; console.log(`FAIL ${id}: ${t}`); };
   p.on('pageerror', e => say('page', e.message)); await p.goto('file://' + path.join(__dirname, '..', 'index.html'));
   const got = await p.evaluate(() => {
-    /* the words of each case study: its reading steps, plus any table or numbers in its questions */
+    /* anything else said in the round: tables or numbers in its questions */
     const strip = x => String(x).replace(/\[\[([^\]|]*\|)?([^\]]*)\]\]/g, '$2').replace(/[*]/g, ''), words = {};
     const eat = (o, d) => { if (d > 8 || o === null || o === undefined) return ''; if (typeof o === 'string') return strip(o) + ' '; if (typeof o !== 'object') return typeof o === 'number' ? o + ' ' : ''; return Object.keys(o).filter(k => k !== 'paras').map(k => eat(o[k], d + 1)).join(''); };
     Object.keys(G.topics).forEach(t => G.nightsOf(t).filter(n => n.isCase && !n.training).forEach(n => { const tx = n.steps.filter(s => ['read', 'talk', 'slide'].includes(s.type)).map(s => eat(s, 0)).join(' '); words[t] = (words[t] || '') + tx; n.steps.forEach(s => { if (s.q && !s.type) { const k = G.skills[s.q].make(G.rng(3), {}); if (k.data || k.info || k.cols) words[t] += ' ' + eat({ d: k.data, i: k.info, c: k.cols, r: k.rows }, 0); } }); }));
+    /* the whole case study page, as the player sees it */
+    const page = k => { const b = k && G.book.story(k); return b ? b.paras.join(' ') + ' ' + b.l.filter(x => x.get).map(x => x.get().replace(/<[^>]+>/g, ' ')).join(' ') + ' ' : ''; };
     const paper = id => { const [p, n] = id.split('-'), c = G.MOCKP[p].cs[+n[0] >= 7 ? 'C' : 'B']; return n[0] < '4' ? '' : (c.paras.join(' ') + ' ' + G.plain(c.html().replace(/<[^>]+>/g, ' ')) + ' 100 kits 70 kits only 20 people'); };
-    const home = id => /^m\d/.test(id) ? paper(id) : /^x1/.test(id) ? G.STORY.paws : /^x2/.test(id) ? G.STORY.bright : id === 't1-justify-b' ? G.STORY.shoes : /^t1/.test(id) ? words.theme1 : words[id[1] + '.' + id[2]];
+    const home = id => /^m\d/.test(id) ? paper(id) : /^x1/.test(id) ? page('x1') : /^x2/.test(id) ? page('x2') : id === 't1-justify-b' ? page('x3') : page(G.book.keyOf(id)) + (/^t1/.test(id) ? words.theme1 : words[id[1] + '.' + id[2]]);
     const names = ['paws up', 'leon', 'brightside', 'sana', 'squeaky soles', 'amara', 'knee patch', 'priya', 'silver steps', 'marcus', 'toast office', 'maya', 'cat’s cradle', 'nadia', 'joe', 'wobbly board', 'tamsin', 'big crunch', 'wibble', 'amir', 'snug', 'button barge', 'imogen', 'stitchworld', 'moonlight minigolf', 'farah'];
     return Object.keys(G.bank).map(id => { const s = G.bank[id]; return { id, cmd: s.cmd, q: s.q, marks: s.marks, paras: s.paras, trap: s.trap, weak: s.weak, c: G.countAnswer(s), plain: s.paras.map(p => p.map(G.plainAnswer)), spot: G.spotted(s.paras.map(p => p.map(G.plainAnswer).join(' ')).join(' ')), story: /State|Outline|Analyse|Justify|Evaluate/.test(s.cmd) ? home(id) || '' : '', names, used: !!Object.keys(G.skills).length }; });
   });

@@ -8,7 +8,7 @@
   G.bank = {};
   /* A(id, command word, question, paragraphs, extras) */
   G.answers = list => Object.keys(list).forEach(id => { const [cmd, q, paras, o] = list[id]; G.bank[id] = Object.assign({ id, cmd, q, paras, marks: MARKS[cmd] }, o); });
-  K.answer = (id, pic) => Object.assign({ type: 'answer', pic }, G.bank[id]);
+  K.answer = (id, pic, o) => Object.assign({ type: 'answer', pic }, G.bank[id], o);
   const flat = s => s.paras.reduce((a, p, i) => a.concat(p.map((t, k) => ({ t, p: i, k }))), []);
   const many = (s, re) => (s.match(re) || []).length;
   G.countAnswer = s => { const x = flat(s).map(b => b.t); return { steps: s.paras.map(p => many(p.join(' '), /\^[^^]+\^/g)), all: many(x.join(' '), /\^[^^]+\^/g), ev: new Set((x.join(' ').match(/~[^~]+~/g) || []).map(q => q.toLowerCase())).size, key: many(x.join(' '), /_[^_]+_/g) }; };
@@ -48,17 +48,17 @@
     let st = ctx.sub; const n = flat(s), tot = G.countAnswer(s), cs = isCase(s), one = s.cmd === 'State';
     if (!st || st.v !== 2) st = { v: 2, lv: s.lv ? Math.min(s.lv, open(s.cmd)) : ctx.night && ctx.night.training ? open(s.cmd) : Math.min(2, open(s.cmd)), i: 0, miss: 0, txt: [], got: [] };
     const keep = () => ctx.save(st); ctx.ans = st; ctx.flat(); G.scene(ctx, s);
-    const pops = (q, story) => `<div class="qrow left">${q ? '<button type="button" class="btn quiet qb">The question</button>' : ''}${story && s.story ? '<button type="button" class="btn quiet stb">The story</button>' : ''}</div>`;
-    const head = () => one ? G.qLine(s) + (s.info ? G.infoHTML(s) : '') + pops(0, 1) : pops(1, 1);
+    const pops = q => q ? '<div class="qrow left"><button type="button" class="btn quiet qb">The question</button></div>' : '';
+    const head = () => one ? G.qLine(s) + (s.info ? G.infoHTML(s) : '') + '' : pops(1);
     const LVSAY = ['Put ready-made sentences in the right order.', 'I start each sentence. You finish it.', 'Write the whole answer. Then mark it yourself.'];
     const start = () => {
       ctx.count('Pick a level'); const top = open(s.cmd);
-      ctx.inn.innerHTML = G.qLine(s) + (s.info ? G.infoHTML(s) : '') + pops(0, 1) + `<div class="lvls" role="group" aria-label="Level">${LV.map((x, i) => `<button type="button" data-lv="${i + 1}" class="${st.lv === i + 1 ? 'on' : ''}" ${i + 1 > top ? 'disabled' : ''}><b>${i + 1 > top ? '🔒 ' : ''}Level ${i + 1}</b>${x}</button>`).join('')}</div>` + `<p class="job lvt">${LVSAY[st.lv - 1]}</p>`; bind();
+      ctx.inn.innerHTML = G.qLine(s) + (s.info ? G.infoHTML(s) : '') + `<div class="lvls" role="group" aria-label="Level">${LV.map((x, i) => `<button type="button" data-lv="${i + 1}" class="${st.lv === i + 1 ? 'on' : ''}" ${i + 1 > top ? 'disabled' : ''}><b>${i + 1 > top ? '🔒 ' : ''}Level ${i + 1}</b>${x}</button>`).join('')}</div>` + `<p class="job lvt">${LVSAY[st.lv - 1]}</p>`; bind();
       $$('[data-lv]', ctx.inn).forEach(q => q.onclick = () => { st.lv = +q.dataset.lv; keep(); G.snd('tick'); start(); });
       ctx.main('Start', () => { st.on = 1; keep(); go(); });
     };
     const chain = (done, ev) => { const all = tot.all; return one ? '' : `<div class="chn"><span class="lks">${Array.from({ length: all }, (_, i) => `<i class="${i < done ? 'on' : ''}"></i>`).join('')}</span><span><b>${done}</b> of ${all} linked step${all === 1 ? '' : 's'}${cs ? `. <b>${ev}</b> case detail${ev === 1 ? '' : 's'}` : ''}</span></div>`; };
-    const bind = () => { const b = $('.stb', ctx.inn), q = $('.qb', ctx.inn); if (q) q.onclick = () => G.pop(`<h3>The question</h3>${G.qLine(s)}${s.info ? G.infoHTML(s) : ''}`); if (b) b.onclick = () => G.pop(`<h3>The story</h3><div class="read paper" style="max-height:56vh;overflow:auto">${T(s.story)}</div>`); };
+    const bind = () => { const q = $('.qb', ctx.inn); if (q) q.onclick = () => G.pop(`<h3>The question</h3>${G.qLine(s)}${s.info ? G.infoHTML(s) : ''}`); };
     const go = () => { if (!st.on && !one) return start(); if (st.mark) return st.mark === 2 ? ticks() : compare(); if (st.lv === 1) return one ? choose() : order(); if (st.lv === 2) return finish(); write(); };
     const upTo = i => G.countAnswer({ paras: [n.slice(0, i).map(b => b.t)] });
 

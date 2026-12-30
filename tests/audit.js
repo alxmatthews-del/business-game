@@ -9,7 +9,7 @@
     const walk = n => {
       if (n.nodeType === 3) { t += n.data + ' '; return; }
       if (n.nodeType !== 1) return;
-      if (n.closest('svg') || n.classList.contains('pad') || n.classList.contains('foot') || n.classList.contains('evb')) return;
+      if (n.closest('svg') || n.classList.contains('pad') || n.classList.contains('foot') || n.classList.contains('csb')) return;
       if (!vis(n) && n !== root) return;
       n.childNodes.forEach(walk);
     };

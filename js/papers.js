@@ -2,7 +2,7 @@
    The PDF reader (pdf.js, in lib/) only loads when it is needed. */
 (function () {
   const G = window.G, { h, $, $$ } = G, app = document.getElementById('app');
-  const DB = 'rainy-day-papers', CUT = 4; /* change CUT when the index changes: papers already added are then sorted again */
+  const DB = 'rainy-day-papers', CUT = 5; /* change CUT when the index changes: papers already added are then sorted again */
   const P = G.papers = { files: {}, cuts: {}, other: [], ok: true };
 
   /* ---------------- keeping them on the device ---------------- */
@@ -50,12 +50,21 @@
   const pause = () => new Promise(r => setTimeout(r, 0));
 
   /* ---------------- cutting one paper into questions ---------------- */
-  const pagesFor = (w, key) => { const s = new Set(), add = r => (r || []).forEach(x => s.add(x[0])); Object.values(w.qs).forEach(q => key === 'a' ? add(q.a) : (add(q.s), add(q.q), add(q.o))); if (key === 'q') Object.values(w.cs).forEach(c => add(c.t)); return Array.from(s); };
+  const pagesFor = (w, key) => { const s = new Set(), add = r => (r || []).forEach(x => s.add(x[0])); Object.values(w.qs).forEach(q => key === 'a' ? add(q.a) : (add(q.s), add(q.q), add(q.o))); if (key === 'q') Object.values(w.cs).forEach(c => { add(c.t); add(c.p); add(c.f); }); return Array.from(s); };
   async function cutPaper(id, step) {
     const w = G.PWHERE[id], dq = await P.doc(w.q), da = P.files[w.a] ? await P.doc(w.a) : null; if (!dq) return;
-    const Q = await linesOf(dq, pagesFor(w, 'q')), A = da ? await linesOf(da, pagesFor(w, 'a')) : null, out = { id, v: CUT, a: !!da, qs: {}, cs: {}, figs: {} };
+    /* questions sorted by version 4 are still right: only the case studies need doing again, which is quick */
+    const was = P.cuts[id], quick = !!(was && was.v === 4 && !!was.a === !!da);
+    const Q = await linesOf(dq, quick ? Array.from(new Set(Object.values(w.cs).flatMap(c => [].concat(c.t, c.p || [], c.f || []).map(b => b[0])))) : pagesFor(w, 'q')), A = da && !quick ? await linesOf(da, pagesFor(w, 'a')) : null, out = { id, v: CUT, a: !!da, qs: quick ? was.qs : {}, cs: {}, figs: quick ? was.figs : {} };
     const crop = async (doc, f, k) => { if (!out.figs[k]) { const b = await trim(doc, f), c = await P.draw(doc, f[0], 2, b); out.figs[k] = { d: c.toDataURL('image/png'), x: b[0], y: b[1], w: b[2] - b[0], h: b[3] - b[1] }; } return k; };
-    for (const s in w.cs) { out.cs[s] = { t: G.cutCase(Q, w.cs[s].t), f: [] }; for (const f of w.cs[s].f || []) out.cs[s].f.push(await crop(dq, f, f.join('_'))); }
+    for (const s in w.cs) { out.cs[s] = { t: G.cutCase(Q, w.cs[s].t), f: [] }; for (const f of w.cs[s].f || []) out.cs[s].f.push(await crop(dq, f, f.join('_'))); await story(out, s); }
+    if (quick) { P.cuts[id] = out; await put('cuts', out); if (step) step(1); return; }
+    /* photos: big enough for a laptop, small enough to store */
+    async function story(o, s) {
+      const c = o.cs[s], L = G.cutStory(Q, w.cs[s]); c.l = L.l; c.pg = L.pg; c.p = [];
+      for (const f of w.cs[s].p || []) { const k = 'p' + f.join('_'); try { if (!o.figs[k]) { const b = await trim(dq, f), cv = await P.draw(dq, f[0], Math.min(3, 1200 / (b[2] - b[0])), b); o.figs[k] = { d: cv.toDataURL('image/jpeg', .86), x: b[0], y: b[1], w: b[2] - b[0], h: b[3] - b[1] }; if (b[2] - b[0] < 20) c.bad = 1; } } catch (e) { c.bad = 1; } c.p.push(k); }
+      if (c.t.join(' ').split(' ').length < 60) c.bad = 1; /* words that didn't read properly: the game shows the real page instead */
+    }
     let i = 0; const N = Object.keys(w.qs).length;
     for (const n in w.qs) {
       const q = w.qs[n], c = G.cutQuestion(Q, q); if (q.f) { c.f = []; for (const f of q.f) c.f.push(await crop(dq, f, f.join('_'))); }

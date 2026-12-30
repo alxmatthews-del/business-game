@@ -15,7 +15,7 @@
   G.exam = { secOf, list, marks, mins, name, open };
 
   /* which questions share a page. A case study comes first in Sections B and C, as in the real exam */
-  const book = (p, s) => { const c = src(p).cs[s], o = new Set(); if (c) [].concat(c.t || [], c.f || []).forEach(b => o.add(b[0])); return Array.from(o).sort((a, b) => a - b); };
+  const book = (p, s) => { const c = src(p).cs[s], o = new Set(); if (c) [].concat(c.t || [], c.p || [], c.f || []).forEach(b => o.add(b[0])); return Array.from(o).sort((a, b) => a - b); };
   function screens(p, sec) {
     const out = [], bk = isMock(p) ? [] : ['B', 'C'].flatMap(s => book(p, s));
     sec.split('').forEach(s => {
@@ -50,7 +50,7 @@
   function again(p, sec, k) { G.ui.sheet(`${name(p)}, ${secName(sec).replace('The', 'the')}`, `<p class="say">You’ve finished this one.</p><button type="button" class="btn main xtr" data-a="look">See my marks</button><button type="button" class="btn xtr" data-a="new">Start it again</button><p class="job">Starting again clears what you wrote. Your old mark is kept.</p>`, () => choose(p)); $('[data-a=look]', app).onclick = () => { S().cur = k; view(); }; $('[data-a=new]', app).onclick = () => { fresh(p, sec, k); S().cur = k; G.save(); view(); }; }
 
   /* ---------------- the exam ---------------- */
-  let clock = null, bookAt = {}, saving = null;
+  let clock = null, saving = null;
   const leave = () => { clearInterval(clock); clock = null; G.hush(false); };
   const keep = now => { clearTimeout(saving); if (now) G.save(); else saving = setTimeout(G.save, 350); };
   const has = (s, n) => { const a = s.a[n]; return s.pap[n] === 2 || (Array.isArray(a) ? a.some(x => String(x).trim()) : !!(a && a.trim())); };
@@ -66,7 +66,7 @@
   async function page(p, n) { const k = p + ':' + n; if (pics.has(k)) return pics.get(k); const c = await P.draw(await P.doc(src(p).q), n, 2.2), u = c.toDataURL('image/png'); c.width = c.height = 0; pics.set(k, u); if (pics.size > 7) pics.delete(pics.keys().next().value); return u; }
   /* on a narrow screen the empty answer lines are cut off the bottom, so the place to type is close by. A tap shows the whole page */
   const bottom = (p, n) => { const y = Object.values(src(p).qs).flatMap(w => [].concat(w.s || [], w.q, w.o || []).filter(b => b[0] === n).map(b => b[2]).concat((w.f || []).filter(b => b[0] === n).map(b => b[4]))); return y.length ? Math.min(842, Math.max(...y) + 34) : 842; };
-  function fill(box, p, nums, cut) { nums.forEach(n => { const b = h(`<button type="button" class="xpg" data-zoom="1" aria-label="Page ${n} of the paper. Tap to make it bigger"><span class="xim" style="--b:${cut ? bottom(p, n) : 842}"><img alt="Page ${n} of the paper"></span><small>Opening the page…</small></button>`); box.appendChild(b); page(p, n).then(u => { $('img', b).src = u; $('small', b).textContent = 'Tap the page to make it bigger'; b.onclick = () => zoom(u); }).catch(() => { $('small', b).textContent = 'This page didn’t open. Close the game and open it again. Your answers are saved.'; }); }); }
+  function fill(box, p, nums, cut, done) { let left = nums.length; nums.forEach(n => { const b = h(`<button type="button" class="xpg" data-zoom="1" aria-label="Page ${n} of the paper. Tap to make it bigger"><span class="xim" style="--b:${cut ? bottom(p, n) : 842}"><img alt="Page ${n} of the paper"></span><small>Opening the page…</small></button>`); box.appendChild(b); page(p, n).then(u => { $('img', b).src = u; $('small', b).textContent = 'Tap the page to make it bigger'; b.onclick = () => zoom(u); if (!--left && done) requestAnimationFrame(done); }).catch(() => { $('small', b).textContent = 'This page didn’t open. Close the game and open it again. Your answers are saved.'; }); }); }
   const zoom = u => { const v = h(`<div class="zoomv wh" role="dialog" aria-label="Bigger page"><div class="zoomin"><img src="${u}" alt="The page, bigger"></div><button type="button" class="xb main">Close</button></div>`); document.body.appendChild(v); $('.xb', v).onclick = () => v.remove(); $('.xb', v).focus(); };
 
   /* on a big screen, a picture that is already on the page beside you isn’t shown twice (class pf) */
@@ -92,13 +92,15 @@
     $$('[data-big]', el).forEach(b => b.onclick = () => zoom($('img', b).src));
   }
   /* the case study: the real pages, or the same words in big text */
-  const mockBook = (p, s) => { const c = src(p).cs[s]; return `<h2>Extract ${s === 'B' ? 'A' : 'B'}: ${esc(c.title)}</h2>${c.paras.map(t => `<p>${bold(t)}</p>`).join('')}${c.html ? `<div class="xfg">${c.html()}</div>` : ''}`; };
-  const textBook = (p, s) => { const c = P.cuts[p].cs[s], f = c.f.map(k => P.cuts[p].figs[k]); return `${c.t.map(t => `<p>${esc(t)}</p>`).join('')}${f.map(x => `<button type="button" class="xfg ph" data-big="1" aria-label="Make it bigger"><img src="${x.d}" alt="A graph or table from the case study"></button>`).join('')}`; };
-  function bookIn(box, s, sec) {
-    if (isMock(s.p)) { box.innerHTML = `<div class="xbk">${mockBook(s.p, sec)}</div>`; return; }
-    const big = S().big; box.innerHTML = `<div class="xsg" role="group" aria-label="How to show it"><button type="button" class="xb sm" data-v="0" aria-pressed="${!big}">Real page</button><button type="button" class="xb sm" data-v="1" aria-pressed="${!!big}">Big text</button></div><div class="${big ? 'xbk' : 'xps'}"></div>`;
-    if (big) { $('.xbk', box).innerHTML = textBook(s.p, sec); $$('[data-big]', box).forEach(b => b.onclick = () => zoom($('img', b).src)); } else fill($('.xps', box), s.p, book(s.p, sec)); $$('[data-v]', box).forEach(b => b.onclick = () => { S().big = +b.dataset.v; keep(1); bookIn(box, s, sec); });
+  const story = (p, sec) => isMock(p) ? G.book.story(p + sec) : G.book.real(p, sec);
+  function bookIn(box, s, sec, done) {
+    const cs = story(s.p, sec), mock = isMock(s.p), big = mock || (S().big && !cs.bad), text = () => { const b = $('.xbk', box); b.innerHTML = (mock ? `<h2>Extract ${sec === 'B' ? 'A' : 'B'}: ${esc(cs.title)}</h2>` : '') + G.book.html(cs, { exam: 1 }); $$('[data-zoom]', b).forEach(x => { x.onclick = () => zoom($('img', x).src); }); };
+    box.innerHTML = (mock ? '' : `<div class="xsg" role="group" aria-label="How to show it"><button type="button" class="xb sm" data-v="0" aria-pressed="${!big}">Real page</button><button type="button" class="xb sm" data-v="1" aria-pressed="${!!big}">Big text</button></div>`) + `<div class="${big ? 'xbk' : 'xps'}"></div>`;
+    if (big) { text(); if (done) done(); } else fill($('.xps', box), s.p, book(s.p, sec), 0, done);
+    $$('[data-v]', box).forEach(b => b.onclick = () => { S().big = +b.dataset.v; keep(1); bookIn(box, s, sec); });
   }
+  /* on a phone the booklet covers the page, so the question sits on top of it in a plain bar */
+  const strip = (ns, all) => ns.map(n => { const x = q(n); return `<div class="xkl">${all ? x.stem.map(t => `<p>${esc(x.real ? t : G.plain(t))}</p>`).join('') : ''}<p class="${all ? '' : 'cl'}"><b>${lab(n)}</b> ${esc(x.real ? x.q : G.plain(x.q))} <b>(${x.m})</b></p>${all && x.opts ? `<ul>${x.opts.map((o, i) => `<li><b>${'ABCDE'[i]}</b> ${esc(o)}</li>`).join('')}</ul>` : ''}</div>`; }).join('');
   function doView(jump) {
     const s = sit(), L = screens(s.p, s.sec), i = s.at = Math.max(0, Math.min(L.length - 1, s.at)), c = L[i], sec = c.cs || secOf(c.n[0]), hasBook = !c.cs && sec !== 'A' && src(s.p).cs[sec], pgs = !c.cs && c.p.length, prev = i ? L[i - 1] : null, newSec = !prev || (prev.cs || secOf(prev.n[0])) !== sec; G.hush(true); G.unpop();
     app.innerHTML = `<div class="scr xm do"><header class="xbar"><button type="button" class="xb sm" data-a="x">Leave</button><div class="xttl"><b>${name(s.p)}</b><span>Section ${sec}</span></div><span class="xtime" role="timer"></span>${hasBook ? '<button type="button" class="xb sm" data-a="book" aria-expanded="false">Case study</button>' : ''}<button type="button" class="xb sm" data-a="all">Questions</button></header>`
@@ -108,7 +110,19 @@
     const hp = $('.hidep', app); if (hp) hp.onclick = () => { S().nopage = S().nopage ? 0 : 1; const b = $('.xps', app); b.hidden = !!S().nopage; if (!b.hidden && !b.children.length) fill(b, s.p, c.p, 1); hp.textContent = b.hidden ? 'Show the real page' : 'Hide the real page'; keep(1); };
     const go = d => { s.at = i + d; keep(1); doView(); };
     $('[data-a=x]', app).onclick = () => { keep(1); G.pastPapers(); }; $('[data-a=p]', app).onclick = () => go(-1); $('[data-a=n]', app).onclick = () => i === L.length - 1 ? finishAsk() : go(1); $('[data-a=all]', app).onclick = () => map();
-    const bb = $('[data-a=book]', app); if (bb) { const box = $('.xbook', app); bb.onclick = () => { const on = box.hidden; if (on && !box.children.length) bookIn(box, s, sec); if (!on) bookAt[s.p + sec] = box.scrollTop; box.hidden = !on; $('.xbody', app).classList.toggle('bk', on); bb.setAttribute('aria-expanded', on); bb.textContent = on ? 'Close case study' : 'Case study'; if (on) requestAnimationFrame(() => { box.scrollTop = bookAt[s.p + sec] || 0; }); }; }
+    const bb = $('[data-a=book]', app);
+    if (bb) {
+      const box = $('.xbook', app), main = $('.xbody', app); box.innerHTML = '<div class="xkq"><div class="xkt"></div><button type="button" class="xb sm" aria-expanded="false">Show all</button></div><div class="xbin"></div>';
+      const all = on => { $('.xkt', box).innerHTML = strip(c.n, on); const b = $('.xkq .xb', box); b.textContent = on ? 'Show less' : 'Show all'; b.setAttribute('aria-expanded', on); b.onclick = () => all(!on); }; all(false);
+      /* the same place next time, even on another question or after closing the game */
+      const place = () => { box.scrollTop = ((s.bk || {})[sec] || 0) * box.scrollHeight; }, mark = () => { if (!box.hidden && box.scrollHeight) { (s.bk = s.bk || {})[sec] = +(box.scrollTop / box.scrollHeight).toFixed(4); keep(); } };
+      let wait = null, was = 0; box.addEventListener('scroll', () => { clearTimeout(wait); wait = setTimeout(mark, 160); });
+      bb.onclick = () => {
+        const on = box.hidden; if (!on) { clearTimeout(wait); mark(); } else was = main.scrollTop;
+        box.hidden = !on; main.classList.toggle('withbk', on); main.scrollTop = on ? 0 : was; bb.setAttribute('aria-expanded', on); bb.textContent = on ? 'Close case study' : 'Case study';
+        if (on) { const inn = $('.xbin', box); if (!inn.children.length) bookIn(inn, s, sec, place); else place(); }
+      };
+    }
     if (jump) { const e = $(`.xq[data-n="${jump}"]`, app); if (e) e.scrollIntoView(); }
     paint(); run(); const nx = L[i + 1]; if (nx && nx.p && nx.p.length && (wide || !S().nopage) && !isMock(s.p)) setTimeout(() => page(s.p, nx.p[0]).catch(() => 0), 900);
   }

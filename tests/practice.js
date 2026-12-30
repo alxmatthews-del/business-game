@@ -10,7 +10,7 @@ function inspect() {
   const o = [], W = innerWidth, panel = document.querySelector('.panel');
   if (!panel) return ['no panel'];
   const lost = Array.from(panel.querySelectorAll('*')).filter(e => {
-    if (e.closest('.swipe,svg,.sr')) return false;
+    if (e.closest('svg,.sr')) return false;
     const r = e.getBoundingClientRect(); return r.width && (r.right > W + 1.5 || r.left < -1.5);
   });
   if (lost.length) o.push('too wide: ' + lost[0].tagName + '.' + lost[0].className);
@@ -43,11 +43,7 @@ function inspect() {
         s.cur = { t: s.t, f: 'mix', id, seed: G.seed(), ph: '', a: null }; G.pracView();
         const q = G.question(id, s.cur.seed); return { kind: q.kind, ans: q.ans, m: q.m, cs: !!q.cs, wrong: q.wrong, opts: q.opts };
       }, id);
-      if (q.cs) {
-        await look('story');
-        for (let i = 0; i < 14 && !/question/.test(await label()); i++) { await main(); await p.waitForTimeout(70); }
-        await main();
-      }
+      if (q.cs && !(await p.$('.csopen'))) bad.push(id + ': no case study button'); /* what it opens is checked by tests/stories.js */
       await look('ask');
       await p.click('[data-a=help]');
       for (let i = 0; i < 9; i++) { await look('hint ' + (i + 1)); const t = await label(); await main(); if (/try now/.test(t)) break; }

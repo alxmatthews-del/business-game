@@ -105,13 +105,12 @@
       await next(); for (const id of Object.keys(sols[0])) await press($(`.opt[data-i="${id}"]`, app()), 'item'); await next(); },
     async sim(s) { const best = []; let win = 0, all = 0; const go = (i, m, path) => { if (i === s.events.length) { all++; if (s.win(m)) { win++; if (!best.length) best.push(path); } return; } s.events[i].opts.forEach((o, k) => { const n = Object.assign({}, m); Object.keys(o.d || {}).forEach(x => { const q = s.meters.find(z => z.id === x); n[x] = Math.max(q.min === undefined ? 0 : q.min, Math.min(q.max, n[x] + o.d[x])); }); go(i + 1, n, path.concat(k)); }); }; go(0, Object.fromEntries(s.meters.map(m => [m.id, m.start])), []); bot.log.push(`sim: ${win} of ${all} ways win`); if (!best.length) { fail('sim cannot be won'); return; }
       const run = async path => { for (let i = 0; i < path.length; i++) { await press($(`.opt[data-i="${path[i]}"]`, app()), 'choice'); await next(); } }; if (s.say) await next(); const lose = s.events.map(e => { const w = e.opts.findIndex(o => o.good === false); return w < 0 ? 0 : w; }); const lm = Object.fromEntries(s.meters.map(m => [m.id, m.start])); await run(lose); if (main().textContent === 'Run it again') { await next(); await run(best[0]); } },
-    async read(s) { const bits = s.text.filter(x => typeof x === 'object'); for (let i = 0; i < bits.length; i++) await press($(`.ev[data-i="${i}"]`, app()), 'evidence'); await next(); },
+    async read(s) { const n = G.book.story(s.book).ev.length; for (let i = 0; i < n; i++) await press($(`.ev[data-i="${i}"]`, app()), 'evidence'); await next(); },
     /* written answers: order it, or finish it, or write it, then compare and tick */
     async answer(s, bad) {
       const n = s.paras.reduce((a, p) => a + p.length, 0), lvs = $$('.lvls button:not(:disabled)', app());
       if (lvs.length > 1 && bot.screens % 2) await press(lvs[bot.screens % 4 === 1 ? 0 : lvs.length - 1], 'level');
       const on = $('.lvls .on', app()), chosen = on && +on.dataset.lv; if (on) await next();
-      if ($('.stb', app())) { await press($('.stb', app()), 'the story'); if (!$('.pop', document)) fail('the story did not open'); G.unpop(); }
       if ($('.qb', app())) { await press($('.qb', app()), 'the question'); G.unpop(); }
       const level = chosen || G.now.ctx.ans.lv;
       if (level === 1 && s.cmd === 'State') { if (bad) return press($('.opt[data-i="1"]', app()), 'weak answer'); await press($('.opt[data-i="0"]', app()), 'good answer'); }
