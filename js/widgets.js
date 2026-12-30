@@ -23,7 +23,7 @@
     G.fitPic(stage);
   };
   G.fitPic = function (stage) {
-    const sw = stage.clientWidth, sh = stage.clientHeight, all = $$('.sp[data-h]', stage); if (!sw || !sh || !all.length) return;
+    const sw = stage.clientWidth, sh = stage.clientHeight, all = $$('.sp[data-h]', stage); stage.classList.toggle('tiny', sh < 46); if (!sw || !sh || !all.length) return;
     const room = sw / Math.max(1, all.length) * 1.32;
     all.forEach(e => {
       const who = e.classList.contains('who'), cap = $('.cap:not(.up)', e), base = +e.dataset.h, max = (sh - 6 - e.dataset.under), px = Math.min(sh * base / 100, max), w = px * e.dataset.ar;
@@ -50,6 +50,7 @@
   G.sayHTML = say;
   /* info: {cols:['You','Fenn'], rows:[['Price','£9','£6'], …]} is a small table to read from */
   const info = s => s.info ? `<table class="cf info"><tr><th></th>${s.info.cols.map(c => `<th>${T(c)}</th>`).join('')}</tr>${s.info.rows.map(r => `<tr>${r.map(c => `<td>${T(c)}</td>`).join('')}</tr>`).join('')}</table>` : '';
+  G.infoHTML = info;
   G.infoHTML = info;
   const nums = s => info(s) + (s.data && !s.data[0].k ? `<div class="data">${s.data.map(T).join('')}</div>` : '');
   G.numsHTML = nums;

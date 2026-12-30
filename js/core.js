@@ -72,11 +72,12 @@
   const MARK = /\*\*(.+?)\*\*|\[\[(.+?)\]\]|\{([a-z]):([^|}]+)\|([^|}]*)(?:\|([^}]*))?\}/g;
   G.T = function (s) {
     if (s === undefined || s === null) return '';
+    /* the joiner keeps a full stop or comma on the same line as the word before it */
     return String(s).replace(MARK, (m, b, k, kind, val, lab, why) => {
       if (b) return `<b>${G.T(b)}</b>`;
       if (k) { const [show, key] = k.split('|'); return `<button type="button" class="kw" data-w="${G.esc((key || show).toLowerCase())}">${show}</button>`; }
       return `<button type="button" class="n k-${kind}" data-k="${kind}" data-v="${G.esc(val)}" data-l="${G.esc(lab)}"${why ? ` data-why="${G.esc(why)}"` : ''}><b>${val}</b>${lab ? `<i>${lab}</i>` : ''}</button>`;
-    });
+    }).replace(/(<\/button>(?:<\/b>)?)([,.:;!?’”)])/g, '$1&#8288;$2');
   };
   /* the same words and numbers, for use inside a button (nothing in it can be tapped by itself) */
   G.TF = s => G.T(s).replace(/<button type="button" class="(n k-|kw)/g, '<span class="$1').replace(/<\/button>/g, '</span>');

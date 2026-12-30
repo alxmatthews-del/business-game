@@ -14,23 +14,26 @@
 
   /* ---------- mix the parts until enough customers are happy ----------
      slots:[{id,t,opts:[{id,t}]}], start:{}, people:[{who,t,ok(on),no}], need, art(on), read(on), rule(on)->message, btn, yes */
-  W.mixer = (s, ctx) => {
-    const st = ctx.sub || { on: Object.assign({}, s.start), n: 0 }; let busy = false;
+  W.mixer = (s0, ctx) => {
+    const st = ctx.sub || { on: Object.assign({}, s0.start), n: 0 }, RS = s0.rounds; let busy = false, s = s0;
+    /* rounds: the same shop, then new customers who want something else */
+    const use = () => { if (RS) { st.k = Math.min(st.k || 0, RS.length - 1); s = Object.assign({}, s0, RS[st.k]); ctx.count(`${st.k + 1} of ${RS.length}`); } }; use();
     const draw = mark => {
       G.pic(ctx.stage, s.art(st.on, mark)); if (st.n || st.t) $$('.sp .im', ctx.stage).forEach(e => { e.style.animation = 'none'; });
       ctx.inn.innerHTML = (st.n ? '' : say(s.say)) + (s.people ? folk(s.people, mark) : '') + `<div class="mix${s.slots.length > 3 ? ' two' : ''}">${s.slots.map(q => { const o = q.opts.find(x => x.id === st.on[q.id]); return `<button type="button" class="mixrow" data-s="${q.id}" aria-label="${q.t}: ${G.plain(o.t)}. Tap to change."><span class="mt">${q.t}</span><span class="mv">${G.TF(o.t)}</span><span class="mi">${TURN}</span></button>`; }).join('')}</div>` + (s.read ? `<div class="data">${s.read(st.on).map(T).join('')}</div>` : '');
       $$('.mixrow', ctx.inn).forEach(b => b.onclick = () => { if (busy) return; const q = s.slots.find(x => x.id === b.dataset.s), i = q.opts.findIndex(o => o.id === st.on[q.id]); st.on[q.id] = q.opts[(i + 1) % q.opts.length].id; st.t = 1; ctx.save(st); G.snd('tick'); draw(); const f = $(`.mixrow[data-s="${q.id}"]`, ctx.inn); if (f) { f.focus({ preventScroll: true }); f.classList.add('bump'); } });
       ctx.main(s.btn || 'Open up', test);
     };
-    const won = () => { const m = $('.mix', ctx.inn), p = $('.say', ctx.inn); if (m) m.remove(); if (p) p.remove(); };
+    const clear = () => { const m = $('.mix', ctx.inn), p = $('.say', ctx.inn); if (m) m.remove(); if (p) p.remove(); };
+    const won = el => { const yes = typeof s.yes === 'function' ? s.yes(st.on) : s.yes; clear(); if (!RS || st.k >= RS.length - 1) return ctx.right(yes, el()); G.snd('ok'); G.setFb(ctx, 'yes', yes); ctx.main(s0.next || 'New customers', () => { st.k++; st.n = 0; ctx.save(st); use(); draw(); }); };
     const test = () => {
       if (busy) return; const bad = s.rule && s.rule(st.on); if (bad) { G.snd('no'); st.n++; ctx.save(st); const p = $('.say', ctx.inn); if (p) p.remove(); return G.setFb(ctx, 'no', bad); }
       st.n++; ctx.save(st);
-      if (!s.people) { G.snd('ok'); won(); return ctx.right(typeof s.yes === 'function' ? s.yes(st.on) : s.yes, ctx.inn.firstElementChild); }
+      if (!s.people) { G.snd('ok'); return won(() => ctx.inn.firstElementChild); }
       const res = s.people.map(q => !!q.ok(st.on)), good = res.filter(Boolean).length; busy = true; ctx.main(s.btn || 'Open up', null, true);
       reveal(ctx, res.length, i => draw(res.slice(0, i)), () => {
         busy = false;
-        if (good >= s.need) { won(); return ctx.right(typeof s.yes === 'function' ? s.yes(st.on) : s.yes, $('.folks', ctx.inn)); }
+        if (good >= s.need) return won(() => $('.folks', ctx.inn));
         G.snd('no'); const q = s.people[res.indexOf(false)]; G.setFb(ctx, 'no', `**${good} of ${res.length} happy.** You need ${s.need}. ${typeof q.no === 'function' ? q.no(st.on) : q.no}`); ctx.main(s.again || 'Try again', test);
       });
     };
@@ -155,5 +158,30 @@
       });
     };
     draw();
+  };
+
+  /* ---------- a map of the town: put each business in the right place ----------
+     spots:[{id,t,a,x,y,rent,pass,near}], rounds:[{who,say,ok:id,no:{id:why},yes}], yes */
+  const townDraw = (stage, s, o) => {
+    let box = $('.chartbox', stage); if (!box) { stage.innerHTML = '<div class="chartbox mapbox"></div>'; box = $('.chartbox', stage); }
+    const w = Math.max(240, box.clientWidth - 12), H = Math.max(110, box.clientHeight - 12), fs = H < 200 ? 13 : 15, X = v => w * v / 100, Y = v => H - H * v / 100, R = Math.max(19, Math.min(30, H / 9));
+    const road = d => `<path d="${d}" fill="none" stroke="#B9CBB9" stroke-width="19" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/>`;
+    let g = `<rect width="${w}" height="${H}" rx="12" fill="#DDEBD9"/><path d="M${X(50)} ${H} Q${X(62)} ${Y(20)} ${X(80)} ${Y(24)} T${w} ${Y(42)} V${H - 12} Q${w} ${H} ${w - 12} ${H}Z" fill="#8EC2F7"/>`;
+    g += `<path d="M0 ${Y(92)} H${X(48)}" stroke="#6F868D" stroke-width="7" stroke-dasharray="3 6"/>`;
+    const at = Object.fromEntries(s.spots.map(q => [q.id, q])), l = s.spots; g += road(`M${X(l[0].x)} ${Y(l[0].y)} L${X(l[1].x)} ${Y(l[1].y)}`) + road(`M${X(l[0].x)} ${Y(l[0].y)} L${X(l[2].x)} ${Y(l[2].y)}`) + road(`M${X(l[2].x)} ${Y(l[2].y)} L${X(l[1].x)} ${Y(l[1].y)}`) + (l[3] ? road(`M${X(l[1].x)} ${Y(l[1].y)} L${X(l[3].x)} ${Y(l[3].y)}`) : '');
+    [[34, 62], [42, 50], [30, 44], [48, 70], [8, 50], [86, 58], [52, 34], [40, 24]].forEach(([a, b], i) => { g += `<rect x="${X(a)}" y="${Y(b)}" width="${11 + i % 3 * 4}" height="${11 + i % 2 * 5}" rx="2" fill="${['#E9B9A2', '#C7B7DD', '#F0D49A'][i % 3]}"/>`; });
+    l.forEach(q => { const x = X(q.x), y = Y(q.y), on = o.at === q.id, own = (o.done || {})[q.id]; g += `<g class="spot" data-id="${q.id}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${R}" fill="${on ? '#FFF0B8' : '#fff'}" stroke="${on ? '#E0A114' : G.INK}" stroke-width="${on ? 6 : 3.5}"/>${G.nest(q.a, {}, x - R * .7, y - R * .7, R * 1.4, R * 1.4)}${own ? G.nest(own, { mood: 'happy' }, x + R * .5, y - R * 1.5, R * 1.5, R * 1.7) : ''}${halo(x, y + R + fs, q.t, G.INK, fs, 'middle')}</g>`; });
+    box.innerHTML = `<svg viewBox="0 0 ${w} ${H}" width="${w}" height="${H}" font-weight="700" role="img" aria-label="Map of Mizzle with ${l.map(q => q.t).join(', ')}">${g}</svg>`; return at;
+  };
+  W.town = (s, ctx) => {
+    const st = ctx.sub || { i: 0, at: null, done: {} }, R = s.rounds; ctx.panel.parentNode.classList.add('charty'); if (st.i >= R.length) Object.assign(st, { i: 0, at: null, done: {} }); let over = false;
+    const paint = () => { townDraw(ctx.stage, s, st); $$('.spot', ctx.stage).forEach(e => e.addEventListener('click', () => look(e.dataset.id))); };
+    const facts = () => { const q = s.spots.find(x => x.id === st.at); return q ? `<div class="data">${T(`{f:${gbp(q.rent)}|rent a month|Rent is a fixed cost. You pay it even if nobody comes in.}`)}${T(`{q:${q.pass} people|pass each hour}`)}</div>` + say(`**${q.t}.** ${q.near}`) : ''; };
+    const draw = () => { const q = R[st.i]; ctx.count(`${st.i + 1} of ${R.length}`); ctx.inn.innerHTML = say(q.say) + facts() + `<div class="opts two">${s.spots.map(p => `<button type="button" class="opt ${st.at === p.id ? 'sel' : ''}" data-id="${p.id}" style="justify-content:center;text-align:center;font-size:17px;padding:8px">${p.t}</button>`).join('')}</div>`; $$('.opt', ctx.inn).forEach(b => b.onclick = () => look(b.dataset.id)); ctx.main('Open here', test, !st.at); };
+    const look = id => { if (over) return; st.at = id; ctx.save(st); G.snd('tick'); paint(); draw(); };
+    const test = () => { const q = R[st.i]; if (st.at !== q.ok) { G.snd('no'); draw(); return G.setFb(ctx, 'no', q.no[st.at]); }
+      over = true; st.done[q.ok] = q.who; paint(); G.snd('ok'); ctx.inn.innerHTML = facts(); st.i++; st.at = null; ctx.save(st);
+      if (st.i >= R.length) { ctx.count(''); return ctx.right(`${q.yes} ${s.yes || ''}`, ctx.inn.firstElementChild); } G.setFb(ctx, 'yes', q.yes); ctx.main('Next one', () => { over = false; paint(); draw(); }); };
+    G.chartOn(ctx.stage, paint); draw();
   };
 })();

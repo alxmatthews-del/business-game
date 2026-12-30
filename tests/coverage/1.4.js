@@ -1,0 +1,35 @@
+module.exports = { id: '1.4', name: 'Opening properly', rounds: [
+  ['1.4.1 Options for start-ups', [
+    ['Limited liability', ['1.4.1a/learn2', '1.4.1a/learn3', '1.4.1a/play1'], ['liab-sort', 'own-mcq', 'own-pick', 'own-explain']],
+    ['Unlimited liability', ['1.4.1a/learn1', '1.4.1a/learn2', '1.4.1a/play1'], ['liab-sort', 'liab-calc', 'own-mcq', 'c14-state']],
+    ['Sole trader: good and bad', ['1.4.1a/learn3', '1.4.1a/learn6', '1.4.1a/play1'], ['own-match', 'own-mcq', 'own-pick']],
+    ['Partnership: good and bad', ['1.4.1a/learn3', '1.4.1a/learn5', '1.4.1a/play1'], ['own-match', 'own-mcq', 'own-pick', 'c14-own']],
+    ['Private limited company: good and bad', ['1.4.1a/learn3', '1.4.1a/learn5', '1.4.1a/play1'], ['own-match', 'own-mcq', 'own-pick', 'own-explain']],
+    ['Franchising: good and bad', ['1.4.1b/learn1', '1.4.1b/learn2', '1.4.1b/learn4', '1.4.1b/learn5', '1.4.1b/learn6', '1.4.1b/play1'], ['fran-who', 'fran-mcq', 'fran-good', 'fran-royalty', 'fran-discuss']]]],
+  ['1.4.2 Business location', [
+    ['Near the market', ['1.4.2/learn1', '1.4.2/learn3', '1.4.2/play1'], ['loc-match', 'loc-table', 'loc-explain', 'loc-be']],
+    ['Near labour', ['1.4.2/learn1', '1.4.2/learn2'], ['loc-match']],
+    ['Near materials', ['1.4.2/learn1', '1.4.2/play1'], ['loc-match', 'loc-sort', 'loc-table']],
+    ['Near competitors', ['1.4.2/learn1'], ['loc-match', 'loc-table']],
+    ['Type of business', ['1.4.2/learn4', '1.4.2/play1'], ['loc-sort', 'loc-table', 'c14-justify']],
+    ['The internet: online or a real building', ['1.4.2/learn5', '1.4.2/learn6'], ['loc-net', 'loc-sort']]]],
+  ['1.4.3 The marketing mix', [
+    ['Price', ['1.4.3/learn1', '1.4.3/learn4', '1.4.3/play1'], ['mix-match', 'mix-tech']],
+    ['Product', ['1.4.3/learn1', '1.4.3/learn4', '1.4.3/play1'], ['mix-match', 'mix-change', 'mix-explain']],
+    ['Promotion', ['1.4.3/learn1', '1.4.3/learn4', '1.4.3/learn5', '1.4.3/play1'], ['mix-match', 'mix-fit', 'mix-tech']],
+    ['Place', ['1.4.3/learn1', '1.4.3/learn4', '1.4.3/play1'], ['mix-match', 'mix-fit', 'mix-tech']],
+    ['How the four work together', ['1.4.3/learn4', '1.4.3/learn5', '1.4.3/play1'], ['mix-fit']],
+    ['Competition changes the mix', ['1.4.3/learn6'], ['mix-tech', 'comp-decide']],
+    ['Changing needs change the mix', ['1.4.3/learn6', '1.4.3/play1'], ['mix-change', 'mix-explain']],
+    ['Technology: e-commerce and digital communication', ['1.4.3/learn6', '1.4.3/learn7'], ['mix-tech']]]],
+  ['1.4.4 Business plans', [
+    ['The business idea', ['1.4.4/learn1'], ['plan-match']],
+    ['Aims and objectives', ['1.4.4/learn1'], ['plan-match']],
+    ['Target market', ['1.4.4/learn1', '1.4.4/learn2', '1.4.4/play1'], ['plan-match', 'plan-sort', 'plan-mcq']],
+    ['Forecast revenue, cost and profit', ['1.4.4/learn3', '1.4.4/play1'], ['plan-match', 'plan-sort', 'plan-calc']],
+    ['Cash-flow forecast', ['1.4.4/learn3', '1.4.4/learn5', '1.4.4/play1'], ['plan-match', 'plan-mcq']],
+    ['Sources of finance', ['1.4.4/learn3', '1.4.4/play1'], ['plan-match']],
+    ['Location', ['1.4.4/learn3', '1.4.4/play1'], ['plan-match']],
+    ['Marketing mix', ['1.4.4/learn1', '1.4.4/play1'], ['plan-match', 'plan-sort']],
+    ['Reducing risk', ['1.4.4/learn5', '1.4.4/learn6'], ['plan-why', 'plan-discuss']],
+    ['Getting finance', ['1.4.4/learn6', '1.4.4/play1'], ['plan-why', 'plan-discuss']]]]] };

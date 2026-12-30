@@ -15,9 +15,9 @@
     show();
   };
   G.evidence = function (ctx) { /* a small button that opens your saved cards */
-    const ev = (ctx.cur.ev || []); if (!ev.length || ctx.step.type === 'read') return;
-    const b = h(`<button type="button" class="btn quiet evb" style="align-self:flex-start;margin:-8px 0 -8px -8px;min-height:40px;padding:6px 10px">My evidence: ${ev.length} cards</button>`);
-    b.onclick = () => G.pop(`<h3>My evidence</h3><div style="display:grid;gap:10px;max-height:46vh;overflow:auto;padding:4px">${ev.map(x => `<div class="evcard">${T(x)}</div>`).join('')}</div>`);
+    const ev = (ctx.cur.ev || []); if (!ev.length || ctx.step.type === 'read') return; const tab = ctx.step.info && ctx.step.type === 'chain';
+    const b = h(`<button type="button" class="btn quiet evb" style="align-self:flex-start;margin:-8px 0 -8px -8px;min-height:40px;padding:6px 10px">My evidence: ${ev.length} cards${tab ? ' and a table' : ''}</button>`);
+    b.onclick = () => G.pop(`<h3>My evidence</h3>${tab ? G.infoHTML(ctx.step) : ''}<div style="display:grid;gap:10px;max-height:46vh;overflow:auto;padding:4px">${ev.map(x => `<div class="evcard">${T(x)}</div>`).join('')}</div>`);
     const put = () => { if (ctx.inn.isConnected && !$('.evb', ctx.panel)) ctx.panel.insertBefore(b, ctx.inn); }; put();
   };
   /* general answer or one that uses the case study? */

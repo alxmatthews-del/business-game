@@ -11,6 +11,10 @@ const add = (...a) => a.reduce((x, y) => x + Math.round(y * 100), 0) / 100;
 const times = (a, n) => { let t = 0; for (let i = 0; i < n; i++) t += Math.round(a * 100); return t / 100; };
 const get = (d, re) => { const x = d.filter(q => re.test(q.t)); if (x.length !== 1) throw new Error(`${x.length} labels match ${re} in ${d.map(q => q.t).join(', ')}`); return x[0].n; };
 const LONG = {
+  'liab-calc': d => add(get(d, /owes/), -get(d, /left in the business/)),
+  'fran-royalty': d => { const penny = Math.round(get(d, /sales/) * 100), pc = get(d, /royalty/); let n = 0; for (let i = 0; i < pc; i++) n += penny; return n / 10000; },
+  'plan-calc': d => add(times(get(d, /^price$/), get(d, /expects to sell/)), -get(d, /total costs/)),
+  'c14-be': d => { const left = add(get(d, /price/), -get(d, /food/)); let n = 0; while (n * left < get(d, /rent/)) n++; return n; },
   'c12-pct': d => { const per = get(d, /asked/); let n = 0; while (Math.abs(n * per / 100 - get(d, /every week/)) > 1e-9 && n < 1000) n++; return n; },
   'value-calc': d => { let n = get(d, /price/); d.filter(x => !/price/.test(x.t)).forEach(x => { n = add(n, -x.n); }); return n; },
   'interest-exam': d => { const b = get(d, /^borrowed/), back = times(get(d, /a month/), get(d, /months/)); return add(back, -b) * 100 / b; },

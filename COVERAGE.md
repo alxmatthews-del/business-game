@@ -3,7 +3,7 @@
 This list is made by `node tests/coverage.js`. It checks that every place below really exists in the game.
 Questions also come back later as “regular customers”, after 1, 3 and 7 days.
 
-**Not built yet:** 1.4 Opening properly, 1.5 The outside world, 2.1 Growing and going global, 2.2 Marketing, 2.3 Making and selling, 2.4 Finance, 2.5 Hiring a team.
+**Not built yet:** 1.5 The outside world, 2.1 Growing and going global, 2.2 Marketing, 2.3 Making and selling, 2.4 Finance, 2.5 Hiring a team.
 
 ## 1.1 The idea
 
@@ -155,56 +155,57 @@ Questions also come back later as “regular customers”, after 1, 3 and 7 days
 | Long-term: crowdfunding | “Money for something big” (1.3.4 part 2) step 4 | Match the source (1.3.4b step 7); Discuss: crowdfunding (1.3.4b step 12) |
 | Short-term or long-term? | “Money for a small gap” (1.3.4 part 1) step 2; “Money for something big” (1.3.4 part 2) step 5 | Short-term or long-term (1.3.4a step 10); All eight sources (1.3.4b step 8) |
 
-## 1.4 Opening properly (not built yet)
+## 1.4 Opening properly
 
-### 1.4.1 Business ownership
+### 1.4.1 Options for start-ups
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Limited liability | – | – |
-| Unlimited liability | – | – |
-| Sole trader: good and bad | – | – |
-| Partnership: good and bad | – | – |
-| Private limited company: good and bad | – | – |
-| Franchising: good and bad | – | – |
+| Limited liability | “Who pays if it goes wrong?” (1.4.1 part 1) step 3, 4, 8 | Limited or unlimited (1.4.1a step 9); Types of business (1.4.1a step 10); Which type fits best? (1.4.1a step 12); Explain: limited company (1.4.1a step 14) |
+| Unlimited liability | “Who pays if it goes wrong?” (1.4.1 part 1) step 2, 3, 8 | Limited or unlimited (1.4.1a step 9); What must the owner pay? (1.4.1a step 11); Types of business (1.4.1a step 10); Case: state a drawback (case study step 5) |
+| Sole trader: good and bad | “Who pays if it goes wrong?” (1.4.1 part 1) step 4, 7, 8 | Who owns it? (1.4.1a step 5); Types of business (1.4.1a step 10); Which type fits best? (1.4.1a step 12) |
+| Partnership: good and bad | “Who pays if it goes wrong?” (1.4.1 part 1) step 4, 6, 8 | Who owns it? (1.4.1a step 5); Types of business (1.4.1a step 10); Which type fits best? (1.4.1a step 12); Case: type of business (case study step 3) |
+| Private limited company: good and bad | “Who pays if it goes wrong?” (1.4.1 part 1) step 4, 6, 8 | Who owns it? (1.4.1a step 5); Types of business (1.4.1a step 10); Which type fits best? (1.4.1a step 12); Explain: limited company (1.4.1a step 14) |
+| Franchising: good and bad | “Somebody else’s sign” (1.4.1 part 2) step 2, 3, 5, 6, 7, 8 | Franchisor or franchisee (1.4.1b step 4); Franchise facts (1.4.1b step 9); Good or bad for the franchisee (1.4.1b step 11); Work out a royalty (1.4.1b step 10); Discuss: buying a franchise (1.4.1b step 13) |
 
 ### 1.4.2 Business location
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Near the market | – | – |
-| Near labour | – | – |
-| Near materials | – | – |
-| Near competitors | – | – |
-| The type of business | – | – |
-| How the internet changes location | – | – |
+| Near the market | “Where should we go?” (1.4.2) step 2, 4, 8 | What does it need to be near? (1.4.2 step 9); Choose from a table (1.4.2 step 10); Explain: location (1.4.2 step 14); Can it pay the rent? (1.4.2 step 11) |
+| Near labour | “Where should we go?” (1.4.2) step 2, 3 | What does it need to be near? (1.4.2 step 9) |
+| Near materials | “Where should we go?” (1.4.2) step 2, 8 | What does it need to be near? (1.4.2 step 9); Where does it belong? (1.4.2 step 5); Choose from a table (1.4.2 step 10) |
+| Near competitors | “Where should we go?” (1.4.2) step 2 | What does it need to be near? (1.4.2 step 9); Choose from a table (1.4.2 step 10) |
+| Type of business | “Where should we go?” (1.4.2) step 5, 8 | Where does it belong? (1.4.2 step 5); Choose from a table (1.4.2 step 10); Case: justify (case study step 12) |
+| The internet: online or a real building | “Where should we go?” (1.4.2) step 6, 7 | The internet and location (1.4.2 step 12); Where does it belong? (1.4.2 step 5) |
 
 ### 1.4.3 The marketing mix
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Price | – | – |
-| Product | – | – |
-| Promotion | – | – |
-| Place | – | – |
-| How the four work together | – | – |
-| Changing customer needs | – | – |
-| How technology changes the mix | – | – |
+| Price | “The empty shop” (1.4.3) step 2, 5, 9 | Which of the four Ps? (1.4.3 step 4); Technology and the mix (1.4.3 step 8) |
+| Product | “The empty shop” (1.4.3) step 2, 5, 9 | Which of the four Ps? (1.4.3 step 4); When customers change (1.4.3 step 11); Explain: changing needs (1.4.3 step 15) |
+| Promotion | “The empty shop” (1.4.3) step 2, 5, 6, 9 | Which of the four Ps? (1.4.3 step 4); Do the four Ps fit? (1.4.3 step 10); Technology and the mix (1.4.3 step 8) |
+| Place | “The empty shop” (1.4.3) step 2, 5, 9 | Which of the four Ps? (1.4.3 step 4); Do the four Ps fit? (1.4.3 step 10); Technology and the mix (1.4.3 step 8) |
+| How the four work together | “The empty shop” (1.4.3) step 5, 6, 9 | Do the four Ps fit? (1.4.3 step 10) |
+| Competition changes the mix | “The empty shop” (1.4.3) step 7 | Technology and the mix (1.4.3 step 8); What to do about a rival (1.2.4 step 12) |
+| Changing needs change the mix | “The empty shop” (1.4.3) step 7, 9 | When customers change (1.4.3 step 11); Explain: changing needs (1.4.3 step 15) |
+| Technology: e-commerce and digital communication | “The empty shop” (1.4.3) step 7, 8 | Technology and the mix (1.4.3 step 8) |
 
 ### 1.4.4 Business plans
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Business idea | – | – |
-| Aims and objectives | – | – |
-| Target market | – | – |
-| Forecast revenue, cost and profit | – | – |
-| Cash-flow forecast | – | – |
-| Sources of finance | – | – |
-| Location | – | – |
-| Marketing mix | – | – |
-| Why plan: less risk | – | – |
-| Why plan: getting finance | – | – |
+| The business idea | “Mr Croke wants a plan” (1.4.4) step 2 | Which part of the plan? (1.4.4 step 5) |
+| Aims and objectives | “Mr Croke wants a plan” (1.4.4) step 2 | Which part of the plan? (1.4.4 step 5) |
+| Target market | “Mr Croke wants a plan” (1.4.4) step 2, 3, 8 | Which part of the plan? (1.4.4 step 5); Sort the plan (1.4.4 step 11); Read a business plan (1.4.4 step 12) |
+| Forecast revenue, cost and profit | “Mr Croke wants a plan” (1.4.4) step 4, 8 | Which part of the plan? (1.4.4 step 5); Sort the plan (1.4.4 step 11); Forecast profit (1.4.4 step 10) |
+| Cash-flow forecast | “Mr Croke wants a plan” (1.4.4) step 4, 6, 8 | Which part of the plan? (1.4.4 step 5); Read a business plan (1.4.4 step 12) |
+| Sources of finance | “Mr Croke wants a plan” (1.4.4) step 4, 8 | Which part of the plan? (1.4.4 step 5) |
+| Location | “Mr Croke wants a plan” (1.4.4) step 4, 8 | Which part of the plan? (1.4.4 step 5) |
+| Marketing mix | “Mr Croke wants a plan” (1.4.4) step 2, 8 | Which part of the plan? (1.4.4 step 5); Sort the plan (1.4.4 step 11) |
+| Reducing risk | “Mr Croke wants a plan” (1.4.4) step 6, 7 | Why write a plan (1.4.4 step 9); Discuss: business plans (1.4.4 step 14) |
+| Getting finance | “Mr Croke wants a plan” (1.4.4) step 7, 8 | Why write a plan (1.4.4 step 9); Discuss: business plans (1.4.4 step 14) |
 
 ## 1.5 The outside world (not built yet)
 
@@ -524,18 +525,18 @@ Each one is built from pieces, watched line by line, done with help, then done a
 
 | Type | Where you practise it |
 |---|---|
-| Multiple choice | “Where do ideas come from?” (1.1.1); “Why would anyone pay that?” (1.1.3); “The jeans rescue” (case study); “What do customers want?” (1.2.1); “Ask before you make” (1.2.2 part 1); “Can you trust it?” (1.2.2 part 2) and 11 more |
+| Multiple choice | “Where do ideas come from?” (1.1.1); “Why would anyone pay that?” (1.1.3); “The jeans rescue” (case study); “What do customers want?” (1.2.1); “Ask before you make” (1.2.2 part 1); “Can you trust it?” (1.2.2 part 2) and 16 more |
 | Define | “Where do ideas come from?” (1.1.1) |
 | Give | “Silver Steps” (case study) |
-| State | “The jeans rescue” (case study) |
+| State | “The jeans rescue” (case study); “Cat’s Cradle” (case study) |
 | Identify | “Silver Steps” (case study) |
 | Complete the table | “Will the cash last?” (1.3.3 part 2) |
-| Calculate | “The jeans rescue” (case study); “Silver Steps” (case study); “Did we make money?” (1.3.2 part 1); “How many must I sell?” (1.3.2 part 2); “How safe is my stall?” (1.3.2 part 3); “What does borrowing cost?” (1.3.2 part 4) and 1 more |
-| Outline | “The jeans rescue” (case study); “Silver Steps” (case study); “The toastie van” (case study) |
-| Explain | “Where do ideas come from?” (1.1.1); “Is it worth the risk?” (1.1.2); “Why would anyone pay that?” (1.1.3); “What do customers want?” (1.2.1); “Ask before you make” (1.2.2 part 1); “Who is it for?” (1.2.3) and 5 more |
-| Discuss | “Can you trust it?” (1.2.2 part 2); “Money for something big” (1.3.4 part 2) |
+| Calculate | “The jeans rescue” (case study); “Silver Steps” (case study); “Did we make money?” (1.3.2 part 1); “How many must I sell?” (1.3.2 part 2); “How safe is my stall?” (1.3.2 part 3); “What does borrowing cost?” (1.3.2 part 4) and 5 more |
+| Outline | “The jeans rescue” (case study); “Silver Steps” (case study); “The toastie van” (case study); “Cat’s Cradle” (case study) |
+| Explain | “Where do ideas come from?” (1.1.1); “Is it worth the risk?” (1.1.2); “Why would anyone pay that?” (1.1.3); “What do customers want?” (1.2.1); “Ask before you make” (1.2.2 part 1); “Who is it for?” (1.2.3) and 8 more |
+| Discuss | “Can you trust it?” (1.2.2 part 2); “Money for something big” (1.3.4 part 2); “Somebody else’s sign” (1.4.1 part 2); “Mr Croke wants a plan” (1.4.4) |
 | Analyse | “The jeans rescue” (case study); “Silver Steps” (case study) |
-| Justify | “The toastie van” (case study) |
+| Justify | “The toastie van” (case study); “Cat’s Cradle” (case study) |
 | Evaluate | – |
 
 ## Case studies
@@ -547,7 +548,7 @@ All the businesses in them are invented.
 | 1.1 | The jeans rescue |
 | 1.2 | Silver Steps |
 | 1.3 | The toastie van |
-| 1.4 | – |
+| 1.4 | Cat’s Cradle |
 | 1.5 | – |
 | All of Theme 1 | – |
 | 2.1 | – |
