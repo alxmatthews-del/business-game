@@ -61,7 +61,7 @@ Questions also come back later as “regular customers”, after 1, 3 and 7 days
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
 | What research is for | “Ask before you make” (1.2.2 part 1) step 2 | Why do research (1.2.2a step 11); Discuss: market research (1.2.2b step 14) |
-| Primary: survey | “Ask before you make” (1.2.2 part 1) step 5, 9 | Primary or secondary (1.2.2a step 8); Pick the method (1.2.2a step 10); Case: give one method (case study step 5) |
+| Primary: survey | “Ask before you make” (1.2.2 part 1) step 5, 9 | Primary or secondary (1.2.2a step 8); Pick the method (1.2.2a step 10); Case: state one method (case study step 5) |
 | Primary: questionnaire | “Ask before you make” (1.2.2 part 1) step 5 | Spot the secondary research (1.2.2a step 13); Primary or secondary (1.2.2a step 8) |
 | Primary: focus group | “Ask before you make” (1.2.2 part 1) step 5, 9 | Primary or secondary (1.2.2a step 8); Pick the method (1.2.2a step 10); Explain: focus groups (1.2.2a step 15) |
 | Primary: observation | “Ask before you make” (1.2.2 part 1) step 5, 6 | Primary or secondary (1.2.2a step 8); Pick the method (1.2.2a step 10); Spot the secondary research (1.2.2a step 13) |
@@ -125,7 +125,7 @@ Questions also come back later as “regular customers”, after 1, 3 and 7 days
 | Total costs | “Did we make money?” (1.3.2 part 1) step 6, 7 | Total costs (1.3.2a step 14) |
 | Profit and loss | “Did we make money?” (1.3.2 part 1) step 7, 8, 10 | Profit or loss (1.3.2a step 9); Profit, exam style (1.3.2a step 16); Formula: profit (1.3.2a step 15) |
 | Interest | “What does borrowing cost?” (1.3.2 part 4) step 2, 4, 5, 7 | What interest means (1.3.2d step 9); Interest % (1.3.2d step 6); Spot the slip: interest (1.3.2d step 12); Interest, exam style (1.3.2d step 13) |
-| Break-even level of output | “How many must I sell?” (1.3.2 part 2) step 2, 4, 5, 6, 10 | Round up (1.3.2b step 11); Break-even units (1.3.2b step 7); Spot the slip: break-even (1.3.2b step 15); Break-even, exam style (1.3.2b step 16); Case: break-even (case study step 6) |
+| Break-even level of output | “How many must I sell?” (1.3.2 part 2) step 2, 4, 5, 6, 10 | What each one leaves (1.3.2b step 11); Break-even units (1.3.2b step 7); Spot the slip: break-even (1.3.2b step 15); Break-even, exam style (1.3.2b step 16); Case: break-even (case study step 6) |
 | Margin of safety | “How safe is my stall?” (1.3.2 part 3) step 7, 8 | Margin of safety (1.3.2c step 9); Case: margin of safety (case study step 8) |
 | Reading break-even charts | “How safe is my stall?” (1.3.2 part 3) step 2, 3, 4, 5, 6 | Read the chart (1.3.2c step 11); Read profit off a chart (1.3.2c step 15) |
 | What changes in price, cost and sales do to the chart | “How safe is my stall?” (1.3.2 part 3) step 10 | What moves break-even (1.3.2c step 13) |
@@ -338,7 +338,7 @@ Questions also come back later as “regular customers”, after 1, 3 and 7 days
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Pricing strategies | “What’s it worth?” (2.2.2) step 2, 3, 8 | High or low price (2.2.2 step 4); Pricing questions (2.2.2 step 11); Compare two prices (2.2.2 step 10); Discuss: low prices (2.2.2 step 14); Case: the new price (case study step 9); Case: evaluate (case study step 13) |
+| Pricing strategies | “What’s it worth?” (2.2.2) step 2, 3, 8 | High or low price (2.2.2 step 4); Pricing questions (2.2.2 step 11); Compare two prices (2.2.2 step 10); Discuss: low prices (2.2.2 step 14); Case: the new price (case study step 8); Case: evaluate (case study step 13) |
 | Influence of technology | “What’s it worth?” (2.2.2) step 5, 7 | What pushes the price (2.2.2 step 6); Pricing questions (2.2.2 step 11) |
 | Influence of competition | “What’s it worth?” (2.2.2) step 5, 8 | What pushes the price (2.2.2 step 6); Pricing questions (2.2.2 step 11); Case: evaluate (case study step 13) |
 | Influence of market segments | “What’s it worth?” (2.2.2) step 5, 8 | What pushes the price (2.2.2 step 6) |
@@ -353,7 +353,7 @@ Questions also come back later as “regular customers”, after 1, 3 and 7 days
 | Product trials | “Tell everybody” (2.2.3 part 1) step 3, 6 | Kinds of promotion (2.2.3a step 4); Explain: product trials (2.2.3a step 14) |
 | Special offers | “Tell everybody” (2.2.3 part 1) step 3, 8 | Kinds of promotion (2.2.3a step 4) |
 | Branding | “Tell everybody” (2.2.3 part 1) step 3 | Kinds of promotion (2.2.3a step 4); Promotion questions (2.2.3a step 12) |
-| Choosing for each segment | “Tell everybody” (2.2.3 part 1) step 6, 8 | Promotion for each group (2.2.3a step 7); Case: give a method (case study step 7) |
+| Choosing for each segment | “Tell everybody” (2.2.3 part 1) step 6, 8 | Promotion for each group (2.2.3a step 7); Case: state a method (case study step 9) |
 | Targeted online advertising | “Pip gets famous” (2.2.3 part 2) step 4, 6, 8 | Online promotion (2.2.3b step 5); Online: good and bad (2.2.3b step 7); Online promotion questions (2.2.3b step 10) |
 | Viral advertising | “Pip gets famous” (2.2.3 part 2) step 2, 3, 4, 6 | Online promotion (2.2.3b step 5); Online: good and bad (2.2.3b step 7); Online promotion questions (2.2.3b step 10); Discuss: social media (2.2.3b step 14) |
 | E-newsletters | “Pip gets famous” (2.2.3 part 2) step 4, 6 | Online promotion (2.2.3b step 5); Online: good and bad (2.2.3b step 7) |
@@ -506,7 +506,7 @@ Each one is built from pieces, watched line by line, done with help, then done a
 | Revenue = price × quantity | “Did we make money?” (1.3.2 part 1) | Revenue (1.3.2a step 12); Formula: revenue (regular customers) |
 | Total cost = fixed costs + variable costs | “Did we make money?” (1.3.2 part 1) | Total costs (1.3.2a step 14); Formula: total costs (regular customers) |
 | Profit = revenue − total costs | “Did we make money?” (1.3.2 part 1) | Profit or loss (1.3.2a step 9); Profit, exam style (1.3.2a step 16); Formula: profit (1.3.2a step 15) |
-| Break-even units = fixed costs ÷ (price − variable cost per unit), rounded up | “How many must I sell?” (1.3.2 part 2) | Break-even units (1.3.2b step 7); Break-even, exam style (1.3.2b step 16); Round up (1.3.2b step 11); Formula: break-even units (1.3.2b step 13) |
+| Break-even units = fixed costs ÷ (price − variable cost per unit) | “How many must I sell?” (1.3.2 part 2) | Break-even units (1.3.2b step 7); Break-even, exam style (1.3.2b step 16); What each one leaves (1.3.2b step 11); Formula: break-even units (1.3.2b step 13) |
 | Break-even revenue = break-even units × price | “How many must I sell?” (1.3.2 part 2) | Break-even revenue (1.3.2b step 9); Formula: break-even revenue (regular customers) |
 | Margin of safety = actual or budgeted sales − break-even sales | “How safe is my stall?” (1.3.2 part 3) | Margin of safety (1.3.2c step 9); Formula: margin of safety (1.3.2c step 14) |
 | Interest % = (total repayment − amount borrowed) ÷ amount borrowed × 100 | “What does borrowing cost?” (1.3.2 part 4) | Interest % (1.3.2d step 6); Interest, exam style (1.3.2d step 13); Formula: interest % (1.3.2d step 10) |
@@ -527,17 +527,40 @@ Each one is built from pieces, watched line by line, done with help, then done a
 |---|---|
 | Multiple choice | “Where do ideas come from?” (1.1.1); “Why would anyone pay that?” (1.1.3); “The jeans rescue” (case study); “What do customers want?” (1.2.1); “Ask before you make” (1.2.2 part 1); “Can you trust it?” (1.2.2 part 2) and 39 more |
 | Define | “Where do ideas come from?” (1.1.1); “Short and quick” (case study) |
-| Give | “Silver Steps” (case study); “Wibble” (case study) |
-| State | “The jeans rescue” (case study); “Cat’s Cradle” (case study); “Wobbly Board” (case study); “Squeaky Soles” (case study); “Big Crunch” (case study) |
-| Identify | “Silver Steps” (case study) |
+| State | “The jeans rescue” (case study); “Silver Steps” (case study); “Cat’s Cradle” (case study); “Wobbly Board” (case study); “Squeaky Soles” (case study); “Big Crunch” (case study) and 3 more |
 | Complete the table | “Will the cash last?” (1.3.3 part 2); “Short and quick” (case study); “Squeaky Soles” (case study) |
-| Calculate | “The jeans rescue” (case study); “Silver Steps” (case study); “Did we make money?” (1.3.2 part 1); “How many must I sell?” (1.3.2 part 2); “How safe is my stall?” (1.3.2 part 3); “What does borrowing cost?” (1.3.2 part 4) and 24 more |
-| Outline | “The jeans rescue” (case study); “Silver Steps” (case study); “The toastie van” (case study); “Cat’s Cradle” (case study); “Wobbly Board” (case study); “Squeaky Soles” (case study) and 2 more |
-| Explain | “Where do ideas come from?” (1.1.1); “Is it worth the risk?” (1.1.2); “Why would anyone pay that?” (1.1.3); “What do customers want?” (1.2.1); “Ask before you make” (1.2.2 part 1); “Who is it for?” (1.2.3) and 20 more |
-| Discuss | “Can you trust it?” (1.2.2 part 2); “Money for something big” (1.3.4 part 2); “Somebody else’s sign” (1.4.1 part 2); “Mr Croke wants a plan” (1.4.4); “Sorry, cash only” (1.5.2); “The pound has the wobbles” (1.5.4 part 2) and 7 more |
-| Analyse | “The jeans rescue” (case study); “Silver Steps” (case study); “Squeaky Soles” (case study) |
-| Justify | “The toastie van” (case study); “Cat’s Cradle” (case study); “Amara’s big decision” (case study); “Big Crunch” (case study) |
-| Evaluate | “Wobbly Board” (case study); “Amara’s big decision” (case study); “Wibble” (case study) |
+| Calculate | “The jeans rescue” (case study); “Silver Steps” (case study); “Did we make money?” (1.3.2 part 1); “How many must I sell?” (1.3.2 part 2); “How safe is my stall?” (1.3.2 part 3); “What does borrowing cost?” (1.3.2 part 4) and 25 more |
+| Outline | “The jeans rescue” (case study); “Silver Steps” (case study); “The toastie van” (case study); “Cat’s Cradle” (case study); “Wobbly Board” (case study); “Squeaky Soles” (case study) and 4 more |
+| Explain | “Where do ideas come from?” (1.1.1); “Is it worth the risk?” (1.1.2); “Why would anyone pay that?” (1.1.3); “What do customers want?” (1.2.1); “Ask before you make” (1.2.2 part 1); “Who is it for?” (1.2.3) and 22 more |
+| Discuss | “Can you trust it?” (1.2.2 part 2); “Money for something big” (1.3.4 part 2); “Somebody else’s sign” (1.4.1 part 2); “Mr Croke wants a plan” (1.4.4); “Sorry, cash only” (1.5.2); “The pound has the wobbles” (1.5.4 part 2) and 9 more |
+| Analyse | “The jeans rescue” (case study); “Silver Steps” (case study); “Squeaky Soles” (case study); “Analyse” (case study); “Analyse practice” (case study) |
+| Justify | “The toastie van” (case study); “Cat’s Cradle” (case study); “Amara’s big decision” (case study); “Big Crunch” (case study); “Justify” (case study); “Justify practice” (case study) and 1 more |
+| Evaluate | “Wobbly Board” (case study); “Amara’s big decision” (case study); “Wibble” (case study); “Evaluate” (case study); “Evaluate practice” (case study) |
+
+## Exam training
+
+Opened from the button on the topic map. Every model answer is counted against its own tick-list by `node tests/answers.js`.
+
+| Lesson | What it trains | Questions |
+|---|---|---|
+| How the papers work | How the papers work | Exam timing; Which section is it in? |
+| Linked steps: because, as a result | Linked steps | Pick the connective; One point or two? |
+| Using the case study: what counts | Using the case study | Counts or doesn’t count; Copied or used? |
+| Working, units and 2 decimal places | Calculate | Break-even, exam style; Write it to 2 decimal places; Calculate to 2 decimal places; Pick the unit |
+| State and Outline: Paws Up | State and Outline | State practice; Outline practice |
+| State and Outline: Brightside | State and Outline again | Copied or used?; State practice; Outline practice |
+| How to do it | Explain | Start with the point; One point or two? |
+| Two Explain questions | Explain practice | Way or benefit? |
+| How to do it | Discuss | Picked from every topic on your mock |
+| When it joins two ideas | Discuss: two ideas joined | Discuss: two ideas joined |
+| How to do it: Paws Up | Analyse | Analyse practice |
+| Practice: Brightside | Analyse practice | Analyse practice |
+| How to do it: Paws Up | Justify | Justify practice |
+| Practice: Brightside | Justify practice | Justify practice |
+| Practice: Squeaky Soles | Justify practice | Justify practice |
+| How to do it: Paws Up | Evaluate | Evaluate practice |
+| Practice: Brightside | Evaluate practice | Evaluate practice |
+| Exam tricks: way or benefit, and getting unstuck | Exam tricks | Way or benefit?; Start with the point |
 
 ## Case studies
 

@@ -134,7 +134,7 @@
       add({ q: id, seed: G.seed(), why: e.why === 'retry' ? 'fixed' : 'retry', g: e.why === 'retry' ? 1 : 0 });
       const later = c.q.slice(c.at + 1).some(q => q.q === id && q.why === 'later');
       c.q.splice(c.at + 1, 0, ...ins);
-      if (!later && c.n !== 'visit' && c.n !== 'mix') { const end = c.q.length - 1; const spot = Math.max(c.at + 1 + ins.length, lastProve(c, n, end)); c.q.splice(spot, 0, { q: id, seed: G.seed(), why: 'later' }); }
+      if (!later && !(x.step.marks >= 6) && c.n !== 'visit' && c.n !== 'mix') { const end = c.q.length - 1; const spot = Math.max(c.at + 1 + ins.length, lastProve(c, n, end)); c.q.splice(spot, 0, { q: id, seed: G.seed(), why: 'later' }); }
       G.save();
     }
     x.main(skill && !third ? 'Show me another way' : 'OK, next', () => advance());

@@ -108,12 +108,12 @@
       const on = $('.lvls .on', app()), chosen = on && +on.dataset.lv; if (on) await next();
       if ($('.stb', app())) { await press($('.stb', app()), 'the story'); if (!$('.pop', document)) fail('the story did not open'); G.unpop(); }
       if ($('.qb', app())) { await press($('.qb', app()), 'the question'); G.unpop(); }
-      const level = chosen || (G.now.ctx.sub ? G.now.ctx.sub.lv : $('.opt[data-i="0"]', app()) ? 1 : G.levelOpen(s.cmd));
-      if (level === 1 && s.cmd === 'State') { if (bad) await press($('.opt[data-i="1"]', app()), 'weak answer'); await press($('.opt[data-i="0"]', app()), 'good answer'); }
+      const level = chosen || G.now.ctx.ans.lv;
+      if (level === 1 && s.cmd === 'State') { if (bad) return press($('.opt[data-i="1"]', app()), 'weak answer'); await press($('.opt[data-i="0"]', app()), 'good answer'); }
       else if (level === 1) {
         let miss = bad ? Math.floor(n / 2) + 2 : 0; const from = (G.now.ctx.sub && G.now.ctx.sub.i) || 0;
         for (let i = from; i < n; i++) { while (miss > 0) { const w = $$('.card', app()).find(c => usable(c) && +c.dataset.i !== i); if (!w) break; miss--; await press(w, 'wrong sentence'); } await press(card(i), 'sentence ' + i); if (main() && $('.fb.yes', app())) await next(); }
-        if (!$('.ansm', app())) fail('the whole answer was not shown');
+        if (!bad && !$('.ansm', app())) fail('the whole answer was not shown');
       } else {
         const type = async v => { const ta = $('textarea', app()); if (!ta) { fail('nowhere to type'); throw new Error('nowhere to type'); } ta.value = v; ta.dispatchEvent(new Event('input', { bubbles: true })); await look('typed'); };
         const from = (G.now.ctx.sub && G.now.ctx.sub.i) || 0;

@@ -46,7 +46,7 @@
   W.answer = (s, ctx) => {
     let st = ctx.sub; const n = flat(s), tot = G.countAnswer(s), cs = isCase(s), one = s.cmd === 'State';
     if (!st || st.v !== 2) st = { v: 2, lv: s.lv ? Math.min(s.lv, open(s.cmd)) : ctx.night && ctx.night.training ? open(s.cmd) : Math.min(2, open(s.cmd)), i: 0, miss: 0, txt: [], got: [] };
-    const keep = () => ctx.save(st); ctx.flat(); G.scene(ctx, s);
+    const keep = () => ctx.save(st); ctx.ans = st; ctx.flat(); G.scene(ctx, s);
     const pops = (q, story) => `<div class="qrow left">${q ? '<button type="button" class="btn quiet qb">The question</button>' : ''}${story && s.story ? '<button type="button" class="btn quiet stb">The story</button>' : ''}</div>`;
     const head = () => one ? G.qLine(s) + (s.info ? G.infoHTML(s) : '') + pops(0, 1) : pops(1, 1);
     const LVSAY = ['Put ready-made sentences in the right order.', 'I start each sentence. You finish it.', 'Write the whole answer. Then mark it yourself.'];
@@ -64,7 +64,7 @@
     /* level 1 */
     const choose = () => {
       ctx.inn.innerHTML = head() + say('Which one **earns the mark**?') + `<div class="opts">${ctx.r.shuffle([0, 1]).map(i => `<button type="button" class="opt" data-i="${i}"><span>${i ? plain(s.weak[0]) : plain(s.paras[0][0])}</span></button>`).join('')}</div>`; bind(); ctx.main(null);
-      $$('.opt', ctx.inn).forEach(b => b.onclick = () => { if (b.dataset.i === '1') { st.miss++; keep(); b.classList.add('no'); b.disabled = true; G.snd('no'); return G.setFb(ctx, 'no', s.weak[1] || 'Right idea, but it could be about **any** business. It needs a detail from the story.'); } st.i = n.length; keep(); show(); });
+      $$('.opt', ctx.inn).forEach(b => b.onclick = () => { if (b.dataset.i === '1') { const why = s.weak[1] || 'Right idea, but it could be about **any** business. It needs a detail from the story.'; if (ctx.isQ) return ctx.wrong({ did: `You picked “${plain(s.weak[0])}”`, why: 'It’s true, and nice and short.', fix: why }); st.miss++; keep(); b.classList.add('no'); b.disabled = true; G.snd('no'); return G.setFb(ctx, 'no', why); } st.i = n.length; keep(); show(); });
     };
     const order = () => {
       if (st.i >= n.length) return show();
