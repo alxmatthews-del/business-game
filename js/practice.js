@@ -163,7 +163,7 @@
     book = G.book.attach({ scr: $('.scr', app), panel: el.panel, inn: el.inn, cs: q.cs, c, see, hi, fit: () => { if (c.bo !== undefined) S().bo = c.bo; G.ui.refit(el); keep(); }, lit: () => L[id] ? q.sent || [] : [], unlit: () => { delete L[id]; }, q: { marks: q.m, short: `<p>${esc(q.real || q.gg ? q.q : G.plain(q.q))}</p>`, full: words(q) + (q.opts ? `<ul class="bko">${q.opts.map((o, i) => `<li><b>${'ABCDE'[i]}</b> ${esc(o)}</li>`).join('')}</ul>` : '') + pics(q) } });
   }
   function frame(sub, flat, see) {
-    const c = cur(), k = (S().set || 0) % 5; el = G.ui.shell(`${c.t ? c.t + ' ' : ''}${sub && c.t && innerWidth < 700 ? '' : c.f === 'back' ? 'Try again' : c.f === 'dgi' ? 'Short questions' : c.f === 'calc' ? 'Calculations' : fname(c.f)}`, (k + .3) / 5); $('.ct', app).textContent = sub || `${k + 1} of 5`;
+    const c = cur(), k = (S().set || 0) % 5; el = G.ui.shell(`${c.t ? c.t + ' ' : ''}${sub && c.t && innerWidth < 700 ? '' : c.f === 'back' ? 'Try again' : c.f === 'dgi' ? 'Short questions' : c.f === 'calc' ? 'Calculations' : c.f === 'mix' && innerWidth < 700 ? (c.t ? 'mixed' : 'Mixed') : fname(c.f)}`, (k + .3) / 5); $('.ct', app).textContent = sub || `${k + 1} of 5`;
     G.world.view('step', $('.stage', app).getBoundingClientRect().bottom - 20, -900 + 220 * k, .36); if (flat !== false) $('.scr', app).classList.add('flat'); $('.scr', app).classList.add('prac'); G.ui.observe(el); document.body.classList.toggle('calm', G.calm());
     $('[data-a=home]', app).onclick = () => { keep(); G.practice(); }; $('[data-a=home]', app).setAttribute('aria-label', 'Save and go back'); $('[data-a=help]', app).onclick = () => { c.hp = 1; keep(); helpView(); }; if (sub !== 'Done' && sub !== '5 of 5') withStory(see);
   }
