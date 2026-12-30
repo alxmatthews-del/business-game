@@ -33,7 +33,7 @@ function inspect(exam) {
     await p.evaluate(() => G.home()); await tap('[data-a=past]'); await tap(`[data-p="${id}"]`);
     const info = await p.evaluate(id => { const all = G.exam.open(id, 'ABC'), sec = all ? 'ABC' : 'A', L = G.exam.list(id, sec); return { sec, n: L.length, max: G.exam.marks(id, sec), mins: ['A', 'B', 'C'].map(s => G.exam.mins(G.exam.marks(id, s))), pages: G.exam.screens(id, sec).length, kinds: L.map(n => G.question(id.length < 3 && !G.PWHERE[id] ? `m:${id}-${n}` : `r:${id}:${n}`, 0)).map((q, i) => ({ n: L[i], k: q.kind, m: q.m, a: q.ans, opts: (q.opts || []).length, c: q.c })) }; }, id);
     if (info.sec === 'ABC' && info.mins.reduce((a, b) => a + b, 0) !== 105) bad.push(id + ': section times do not add up to 105 minutes');
-    await p.evaluate(() => { if (document.querySelector('[data-sw=timer]').getAttribute('aria-checked') !== 'true') document.querySelector('[data-sw=timer]').click(); }); await tap(`[data-s="${info.sec}"]`);
+    await p.evaluate(() => { if (document.querySelector('[data-sw=timer]').getAttribute('aria-checked') !== 'true') document.querySelector('[data-sw=timer]').click(); }); await tap(`[data-s="${info.sec}"]`); await tap('[data-m="real"]'); if (await p.$('[data-a=chk]')) bad.push(id + ': Check now shows in a real exam');
     const K = Object.fromEntries(info.kinds.map(k => [k.n, k])), seen = []; let half = false, exp = 0;
     for (let i = 0; i < info.pages; i++) {
       at = `${id} page ${i + 1}`; if (real) await p.waitForFunction(() => Array.from(document.querySelectorAll('.xps')).filter(e => !e.hidden).every(e => Array.from(e.querySelectorAll('.xpg img')).every(m => m.naturalWidth > 300)), null, { timeout: 15000 }).catch(() => bad.push(at + ': the page did not open'));

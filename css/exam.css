@@ -40,3 +40,8 @@
   .xkq{display:none}.xbody .xbook{position:relative;inset:auto}.xbody.withbk .xside{display:none}
   .xbody.pg:not(.withbk) .pf,.hidep{display:none}.xbody.pg .xps[hidden]{display:grid}
 }
+/* Check now and Quick go */
+.xb.chk{background:#000;color:#fff;border-color:#000}.xckd{font-size:16.5px;align-self:center}.xsrc{margin:0 0 6px;font-size:16px;line-height:1.4;color:#333}
+.xvd{margin:0;padding:10px 14px;border-radius:6px;border:2px solid;font-size:19px;line-height:1.35}.xvd.ok{border-color:#0B6B3A;background:#E9F6EE;color:#0A5430}.xvd.no{border-color:#A32A1E;background:#FCEDEA;color:#8A2115}.xvd.part{border-color:#8A5A00;background:#FFF6DF;color:#6B4600}
+.sch h2+p,.sch p+h2{margin-top:10px}.xrs.nob i{display:none}.xrs small{font-size:15px;color:#444}
+.opts.qgo{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
