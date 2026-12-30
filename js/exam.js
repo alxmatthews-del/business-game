@@ -30,7 +30,7 @@
   /* ---------------- choosing a paper (this part still looks like the game) ---------------- */
   G.pastPapers = async function () {
     leave(); G.ui.stop(); await P.load();
-    if (P.stale) { G.ui.sheet('Past papers', '<p class="say">The game has been updated, so it’s sorting your papers again. This takes a few seconds.</p><p class="job pt" aria-live="polite"></p>'); await P.tidy((i, n) => { const e = $('.pt', app); if (e) e.textContent = `Paper ${i + 1} of ${n}`; }); }
+    if (P.stale) { G.ui.sheet('Past papers', '<p class="say">The game has been updated, so it’s sorting your papers again. It only does this once. It can take up to a minute.</p><p class="job pt" aria-live="polite"></p>'); await P.tidy((i, n) => { const e = $('.pt', app); if (e) e.textContent = `Paper ${i + 1} of ${n}`; }); }
     const real = P.order().filter(P.has).reverse(), s = S().sits[S().cur], go = s && ready(s), mock = Object.keys(G.MOCKP || {});
     const line = p => { const l = S().log.filter(x => x.p === p).pop(); return `<button type="button" class="nbtn" data-p="${p}"><span>${name(p)}<br><small>${l ? `Last time: ${l.got} of ${l.max} marks, ${secName(l.sec).toLowerCase().replace('section', 'Section').replace(/ ([abc])$/, x => x.toUpperCase())}` : isMock(p) ? src(p).about : `${marks(p, 'ABC')} marks. ${/2$/.test(p) ? 'Theme 2' : 'Theme 1'}`}</small></span></button>`; };
     G.ui.sheet('Past papers', `<p class="job">These look like the real exam: plain white, no hints. You mark it at the end.</p>` + (go ? `<button type="button" class="btn main xtr" data-a="on">Carry on<small>${name(s.p)}, ${secName(s.sec).toLowerCase().replace('section', 'Section').replace(/ ([abc])$/, x => x.toUpperCase())}${s.ph === 'mark' ? ': marking' : ''}</small></button>` : '')
