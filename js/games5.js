@@ -39,7 +39,7 @@
     const left = () => s.uses - st.used.length, end = () => st.y >= YR;
     const draw = () => {
       const now = st.log[st.y - 1], was = st.log[st.y - 2], d = was === undefined ? null : now - was; ctx.count(`Year ${st.y} of ${YR}`); paint();
-      ctx.inn.innerHTML = (st.y === 1 ? say(s.say) : '') + `<div class="data">${T(`{q:${now}|sold each week}`)}${d === null ? '' : T(`{${d < 0 ? 'l' : d > 0 ? 'g' : 'q'}:${d > 0 ? '+' : d < 0 ? '−' : ''}${Math.abs(d)}|change since last year}`)}</div>` + (end() ? '' : `<div class="opts two">${s.moves.map(m => { const u = st.used.find(x => x.id === m.id); return `<button type="button" class="opt ${u ? 'ok' : ''}" data-i="${m.id}" ${u || !left() || st.used.some(x => x.y === st.y) ? 'disabled' : ''} style="justify-content:center;text-align:center">${m.t}</button>`; }).join('')}</div>` + say(left() ? `You can afford **${left()}** more.` : 'You’ve used them all.', 'small'));
+      ctx.inn.innerHTML = (st.y === 1 ? say(s.say) : '') + `<div class="data">${T(`{q:${now}|sold each week}`)}${d === null ? '' : T(`{${d < 0 ? 'l' : d > 0 ? 'g' : 'q'}:${d > 0 ? '+' : d < 0 ? '−' : ''}${Math.abs(d)}|change since last year}`)}</div>` + (end() ? '' : `<div class="opts two">${s.moves.map(m => { const u = st.used.find(x => x.id === m.id); return `<button type="button" class="opt ${u ? 'ok' : ''}" data-i="${m.id}" ${u || !left() || st.used.some(x => x.y === st.y) ? 'disabled' : ''} style="justify-content:center;text-align:center">${m.t}</button>`; }).join('')}</div>` + say(left() ? `You can use **${left()}** more.` : 'You’ve used both. Tap “Next year”.', 'small'));
       $$('.opt', ctx.inn).forEach(b => b.onclick = () => use(b.dataset.i));
       ctx.main(end() ? 'See the result' : 'Next year', end() ? over : go);
     };
@@ -59,20 +59,20 @@
 
   /* find the best price.  rounds:[{say, cost, who:[5], max:[5 most they would pay], goal, from, to, step, start, yes, low, high, art}] */
   W.price = (s, ctx) => {
-    const R = s.rounds, st = ctx.sub || { i: 0, p: null, seen: 0 }; if (st.i >= R.length) Object.assign(st, { i: 0, p: null, seen: 0 }); let busy = false;
+    const R = s.rounds, st = ctx.sub || { i: 0, p: null, seen: 1 }; if (st.i >= R.length) Object.assign(st, { i: 0, p: null }); st.seen = 1; let busy = false; ctx.turns(R.length * 3);
     const crowd = (q, p) => G.pic(ctx.stage, q.who.map((a, i) => ({ a, h: 68, m: p === undefined ? 'ok' : q.max[i] >= p ? 'happy' : 'sad', arm: p !== undefined && q.max[i] >= p ? 'cheer' : null, cap: st.seen ? (p !== undefined ? (q.max[i] >= p ? '✓ ' : '✗ ') : '') + gbp(q.max[i]) : '?', d: 0 })));
     const still = () => $$('.sp .im', ctx.stage).forEach(e => { e.style.animation = 'none'; });
     const draw = () => {
       const q = R[st.i]; if (st.p === null) st.p = q.start; ctx.count(`${st.i + 1} of ${R.length}`); busy = false; crowd(q);
-      ctx.inn.innerHTML = say(q.say) + `<div class="data">${T(`{v:${gbp(q.cost)}|to make one}`)}${T(`{g:${gbp(q.goal)}|profit you need}`)}</div>` + (st.seen ? say('The numbers show the **most** each one would pay.', 'small') : '') + `<div class="sl"><div class="top"><span>Your price</span><span class="v">${T(`{p:${gbp(st.p)}|for each one}`)}</span></div><input type="range" min="${q.from}" max="${q.to}" step="${q.step || 1}" value="${st.p}" style="--c:var(--price)" aria-label="Your price"></div>`;
-      const inp = $('input', ctx.inn); inp.oninput = () => { st.p = +inp.value; ctx.save(st); $('.v', ctx.inn).innerHTML = T(`{p:${gbp(st.p)}|for each one}`); }; ctx.main('Open the shop', () => test(q));
+      ctx.inn.innerHTML = say(q.say) + `<div class="data">${T(`{v:${gbp(q.cost)}|to make one}`)}${T(`{g:${gbp(q.goal)}|profit you need}`)}</div>` + (st.seen ? say('The number under each person is the **most** they would pay.', 'small') : '') + `<div class="sl"><div class="top"><span>Your price</span><span class="v">${T(`{p:${gbp(st.p)}|for each one}`)}</span></div><input type="range" min="${q.from}" max="${q.to}" step="${q.step || 1}" value="${st.p}" style="--c:var(--price)" aria-label="Your price"></div>`;
+      const inp = $('input', ctx.inn); inp.oninput = () => { st.p = +inp.value; ctx.save(st); $('.v', ctx.inn).innerHTML = T(`{p:${gbp(st.p)}|for each one}`); }; ctx.main('Check this price', () => test(q));
     };
     const test = q => {
       if (busy) return; busy = true; const p = st.p, n = q.max.filter(m => m >= p).length, each = p - q.cost, all = n * each; st.seen = 1; crowd(q, p); still();
-      const sum = `<div class="slate sum">${T(`{q:${n}|buy it} × {${each < 0 ? 'l' : 'g'}:${gbp(each)}|profit each} = {${all < 0 ? 'l' : 'g'}:${gbp(all)}|profit}`)}</div>`;
-      if (all >= q.goal) { ctx.inn.innerHTML = sum; G.snd('ok'); st.i++; st.p = null; st.seen = 0; ctx.save(st); if (st.i >= R.length) { ctx.count(''); return ctx.right(q.yes + (s.yes ? ' ' + s.yes : ''), ctx.inn.firstElementChild); } G.setFb(ctx, 'yes', q.yes); return ctx.main('Next customers', draw); }
-      G.snd('no'); ctx.save(st); const best = q.max.reduce((b, m) => q.max.filter(x => x >= m).length * (m - q.cost) > q.max.filter(x => x >= b).length * (b - q.cost) ? m : b, q.max[0]); draw(); crowd(q, p); still(); $('.say.small', ctx.inn).insertAdjacentHTML('beforebegin', sum); $$('.data', ctx.inn)[0].remove();
-      G.setFb(ctx, 'no', p <= q.cost ? `It costs ${gbp(q.cost)} to make, so there’s no profit at that price.` : p > best ? q.high : q.low); busy = false; ctx.main('Try this price', () => test(q));
+      const sum = `<div class="slate sum">${T(`{q:${n}|people buy} × {${each < 0 ? 'l' : 'g'}:${gbp(each)}|profit each} = {${all < 0 ? 'l' : 'g'}:${gbp(all)}|profit}`)}</div>`;
+      if (all >= q.goal) { ctx.inn.innerHTML = sum; G.snd('ok'); st.i++; st.p = null; ctx.save(st); if (st.i >= R.length) { ctx.count(''); return ctx.right(q.yes + (s.yes ? ' ' + s.yes : ''), ctx.inn.firstElementChild); } G.setFb(ctx, 'yes', q.yes); return ctx.main('Next customers', draw); }
+      G.snd('no'); ctx.save(st); const best = q.max.reduce((b, m) => q.max.filter(x => x >= m).length * (m - q.cost) > q.max.filter(x => x >= b).length * (b - q.cost) ? m : b, q.max[0]); draw(); crowd(q, p); still(); $('.say', ctx.inn).remove(); $('.say.small', ctx.inn).insertAdjacentHTML('beforebegin', sum); ctx.slip();
+      G.setFb(ctx, 'no', p <= q.cost ? `Each one costs ${gbp(q.cost)} to make, so there’s no profit at that price.` : `${p > best ? q.high : q.low} You made ${gbp(all)}. You need **${gbp(q.goal)}**.`); busy = false; ctx.main('Check this price', () => test(q));
     };
     draw();
   };
@@ -84,18 +84,18 @@
     const paint = () => {
       let box = $('.chartbox', ctx.stage); if (!box) { ctx.stage.innerHTML = '<div class="chartbox" style="background:#DDEBE6"></div>'; box = $('.chartbox', ctx.stage); }
       const w = Math.max(240, box.clientWidth - 12), h = Math.max(110, box.clientHeight - 12), per = Math.ceil(s.people.length / 2), cw = w / per, ch = (h - 4) / 2, k = Math.min(cw * .92, ch * .68); let g = '';
-      s.people.forEach((p, i) => { const x = (i % per + .5) * cw, y = Math.floor(i / per) * ch + ch * .42, saw = shown && shown[i], buy = saw && p.buys; g += `<rect x="${x - k / 2}" y="${y - k / 2}" width="${k}" height="${k}" rx="${k * .2}" fill="${buy ? '#BFE8CF' : saw ? '#FFD9D2' : '#fff'}" stroke="${buy ? '#0F7A45' : saw ? '#B8323E' : '#9FB6BC'}" stroke-width="${saw ? 4 : 2.5}" opacity="${shown && !saw ? .45 : 1}"/><g opacity="${shown && !saw ? .4 : 1}"><clipPath id="fc${i}"><rect x="${x - k / 2 + 2}" y="${y - k / 2 + 2}" width="${k - 4}" height="${k - 4}" rx="${k * .17}"/></clipPath><g clip-path="url(#fc${i})">${G.nest(p.a, { mood: buy ? 'happy' : saw ? 'shut' : 'ok' }, x - k * .75, y - k * .47, k * 1.5, k * 1.75)}</g></g>` + (saw ? halo(x, y + k / 2 + 13, buy ? 'Buys!' : 'Yawn', buy ? '#0F7A45' : '#B8323E', Math.min(14, cw / 4.4), 'middle') : ''); });
+      s.people.forEach((p, i) => { const x = (i % per + .5) * cw, y = Math.floor(i / per) * ch + ch * .42, saw = shown && shown[i], buy = saw && p.buys; g += `<rect x="${x - k / 2}" y="${y - k / 2}" width="${k}" height="${k}" rx="${k * .2}" fill="${buy ? '#BFE8CF' : saw ? '#FFD9D2' : '#fff'}" stroke="${buy ? '#0F7A45' : saw ? '#B8323E' : '#9FB6BC'}" stroke-width="${saw ? 4 : 2.5}" opacity="${shown && !saw ? .45 : 1}"/><g opacity="${shown && !saw ? .4 : 1}"><clipPath id="fc${i}"><rect x="${x - k / 2 + 2}" y="${y - k / 2 + 2}" width="${k - 4}" height="${k - 4}" rx="${k * .17}"/></clipPath><g clip-path="url(#fc${i})">${G.nest(p.a, { mood: buy ? 'happy' : saw ? 'shut' : 'ok' }, x - k * .75, y - k * .47, k * 1.5, k * 1.75)}</g></g>` + (saw ? halo(x, y + k / 2 + 13, buy ? 'Buys' : 'No', buy ? '#0F7A45' : '#B8323E', Math.min(14, cw / 4.4), 'middle') : ''); });
       box.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${s.people.length} people online">${g}</svg>`;
     };
     const draw = () => {
       paint(); ctx.inn.innerHTML = say(s.say) + `<div class="opts">${s.clues.map(c => `<button type="button" class="opt ck ${st.on[c.id] ? 'ok' : ''}" data-i="${c.id}" aria-pressed="${!!st.on[c.id]}"><span>${c.t}</span><small>${c.s}</small></button>`).join('')}</div>`;
-      $$('.opt', ctx.inn).forEach(b => b.onclick = () => { const id = b.dataset.i; st.on[id] = !st.on[id]; ctx.save(st); shown = null; G.snd('tick'); G.setFb(ctx); draw(); }); ctx.main('Run the ad', run);
+      $$('.opt', ctx.inn).forEach(b => b.onclick = () => { const id = b.dataset.i; st.on[id] = !st.on[id]; ctx.save(st); shown = null; G.snd('tick'); G.setFb(ctx); draw(); }); ctx.main('Show the advert', run);
     };
     const run = () => {
       shown = hit(); const n = shown.filter(Boolean).length, buy = s.people.filter((p, i) => shown[i] && p.buys).length, all = s.people.filter(p => p.buys).length, made = buy * s.earn - n * s.view; st.ran++; ctx.save(st); draw(); $('.say', ctx.inn).remove();
-      ctx.inn.insertAdjacentHTML('afterbegin', `<div class="data tr3">${T(`{g:${gbp(buy * s.earn)}|from ${buy} sale${buy === 1 ? '' : 's'}}`)}<span class="op">−</span>${T(`{f:${gbp(n * s.view)}|for ${n} view${n === 1 ? '' : 's'}}`)}<span class="op">=</span>${T(`{${made < 0 ? 'l' : 'g'}:${gbp(made)}|better off}`)}</div>`);
+      ctx.inn.insertAdjacentHTML('afterbegin', `<div class="data tr3">${T(`{g:${gbp(buy * s.earn)}|from ${buy} sale${buy === 1 ? '' : 's'}}`)}<span class="op">−</span>${T(`{f:${gbp(n * s.view)}|for ${n} view${n === 1 ? '' : 's'}}`)}<span class="op">=</span>${T(`{${made < 0 ? 'l' : 'g'}:${gbp(made)}|left}`)}</div>`);
       if (made >= s.goal) { $$('.opt', ctx.inn).forEach(b => { b.disabled = true; }); return ctx.right(s.yes, $('.data', ctx.inn)); }
-      G.snd('no'); G.setFb(ctx, 'no', !n ? 'Nobody matches **all** of those. Take one off.' : n - buy > buy / 2 ? s.wide(n - buy) : buy < all ? s.thin(all - buy) : s.off); ctx.main('Run it again', run);
+      G.snd('no'); G.setFb(ctx, 'no', !n ? 'No one here matches **all** the boxes you tapped. Take one off.' : n - buy > buy / 2 ? s.wide(n - buy) : buy < all ? s.thin(all - buy) : s.off); ctx.main('Show it again', run);
     };
     G.chartOn(ctx.stage, paint); draw();
   };
@@ -105,11 +105,11 @@
     const st = ctx.sub || { n: {}, t: 0 }, n = id => st.n[id] || 0, left = () => s.total - s.ways.reduce((a, q) => a + n(q.id), 0); let res = null;
     const paint = () => { G.pic(ctx.stage, s.ways.map(q => { const sold = Math.min(n(q.id), q.max), over = n(q.id) - sold; return { a: q.a, o: q.o, h: 48, cap: res ? (over ? `${over} left over` : `${sold} sold`) : `${n(q.id)} sent`, d: 0 }; })); if (st.t) $$('.sp .im', ctx.stage).forEach(e => { e.style.animation = 'none'; }); };
     const draw = () => {
-      paint(); ctx.inn.innerHTML = say(s.say) + `<div class="data">${T(`{q:${left()}|umbrellas left to place}`)}</div><div class="duel">${s.ways.map(q => `<div class="dr gr"><span class="ft">${q.t}<small>${gbp(q.each)} profit each. ${q.max} buyers</small></span><span class="pm"><button type="button" data-f="${q.id}" data-d="-1" aria-label="Fewer to ${q.t}" ${n(q.id) ? '' : 'disabled'}>−</button><b>${n(q.id)}</b><button type="button" data-f="${q.id}" data-d="1" aria-label="More to ${q.t}" ${left() >= s.step ? '' : 'disabled'}>+</button></span></div>`).join('')}</div>`;
-      $$('.pm button', ctx.inn).forEach(b => b.onclick = () => { st.n[b.dataset.f] = n(b.dataset.f) + s.step * +b.dataset.d; st.t = 1; res = null; ctx.save(st); G.snd('tick'); G.setFb(ctx); draw(); }); ctx.main('Send them out', test);
+      paint(); ctx.inn.innerHTML = say(s.say) + `<div class="data">${T(`{q:${left()}|umbrellas left to send}`)}</div><div class="duel">${s.ways.map(q => `<div class="dr gr"><span class="ft">${q.t}<small>${gbp(q.each)} profit each. ${q.max} buyers</small></span><span class="pm"><button type="button" data-f="${q.id}" data-d="-1" aria-label="Fewer to ${q.t}" ${n(q.id) ? '' : 'disabled'}>−</button><b>${n(q.id)}</b><button type="button" data-f="${q.id}" data-d="1" aria-label="More to ${q.t}" ${left() >= s.step ? '' : 'disabled'}>+</button></span></div>`).join('')}</div>`;
+      $$('.pm button', ctx.inn).forEach(b => b.onclick = () => { st.n[b.dataset.f] = n(b.dataset.f) + s.step * +b.dataset.d; st.t = 1; res = null; ctx.save(st); G.snd('tick'); G.setFb(ctx); draw(); }); ctx.main('Check my plan', test);
     };
     const test = () => {
-      if (left()) { G.snd('no'); return G.setFb(ctx, 'hint', `You still have **${left()}** to place.`); }
+      if (left()) { G.snd('no'); return G.setFb(ctx, 'hint', `You still have **${left()}** umbrellas to send.`); }
       res = 1; const made = s.ways.map(q => Math.min(n(q.id), q.max) * q.each), all = made.reduce((a, b) => a + b, 0), waste = s.ways.find(q => n(q.id) > q.max); draw(); $('.say', ctx.inn).remove(); $('.data', ctx.inn).outerHTML = `<div class="data">${T(`{g:${gbp(all)}|profit in all}`)}${T(`{g:${gbp(s.goal)}|your goal}`)}</div>`;
       if (all >= s.goal) { $$('.pm button', ctx.inn).forEach(b => { b.disabled = true; }); return ctx.right(s.yes(all), $('.data', ctx.inn)); }
       G.snd('no'); G.setFb(ctx, 'no', waste ? s.over(waste.t, n(waste.id) - waste.max, waste.max) : s.best); ctx.main('Try again', () => { res = null; G.setFb(ctx); draw(); });
