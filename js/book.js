@@ -64,7 +64,7 @@
     box.innerHTML = '<p class="job">Opening your paper…</p>';
     try {
       const doc = await G.papers.doc(G.PWHERE[cs.p].q); if (!doc) throw new Error('missing'); const out = [];
-      for (const [p, end] of cs.pg || []) { const k = cs.p + p + G.look.pages(); if (!drawn[k]) { const ks = Object.keys(drawn); if (ks.length > 3) delete drawn[ks[0]]; drawn[k] = await G.papers.show(doc, p, 2.4, [28, 34, 568, Math.max(300, end)]); } out.push(drawn[k]); }
+      for (const [p, end] of cs.pg || []) { const dark = G.look.pages(), k = cs.p + p + dark; if (!drawn[k]) { const ks = Object.keys(drawn); if (ks.length > 3) delete drawn[ks[0]]; drawn[k] = await G.papers.show(doc, p, 2.4, [28, 34, 568, Math.max(300, end)], dark); } out.push(drawn[k]); }
       if (!box.isConnected) return; box.innerHTML = ''; out.forEach((c, i) => { c.className = 'bkb'; c.setAttribute('role', 'img'); c.setAttribute('aria-label', `The real page${out.length > 1 ? `, ${i + 1} of ${out.length}` : ''}`); c.style.width = (z || 1) * 100 + '%'; box.appendChild(c); });
     } catch (e) { if (box.isConnected) box.innerHTML = '<p class="job">I couldn’t open that page. Try closing the game and opening it again.</p>'; }
   };

@@ -466,7 +466,7 @@ mark{color:inherit;border-radius:6px;padding:0 3px;-webkit-box-decoration-break:
 .dk .panel svg:not(.xg svg,.fig svg,.chartbox svg,[viewBox="0 0 24 24"]),.dk .bk figure.art svg,.dk .room svg,.dk .flyc svg,.dk .tcard svg:not([viewBox="0 0 24 24"]){filter:var(--art)}
 .dk .panel:before{filter:drop-shadow(0 3px 0 rgba(6,14,18,.4)) brightness(.68)}
 .dk img.cut,.dk img.pho.line{filter:var(--fig);mix-blend-mode:lighten}.dk img.pho{filter:var(--photo)}.dk img.pho.line{filter:var(--fig)}.dk img.pho.pale{filter:brightness(.62)}
-.pgb{display:inline-flex;align-items:center;justify-content:center;gap:7px}.pgb[hidden]{display:none}.pgb svg{width:21px;height:21px;flex:none}
+.pgb{display:inline-flex;align-items:center;justify-content:center;gap:7px}.pgb[hidden]{display:none}@media (max-width:560px){.pvbar .pgb span{display:none}.pvbar{white-space:nowrap}.pvbar .pvn{font-size:16px}}.pgb svg{width:21px;height:21px;flex:none}
 /* the lines on a chart are light in the dark, so the words on their labels are dark */
 .dk .legend span{color:var(--deep)}
 .dk .bkt figure.art svg{box-shadow:0 0 0 5px var(--card),0 0 0 7px var(--l-pic)}

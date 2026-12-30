@@ -7,7 +7,7 @@ const FILES = {
   'icons/icon-180.png': '04952b8142ca49c0',
   'css/fonts.css': 'bb1aa69a095a93cd',
   'css/theme.css': '5bb3bc9b0514223f',
-  'css/game.css': 'bc11b07dbc6387ae',
+  'css/game.css': '8d9bad6bb54df6c0',
   'css/exam.css': 'ac787a8c274064d5',
   'js/maths.js': '7a1ba728aa874517',
   'js/art.js': 'da2a36e861c458fc',
@@ -17,7 +17,7 @@ const FILES = {
   'js/art5.js': '01067af849d2e07a',
   'js/art6.js': 'ff9d98fb150c8820',
   'js/core.js': 'c63f76029c2c6dd3',
-  'js/look.js': '57c59c4a60fc2c6f',
+  'js/look.js': '11c241f3590f8c7b',
   'js/sound.js': 'c1fb2365f0f3da76',
   'js/world.js': 'd1c0df60dc885e3d',
   'js/widgets.js': '703184cc0c3e62aa',
@@ -34,7 +34,7 @@ const FILES = {
   'js/answer.js': '1c2995984c600e05',
   'js/graphs.js': 'da271e6e18326cd6',
   'js/reader.js': 'adcdf7d993c2d249',
-  'js/book.js': 'aedd317729130e54',
+  'js/book.js': '1f3f4b1bc26482c1',
   'js/ink.js': 'cfdc858941b7f97a',
   'content/topics.js': '5987d981ad2dfedc',
   'content/answers.js': '656ebe764c4f920f',
@@ -53,9 +53,9 @@ const FILES = {
   'content/papers-help.js': 'cf761b8fccacc5d3',
   'content/mock-paper-1.js': '1b0e6bfb2bf1eeea',
   'content/stories.js': 'ee33ca64c5d7310a',
-  'js/papers.js': '03804517937c6333',
+  'js/papers.js': '9f06a3182337a8c0',
   'js/practice.js': 'f82223111aab75a4',
-  'js/exam.js': '7967ffdd26623420',
+  'js/exam.js': '73540ae49e0ee729',
   'js/flow.js': '8b5095ababa053e5',
   'js/app.js': 'b2a4551c719c10cd',
   'lib/pdf.min.js': '978fd1b2d134a98e',
@@ -63,7 +63,7 @@ const FILES = {
   'icons/icon-192.png': '1cfa46971818b7a4',
   'icons/icon-512.png': '18b59fd4a4c96c64'
 };
-const VERSION = '75a50d4d34';
+const VERSION = '4b5c10b382';
 const PRE = 'rainy-day-money-', NAME = PRE + VERSION, HERE = self.registration.scope;
 
 const hex = b => Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 16);

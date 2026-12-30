@@ -49,7 +49,7 @@
     await pg.render({ canvasContext: g, viewport: pg.getViewport({ scale, offsetX: -x0 * scale, offsetY: -y0 * scale }) }).promise; pg.cleanup(); return c;
   };
   /* the same page the way it should look just now: dark at night, with its photos left alone. Saved cut-outs always use P.draw */
-  P.show = async function (doc, n, scale, box) { const c = await P.draw(doc, n, scale, box, 1); return G.look.pages() ? G.look.turn(c, c.pics, scale) : c; };
+  P.show = async function (doc, n, scale, box, now) { const dark = now === undefined ? G.look.pages() : now, c = await P.draw(doc, n, scale, box, 1); return dark ? G.look.turn(c, c.pics, scale) : c; };
   const linesOf = async (doc, want) => { const out = {}; for (const n of want) { const pg = await doc.getPage(n); out[n] = G.pageLines(await pg.getTextContent(), pg.view); pg.cleanup(); } return out; };
   /* cut the empty white edges off, so a graph is as big as it can be on a phone */
   const trim = async (doc, f) => { const c = await P.draw(doc, f[0], 1, f.slice(1)), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let x0 = c.width, x1 = 0, y0 = c.height, y1 = 0; for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) { const i = (y * c.width + x) * 4; if (d[i] < 235 || d[i + 1] < 235 || d[i + 2] < 235) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } } return x1 <= x0 ? f.slice(1) : [f[1] + Math.max(0, x0 - 5), f[2] + Math.max(0, y0 - 5), Math.min(f[3], f[1] + x1 + 6), Math.min(f[4], f[2] + y1 + 6)]; };
