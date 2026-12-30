@@ -368,7 +368,7 @@ textarea.tall{min-height:142px}
 .xtr{width:100%}.lvn{font-size:14.5px;font-weight:600;color:#3E5A64}
 
 /* ---------- Topic Practice ---------- */
-.minis.two{flex-wrap:wrap;justify-content:center}.mini.big{font-size:18px;padding:12px 18px 13px}
+.minis.two{flex-wrap:wrap;justify-content:center}@media (max-width:430px){.home .top{padding:10px;gap:6px}.home .top .minis{gap:6px}.home .top .mini{padding:9px 10px 10px;font-size:15.5px;gap:5px}}.mini.big{font-size:18px;padding:12px 18px 13px}
 .btn small{display:block;font-weight:550;font-size:15px;line-height:1.25;margin-top:2px}
 .nbtn small{font-weight:500;font-size:15px;color:#3E5A64}
 .qtag{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:15px;font-weight:650;line-height:1.25}
@@ -408,3 +408,6 @@ mark{color:inherit;border-radius:6px;padding:0 3px;-webkit-box-decoration-break:
 .pgs .bar{height:16px;border-radius:9px;background:var(--wet);overflow:hidden}.pgs .bar i{display:block;height:100%;width:4%;background:var(--sun);transition:width .3s}.msg.good{background:#DDF6E6;border-radius:14px;padding:10px 13px}.msg p+p{margin-top:6px}
 .paperv{background:#DDE5E3}.pvbar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px}.pvbar .btn{padding:8px 15px 10px;min-height:44px;font-size:18px}.pvpage{flex:1;min-height:0;width:100%;overflow:auto;text-align:center;padding:0 6px 20px}.pvpage canvas{display:inline-block;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.25)}
 .prac .stage{min-height:84px}@media (max-height:600px) and (orientation:portrait){.prac .stage{min-height:0}}
+.fq,.fl,.fr{display:grid;grid-template-columns:minmax(0,1fr);gap:11px;align-content:start}
+@media (min-width:900px){.prac .panel:has(.fq){max-width:1080px}.fq{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px}.fl .xfig img{max-height:46vh}.fl .xg svg{max-height:48vh}}
+@media (max-height:640px){.nextup{background:rgba(9,38,48,.82);border-radius:13px;padding:4px 13px 5px}}

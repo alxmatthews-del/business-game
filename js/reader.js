@@ -54,12 +54,18 @@
   G.numIn = num;
   /* the mark scheme: words for reading, plus the letter or number where there is only one right answer */
   G.cutScheme = function (pages, q, kind) {
-    const L = inside(pages, q.a).map(l => Object.assign({}, l, { c: l.c.filter(c => !/^(\(\d{1,2}\)|AO\d.*|Mark|Question|number|Answer|Additional guidance|Additional guidance Mark|Indicative content|Justify|Evaluate|Analyse|Discuss|= ?\d)$/i.test(c.s)) }))
+    const L = inside(pages, q.a).filter(l => !/Pearson Edexcel Level 1|© Pearson/.test(l.s)).map(l => Object.assign({}, l, { c: l.c.filter(c => !/^(\(\d{1,2}\)|AO\d.*|Mark|Question|number|Answer|Additional guidance|Additional guidance Mark|Indicative content|Justify|Evaluate|Analyse|Discuss|= ?\d)$/i.test(c.s)) }))
       .map(l => Object.assign(l, { s: l.c.map(c => c.s).join('  ').replace(/^\d\s?\(\s?[a-h]\s?\)(\((i|ii)\))?\s*/, '').replace(/\s*\(\d{1,2}\)\s*$/, m => /\(1\)/.test(m) ? ' (1)' : '').replace(/\s*AO\d[ab]?\s?=?\s?\d?\s*$/, '').replace(/\s*\(AO\d[ab]?\)/g, '') })).filter(l => l.s.trim());
     const cut = L.findIndex(l => /^Level(\s|$)/.test(l.s)), body = cut < 0 ? L : L.slice(0, cut), all = body.map(l => l.s).join(' ');
     const out = { text: paras(body.map(l => Object.assign({}, l, { s: l.s.replace(/\s+/g, ' ') }))) };
     if (kind === 'mc') { const t = all.split(/[A-E] is not correct/)[0], m = t.match(/(?:^|[\s(])([A-E])\s*[–-]\s/g) || (t.match(/^\s*[A-E](\s*,\s*[A-E])*\b/) || [''])[0].match(/[A-E]/g) || []; out.ans = Array.from(new Set(m.map(x => x.replace(/[^A-E]/g, '')))); }
     if (kind === 'num') { const m = all.match(/Answer:\s*([^()]*)/); if (m) out.ans = num(m[1]); }
+    if (kind === 'num' || kind === 'two') {
+      /* sums sit in one column and notes to the examiner in another, so read one column at a time */
+      const note = [].concat(...body.map(l => l.c)).find(c => /^(Award full|Do not accept)/.test(c.s)), edge = note ? note.x - 4 : 1e9, side = [], sums = [];
+      body.forEach(l => { let a = l.c.filter(c => c.x < edge).map(c => c.s).join(' ').replace(/^\d\s?\(\s?[a-h]\s?\)\s*/, '').trim(), b = l.c.filter(c => c.x >= edge).map(c => c.s).join(' ').replace(/\s*\(2\)\s*$/, '').trim(), p = sums[sums.length - 1] || ''; if (/ answer without$/.test(a) || / answer without /.test(a)) { a = a.replace(/ answer without/, ''); side.push('answer without'); } if (b && !side.includes(b)) side.push(b); if (!a || (/^Answer/.test(a) && sums.some(x => /^Answer/.test(x)))) return; if (p && (/[x×÷+–−-]$/.test(p) || (p.match(/\(/g) || []).length > (p.match(/\)/g) || []).length || /^[x×÷+–−-]\s/.test(a))) sums[sums.length - 1] += ' ' + a; else sums.push(a); });
+      out.text = sums.concat(side.length ? side.join(' ') : []).map(tidy);
+    }
     if (kind === 'two') out.ans = body.map(l => l.s.match(/^\s*(\d[\d ,]*)(\s|$)/)).filter(Boolean).map(m => num(m[1]));
     return out;
   };

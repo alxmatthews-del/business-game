@@ -1,0 +1,59 @@
+/* Adds a folder of PDFs the way a person would, then checks they stay, sort themselves, and play.
+   The PDFs are never part of this project. Usage: node tests/papers.js <folder of PDFs> [phone|ipad|laptop] [part/parts] */
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), os = require('os');
+const SIZE = { small: [360, 560], phone: [390, 664], ipad: [820, 1106], laptop: [1366, 700] };
+const [,, dir, size = 'phone', part = '0/6'] = process.argv, [w, h] = SIZE[size], [pi, pn] = part.split('/').map(Number);
+const url = 'file://' + path.join(__dirname, '..', 'index.html'), bad = [], say = (ok, t) => { console.log((ok ? 'ok   ' : 'BAD  ') + t); if (!ok) bad.push(t); };
+
+function inspect() {
+  document.getAnimations().forEach(a => { try { a.finish(); } catch (e) { /* endless ones */ } });
+  const o = [], W = innerWidth, panel = document.querySelector('.panel'); if (!panel) return ['no panel'];
+  const lost = Array.from(panel.querySelectorAll('*')).filter(e => { if (e.closest('.swipe,svg,.sr')) return false; const r = e.getBoundingClientRect(); return r.width && (r.right > W + 1.5 || r.left < -1.5); });
+  if (lost.length) o.push('too wide: ' + lost[0].tagName + '.' + lost[0].className);
+  const m = document.querySelector('.foot .r .btn'); if (m) { const r = m.getBoundingClientRect(); if (r.bottom > innerHeight + 1) o.push('main button off screen'); }
+  if (/(undefined|NaN|\[object|\bnull\b)/.test(panel.innerText)) o.push('odd text');
+  Array.from(panel.querySelectorAll('.xhi')).forEach(e => { const r = e.getBoundingClientRect(), f = e.parentNode.getBoundingClientRect(); if (r.left < f.left - 3 || r.right > f.right + 3 || r.top < f.top - 3 || r.bottom > f.bottom + 3) o.push('highlight outside its picture'); });
+  Array.from(panel.querySelectorAll('img')).forEach(i => { if (i.complete && !i.naturalWidth) o.push('empty picture'); });
+  return o;
+}
+
+(async () => {
+  const ctx = await chromium.launchPersistentContext(fs.mkdtempSync(path.join(os.tmpdir(), 'rdm-')), { viewport: { width: w, height: h } });
+  let p = ctx.pages()[0], at = 'start'; const watch = q => { q.on('pageerror', e => bad.push(at + ': ' + e.message)); q.on('console', m => m.type() === 'error' && bad.push(at + ': ' + m.text())); }; watch(p);
+  await p.goto(url); await p.evaluate(() => { G.S.started = 1; G.S.set.calm = true; G.save(); G.home(); });
+  await p.click('[data-a=prac]'); await p.click('[data-a=add]');
+  const files = fs.readdirSync(dir).filter(f => /\.pdf$/i.test(f)).map(f => path.join(dir, f)), t = Date.now();
+  await p.setInputFiles('input[type=file]', files); await p.waitForSelector('.msg.good', { timeout: 100000 });
+  const all = await p.evaluate(() => Object.keys(G.PWHERE).length), n = await p.evaluate(() => G.papers.count());
+  say(n === all, `${files.length} PDFs added together in ${Math.round((Date.now() - t) / 1000)}s: ${n} of ${all} papers sorted`);
+  /* close it, open it again */
+  await p.close(); p = await ctx.newPage(); watch(p); await p.goto(url);
+  await p.evaluate(() => G.papers.load()); say(await p.evaluate(() => G.papers.count()) === all, 'still there after closing and opening');
+  const save = await p.evaluate(() => ({ code: G.exportCode(), raw: JSON.stringify(localStorage), words: Object.values(G.papers.cuts).flatMap(c => Object.values(c.qs).map(q => q.q)).filter(q => q.length > 30) }));
+  say(!save.words.some(q => save.raw.includes(q.slice(0, 30)) || Buffer.from(save.code.split('-').slice(1).join('-'), 'base64').toString('utf8').includes(q.slice(0, 30))), 'no words from any paper in the save or the save code');
+  /* a newer game sorts them again by itself */
+  if (pi === 0) {
+    await p.evaluate(async () => { const id = Object.keys(G.papers.cuts)[0], db = await new Promise(r => { const q = indexedDB.open('rainy-day-papers'); q.onsuccess = () => r(q.result); }); const c = Object.assign({}, G.papers.cuts[id], { v: 0 }); await new Promise(r => { const x = db.transaction('cuts', 'readwrite'); x.objectStore('cuts').put(c); x.oncomplete = r; }); });
+    await p.reload(); await p.evaluate(() => G.practice()); await p.waitForSelector('[data-a=add]', { timeout: 30000 }); say(await p.evaluate(() => G.papers.count()) === all, 'sorted again by itself after an update');
+  }
+  /* play real questions, with every hint */
+  const ids = (await p.evaluate(() => G.prac.allIds().filter(i => i[0] === 'r' && G.prac.ready(i)))).filter((_, i) => i % pn === pi); let done = 0;
+  const main = () => p.click('.foot .r .btn', { timeout: 3000 }), label = () => p.textContent('.foot .r .btn'), look = async tag => (await p.evaluate(inspect)).forEach(x => bad.push(at + ' [' + tag + '] ' + x));
+  for (const id of ids) {
+    at = id;
+    try {
+      const q = await p.evaluate(id => { const s = G.S.prac, m = G.qMeta(id); s.t = m.t[0]; s.f = 'mix'; s.cur = { t: s.t, f: 'mix', id, seed: 5, ph: '', a: null }; G.pracView(); const q = G.question(id, 5); return { kind: q.kind, ans: q.ans, m: q.m, cs: !!q.cs, words: q.q.length, ms: q.ms.length }; }, id);
+      if (q.words < 12 || !q.ms) bad.push(id + ': no words or no mark scheme');
+      if (q.cs) { await look('story'); for (let i = 0; i < 40 && !/question/.test(await label()); i++) { await main(); await p.waitForTimeout(60); } await main(); }
+      await look('ask'); await p.click('[data-a=help]'); for (let i = 0; i < 9; i++) { await look('hint ' + (i + 1)); const t = await label(); await main(); if (/try now/.test(t)) break; }
+      if (q.kind === 'mc') { for (const l of q.ans) await p.click('.opt[data-l="' + l + '"]'); await main(); await look('marks'); await main(); }
+      else if (q.kind !== 'write') { const v = [].concat(q.ans), ins = await p.$$('.numrow input'); for (let i = 0; i < ins.length; i++) await ins[i].fill(String(v[i])); await main(); await look('marks'); await main(); }
+      else { await p.fill('.answ textarea', 'One point. This is because of this. As a result, that.'); await main(); await look('compare'); await main(); if (q.m <= 3) for (let i = 0; i < q.m; i++) await p.click('[data-y="1"]'); else { for (const c of await p.$$('.check')) await c.click(); await main(); } await look('mark'); await main(); }
+      await p.waitForSelector('[data-a=stop]', { timeout: 4000 }); const g = await p.evaluate(id => G.S.prac.log[id], id); if (g.got !== g.max) bad.push(id + `: ${g.got} of ${g.max}`); done++;
+    } catch (e) { bad.push(id + ' STUCK ' + e.message.split('\n')[0]); }
+  }
+  say(done === ids.length, `${done} real questions played, every hint opened`);
+  if (pi === 0) { await p.evaluate(() => G.papers.page(G.home)); await p.click('[data-a=clr]'); await p.click('[data-a=clr]'); await p.waitForFunction(() => G.papers.count() === 0); say(true, 'papers can be taken off again'); }
+  console.log(size, bad.length ? bad.length + ' problems' : 'All good'); Array.from(new Set(bad)).slice(0, 25).forEach(x => console.log('  ', x));
+  await ctx.close(); process.exit(bad.length ? 1 : 0);
+})();

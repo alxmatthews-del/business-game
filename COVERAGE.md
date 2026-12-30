@@ -4,7 +4,7 @@ This list is made by `node tests/coverage.js`. It checks that every place below 
 Questions also come back later as “regular customers”, after 1, 3 and 7 days.
 
 The topics and formulas below were checked against Pearson’s 1BS0 specification, Issue 2 (July 2022), on 30 December 2026.
-One maths skill on that list, averages, has no practice yet. It belongs with 2.4.
+Averages are practised in Topic Practice.
 
 **Not built yet:** 2.4 Finance, 2.5 Hiring a team.
 
@@ -570,6 +570,36 @@ Opened from the button on the topic map. Every model answer is counted against i
 | How to do it: Paws Up | Evaluate | Evaluate practice |
 | Practice: Brightside | Evaluate practice | Evaluate practice |
 | Exam tricks: way or benefit, and getting unstuck | Exam tricks | Way or benefit?; Start with the point |
+
+## Topic Practice
+
+New questions written for this game, by topic and marks. Graph questions make new numbers each time. The last column is how many real questions appear once you add your own papers. No real question is stored in this project.
+
+| Topic | 1 mark | 2 marks | 3 marks | 6 marks | 9 marks | 12 marks | Graphs | Calculations | Averages | Define, Give, Identify | Real, from your papers |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1.1 | 11 | 9 | 3 | 3 | 1 | 1 | 2 | 5 | 1 | 4 | 22 |
+| 1.2 | 19 | 9 | 5 | 5 | 1 | 1 | 3 | 4 | 1 | 4 | 38 |
+| 1.3 | 14 | 25 | 5 | 2 | 1 | 3 | 5 | 21 | 1 | 4 | 40 |
+| 1.4 | 15 | 12 | 3 | 2 | 3 | 1 | 2 | 8 | 1 | 4 | 27 |
+| 1.5 | 21 | 14 | 5 | 2 | 1 | 1 | 5 | 11 | 1 | 4 | 30 |
+| 2.1 | 18 | 11 | 3 | 3 | 3 | 1 | 3 | 8 | 1 | 4 | 26 |
+| 2.2 | 22 | 14 | 4 | 5 | 1 | 3 | 4 | 10 | 1 | 4 | 34 |
+| 2.3 | 18 | 13 | 4 | 2 | 1 | 1 | 3 | 10 | 1 | 4 | 40 |
+
+| Graph or table the game draws | Topics |
+|---|---|
+| Break-even chart | 1.3 |
+| Cash-flow table | 1.3 |
+| Bar chart | 1.2, 1.1, 1.3, 1.4, 1.5, 2.1, 2.2, 2.3 |
+| Line graph | 1.1, 1.3, 1.4, 1.5, 2.1, 2.2, 2.3 |
+| Pie chart | 1.2, 2.2 |
+| Market map | 1.2 |
+| Product life cycle | 2.2 |
+| Bar gate stock graph | 2.3 |
+| Exchange rate graph | 1.5, 2.1 |
+| Inflation graph | 1.5 |
+| Interest rate graph | 1.5, 1.3 |
+| Averages | 1.1, 1.2, 1.3, 1.4, 1.5, 2.1, 2.2, 2.3 |
 
 ## Case studies
 

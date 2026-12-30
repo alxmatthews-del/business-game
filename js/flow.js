@@ -201,6 +201,8 @@
   }
 
   /* ---------------- home ---------------- */
+  /* the stall stands just above the words, so nothing is written on top of it */
+  const homeFloor = () => { const b = $('.bot', app), l = $('.logo', app); return b && l ? Math.min(innerHeight * .74, Math.max(b.getBoundingClientRect().top + 4, l.getBoundingClientRect().bottom + 225)) : innerHeight * .74; };
   G.home = function () {
     clearInterval(tick); document.body.classList.toggle('calm', G.calm()); document.body.classList.toggle('bigtext', !!G.S.set.big);
     const p = G.pick(); let t = '';
@@ -214,10 +216,10 @@
     if ($('[data-a=map]', app)) $('[data-a=map]', app).onclick = G.map; $('[data-a=set]', app).onclick = G.settings;
     if ($('[data-a=prac]', app)) $('[data-a=prac]', app).onclick = () => { G.snd('tick'); G.practice(); }; if ($('[data-a=past]', app)) $('[data-a=past]', app).onclick = () => { G.snd('tick'); G.pastPapers(); };
     $('[data-a=snd]', app).onclick = () => { G.setSound(!G.S.set.sound); G.home(); };
-    if (watch) watch.disconnect(); G.world.view('home', innerHeight * .74, 0, 0);
+    if (watch) watch.disconnect(); G.world.view('home', homeFloor(), 0, 0);
     if (!G.canStore) G.toast('This browser is blocking saves. Use a save code in Settings.');
   };
-  G.relayout = () => { if ($('.home', app)) G.world.view('home', innerHeight * .74, 0, 0); else if (G.S.cur && $('.play', app) && !$('textarea', app)) G.run(); };
+  G.relayout = () => { if ($('.home', app)) G.world.view('home', homeFloor(), 0, 0); else if (G.S.cur && $('.play', app) && !$('textarea', app)) G.run(); };
 
   /* ---------------- topic map ---------------- */
   G.open = id => { const c = G.S.cur; if (c && c.n === id && !c.paid) { fixCur(); G.run(); } else G.start(id); };

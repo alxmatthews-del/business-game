@@ -23,7 +23,7 @@
       else if (k !== 'chart-read' && !/^(be-units|interest|profit)$/.test(k)) { let s; try { s = sk.make(G.rng(9), {}); } catch (e) { return; } if (s.type === 'calc') META['s:' + k] = { t: [t], r, c: 'C', m: 2 }; }
     });
     G.XQ.forEach(q => { META['n:' + q.id] = { t: q.t, r: q.r, c: q.c, m: q.m }; });
-    Object.keys(G.graph.kinds).forEach(k => { META['g:' + k] = { t: G.graph.kinds[k].topics, r: '', c: 'C', m: 0, g: k !== 'avg', avg: k === 'avg', mk: 1 }; });
+    Object.keys(G.graph.kinds).forEach(k => { META['g:' + k] = { t: G.graph.kinds[k].topics, r: '', c: 'C', m: 0, g: k !== 'avg', avg: k === 'avg', mk: k === 'map' ? [1] : /cash|avg/.test(k) ? [2] : [1, 2] }; });
     (G.MOCK ? G.MOCK.list() : []).forEach(q => { if (q.t && !q.skip) META['m:' + q.id] = { t: q.t, r: q.r, c: q.c, m: q.m, g: !!q.fig }; });
   };
   const realMeta = {}; Object.keys(G.PWHERE).forEach(p => Object.keys(G.PWHERE[p].qs).forEach(n => { const q = G.PWHERE[p].qs[n], hp = G.PHELP[p][n]; realMeta[`r:${p}:${n}`] = { t: Array.from(new Set(hp[0].split(',').map(x => x.trim().slice(0, 3)))), rs: hp[0].split(',').map(x => x.trim()), c: q.c, m: q.m, g: !!q.g, nb: q.nb, p, n }; }));
@@ -31,8 +31,8 @@
   G.qMeta = meta;
   const isReal = id => id[0] === 'r', ready = id => !isReal(id) || (!realMeta[id].nb && P.has(realMeta[id].p) && !!P.cuts[realMeta[id].p].qs[realMeta[id].n]);
   const wantsAvg = id => { if (!isReal(id)) return !!META[id].avg; const m = realMeta[id]; return m.c === 'C' && P.has(m.p) && /\b(average|mean)\b/i.test(P.cuts[m.p].qs[m.n].q); };
-  const FILT = { mix: () => true, graph: m => m.g, calc: m => m.c === 'C' || m.c === 'T', dgi: m => /[FGI]/.test(m.c) && m.m === 1 && !m.g, avg: (m, id) => wantsAvg(id) };
-  const fits = (id, t, f) => { const m = meta(id); if (t ? !m.t.includes(t) : !m.t.some(x => TOP.includes(x))) return false; if (FILT[f]) return !!FILT[f](m, id); return m.mk ? (f === '1' && !m.avg) || f === '2' : m.m === +f; };
+  const FILT = { mix: () => true, graph: m => m.g, calc: m => m.mk ? m.mk.includes(2) : m.c === 'C' || m.c === 'T', dgi: m => /[FGI]/.test(m.c) && m.m === 1 && !m.g, avg: (m, id) => wantsAvg(id) };
+  const fits = (id, t, f) => { const m = meta(id); if (t ? !m.t.includes(t) : !m.t.some(x => TOP.includes(x))) return false; if (FILT[f]) return !!FILT[f](m, id); return m.mk ? m.mk.includes(+f) : m.m === +f; };
   const allIds = () => { build(); return Object.keys(realMeta).concat(Object.keys(META)); };
   const pool = (t, f, src) => allIds().filter(id => ready(id) && (src === 'real' ? isReal(id) : src === 'new' ? !isReal(id) : true) && fits(id, t, f));
   G.prac = { pool, meta, fits, allIds, ready };
@@ -53,7 +53,7 @@
       Object.assign(q, { name: `${paperName(m.p)}, question ${m.n[0]}(${m.n.slice(1)})`, stem: c.stem, q: c.q, opts: c.opts, ms: c.ms, af: c.af && cut.figs[c.af], figs: (c.f || []).map((k, i) => Object.assign({ hi: i ? null : w.h }, cut.figs[k])), ask: hp[1], start: hp[2], sent: hp[3] || [], where: hp[4], g: !!w.g });
       if (cs) q.cs = { title: 'The case study', paras: cs.t, figs: cs.f.map(k => cut.figs[k]) };
       q.kind = c.opts && Array.isArray(c.ans) && c.ans.length === m.m ? 'mc' : m.c === 'C' && typeof c.ans === 'number' ? 'num' : m.c === 'T' && Array.isArray(c.ans) && c.ans.length === 2 ? 'two' : 'write'; q.ans = c.ans;
-      if (q.kind === 'num') { const a = (c.ms.join(' ').match(/Answer:\s*(.{0,14})/) || [])[1] || ''; q.pre = /^[^\d]*£/.test(a) ? '£' : ''; q.unit = /%/.test(a) || /percentage|per cent|market share/i.test(c.q) && !q.pre ? '%' : ''; }
+      if (q.kind === 'num') { const a = c.ms.join(' | ').match(/Answer:\s*[^\d£$€]*([£$€]?)\s*[\d ,.]+\s*(%|[a-z]+)?/) || []; q.pre = a[1] || ''; q.unit = a[2] === '%' || (!a[1] && !a[2] && /percentage|per cent/i.test(c.q)) ? '%' : /^(or|of|for)$/.test(a[2] || '') ? '' : a[2] || ''; }
       q.odd = c.q.length < 12 || /[\uFFFD\uE000-\uF8FF]/.test(c.q);
     } else if (kind === 'b') {
       const b = G.bank[key]; Object.assign(q, { name: 'New question', q: `${b.cmd} ${b.q}`, kind: 'write', bank: b, ask: (G.PASK[key] || [''])[0], start: G.starterOf({ t: b.paras[0][0], k: 0, p: 0 }) + '…', model: b.paras });
@@ -129,7 +129,7 @@
   /* the weakest topic so far, from marks here and answers in the game */
   G.weakTopic = () => { const L = S().log, score = {}; TOP.forEach(t => { score[t] = [0, 0]; }); Object.keys(L).forEach(id => { const m = meta(id); if (m) m.t.forEach(t => { if (score[t]) { score[t][0] += L[id].got; score[t][1] += L[id].max; } }); }); Object.keys(G.S.skills).forEach(k => { const t = G.skills[k] && G.skills[k].topic, s = G.S.skills[k]; if (score[t]) { score[t][0] += s.r * 2; score[t][1] += (s.r + s.w) * 2; } }); const on = TOP.filter(t => G.S.mock[t] !== false), seen = on.filter(t => score[t][1] >= 4); return (seen.length ? seen : on.length ? on : TOP).sort((a, b) => (score[a][0] + 1) / (score[a][1] + 2) - (score[b][0] + 1) / (score[b][1] + 2))[0]; };
   G.practice = async function () {
-    G.ui.stop(); await P.load(); if (P.stale) { G.ui.sheet('Topic practice', '<p class="say">Sorting your papers again after an update…</p>'); await P.tidy(); }
+    G.ui.stop(); await P.load(); if (P.stale) { G.ui.sheet('Topic practice', '<p class="say">The game has been updated, so it’s sorting your papers again. This takes a few seconds.</p><p class="job pt" aria-live="polite"></p>'); await P.tidy((i, n) => { const e = $('.pt', app); if (e) e.textContent = `Paper ${i + 1} of ${n}`; }); }
     const n = P.count(), c = S().cur, weak = G.weakTopic(), back = dueNow();
     G.ui.sheet('Topic practice', `<p class="job">No clock. Stop whenever you like. Help is always there.</p>` + (c ? `<button type="button" class="btn main xtr" data-a="on">Carry on: ${c.t || 'mixed'}, ${fname(c.f).toLowerCase()}</button>` : '') + `<button type="button" class="btn ${c ? '' : 'main'} xtr" data-a="pick">Pick one for me<small>Your weakest topic so far: ${weak}</small></button>` + (back.length ? `<button type="button" class="nbtn" data-a="back"><span>Back for another go: ${qs(back.length)}</span><span class="d" style="background:#B65F00">Today</span></button>` : '')
       + `<div class="tcard"><div class="h"><b>Choose a topic</b></div>${TOP.map(t => `<button type="button" class="nbtn" data-t="${t}"><span>${t}: ${qs(pool(t, 'mix', 'all').length)}<br><small>${tname(t)}</small></span></button>`).join('')}<button type="button" class="nbtn" data-t=""><span>All topics: ${qs(pool(null, 'mix', 'all').length)}</span></button></div>`
@@ -187,11 +187,12 @@
 
   const parse = s => { const t = String(s).replace(/[£$€%,\s]/g, '').replace(/[−–]/g, '-').replace(/[a-z]+$/i, ''); return /^\(?-?\d*\.?\d+\)?$/.test(t) ? (/^\(/.test(t) ? -1 : 1) * parseFloat(t.replace(/[()]/g, '')) : null; };
   G.parseNum = parse;
-  G.numRight = (v, a, q) => v !== null && Math.abs(v - a) <= Math.max(q && q.tol && !q.dp ? q.tol : .0051, 1e-9);
+  G.numRight = (v, a, q) => v !== null && Math.abs((q && q.real && q.unit === '%' ? Math.abs(v) : v) - a) <= Math.max(q && q.tol && !q.dp ? q.tol : .0051, 1e-9);
   function askView() {
     const c = cur(); c.ph = 'ask'; frame(null, true); scene(); const q = Q;
     const show = q.odd ? `<div class="ppic xodd">Opening your paper…</div>` : words(q);
-    el.inn.innerHTML = tagRow(q) + (q.html || q.figs.length ? (q.stem.length ? `<div class="qstem">${q.stem.map(s => `<p>${esc(q.real || q.gg ? s : G.plain(s))}</p>`).join('')}</div>` : '') + pics(q) + (q.odd ? show : words(Object.assign({}, q, { stem: [] }))) : show) + '<div class="answ"></div>'; zoom(el.inn);
+    const seen = q.html || q.figs.length || q.info, stem = q.stem.map(s => `<p>${esc(q.real || q.gg ? s : G.plain(s))}</p>`).join('');
+    el.inn.innerHTML = tagRow(q) + (seen ? `<div class="fq"><div class="fl">${stem ? `<div class="qstem">${stem}</div>` : ''}${pics(q)}</div><div class="fr">${q.odd ? show : words(Object.assign({}, q, { stem: [] }))}<div class="answ"></div></div></div>` : show + '<div class="answ"></div>'); zoom(el.inn);
     if (q.odd) P.crop(meta(q.id).p, meta(q.id).n).then(L => { const d = $('.xodd', app); if (d) { d.innerHTML = ''; L.forEach(x => { x.style.width = '100%'; d.appendChild(x); }); } }).catch(() => 0);
     const A = $('.answ', el.inn);
     if (q.kind === 'mc') {

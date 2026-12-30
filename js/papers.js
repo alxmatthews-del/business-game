@@ -2,7 +2,7 @@
    The PDF reader (pdf.js, in lib/) only loads when it is needed. */
 (function () {
   const G = window.G, { h, $, $$ } = G, app = document.getElementById('app');
-  const DB = 'rainy-day-papers', CUT = 1; /* change CUT when the index changes: papers already added are then sorted again */
+  const DB = 'rainy-day-papers', CUT = 3; /* change CUT when the index changes: papers already added are then sorted again */
   const P = G.papers = { files: {}, cuts: {}, other: [], ok: true };
 
   /* ---------------- keeping them on the device ---------------- */
