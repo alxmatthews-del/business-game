@@ -441,6 +441,7 @@ mark{color:inherit;border-radius:6px;padding:0 3px;-webkit-box-decoration-break:
   .bkon>.bk{grid-column:1;grid-row:2/4;position:relative;inset:auto;z-index:4;border-radius:22px;overflow:hidden;margin:4px 0 12px;box-shadow:0 8px 26px rgba(6,24,32,.35)}.bkon .see>.bkq{display:none}
   .scr.prac.bkon{grid-template-rows:auto minmax(0,1fr)}.prac.bkon>.stage{display:none}.prac.bkon>.panel{grid-row:2;margin-top:18px;height:auto;align-self:stretch}.prac.bkon>.bk{grid-row:2}.prac.bkon .fq,.bkon .cmp{grid-template-columns:minmax(0,1fr)}
   .bkon .foot .btn{white-space:nowrap}.bkon .foot .btn.main{font-size:21px;padding:11px 18px 13px;min-width:112px}.bkon .foot .btn.quiet{font-size:17.5px;padding-left:4px;padding-right:4px}
+  .bkon .opts.two .opt{font-size:16.5px;padding:9px 6px 9px 9px;gap:8px}
   .bkon .bkt{--say:21.5px}.bigtext .bkon .bkt{--say:26px}
 }
 @media (min-width:1500px){.scr.play.bkon{grid-template-columns:720px 680px}}

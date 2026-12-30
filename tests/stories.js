@@ -58,7 +58,9 @@ function look(o) {
   };
 
   if (what === 'practice') {
-    const ids = (await p.evaluate(() => G.prac.allIds().filter(id => G.prac.ready(id) && G.question(id, 5).cs))).filter((_, i) => i % pn === pi), seen = new Set(), kinds = await p.evaluate(ids => ids.map(id => G.question(id, 5).cs.key), ids);
+    /* ONE=1: one question for each case study, not every question */
+    const all1 = process.env.ONE && await p.evaluate(() => { const seen = {}; return G.prac.allIds().filter(id => { if (!G.prac.ready(id)) return false; const c = G.question(id, 5).cs; return c && !seen[c.key] && (seen[c.key] = 1); }); }), ONE = id => !all1 || all1.includes(id);
+    const ids = (await p.evaluate(() => G.prac.allIds().filter(id => G.prac.ready(id) && G.question(id, 5).cs))).filter(ONE).filter((_, i) => i % pn === pi), seen = new Set(), kinds = await p.evaluate(ids => ids.map(id => G.question(id, 5).cs.key), ids);
     for (const [i, id] of ids.entries()) {
       at = id; n++; const first = !seen.has(kinds[i]); seen.add(kinds[i]);
       try {
@@ -106,7 +108,7 @@ function look(o) {
           if (!(await p.$('.csopen'))) { add('button', ['missing']); continue; }
           const before = await p.evaluate(() => document.querySelector('.in').innerHTML.length); await tryIt({ key: s.key, wide, see: 1 }, true);
           if (reads && !(await p.$('.ev.got')) && s.key === await p.evaluate(id => G.BOOKOF[id], id)) add('open', ['the clues I found are not coloured']);
-          if (wide) { const g = await p.evaluate(() => { const st = document.querySelector('.stage').getBoundingClientRect(), pn = document.querySelector('.panel').getBoundingClientRect(), i = document.querySelector('.in'); return [Math.round(st.height), Math.round(pn.top - st.bottom), i.scrollWidth - i.clientWidth]; }); if (g[0] < 60) add('beside it', ['the picture is squashed: ' + g[0]]); if (g[2] > 3) add('beside it', ['the answer side scrolls sideways']); }
+          if (wide) { const g = await p.evaluate(() => { const st = document.querySelector('.stage').getBoundingClientRect(), pn = document.querySelector('.panel').getBoundingClientRect(), i = document.querySelector('.in'); return [Math.round(st.height), Math.round(pn.top - st.bottom), i.scrollWidth - i.clientWidth]; }); if (g[0] < 60) add('beside it', ['the picture is squashed: ' + g[0]]); if (g[2] > 3) add('beside it', ['the answer side scrolls sideways']); add('beside it', await p.evaluate(() => Array.from(document.querySelectorAll('.panel .opt,.panel .btn,.panel .card,.panel .slot,.panel .bin')).filter(x => { const r = x.getBoundingClientRect(); return r.width && (x.scrollWidth > x.clientWidth + 2 || r.right > innerWidth); }).map(x => 'cut off: ' + x.innerText.slice(0, 30)))); }
           await shut(); const after = await p.evaluate(() => document.querySelector('.in').innerHTML.length); if (Math.abs(before - after) > 60) add('after closing', ['the step was drawn again']);
         } catch (e) { bad.push(at + ' STUCK ' + e.message.split('\n')[0]); }
       }
