@@ -33,14 +33,14 @@ const FILES = {
   'js/graphs.js': 'a73d66a75599cfc9',
   'js/reader.js': 'adcdf7d993c2d249',
   'js/book.js': 'bf9ba0522cae65a1',
-  'content/topics.js': '4b963d8490456f02',
+  'content/topics.js': '9feb3f88459aa6c1',
   'content/answers.js': '4b7635c8c8e3603e',
   'content/topic-1-1.js': 'a41e28465fd6e0e5',
   'content/topic-1-2.js': 'f039815eb955221d',
   'content/topic-1-3.js': 'def80a3b5bbcf4a3',
   'content/topic-1-4.js': 'c2c93d12c5ef5804',
   'content/topic-1-5.js': '9f87819c5a5e5a32',
-  'content/theme-1.js': '55ec18f0694b94e1',
+  'content/theme-1.js': 'bdc28ef7f173b49e',
   'content/topic-2-1.js': '4127edaeec04a4c6',
   'content/topic-2-2.js': '1c469b3f50f671e7',
   'content/topic-2-3.js': 'abac615d6a27b923',
@@ -60,7 +60,7 @@ const FILES = {
   'icons/icon-192.png': '1cfa46971818b7a4',
   'icons/icon-512.png': '18b59fd4a4c96c64'
 };
-const VERSION = 'e6193d2264';
+const VERSION = '4138b15b16';
 const PRE = 'rainy-day-money-', NAME = PRE + VERSION, HERE = self.registration.scope;
 
 const hex = b => Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 16);
