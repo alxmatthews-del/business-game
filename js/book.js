@@ -146,7 +146,7 @@
     const show = msg => {
       const n = found(); $$('.ev', ctx.inn).forEach(b => { const i = +b.dataset.i, on = st.got.includes(i) || mineToo.includes(i); b.classList.toggle('got', on && !!E[i].ok); b.classList.toggle('meh', on && !E[i].ok); });
       bar.innerHTML = `<p>${msg || (from ? 'The new part starts here. Scroll up to read the rest. ' : 'Read the whole case study. ') + `Then tap facts you could use in an exam answer: **numbers**, **problems** and **aims**. Find at least ${need}.`.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</p><b>${n} of ${good.length} found</b>`;
-      ctx.count(n < need ? `${n ? `Find ${need - n} more` : `Find at least ${need}`}` : n < good.length ? 'Find more, or go on' : 'You found them all'); ctx.main('Next', ctx.next, n < need);
+      ctx.count(n < need ? `${n ? `Find ${need - n} more` : `Find ${need}`}` : n < good.length ? 'Find more, or go on' : 'You found them all'); ctx.main('Next', ctx.next, n < need);
     };
     $$('.ev', ctx.inn).forEach(b => { b.setAttribute('role', 'button'); b.tabIndex = 0; b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); b.click(); } }; });
     ctx.inn.addEventListener('click', e => {

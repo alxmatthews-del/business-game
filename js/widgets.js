@@ -279,7 +279,7 @@
   G.qLine = qLine;
   W.chain = (s, ctx) => {
     const st = ctx.sub || { i: 0, miss: 0 }, n = s.links.length;
-    ctx.flat(); G.scene(ctx, s);
+    ctx.flat(); G.scene(ctx, s); if (s.ph === 'play') ctx.turns(n);
     const chips = () => `<div class="links">${s.links.map((l, i) => `<button type="button" class="link ${i < st.i ? '' : i === st.i ? 'now' : 'todo'}" data-i="${i}" ${i >= st.i ? 'disabled' : ''}>${i < st.i ? G.ICON.tick : ''}${l.role}</button>`).join('')}${s.write ? `<span class="link ${st.i >= n ? 'now' : 'todo'}">${s.write.role || 'You write'}</span>` : ''}</div>`;
     const recall = () => $$('.link[data-i]', ctx.inn).forEach(b => b.onclick = () => G.pop(`<h3>${s.links[b.dataset.i].role}</h3><p>${T(s.links[b.dataset.i].opts.find(o => o.ok).t)}</p><p><b>${s.links[b.dataset.i].mark || ''}</b></p>`));
     const show = () => {
@@ -291,7 +291,7 @@
       G.dnd({ cards: () => $$('.card', ctx.inn), spots: () => [bin], one: true, drop: c => {
         const o = l.opts[c.dataset.i];
         if (o.ok) { bin.innerHTML = `<span>${T(o.t)}</span>`; bin.style.background = '#DDF6E6'; $('.tray', ctx.inn).remove(); st.i++; ctx.save(st); G.snd('ok'); setFb(ctx, 'yes', (l.mark ? `**${l.mark}** ` : '') + (o.why || '')); ctx.main(st.i >= n && !s.write ? 'See full answer' : 'Next sentence', show); }
-        else { st.miss++; ctx.save(st); c.classList.add('used'); c.style.opacity = .35; jolt(c); G.snd('no'); setFb(ctx, 'no', o.why); }
+        else { st.miss++; ctx.save(st); if (s.ph === 'play') ctx.slip(); c.classList.add('used'); c.style.opacity = .35; jolt(c); G.snd('no'); setFb(ctx, 'no', o.why); }
       } });
     };
     const writeOne = () => { ctx.count('Write the last sentence'); G.write(ctx, Object.assign({ head: qLine(s) + chips(), cmd: s.cmd }, s.write), finish); recall(); };

@@ -21,7 +21,7 @@ const { chromium } = require('playwright'), path = require('path');
         if (s.type === 'calc') {
           const a = s.ans, t = String(G.M.r2(a)); if (!isFinite(a)) add(id, 'no answer', ask); if (t.replace('-', '').replace('.', '').length > 9) add(id, 'answer too long to type', t);
           if (Math.abs(a - G.M.r2(a)) > .0051) add(id, 'more than 2 decimal places', a); if (s.unit !== '%' && Math.abs(a * 100 % 1) > 1e-6 && Math.abs(a * 100 % 1) < 1 - 1e-6) add(id, 'not whole pennies', a);
-          if (s.unit === '%' && Math.abs(a - Math.round(a)) > 1e-9) add(id, 'the % is not a whole number', a); if (s.unit && !/[£%]/.test(s.unit) && !Number.isInteger(a)) add(id, 'part of a thing', a + ' ' + s.unit);
+          if (s.unit === '%' && !/2 decimal places/.test(s.ask) && Math.abs(a - Math.round(a)) > 1e-9) add(id, 'the % is not a whole number', a); if (s.unit && !/[£%]/.test(s.unit) && !Number.isInteger(a)) add(id, 'part of a thing', a + ' ' + s.unit);
           s.data.forEach(d => { if (!isFinite(d.n)) add(id, 'chip with no number', d.t); if (d.n < 0 && !/net|change|flow/.test(d.t)) add(id, 'minus number on a chip', d.v + ' ' + d.t); if (!d.t) add(id, 'chip with no label', d.v); });
           const say = G.plain(s.why + ' ' + s.ask); if (!s.chart && !s.info && !/\d/.test(say)) add(id, 'story has no numbers', say); (s.data || []).forEach(d => { const n = String(d.v).replace(/[^\d.,]/g, ''); if (n && !say.replace(/[£%]/g, '').includes(n) && !s.chart && !s.info) add(id, 'a chip number is not in the story', d.v + ' ' + d.t + ' :: ' + say); });
           (s.mistakes || []).forEach(m => { if (m && isFinite(m.v) && Math.abs(m.v - a) < .005) add(id, 'a "mistake" equals the right answer', m.did); });

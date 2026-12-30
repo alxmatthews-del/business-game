@@ -192,7 +192,7 @@
       ['Overall, the machine line isn’t the best way to compete.', '^This is because^ it makes only ~one style~, and customers ~love having nine styles~.', '^As a result^, Snug would lose what makes it different from its _competitor_.', '^Therefore^, better _quality_ is a stronger choice, as ~40 pairs a month~ are thrown away.', 'This depends on customers: people buying ~gifts~ may care more about style than price.']]],
 
     /* ---------------- Exam training: Paws Up and Brightside, both invented ---------------- */
-    'x1-state': ['State', 'one reason why customers choose Paws Up.', [['It comes to them, which suits ~older people who don’t drive~.']], weak('It’s convenient.')],
+    'x1-state': ['State', 'one reason why customers choose Paws Up.', [['It comes to them, which suits ~older people who don’t drive~.']], weak('It’s easy to use.')],
     'x1-outline': ['Outline', 'one impact on Paws Up of its van breaking down.', [['Each time, it has to ~cancel six visits~.', '^As a result^, it loses ~£180~ of revenue.']], also('Every business has problems sometimes.')],
     'x1-analyse': ['Analyse', 'the impact on Paws Up of having a competitor nearby.', [
       ['~Clip Joint~ charges ~£22~, which is ~£8 less~ than Leon.', '^As a result^, some dog owners may switch to save money.', '^This leads to^ fewer people paying ~£30 a visit~.', '^Consequently^, his revenue falls.'],
@@ -213,7 +213,7 @@
     'x2-justify': ['Justify', 'which one of these two options Brightside should choose to grow. Option 1: advertise in Germany. Option 2: launch a range for children.', [
       ['Brightside should choose Option 1, advertising in Germany.', '^This is because^ it got ~200 orders~ from there last month without any adverts.', '^As a result^, it already knows that people there like its product.', '^This leads to^ more sales, after being ~flat for two years~.'],
       ['However, adverts and posting abroad both cost money.', '^As a result^, it would keep less than ~£9~ from each one.', '^This leads to^ less profit if sales only rise a little.', '^Consequently^, it could waste some of its ~£30,000 of retained profit~.'],
-      ['Overall, advertising in Germany is the better choice.', '^This is because^ its ~eight potters~ can only make ~2,000 a month~.', '^Therefore^, it has room for just ~500 more~, and one new market can fill that without new machines.', 'This depends on outside factors, like a stronger pound making its prices dearer for Germans.']]],
+      ['Overall, advertising in Germany is the better choice.', '^This is because^ its ~eight potters~ can only make ~2,000 a month~.', '^Therefore^, it has room for just ~500 more~, and one new market can fill that without new machines.', 'This depends on outside factors, like a stronger pound, which would make its mugs cost more in Germany.']]],
     'x2-evaluate': ['Evaluate', 'whether cutting its price to £10 is the best way for Brightside to compete with the supermarket.', [
       ['A lower _price_ could win more customers.', '^This is because^ it’s closer to the supermarket’s ~£4~.', '^As a result^, ~gift shops~ may order more.', '^Consequently^, sales could rise above ~1,500 a month~ and increase its _market share_.'],
       ['However, each one costs ~£5 to make~.', '^As a result^, the _profit_ from each one falls from ~£9~ to £5.', '^Therefore^, it must sell ~2,700 a month~ to make the same money.', '^Consequently^, the plan can’t work, as its potters can only make ~2,000~.'],

@@ -24,16 +24,16 @@ const say = (ok, t) => { console.log((ok ? 'ok   ' : 'BAD  ') + t); if (!ok) bad
   say(await p.evaluate(() => G.S.prac.cur.id) === id1 && await p.inputValue('.answ textarea') === 'It finds a gap. This is because', 'closed halfway: same question, and my words are still there');
   await p.click('[data-a=help]'); await main(); await p.reload(); await p.click('[data-a=prac]'); await p.click('[data-a=on]');
   say(/Help 2/.test(await p.textContent('.ct')), 'closed in the middle of the hints: same hint'); await p.click('[data-a=bk]');
-  await p.click('text=Skip this one'); await p.waitForTimeout(200); say(await p.evaluate(() => G.S.prac.cur.id) !== id1, 'skip gives a different question');
+  await p.click('text=Skip this question'); await p.waitForTimeout(200); say(await p.evaluate(() => G.S.prac.cur.id) !== id1, 'skip gives a different question');
   /* get it wrong, stop, then come back tomorrow */
-  await p.waitForSelector('.answ textarea'); const id2 = await p.evaluate(() => G.S.prac.cur.id); await p.click('text=I’ll use paper'); await main(); await main();
+  await p.waitForSelector('.answ textarea'); const id2 = await p.evaluate(() => G.S.prac.cur.id); await p.click('text=Write it on paper instead'); await main(); await main();
   await p.reload(); await p.click('[data-a=prac]'); await p.click('[data-a=on]'); say(/Your marks/.test(await p.textContent('.ct')), 'closed while marking: still marking');
   for (let i = 0; i < 3; i++) await p.click('[data-y="0"]'); await main(); await p.click('[data-a=stop]');
   say(!!(await p.$('.playbtn')), 'stop goes home'); await p.click('[data-a=prac]'); say(!(await p.$('[data-a=back]')), 'a low mark doesn’t come straight back');
   await p.evaluate(() => { const d = G.day(); G.day = () => d + 1; }); await p.evaluate(() => G.practice()); await p.waitForSelector('[data-a=back]'); await p.click('[data-a=back]'); await p.waitForTimeout(200);
   say(await p.evaluate(() => G.S.prac.cur.id) === id2, 'it comes back the next day');
   /* drag it in order */
-  await p.evaluate(() => { const s = G.S.prac; s.t = '1.2'; s.f = '3'; s.cur = { t: '1.2', f: '3', id: 'b:needs-explain', seed: 11, ph: 'ask', a: '' }; G.pracView(); }); await p.click('text=Drag it in order instead'); await p.waitForTimeout(300);
+  await p.evaluate(() => { const s = G.S.prac; s.t = '1.2'; s.f = '3'; s.cur = { t: '1.2', f: '3', id: 'b:needs-explain', seed: 11, ph: 'ask', a: '' }; G.pracView(); }); await p.click('text=Put sentences in order instead'); await p.waitForTimeout(300);
   say((await p.$$('.card')).length >= 3, 'I can drag the sentences instead'); let guard = 0;
   while (!(await p.$('[data-a=stop]')) && guard++ < 30) { const n = await p.evaluate(() => { const c = Array.from(document.querySelectorAll('.tray .card')).find(e => { const b = G.bank['needs-explain'].paras[0], i = document.querySelectorAll('.chain p, .aline').length; return b.some(s => G.plainAnswer(s).startsWith(e.innerText.trim().slice(0, 12))); }); return !!c; }); const cards = await p.$$('.tray .card'); if (!n || !cards.length) { if (await p.$('.foot .r .btn:not([disabled])')) await main(); else break; } else { const order = await p.evaluate(() => G.bank['needs-explain'].paras[0].map(s => G.plainAnswer(s))); let hit = 0; for (const o of order) { for (const c of await p.$$('.tray .card')) { if ((await c.innerText()).trim().slice(0, 14) === o.slice(0, 14)) { await c.click(); await p.waitForTimeout(120); hit = 1; break; } } if (hit) break; } if (await p.$('.foot .r .btn:not([disabled])')) await main(); } await p.waitForTimeout(80); }
   console.log('     drag ended on: ' + (await p.textContent('.ct')) + ' after ' + guard);
