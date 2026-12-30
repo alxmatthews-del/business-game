@@ -52,6 +52,8 @@
       if (x.scrollWidth > x.clientWidth + 3 && x.clientWidth > 0 && getComputedStyle(x).display !== 'inline') add('squash', `${sel} “${x.textContent.trim().slice(0, 40)}” is wider than its box`);
     });
     ['.bub', '.cap', '.stagechip', '.opt', '.card', '.bin', '.slot', '.btn', '.slate', '.n', '.bin span', '.opt span'].forEach(q => fit(q, $('#app')));
+    /* every button that can be seen can really be pressed: nothing may lie on top of it */
+    if (!document.querySelector('#pop:not([hidden]),section.bk:not([hidden]),.zoomv')) { const box = inn.getBoundingClientRect(), blank = {}; $$('.panel button, .foot button, .hud button', $('#app')).filter(vis).forEach(x => { const r = x.getBoundingClientRect(), cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2; if (cx < 1 || cy < 1 || cx > w - 1 || cy > h - 1 || (inn.contains(x) && (cy < box.top + 2 || cy > box.bottom - 2))) return; const m = document.elementFromPoint(cx, cy); if (m && !x.contains(m) && !m.contains(x)) { const k = m.className || m.tagName; if (!blank[k]) { blank[k] = 1; add('covered', `“${x.textContent.trim().slice(0, 24)}” is under ${m.tagName}.${k} “${(m.textContent || '').trim().slice(0, 20)}”`); } } }); }
     const hud = $('.hud'), hb = hud ? hud.getBoundingClientRect().bottom : 0;
     $$('.bub,.cap.up,.stagechip', st).filter(vis).forEach(b => { const r = b.getBoundingClientRect(); if (r.top < hb - 3) add('hidden', `“${b.textContent.trim().slice(0, 30)}” is under the header by ${Math.round(hb - r.top)}px`); });
     const sr = st.getBoundingClientRect(); if ($('.sp,.chartbox', st) && sr.height < 120) add('small', `picture is only ${Math.round(sr.height)}px tall`, 200 - sr.height);
