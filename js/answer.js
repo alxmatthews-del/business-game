@@ -22,7 +22,7 @@
   const JOBS = {
     Outline: ['One point. Then a joining word, and what happens next. Use a fact from the case study'], Explain: ['One point, then 2 [[linked steps|linked step]]'],
     Discuss: ['Your first point, then 3 [[linked steps|linked step]]', 'Your second point, then 3 [[linked steps|linked step]]'], Analyse: ['Your first point, then 3 [[linked steps|linked step]]. Use case study facts', 'Your second point, then 3 [[linked steps|linked step]]. Use case study facts'],
-    Justify: ['Choose one option. Say what’s good about it', 'Start with “However”. Say what’s bad about the same option', 'Say what you decide and your main reason. Then “This depends on…”'], Evaluate: ['Write one side, with 3 [[linked steps|linked step]]', 'Start with “However”. Write the other side, with 3 [[linked steps|linked step]]', 'Say what you decide and your main reason. Then “This depends on…”']
+    Justify: ['Choose one option. Say what’s good about it', 'Start with “However”. Say what’s bad about the same option', 'Say what you decide and your main reason. Then “This depends on…”'], Evaluate: ['Write the reasons **for**, with 3 [[linked steps|linked step]]', 'Start with “However”. Write the reasons **against**, with 3 [[linked steps|linked step]]', 'Say what you decide and your main reason. Then “This depends on…”']
   };
   G.JOBS = JOBS;
   /* the tick-list for each kind of question */
@@ -93,7 +93,7 @@
 
     /* level 2 */
     const starter = G.starterOf;
-    const nudge = b => b.k === 0 ? (b.p === 2 ? 'What do you **decide**, and why? Finish the sentence.' : b.p === 1 && /Justify|Evaluate/.test(s.cmd) ? 'Now write about the **other side**. Finish the sentence.' : 'What’s your **point**? Finish the sentence.') : /This depends on/.test(b.t) ? 'What could change your decision? Think about customers, rivals or workers. Finish the sentence.' : /because/.test(starter(b)) ? '**Why** is that true? Finish the sentence.' : '**What happens** because of that? Finish the sentence.';
+    const nudge = b => b.k === 0 ? (b.p === 2 ? 'What do you **decide**, and why? Finish the sentence.' : b.p === 1 && /Justify|Evaluate/.test(s.cmd) ? 'Now write a reason **against**. Finish the sentence.' : 'What’s your **point**? Finish the sentence.') : /This depends on/.test(b.t) ? 'What could change your decision? Think about customers, rivals or workers. Finish the sentence.' : /because/.test(starter(b)) ? '**Why** is that true? Finish the sentence.' : '**What happens** because of that? Finish the sentence.';
     const finish = () => {
       if (st.i >= n.length) { st.mark = 1; keep(); return compare(); }
       const b = n[st.i], sr = starter(b), prev = st.i && n[st.i - 1].p === b.p ? st.txt[st.i - 1] : ''; ctx.count(`Sentence ${st.i + 1} of ${n.length}`);
@@ -157,7 +157,7 @@
     Discuss: ['6 marks. Write **2 paragraphs**. In each one, make a point, then write 3 [[linked steps|linked step]].', '6 marks. If you don’t say what happens next, you can only get 3 marks. Leave a gap between your 2 paragraphs.', '6 marks. If it asks about an **impact** (effect), write one good effect and one bad effect.'],
     Analyse: ['6 marks. Write **2 paragraphs**, with a different point in each. Use at least 4 facts from the case study.'],
     Justify: ['9 marks. Choose **one** option. Write what’s good about it. Then “However” and what’s bad about it. Then your decision.'],
-    Evaluate: ['12 marks, only in Section C. Write one side. Then “However” and the other side. Then your decision.']
+    Evaluate: ['12 marks, only in Section C. Write the reasons for. Then “However” and the reasons against. Then your decision.']
   };
   /* tipFor('Explain', 'extra words for this question', which tip) */
   K.tipFor = (cmd, lead, i) => K.tip(`**[[${cmd}]]**: ${TIP[cmd][(i || 0) % TIP[cmd].length]}${lead ? ' ' + lead : ''}`, cmd === 'Explain' ? null : 'This one is worth more marks.');

@@ -33,6 +33,8 @@
       out.push(`${e}: ${x.tagName}.${x.className} “${(x.innerText || '').slice(0, 24)}” ${Math.round(q.t)}-${Math.round(q.b)}, ${Math.round(q.l)}-${Math.round(q.r)}`);
     }); return out;
   };
+  const rgb = v => (v.match(/[\d.]+/g) || []).map(Number);
+  const lum = v => { const [r, g, b] = v.map(x => { x /= 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
   G.audit = function (tag) {
     document.getAnimations().forEach(a => { try { a.finish(); } catch (e) { a.cancel(); } });
     const out = [], c = G.S.cur, e = c && c.q[c.at];
@@ -42,6 +44,16 @@
     const isRead = !!$('.read', inn) || inn.classList.contains('bkt'), fb = $$('.fb', inn).map(readable).join(' '), panel = readable(inn), stage = st ? readable(st) : '';
     const n = words(panel) + words(stage) - words(fb), nf = words(fb);
     G.edges().forEach(m => add('edge', m));
+    /* words nearly the same colour as what is behind them */
+    $$('*', pan).forEach(x => {
+      if (x.closest('svg,.sr') || !Array.from(x.childNodes).some(t => t.nodeType === 3 && t.data.trim()) || !vis(x)) return;
+      let q = x, k = null;
+      while (q && !k) { const y = getComputedStyle(q), v = rgb(y.backgroundColor); if (y.backgroundImage !== 'none') return; if (v.length === 3 || v[3] > .9) k = v.slice(0, 3); q = q.parentElement; }
+      if (!k) return; const a = lum(rgb(getComputedStyle(x).color).slice(0, 3)), b = lum(k);
+      if ((Math.max(a, b) + .05) / (Math.min(a, b) + .05) < 2) add('faint', `${x.tagName}.${x.className} “${x.textContent.trim().slice(0, 40)}”`);
+    });
+    const ct = $('.hud .ct'), sd = $('.hud .ib[data-a=snd]');
+    if (ct && sd && ct.textContent) { const g = document.createRange(); g.selectNodeContents(ct); if (g.getBoundingClientRect().right > sd.getBoundingClientRect().left + 1) add('covered', `the count is behind a button: ${ct.textContent}`); }
     if (!isRead) { if (n > 34) add('words', `${n} words: ${stage} || ${panel}`, n); if (nf > 34) add('feedback', `${nf} words: ${fb}`, nf); }
     const m = document.body.innerText.match(/undefined|NaN|\[object|\{[a-z]:|\[\[|\]\]|\*\*|Infinity|null/); if (m) add('junk', `“${m[0]}” in ${panel.slice(0, 120)}`);
     $$('.kw').forEach(k => { if (!G.word(k.dataset.w)) add('meaning', `no meaning for “${k.dataset.w}”`); });

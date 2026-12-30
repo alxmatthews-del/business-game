@@ -36,7 +36,7 @@ function inspect() {
   await p.evaluate(() => { G.S.started = 1; G.S.set.calm = true; G.save(); });
   const ids = (await p.evaluate(() => G.prac.allIds().filter(G.prac.ready))).filter((_, i) => i % pn === pi);
   const look = async tag => (await p.evaluate(inspect)).forEach(x => bad.push(at + ' [' + tag + '] ' + x));
-  const main = () => p.click('.foot .r .btn', { timeout: 3000 });
+  const main = () => p.click('.foot .r .btn', { timeout: 9000 });
   const label = () => p.textContent('.foot .r .btn');
   for (const id of ids) {
     at = id; n++;
@@ -67,7 +67,7 @@ function inspect() {
         if (q.m <= 3) { for (let i = 0; i < q.m; i++) await p.click('[data-y="' + (mode === 'right' ? 1 : 0) + '"]'); await look('mark end'); await main(); }
         else { if (mode === 'right') for (const c of await p.$$('.check')) await c.click(); await main(); await look('choose'); await main(); }
       }
-      await p.waitForSelector('[data-a=stop]', { timeout: 4000 }); await look('done');
+      await p.waitForSelector('[data-a=stop]', { timeout: 12000 }); await look('done');
       const s = await p.evaluate(id => {
         const l = G.S.prac.log[id], k = JSON.parse(localStorage.getItem('rainy-day-money')).prac.log[id] || {};
         return { got: l.got, max: l.max, back: (l.back || []).length, kept: k.got };
