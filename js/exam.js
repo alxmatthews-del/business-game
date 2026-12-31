@@ -184,7 +184,14 @@
   async function keepTry(s, n, k, D) {
     const x = q(n), was = JSON.parse(JSON.stringify({ a: s.a[n] === undefined ? null : s.a[n], w: s.w[n], pap: s.pap[n] ? 1 : undefined, got: k === 'done' ? s.mk[n] || 0 : 0 })), id = s.quick ? n : qid(s.p, n), ik = inked(s, n); let Z = [], W = [];
     try { if (ik && !s.quick) Z = await zoneInk(s, n, D); W = (await G.ink.load(wkOf(s, n))).w || []; } catch (e) { /* nothing written by hand */ }
-    return G.tries.paper(s, n, id, x, k, was, Z.filter(z => z[2].length), W);
+    const t = G.tries.paper(s, n, id, x, k, was, Z.filter(z => z[2].length), W); await t.put; return t;
+  }
+  /* a clean try: this question's old writing leaves the page, but only once its copy is safely stored */
+  async function cleanPage(s, n, t) {
+    if (!t.hw) return; try {
+      const D = await G.ink.load('t' + t.n), Z = inked(s, n) && !s.quick ? await zoneInk(s, n) : [], W = (await G.ink.load(wkOf(s, n))).w || [], safe = (g, L) => { const ids = new Set((D[g] || []).map(k => k.id)); return L.every(k => ids.has(k.id)); };
+      for (const [g, , L] of Z) if (L.length && safe(g, L)) await G.ink.del('x' + s.id, g, L); if (W.length && safe('w', W)) await G.ink.del(wkOf(s, n), 'w', W); if (s.ik && Z.every(z => safe(z[0], z[2]))) delete s.ik[n];
+    } catch (e) { /* the old writing stays on the page */ }
   }
   /* pictures of the handwriting kept with an old try */
   G.exam.hand = async t => { const out = [], D = t.hw ? await G.ink.load('t' + t.n) : {}, k = t.id.split(':'); if (t.hw && t.hw.z.length && P.has(k[1])) { const doc = await P.doc(src(k[1]).q); for (const [g, box] of t.hw.z) out.push(G.ink.over(await P.show(doc, g, 2, box), D[g] || [], 2, box)); } if (t.hw && t.hw.w) { const c = await G.ink.shot('t' + t.n); if (c) out.push(c); } return out; };
@@ -286,7 +293,7 @@
     else { const k = G.teach.kind(G.teach.typeOf(x)); if (has(s, n) && x.kind !== 'write' && s.mk[n] < x.m * .6 && k.w >= 1 && !k.o && !s.nt[n]) { k.o = 1; const b = h(G.teach.offerHTML); $('.xans', app).appendChild(b); $('.btn', b).onclick = () => stuckTeach(n); keep(1); } }
     $('[data-a=x]', app).onclick = () => { keep(1); G.pastPapers(); };
     /* a written answer stays, so you can make it better. A choice or a number is cleared */
-    $('[data-a=again]', app).onclick = () => { if (has(s, n) && !hd(s, n)) { keepTry(s, n, 'done'); s.ag = s.ag || {}; s.ag[n] = 1; } delete s.now; delete s.ck[n]; if (x.kind !== 'write' && s.a[n]) delete s.a[n]; if (s.pap[n]) s.pap[n] = 1; keep(1); s.quick ? quickView() : doView(n); };
+    $('[data-a=again]', app).onclick = async e => { e.currentTarget.disabled = true; const mineToo = has(s, n) && !hd(s, n); if (mineToo) { const t = await keepTry(s, n, 'done'); s.ag = s.ag || {}; s.ag[n] = 1; await cleanPage(s, n, t); G.toast('Your first try is saved.'); } [s.a, s.w, s.tk, s.own, s.ck, s.sk || {}].forEach(o => { delete o[n]; }); delete s.now; if (s.pap[n]) s.pap[n] = 1; keep(1); s.quick ? quickView() : doView(n); };
     const on = () => {
       if (has(s, n) && !hd(s, n)) { G.prac.note(idOf(n), s.mk[n], x.m, !!s.nt[n]); if (!s.nt[n]) G.teach.mark(G.teach.typeOf(x), s.mk[n], x.m); s.nt[n] = 1; keepTry(s, n, 'done'); } after(n);
     };

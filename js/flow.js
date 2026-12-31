@@ -131,7 +131,7 @@
   /* after a second try: both, then back to my place */
   function bothTries(c) {
     const i = c.re.i, H = hist(c)[i]; if (!H) return carryOn(c); const l = lastOf(H).ok, up = l === 1 && H.t[0].ok !== 1;
-    const el = shell('Done', c.at / (c.q.length - 1)); clearInterval(tick); G.world.view('step', $('.stage', app).getBoundingClientRect().bottom - 20, -900, .42); observe(el); G.pic(el.stage, [{ a: 'pip', m: l === 1 ? 'happy' : 'ok', umb: ['sky', 'dot'], say: up ? 'That’s better than last time!' : l === 1 ? 'Right again!' : 'Good. You tried again.', h: 94 }]);
+    const el = shell('Done', c.at / (c.q.length - 1)); clearInterval(tick); G.world.view('step', $('.stage', app).getBoundingClientRect().bottom - 20, -900, .42); observe(el); G.pic(el.stage, [{ a: G.NAMES[c.who] ? c.who : 'hedge', m: l === 1 ? 'happy' : 'ok', umb: ['sky', 'dot'], say: up ? 'That’s better than last time!' : l === 1 ? 'Right again!' : 'Good. You tried again.', h: 94 }]);
     rowOf(c, el); el.inn.innerHTML = triesLine(H) + G.sayHTML('Your old answer is still saved.', 'center'); foot(['See both tries', () => { c.re = null; c.look = i; c.lt = null; G.save(); G.run(); }], ['Carry on', () => carryOn(c)]); requestAnimationFrame(() => refit(el));
   }
 

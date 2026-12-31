@@ -107,10 +107,10 @@
     const all = $$('.opt', ctx.inn);
     all.forEach(b => b.onclick = () => {
       if (b.disabled) return; const o = s.opts[b.dataset.i];
-      if (need > 1) { if (picked.includes(b)) { picked.splice(picked.indexOf(b), 1); b.classList.remove('sel'); } else { picked.push(b); b.classList.add('sel'); } G.snd('tick'); ctx.main('Check my answers', () => { const bad = picked.find(q => !s.opts[q.dataset.i].ok); all.forEach(q => { q.disabled = true; }); if (!bad) { picked.forEach(q => q.classList.add('ok')); ctx.right(s.yes, b); } else { bad.classList.add('no'); const w = s.opts[bad.dataset.i]; ctx.wrong({ did: `You picked “${G.plain(w.t)}”.`, why: w.why, fix: w.fix || s.fix }); } }, picked.length !== need); return; }
+      if (need > 1) { if (picked.includes(b)) { picked.splice(picked.indexOf(b), 1); b.classList.remove('sel'); } else { picked.push(b); b.classList.add('sel'); } G.snd('tick'); ctx.main('Check my answers', () => { const bad = picked.find(q => !s.opts[q.dataset.i].ok); all.forEach(q => { q.disabled = true; }); if (!bad) { picked.forEach(q => q.classList.add('ok')); ctx.right(s.yes, b); } else { bad.classList.add('no'); const w = s.opts[bad.dataset.i]; ctx.wrong({ did: `You picked “${G.plain(w.t).replace(/[“”]/g, "")}”.`, why: w.why, fix: w.fix || s.fix }); } }, picked.length !== need); return; }
       all.forEach(q => { q.disabled = true; if (q !== b) q.classList.add('dim'); });
       if (o.ok) { b.classList.add('ok'); ctx.right(o.fb || s.yes, b); }
-      else { b.classList.add('no'); if (ctx.isQ) ctx.wrong({ did: `You picked “${G.plain(o.t)}”.`, why: o.why || 'These answers look alike.', fix: o.fix || s.fix }); else { G.snd('no'); setFb(ctx, 'no', o.fb || o.fix || o.why); setTimeout(() => { all.forEach(q => { q.classList.remove('dim'); if (q !== b) q.disabled = false; }); b.classList.remove('no'); b.classList.add('dim'); }, 500); } }
+      else { b.classList.add('no'); if (ctx.isQ) ctx.wrong({ did: `You picked “${G.plain(o.t).replace(/[“”]/g, "")}”.`, why: o.why || 'These answers look alike.', fix: o.fix || s.fix }); else { G.snd('no'); setFb(ctx, 'no', o.fb || o.fix || o.why); setTimeout(() => { all.forEach(q => { q.classList.remove('dim'); if (q !== b) q.disabled = false; }); b.classList.remove('no'); b.classList.add('dim'); }, 500); } }
     });
     if (need > 1) ctx.main('Check my answers', null, true);
   };

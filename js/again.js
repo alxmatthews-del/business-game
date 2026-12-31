@@ -59,7 +59,7 @@
     const sig = [k, JSON.stringify(was.a), was.w || '', was.pap || 0, Z.concat([[0, 0, W]]).map(z => z[2].map(e => e.id).join()).join('/')].join('|').slice(0, 9000), tr = s.tr = s.tr || {}, old = tr[n] && all().find(z => z.n === tr[n][0]);
     if (old && tr[n][1] === hash(sig)) { old.got = was.got; G.save(); return old; }
     const t = A.add({ id, seed: 0, k, got: was.got, max: x.m, a: was.a === null ? undefined : was.a, w: was.w, pap: was.pap, src: s.quick ? 'q' : 'p' }); tr[n] = [t.n, hash(sig)];
-    if (Z.length || W.length) { t.hw = { z: Z.map(z => [z[0], z[1].map(Math.round)]), w: W.length ? 1 : 0 }; Z.forEach(z => z[2].forEach(e => G.ink.put('t' + t.n, z[0], e))); W.forEach(e => G.ink.put('t' + t.n, 'w', e)); }
+    if (Z.length || W.length) { t.hw = { z: Z.map(z => [z[0], z[1].map(Math.round)]), w: W.length ? 1 : 0 }; const put = Promise.all(Z.flatMap(z => z[2].map(e => G.ink.put('t' + t.n, z[0], e))).concat(W.map(e => G.ink.put('t' + t.n, 'w', e)))); Object.defineProperty(t, 'put', { value: put, configurable: true }); }
     G.save(); return t;
   };
   const hash = t => { let v = 5381; for (let i = 0; i < t.length; i++) v = (v * 33 ^ t.charCodeAt(i)) >>> 0; return v; };
