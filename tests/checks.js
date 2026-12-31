@@ -4,7 +4,7 @@
    3. Each round has all its parts, and no activity comes twice in a row.
    4. Words used before they are explained (a list to read by eye: add WORDS=1).
    To go faster, run the three parts side by side: PART=sums, PART=save and PART=shape. */
-const { chromium } = require('playwright'), path = require('path');
+const { chromium } = require('playwright'), path = require('path'), fs = require('fs'), os = require('os');
 const root = path.join(__dirname, '..'), url = 'file://' + root + '/index.html';
 
 /* ---- the sums, done the long way on purpose ---- */
@@ -58,6 +58,8 @@ module.exports = { LONG, add, times, get };
 (async () => {
   if (require.main !== module) return;
   const b = await chromium.launch(); let bad = 0; const say = (ok, t) => { if (!ok) bad++; console.log((ok ? 'ok   ' : 'FAIL ') + t); };
+  /* saving is checked on real storage, like a real device: the browser's private storage can lose a save when its only tab closes */
+  const dirs = [], live = [], disk = async () => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'save-')), c = await chromium.launchPersistentContext(d); dirs.push(d); live.push(c); return c; };
   const open = async c => { const p = await c.newPage(); p.on('pageerror', e => { say(false, 'crash: ' + e.message); }); await p.goto(url); await p.addScriptTag({ path: path.join(__dirname, 'bot.js') }); return p; };
 
   const part = x => !process.env.PART || process.env.PART === x;
@@ -72,7 +74,7 @@ module.exports = { LONG, add, times, get };
 
   /* 2. saving */
   if (part('save')) {
-  const c2 = await b.newContext(); let p = await open(c2);
+  const c2 = await disk(); let p = await open(c2);
   const nights = await p.evaluate(() => [].concat(...G.TOPICS.filter(t => G.topics[t.id]).map(t => G.nightsOf(t.id).map(n => n.id))));
   const some = nights.filter((_, i) => i % Math.max(1, Math.floor(nights.length / 8)) === 0).slice(0, 9).concat('x-discuss1', 'x-justify2', 'x-evaluate2', '2.3.2a', '2.3.4', 'case-2.3').filter((x, i, a) => a.indexOf(x) === i); let same = 0;
   const now = q => q.evaluate(() => JSON.stringify([G.S.cur && G.S.cur.at, G.now && G.now.s, document.querySelector('.in').innerText]));
@@ -84,11 +86,11 @@ module.exports = { LONG, add, times, get };
     if (before === after && jar === jar2 && /Carry on/.test(home)) same++; else say(false, `${id}: reopened in a different place\n     ${before.slice(0, 200)}\n     ${after.slice(0, 200)}`);
     const done = await p.evaluate(async id => { await bot.finish({}); const d = !!G.S.done[id]; document.querySelector('[data-a=stop]').click(); return d && !G.S.cur; }, id); if (!done) say(false, id + ' could not be finished after reopening');
   };
-  const p0 = p, line = some.slice(); await Promise.all([c2, await b.newContext(), await b.newContext()].map(async c => { let first = c === c2; while (line.length) { const id = line.shift(); if (first) { first = false; await halfway(id, c); } else { const q = await b.newContext(); await halfway(id, q); await q.close(); } } }));
+  const p0 = p, line = some.slice(); await Promise.all([c2, await disk(), await disk()].map(async c => { let first = c === c2; while (line.length) { const id = line.shift(); if (first) { first = false; await halfway(id, c); } else { const q = await disk(); await halfway(id, q); await q.close(); } } }));
   p = await open(c2);
   say(same === some.length, `${same} of ${some.length} rounds reopened exactly where they were left, with the same numbers`);
   const code = await p.evaluate(() => G.exportCode()), was = await p.evaluate(() => JSON.stringify(G.S));
-  const c3 = await b.newContext(), p3 = await open(c3);
+  const c3 = await disk(), p3 = await open(c3);
   say(await p3.evaluate(([c, was]) => G.importCode('  ' + c.slice(0, 40) + '\n ' + c.slice(40)) && JSON.stringify(G.S) === was, [code, was]), 'a save code moves everything to a new device');
   say(await p3.evaluate(c => !G.importCode(c.slice(0, -5)) && !G.importCode('hello'), code), 'half a save code is refused and nothing is lost');
   await p3.evaluate(() => { localStorage.setItem('rainy-day-money', '{broken'); }); const p4 = await open(c3);
@@ -98,7 +100,7 @@ module.exports = { LONG, add, times, get };
   const p5 = await open(c3);
   say(await p5.evaluate(async id => { const s = G.S; if (!(s.jar === 77 && s.name === 'Old Stall' && s.done[id].n === 2 && s.done['gone-night'] && s.mock['1.3'] === false && s.mock['1.1'] === true && s.set.sound === false)) return false; G.play(); if (!document.querySelector('.play')) return false; G.S.set.calm = true; await bot.finish({}); return !!G.S.cur.paid && !bot.errs.length; }, nights[1] || nights[0]), 'an old save keeps its progress after an update, even halfway through a round that changed');
   /* regular customers come back after 1, 3 and 7 days */
-  const c6 = await b.newContext(), p6 = await open(c6);
+  const c6 = await disk(), p6 = await open(c6);
   say(await p6.evaluate(async id => {
     G.S.set.calm = true; G.S.started = true; const n = G.nights[id]; await bot.play(id, {}); document.querySelector('[data-a=stop]').click(); if (G.due().length) return 'due too soon';
     const res = []; for (const d of [1, 3, 7]) { G.dayShift = d; if (!G.due().length) return `nothing due after ${d} days`; G.S.lastWasVisit = false; if (G.pick().go !== 'visit') return 'visit not picked'; G.play(); if (G.S.cur.n !== 'visit') return 'visit did not start'; await bot.finish({}); document.querySelector('[data-a=stop]').click(); res.push(G.due().length); } return bot.errs.length ? bot.errs.join('; ') : true;
@@ -140,5 +142,5 @@ module.exports = { LONG, add, times, get };
   });
   console.log(`note ${early.length} exam words first appear without a tap-for-meaning${process.env.WORDS ? '' : ' (WORDS=1 lists them)'}`); if (process.env.WORDS) early.filter(x => !process.env.IN || x.startsWith(process.env.IN)).forEach(x => console.log('     ' + x));
   }
-  await b.close(); console.log(bad ? `\n${bad} problems` : '\nAll good'); process.exit(bad ? 1 : 0);
+  await b.close(); await Promise.all(live.map(c => c.close().catch(() => 0))); dirs.forEach(d => fs.rmSync(d, { recursive: true, force: true, maxRetries: 3 })); console.log(bad ? `\n${bad} problems` : '\nAll good'); process.exit(bad ? 1 : 0);
 })();
