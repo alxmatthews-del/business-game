@@ -89,7 +89,7 @@
       if (ctx.isQ && st.miss > n.length / 2 + 1) return ctx.wrong({ did: 'You got the order wrong a few times.', why: 'Every sentence is true, so it’s easy to mix them up.', fix: 'Put the point first. Then ask “what happens because of this?” to find the next sentence.' });
       win(null);
     };
-    const win = msg => { const was = open(s.cmd); G.S.exam = G.S.exam || {}; if (st.lv >= was && was < 3) { G.S.exam[s.cmd] = was + 1; G.save(); msg = (msg ? msg + ' ' : '') + `**Level ${was + 1}** is now open for ${s.cmd} questions: ${['', 'finish the sentences', 'write the whole answer'][was]}.`; } ctx.right(msg || s.yes || (one ? 'One short point, with a fact from the case study.' : 'Point first, then what happens next, one step at a time.'), $('.read,.slate', ctx.inn), st.miss); };
+    const win = msg => { const was = open(s.cmd); G.S.exam = G.S.exam || {}; /* a second try at an old question opens nothing, so the question I came from stays the same */ if (st.lv >= was && was < 3 && !(ctx.cur && ctx.cur.re)) { G.S.exam[s.cmd] = was + 1; G.save(); msg = (msg ? msg + ' ' : '') + `**Level ${was + 1}** is now open for ${s.cmd} questions: ${['', 'finish the sentences', 'write the whole answer'][was]}.`; } ctx.right(msg || s.yes || (one ? 'One short point, with a fact from the case study.' : 'Point first, then what happens next, one step at a time.'), $('.read,.slate', ctx.inn), st.miss); };
 
     /* level 2 */
     const starter = G.starterOf;

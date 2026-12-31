@@ -45,7 +45,7 @@
   function askFor(t, i, k, c, para, n) {
     const s = plainA(t);
     if (/depends on/i.test(s)) return 'What could change your mind? Use “This depends on”.'; if (/^However/.test(s)) return c === 'J' ? 'Now something **bad** about the same option.' : 'Now the other side. Which one is a point **against**?';
-    if (!i) { if (c === 'S' || c === 'G' || c === 'F') return 'Which answer gets the mark?'; if (/[JE]/.test(c)) return para === 2 ? 'Time to decide. Which one is a clear decision?' : para ? 'Now the other side. Which one fits?' : c === 'J' ? 'Which one is a good reason to choose it?' : 'Which one is a point **for**?'; return n > 1 ? para ? 'Now a **different** point. Which one?' : 'What’s your first point?' : 'Which one is a clear **point**?'; }
+    if (!i) { if (c === 'S' || c === 'G' || c === 'F') return 'Which answer gets the mark?'; if (/[JE]/.test(c)) return para === 2 ? 'Time to decide. Which one is a clear decision?' : para ? 'Now the other side. Which one fits?' : c === 'J' ? /should (choose|pick) Option/.test(s) ? 'First, say which option you pick. Which one does that?' : 'Which one is a good reason to choose it?' : 'Which one is a point **for**?'; return n > 1 ? para ? 'Now a **different** point. Which one?' : 'What’s your first point?' : 'Which one is a clear **point**?'; }
     if (/\bbecause\b/i.test(s.slice(0, 30))) return 'Why is that?'; return k === n - 1 && c === 'X' ? NEXT[2] : NEXT[i % 2 ? 0 : 1];
   }
   function labFor(t, i, c, m) {
@@ -86,19 +86,19 @@
   function helpSteps(hp, wrong, q) {
     const f = (v, u) => u === '£' || q.pre === '£' && !u ? G.sumNum(v, '£') : G.sumNum(v, '', u === '%' ? (Number.isInteger(v) ? '%' : '%2') : u);
     return hp.map((z, i) => { const last = i === hp.length - 1, nums = (G.plain(z.sum).replace(/,/g, '').match(/\d+(\.\d+)?/g) || []).map(Number), A = [], put = (v, w) => { v = Math.round(v * 100) / 100; if (isFinite(v) && Math.abs(v - z.ans) > .004 && !A.some(x => Math.abs(x[0] - v) < .005) && A.length < 2) A.push([v, w]); };
-      if (last) (wrong || []).forEach(w => put(w[0], w[2] || w[1])); if (nums.length >= 2) { const [a, b] = nums; if (/×/.test(z.sum)) put(a + b, 'Look at the sign. It’s **times**, not add.'); if (/−/.test(z.sum)) put(a + b, 'Look at the sign. It’s **take away**, not add.'); if (/\+/.test(z.sum)) put(Math.abs(a - b), 'Look at the sign. It’s **add**, not take away.'); if (/÷/.test(z.sum)) { put(b / a, 'That’s the wrong way round.'); put(a * b, 'Look at the sign. It’s **divide**, not times.'); } } if (!A.length) put(z.ans * 10, 'That’s 10 times too big. Check the zeros.');
+      if (last) (wrong || []).forEach(w => put(w[0], w[2] || w[1])); if (nums.length > 2 && /÷ 100 ×/.test(G.plain(z.sum))) { const h = nums[0] / 100; if (h !== 1) put(h, `That’s only 1%. Now × ${nums[2]}.`); put(nums[0] * nums[2], 'Did you do ÷ 100 first?'); } else if (nums.length >= 2) { const [a, b] = nums; if (/×/.test(z.sum)) put(a + b, 'Look at the sign. It’s **times**, not add.'); if (/−/.test(z.sum)) put(a + b, 'Look at the sign. It’s **take away**, not add.'); if (/\+/.test(z.sum)) put(Math.abs(a - b), 'Look at the sign. It’s **add**, not take away.'); if (/÷/.test(z.sum)) { put(b / a, 'That’s the wrong way round.'); put(a * b, 'Look at the sign. It’s **divide**, not times.'); } } if (!A.length) put(z.ans * 10, 'That’s 10 times too big. Check the zeros.');
       return { a: z.ask, q: `${z.sum} = ?`, o: [{ t: f(z.ans, z.unit), ok: 1 }].concat(A.map(x => ({ t: f(x[0], z.unit), w: x[1] }))), d: z.done, say: z.say, w: z.hint || z.say, lab: last ? q.m === 2 || hp.length > 1 ? 'Mark 2: your answer' : 'Your answer' : i === hp.length - 2 ? 'Mark 1: your sum' : 'Working', line: 1 }; });
   }
   /* graphs drawn by the game: the picture moves on with each step */
   function graphSteps(q) {
-    const f = v => (v < 0 ? '−' : '') + (q.pre || '') + (q.dp || (q.pre && !Number.isInteger(v)) ? Math.abs(v).toFixed(2) : G.num(Math.abs(v))) + (q.unit ? q.unit === '%' ? '%' : ' ' + q.unit : ''), out = [], T3 = ['What is this picture about?', 'What do the two sides show?', 'Where do we look?'];
+    const f = v => (v < 0 ? '−' : '') + (q.pre || '') + (q.dp || (q.pre && !Number.isInteger(v)) ? Math.abs(v).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : G.num(Math.abs(v))) + (q.unit ? q.unit === '%' ? '%' : ' ' + q.unit : ''), out = [], T3 = ['What is this picture about?', 'What do the two sides show?', 'Where do we look?'];
     /* read the title, then the labels, then where to look: the first two are easy questions */
     const other = ['A shop’s opening hours', 'The weather this week', 'How tall buildings are'], bolds = (q.steps[1].match(/\*\*(.+?)\*\*/g) || []).map(x => cap(x.slice(2, -2))), title = q.steps[0].replace(/\*\*.*?\*\*\.?\s*/, '').trim();
     q.steps.slice(0, 3).forEach((s, i) => out.push(!i && title && title.length < 70 ? { a: 'Read the title at the top. What’s the picture about?', o: [{ t: title.replace(/\.$/, ''), ok: 1 }, { t: other[title.length % 3], w: 'Look at the yellow words at the top.' }], say: 'Always read the title first.', w: 'It’s written at the top. Always read it first.', st: 1, line: 1 }
       : i === 1 && bolds.length === 2 && /bottom/i.test(s.split('**')[0]) && bolds[0] !== bolds[1] ? { a: 'Read the yellow labels. What does the **bottom** show?', o: [{ t: bolds[0], ok: 1 }, { t: bolds[1], w: `That’s up the side. ${s}` }], say: s, w: s, st: 2, line: 1 } : { a: T3[i], tell: s, st: i + 1 }));
     if (q.kind === 'mc') { const ok = q.opts['ABCDE'.indexOf(q.ans[0])]; out.push({ a: q.q, o: [{ t: ok, ok: 1 }].concat(q.opts.filter(o => o !== ok).slice(0, 2).map(t => ({ t, w: q.work[0][1] }))), d: ok, say: q.work[0][1], w: q.work[0][1], lab: 'The mark', st: 3 }); }
     else if (q.kind === 'two') q.ans.forEach((v, i) => { const e = G.plain(q.work[i][0]); out.push({ a: `Work out gap (${'i'.repeat(i + 1)}).`, q: e.replace(/=[^=]*$/, '= ?'), o: [{ t: f(v), ok: 1 }].concat([v + 100, v - 200].map(z => ({ t: f(z), w: q.work[i][1] }))), d: q.work[i][0], say: q.work[i][1], w: q.work[i][1], lab: `Mark ${i + 1}: gap (${'i'.repeat(i + 1)})`, st: 3, line: 1 }); });
-    else { const W = q.work, bad = (q.wrong || []).filter(w => Math.abs(w[0] - q.ans) > .005).slice(0, 2).map(w => ({ t: f(w[0]), w: `${w[1]} ${w[2]}` })); if (!bad.length) bad.push({ t: f(Math.round(q.ans * 2 * 100) / 100), w: W[0][1] }); if (W.length > 1) out.push({ a: 'Write the sum with the numbers you read.', tell: `**${W[0][0].replace(/\*\*/g, '')}**\n${W[0][1]}`, d: W[0][0], lab: 'Mark 1: your sum', st: 3, line: 1 }); out.push({ a: 'What’s the answer?', q: q.q, o: [{ t: f(q.ans), ok: 1 }].concat(bad), d: W[W.length - 1][0], say: W[W.length - 1][1], w: W[W.length - 1][1], lab: W.length > 1 ? 'Mark 2: your answer' : q.m > 1 ? 'Marks 1 and 2' : 'The mark', st: 3, line: 1 }); }
+    else { const W = q.work, bad = (q.wrong || []).filter(w => Math.abs(w[0] - q.ans) > .005).slice(0, 2).map(w => ({ t: f(w[0]), w: `${w[1]} ${w[2]}` })); if (!bad.length) bad.push({ t: f(Math.round(q.ans * 2 * 100) / 100), w: W[0][1] }); if (W.length > 1) out.push({ a: 'Write the sum with the numbers you read.', tell: `**${W[0][0].replace(/\*\*/g, '')}**\n${W[0][1]}`, d: W[0][0], lab: 'Mark 1: your sum', st: 3, line: 1 }); const op = z => /[−+×÷]/.test(z), Z = G.plain(W[W.length - 1][0]), zl = Z.replace(/=[^=]*$/, '').trim(), l0 = G.plain(W[0][0]).replace(/=[^=]*$/, '').trim(), ask = op(zl) ? zl + ' = ?' : W.length > 1 && op(l0) ? l0 + ' = ?' : q.q; out.push({ a: /\d.*[−+×÷]/.test(ask) ? 'Now work it out.' : 'What’s the answer?', q: ask, o: [{ t: f(q.ans), ok: 1 }].concat(bad), d: W[W.length - 1][0], say: W[W.length - 1][1], w: W[W.length - 1][1], lab: W.length > 1 ? 'Mark 2: your answer' : q.m > 1 ? 'Marks 1 and 2' : 'The mark', st: 3, line: 1 }); }
     return out;
   }
 
@@ -109,8 +109,10 @@
   }
   /* for and against, before the paragraphs */
   function sortStep(P, c) {
-    const st = x => { const t = plainA(x.split('|')[0].split('=>').pop()).replace(/^However,?\s*/, ''); return cap(t); }; if (P.length < 3) return [];
-    return [{ a: c === 'J' ? 'Good or bad for this option?' : 'For or against?', sort: [[st(P[0][0]), 0], [st(P[1][0]), 1]], bins: c === 'J' ? ['Good', 'Bad'] : ['For', 'Against'], say: 'Good. Now you have something for each paragraph.', lab: '' }];
+    const st = x => { const t = plainA(x.split('|')[0].split('=>').pop()).replace(/^(However|This is because|As a result|Therefore|This leads to|This means)( that)?,?\s*/, ''); return cap(t); }; if (P.length < 3) return [];
+    /* “Maya should choose Option 1” is the choice, not a reason: use the reason after it */
+    const opt = (st(P[0][0]).match(/Option \d/) || [])[0], one = /should (choose|pick) Option/.test(st(P[0][0])) ? P[0][1] : P[0][0];
+    return [{ a: c === 'J' ? opt ? `We’re picking **${opt}**. Is each fact good or bad for it?` : 'Good or bad for this option?' : 'For or against?', sort: [[st(one), 0], [st(P[1][0]), 1]], bins: c === 'J' ? ['Good', 'Bad'] : ['For', 'Against'], say: 'Good. Now you have something for each paragraph.', lab: '' }];
   }
 
   /* why a sentence of a case study is useful, in one line */
@@ -120,11 +122,12 @@
 
   /* ---------------- the lesson for a question ---------------- */
   /* the game's own sums: which formula each one uses. The others are taught with their own steps */
-  const OWN = { 'c12-pct': 'po', revenue: 'rev', 'total-cost': 'tc', profit: 'pro', 'profit-exam': 'pro', 'be-units': 'be', 'be-exam': 'be', mos: 'mos', interest: 'ip', 'interest-exam': 'ip', 'net-cash': 'ncf', closing: 'cb', 'c13-be': 'be', 'c13-mos': 'mos', 'c13-interest': 'ip', 'loc-be': 'be', 'plan-calc': 'pro', 'c14-be': 'be', pct: 'ch', 'fx-calc': 'fx', 'c15-fx': 'fx', 't1-profit': 'pro', 't1-be': 'be', 'c21-pct': 'ch', 'c22-pct': 'ch', 'x-dpcalc': 'ch' };
+  const OWN = { 'c12-pct': 'po', revenue: 'rev', 'total-cost': 'tc', profit: 'pro', 'profit-exam': 'pro', 'be-units': 'be', 'be-exam': 'be', mos: 'mos', interest: 'ip', 'interest-exam': 'ip', 'net-cash': 'ncf', 'c13-be': 'be', 'c13-mos': 'mos', 'c13-interest': 'ip', 'loc-be': 'be', 'plan-calc': 'pro', 'c14-be': 'be', pct: 'ch', 'fx-calc': 'fx', 'c15-fx': 'fx', 't1-profit': 'pro', 't1-be': 'be', 'c21-pct': 'ch', 'c22-pct': 'ch', 'x-dpcalc': 'ch' };
   const sumOf = id => OWN[id] || 'sum ' + id;
   function typeOf(q) { const d = q.real && dataOf(q.id); if (q.kind === 'mc' && !q.gg) return 'W'; if (q.gg) return 'G:' + q.id.slice(2); if (d && d.c) return 'C:' + d.c[0]; if (/^(num|two)$/.test(q.kind)) return 'C:' + (q.kind === 'two' ? 'gaps' : /^s:/.test(q.id) ? sumOf(q.id.slice(2)) : G.sumFor(q.q) || 'sum'); return q.c; }
   function lesson(q, seed) {
     seed = seed || 1; const d = q.real ? dataOf(q.id) : null, c = q.c, L = { id: q.id, seed, q, c, m: q.m, type: typeOf(q), want: q.ask || '', how: HOW[c] || HOW.X, keep: KEEP[c], S: [] };
+    if (c === 'I' && !q.gg && !q.html && !q.info && !(q.figs || []).length) { L.how = [['eye', 'Find the fact in the question.'], ['point', 'Decide what it’s an example of.'], ['pen', 'Write one short answer. Then stop.']]; L.keep = KEEP.G; }
     if (q.kind === 'mc' && !q.gg && c !== 'I') { L.how = HOW.W; L.keep = KEEP.W; L.c = 'W'; }
     if (q.real) {
       if (d && d.k) L.keep = d.k;
@@ -146,17 +149,20 @@
   }
   /* a paper the game doesn't know: teach the method with a question like it */
   function general(L, q, seed) {
-    L.gen = 1; if (/^C/.test(L.type)) { const k = G.sumFor([].concat(q.stem, q.q).join(' ')) || 'tc', F = G.SUMS[k], g = F.gen(G.rng(seed + 9)); L.like = turnSum(k, g); L.S = sumSteps(k, g.v); L.keep = F.keep; L.rule = F.rule; L.how = F.how || L.how; } else { const like = similar(q, seed); if (!like || like.id === q.id) return null; const M = lesson(like, seed); if (!M) return null; L.like = like; L.S = M.S; L.keep = M.keep; if (/^(G|I)$/.test(q.c) && M.how) L.how = M.how; } if (!L.want) L.want = 'Read the coloured words. They tell you what to do, and what it’s about.'; return L;
+    L.gen = 1; if (/^C/.test(L.type)) { const k0 = G.sumFor([].concat(q.stem, q.q).join(' ')), k = k0 || 'tc', F = G.SUMS[k], g = F.gen(G.rng(seed + 9)); L.like = turnSum(k, g); L.S = sumSteps(k, g.v); L.keep = F.keep; L.rule = F.rule; L.how = F.how || L.how; if (!k0) { L.far = 1; L.how = HOW.C; L.keep = KEEP.C; delete L.rule; } } else { const like = similar(q, seed); if (!like || like.id === q.id) return null; const M = lesson(like, seed); if (!M) return null; L.like = like; L.S = M.S; L.keep = M.keep; if (/^(G|I)$/.test(q.c) && M.how) L.how = M.how; } if (!L.want) L.want = 'Read the coloured words. They tell you what to do, and what it’s about.'; return L;
   }
   const turnSum = (k, g) => ({ id: 't:' + k, c: k === 'gaps' ? 'T' : 'C', m: 2, kind: 'sum', stem: [g.stem], q: g.q, figs: [], html: g.tab ? () => G.xtable('Information', g.tab, null, 0) : null, sum: [k, g.v], ask: '' });
   /* one new question of the same kind, from the game's own questions, on the same topic if there is one */
+  /* what a graph question asks for. Your turn must ask for the same thing */
+  const askKind = x => (x.q.toLowerCase().match(/average|percentage|difference|how much|highest|lowest|total|margin of safety|break-even|missing|yearly sales|closing|net cash|buffer|deliver|reorder|cost|interest|profit|loss|revenue|month|year/g) || []).slice(0, 2).join() + x.kind;
   function similar(q, seed, any) {
     const r = G.rng(seed * 31 + 17), c = q.c, u = q.u || [], t = q.t || [], seen = (G.S.prac && G.S.prac.log) || {}, best = L => { if (!L.length) return null; const w = L.map(id => { const m = G.prac.meta(id); return [(m.u || []).some(x => u.includes(x)) ? 4 : 0, m.t.some(x => t.includes(x)) ? 3 : 0, seen[id] ? 0 : 1, r.f()].reduce((a, b) => a + b, 0); }); return L[w.indexOf(Math.max(...w))]; };
     const ids = G.prac.allIds().filter(i => i[0] !== 'r' && i !== q.id && G.prac.meta(i)), sd = Math.floor(r.f() * 1e9);
-    if (q.gg) { let x = null; for (let k = 0; k < 60 && !(x && x.c === q.c && x.m === q.m && (k > 40 || x.q === q.q)); k++) x = G.question(q.id, sd + k * 97); return x; } if (q.kind === 'mc' && c !== 'I') { const L = ids.filter(i => { const m = G.prac.meta(i); return m.c === 'W' && m.m === 1; }); return G.question(best(L), sd); }
+    if (q.gg) { let x = null; for (let k = 0; k < 120 && !(x && x.c === q.c && x.m === q.m && (k > 90 || askKind(x) === askKind(q))); k++) x = G.question(q.id, sd + k * 97); return x; } if (q.kind === 'mc' && c !== 'I') { const L = ids.filter(i => { const m = G.prac.meta(i); return m.c === 'W' && m.m === 1; }); return G.question(best(L), sd); }
     if (/[XDOASJE]/.test(c)) { const id = best(ids.filter(i => i[0] === 'b' && G.prac.meta(i).c === c)); return id && G.question(id, sd); }
     if (/[GF]/.test(c)) { const id = best(ids.filter(i => i[0] === 'n' && G.prac.meta(i).c === c)); return id && G.question(id, sd); }
-    if (c === 'I') { const id = best(ids.filter(i => i[0] === 'g')); let x = null; for (let k = 0; k < 40 && !(x && x.c === 'I'); k++) x = G.question(id, sd + k * 97); return x; }
+    if (c === 'I' && !q.gg && q.id && q.id[0] === 'n') { const id = best(ids.filter(i => i[0] === 'n' && /[IG]/.test(G.prac.meta(i).c))); if (id) return G.question(id, sd); }
+    if (c === 'I') { const id = best(ids.filter(i => i[0] === 'g' && (G.prac.meta(i).mk || []).includes(1) && !/avg/.test(i))); let x = null; for (let k = 0; k < 120 && !(x && x.c === 'I'); k++) x = G.question(id, sd + k * 97); return x; }
     if (q.id && q.id[0] === 's') return G.question(q.id, sd); return any ? q : null;
   }
   /* "Your turn": the first steps are done. I do the last one, next time the last two, then all of them */
@@ -203,7 +209,7 @@
 
   /* 1 */
   function want() {
-    main().innerHTML = (L.gen ? `<div class="tnote">${T(L.like ? 'I don’t know this exact question. So I’ll teach you **how to do this kind**, using one like it.' : 'I’ll teach you how to do this kind of question.')}</div>` : '') + `<div class="tq">${qHTML(L.q)}</div>` + (L.q.odd ? '<p class="tsay">Look at this one in your paper.</p>' : '') + `<div class="tcardb">${say(L.want, 'big')}</div>` + `<div class="tchips">${L.mean === '' ? '' : `<p>${T(L.mean || MEANS[L.c] || MEANS.X)}</p>`}${L.m ? `<p>${T(`It’s worth **${L.m} mark${L.m > 1 ? 's' : ''}**.`)}</p>` : ''}</div>`;
+    main().innerHTML = (L.gen ? `<div class="tnote">${T(L.far ? 'I don’t know this sum. So I’ll teach you **how to work through any sum**, using a different one.' : L.like ? 'I don’t know this exact question. So I’ll teach you **how to do this kind**, using one like it.' : 'I’ll teach you how to do this kind of question.')}</div>` : '') + `<div class="tq">${qHTML(L.q)}</div>` + (L.q.odd ? '<p class="tsay">Look at this one in your paper.</p>' : '') + `<div class="tcardb">${say(L.want, 'big')}</div>` + `<div class="tchips">${L.mean === '' ? '' : `<p>${T(L.mean || MEANS[L.c] || MEANS.X)}</p>`}${L.m ? `<p>${T(`It’s worth **${L.m} mark${L.m > 1 ? 's' : ''}**.`)}</p>` : ''}</div>`;
     go('Show me the method', () => to('how'));
   }
   /* 2 */

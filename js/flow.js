@@ -96,7 +96,7 @@
     ctx = make(el, s, r, e, c, n, skill, isQ); G.now = { s, ctx, skill, e };
     document.body.classList.toggle('calm', G.calm());
     W(s, ctx); ctx.fit = () => refit(el); G.book.step(ctx, skill); refit(el); requestAnimationFrame(() => refit(el));
-    $('[data-a=help]', app).onclick = () => help(skill, n, c, s); if (c.re) ctx.alt('Go back to where I was', () => carryOn(c));
+    $('[data-a=help]', app).onclick = () => help(skill, n, c, s); if (c.re) { const b = h('<button type="button" class="btn quiet gbk" style="align-self:center;margin:-6px 0">Go back to where I was</button>'); b.onclick = () => carryOn(c); el.inn.appendChild(b); refit(el); }
     clearInterval(tick); if (G.S.set.timer && s.ph === 'prove') { const t0 = Date.now(); tick = setInterval(() => { const ct = $('.ct', app); if (!ct || !el.inn.isConnected) return clearInterval(tick); const q = Math.floor((Date.now() - t0) / 1000); ct.textContent = `Time ${Math.floor(q / 60)}:${String(q % 60).padStart(2, '0')}`; }, 1000); }
   };
   /* ---------------- going back to a question in this round ----------------
@@ -104,7 +104,7 @@
   const STATE = ['no', 'ok', 'help'], WORD = { 1: 'right', 0: 'not right', 2: 'learned with help', '-1': 'skipped' }, lastOf = H => H.t[H.t.length - 1], stateOf = H => lastOf(H).ok < 0 ? 'skip' : STATE[lastOf(H).ok];
   const hist = c => c.hist = c.hist || [], looking = c => c.look !== undefined && c.look !== null;
   /* what the screen says now: my answer, what was right and why */
-  const snap = x => { const d = x.inn.cloneNode(true), a = $$('textarea,input', x.inn); $$('textarea,input', d).forEach((q, i) => { if (q.tagName === 'TEXTAREA') q.textContent = a[i].value; else { q.setAttribute('value', a[i].value); if (a[i].checked) q.setAttribute('checked', ''); } }); $$('.altb,.press,.toffer', d).forEach(q => q.replaceWith('')); return d.innerHTML; };
+  const snap = x => { const d = x.inn.cloneNode(true), a = $$('textarea,input', x.inn); $$('textarea,input', d).forEach((q, i) => { if (q.tagName === 'TEXTAREA') q.textContent = a[i].value; else { q.setAttribute('value', a[i].value); if (a[i].checked) q.setAttribute('checked', ''); } }); $$('.altb,.gbk,.press,.toffer', d).forEach(q => q.replaceWith('')); return d.innerHTML; };
   function noteQ(c, e, ok, hh) {
     const L = hist(c), H = c.re ? L[c.re.i] : L.find(q => q.i === c.at), t = { ok, hh: hh && hh.length < 40000 ? hh : '' };
     if (H) H.t.push(t); else { const k = { seed: e.seed, g: e.g, why: 'fixed' }; if (e.q) k.q = e.q; else k.k = e.k; L.push({ i: c.at, e: k, t: [t] }); }

@@ -36,6 +36,12 @@ Cloudflare Workers, as plain files. There is nothing to build.
 No exam paper, question or mark scheme is stored here. You add your own PDFs inside the game, and they stay on your device.
 `content/papers-where.js` only holds page numbers and positions. `content/papers-help.js` is help written for this game.
 
+## Help, going back and new papers
+
+- **Help.** Every question has two kinds: "Give me a hint" (a small clue) and "Teach me how" (one step at a time, then a new question to try alone). `js/teach.js`, `js/sums.js`, `content/teach-*.js`.
+- **Going back.** Tap a number to see an old question and answer it again. Both tries are kept. "My questions" lists them all. `js/again.js`.
+- **New papers.** Any 1BS0 paper you add is split into Topic Practice questions on your own device. If the game isn't sure, it shows you. `js/sorter.js`, `js/added.js`.
+
 ## Checking it works
 
 These need Node and Playwright.
@@ -64,3 +70,9 @@ These need Node and Playwright.
     DARK=out/ node -r ./tests/dark-watch.js tests/play.js phone    any other test, in the dark, listing anything bright or hard to read
     node tests/papers.js FOLDER phone    adds a folder of your own PDFs and plays them
     node tests/exam.js phone right FOLDER   sits every real paper in that folder
+    node tests/help.js phone practice   both kinds of help, everywhere there is a question
+    node tests/teach.js data            every "Teach me how" lesson has right sums and short lines
+    node tests/again.js phone           going back, answering again, My questions
+    node tests/again-rounds.js phone    the same, inside every topic round
+    node tests/added.js FOLDER phone    papers the game has never seen become questions
+    node tests/added-offline.js FOLDER  the same with the internet off

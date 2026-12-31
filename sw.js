@@ -36,14 +36,14 @@ const FILES = {
   'js/casestudy.js': '264d92b0c1b0dc71',
   'js/calcs.js': '29c8b33b5022d234',
   'js/short.js': '67a3c745fba9bee2',
-  'js/answer.js': 'd6f6bc7932b2f209',
+  'js/answer.js': 'd4c8b35a32085993',
   'js/graphs.js': 'da271e6e18326cd6',
   'js/reader.js': 'adcdf7d993c2d249',
   'js/sorter.js': 'af3abe6067072512',
   'js/book.js': 'a80c6dcca87f2273',
   'js/ink.js': 'cfdc858941b7f97a',
-  'js/sums.js': 'b51d0efb4860dd96',
-  'js/teach.js': 'fd7888cdc692ce24',
+  'js/sums.js': 'df4d4bdcf44ec4fe',
+  'js/teach.js': '093ca39080a1af64',
   'content/topics.js': '5987d981ad2dfedc',
   'content/answers.js': '656ebe764c4f920f',
   'content/topic-1-1.js': 'a41e28465fd6e0e5',
@@ -52,9 +52,9 @@ const FILES = {
   'content/topic-1-4.js': 'c2c93d12c5ef5804',
   'content/topic-1-5.js': '9f87819c5a5e5a32',
   'content/theme-1.js': 'bdc28ef7f173b49e',
-  'content/topic-2-1.js': '44bd6c4561343514',
+  'content/topic-2-1.js': 'ab3e8be973f00919',
   'content/topic-2-2.js': '00855541b7ef23c8',
-  'content/topic-2-3.js': 'dadd67f7cb41230e',
+  'content/topic-2-3.js': '2d4457b45d95acec',
   'content/training.js': '2c30819f389cb77a',
   'content/practice.js': 'ac5e26783342118a',
   'content/practice-asks.js': '14f3cf6fd4ccd871',
@@ -85,14 +85,14 @@ const FILES = {
   'js/again.js': '0178ce2efcc005cb',
   'js/practice.js': '733951b716456b73',
   'js/exam.js': '6e3dc38857e9313f',
-  'js/flow.js': '3be59ab9917e87ec',
+  'js/flow.js': 'fcdc78c6bad4d876',
   'js/app.js': 'b2a4551c719c10cd',
   'lib/pdf.min.js': '978fd1b2d134a98e',
   'lib/pdf.worker.min.js': '38cde5311957b86b',
   'icons/icon-192.png': '477b1dd5f390798e',
   'icons/icon-512.png': 'b2915e979c6a2662'
 };
-const VERSION = '0706376dd4';
+const VERSION = '67c495aa23';
 /* the old name of the game stays here, so an update still finds and clears the old copy */
 const PRE = 'rainy-day-money-', NAME = PRE + VERSION, HERE = self.registration.scope;
 
