@@ -53,7 +53,7 @@
     const LVSAY = ['Easiest. The sentences are written for you. You put them in order.', 'Medium. The game starts each sentence. You finish it.', 'Hardest. You write the whole answer, then mark it yourself.'];
     const start = () => {
       ctx.count('Choose a level'); const top = open(s.cmd);
-      ctx.inn.innerHTML = G.qLine(s) + (s.info ? G.infoHTML(s) : '') + `<div class="lvls" role="group" aria-label="Level">${LV.map((x, i) => `<button type="button" data-lv="${i + 1}" class="${st.lv === i + 1 ? 'on' : ''}" ${i + 1 > top ? 'disabled' : ''}><b>${i + 1 > top ? '🔒 ' : ''}Level ${i + 1}</b>${x}</button>`).join('')}</div>` + `<p class="job lvt">${LVSAY[st.lv - 1]}</p>`; bind();
+      ctx.inn.innerHTML = G.qLine(s) + (s.info ? G.infoHTML(s) : '') + `<div class="lvls" role="group" aria-label="Level">${LV.map((x, i) => `<button type="button" data-lv="${i + 1}" class="${st.lv === i + 1 ? 'on' : ''}" ${i + 1 > top ? 'disabled' : ''}><b>${i + 1 > top ? '🔒 ' : ''}Level ${i + 1}</b>${x}</button>`).join('')}</div>` + `<p class="job lvn">${LVSAY[st.lv - 1]}</p>`; bind();
       $$('[data-lv]', ctx.inn).forEach(q => q.onclick = () => { st.lv = +q.dataset.lv; keep(); G.snd('tick'); start(); });
       ctx.main(GO[st.lv - 1], () => { st.on = 1; keep(); go(); });
     };
