@@ -30,7 +30,7 @@
     return P;
   })());
   /* June 2025 could be used as a mock, so it stays out of sight until the switch in My papers is on. The PDFs are kept. */
-  P.off = id => /^25-/.test(id) && !G.S.set.j25;
+  P.off = id => { const i = (P.auto && P.auto[id] || {}).i || {}; return (/^25-/.test(id) || (i.year === 2025 && !i.late)) && !G.S.set.j25; };
   P.has = id => !!(P.cuts[id] && P.cuts[id].v === CUT) && !P.off(id);
   P.count = () => Object.keys(G.PWHERE).filter(P.has).length;
 

@@ -40,10 +40,12 @@
   const FILT = { mix: () => true, graph: m => m.g, calc: m => m.mk ? m.mk.includes(2) : m.c === 'C' || m.c === 'T', dgi: m => /[FGI]/.test(m.c) && m.m === 1 && !m.g, avg: (m, id) => wantsAvg(id) };
   const fits = (id, t, f) => { const m = meta(id); if (t ? !has(m, t) : !m.t.some(x => TOP.includes(x))) return false; if (FILT[f]) return !!FILT[f](m, id); return m.mk ? m.mk.includes(+f) : m.m === +f; };
   const allIds = () => { build(); return Object.keys(realMeta).concat(Object.keys(META)); };
-  const pool = (t, f, src) => allIds().filter(id => ready(id) && (src === 'real' ? isReal(id) : src === 'new' ? !isReal(id) : true) && fits(id, t, f));
+  /* the same paper in two layouts is only asked once */
+  const once = id => !isReal(id) || !P.sameAs || !P.sameAs(realMeta[id].p);
+  const pool = (t, f, src) => allIds().filter(id => ready(id) && once(id) && (src === 'real' ? isReal(id) : src === 'new' ? !isReal(id) : true) && fits(id, t, f));
   /* a paper was added, changed or taken away while the game is open */
   const realNow = p => { Object.keys(realMeta).filter(id => realMeta[id].p === p).forEach(id => delete realMeta[id]); if (!G.PWHERE[p]) return; realAdd(p); Object.keys(realMeta).filter(id => realMeta[id].p === p).forEach(id => { const m = realMeta[id]; m.u = subsOf(id, m); m.t = Array.from(new Set(m.t.concat(m.u.map(x => x.slice(0, 3))))); }); };
-  P.realReady = () => Object.keys(realMeta).filter(ready);
+  P.realReady = () => Object.keys(realMeta).filter(id => ready(id) && once(id));
   G.prac = { realNow, pool, meta, fits, allIds, ready };
 
   /* the invented case studies are in content/stories.js. The page that shows them is js/book.js */

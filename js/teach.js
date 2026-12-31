@@ -149,16 +149,17 @@
   }
   /* a paper the game doesn't know: teach the method with a question like it */
   function general(L, q, seed) {
-    L.gen = 1; if (/^C/.test(L.type)) { const k0 = G.sumFor([].concat(q.stem, q.q).join(' ')), k = k0 || 'tc', F = G.SUMS[k], g = F.gen(G.rng(seed + 9)); L.like = turnSum(k, g); L.S = sumSteps(k, g.v); L.keep = F.keep; L.rule = F.rule; L.how = F.how || L.how; if (!k0) { L.far = 1; L.how = HOW.C; L.keep = KEEP.C; delete L.rule; } } else { const like = similar(q, seed); if (!like || like.id === q.id) return null; const M = lesson(like, seed); if (!M) return null; L.like = like; L.S = M.S; L.keep = M.keep; if (/^(G|I)$/.test(q.c) && M.how) L.how = M.how; } if (!L.want) L.want = 'Read the coloured words. They tell you what to do, and what it’s about.'; return L;
+    L.gen = 1; if (/^[CT]/.test(L.type)) { const k0 = G.sumFor([].concat(q.stem, q.q).join(' ')), k = q.c === 'T' ? 'gaps' : k0 || 'tc', F = G.SUMS[k], g = F.gen(G.rng(seed + 9)); L.like = turnSum(k, g); L.skey = k; L.S = sumSteps(k, g.v); L.keep = F.keep; L.rule = F.rule; L.how = F.how || L.how; if (!k0 && q.c !== 'T') { L.far = 1; L.how = HOW.C; L.keep = KEEP.C; delete L.rule; } } else { const like = similar(q, seed); if (!like || like.id === q.id) return null; const M = lesson(like, seed); if (!M) return null; L.like = like; L.S = M.S; L.keep = M.keep; if (/^(G|I)$/.test(q.c) && M.how) L.how = M.how; } if (!L.want) L.want = 'Read the coloured words. They tell you what to do, and what it’s about.'; return L;
   }
   const turnSum = (k, g) => ({ id: 't:' + k, c: k === 'gaps' ? 'T' : 'C', m: 2, kind: 'sum', stem: [g.stem], q: g.q, figs: [], html: g.tab ? () => G.xtable('Information', g.tab, null, 0) : null, sum: [k, g.v], ask: '' });
   /* one new question of the same kind, from the game's own questions, on the same topic if there is one */
   /* what a graph question asks for. Your turn must ask for the same thing */
   const askKind = x => (x.q.toLowerCase().match(/average|percentage|difference|how much|highest|lowest|total|margin of safety|break-even|missing|yearly sales|closing|net cash|buffer|deliver|reorder|cost|interest|profit|loss|revenue|month|year/g) || []).slice(0, 2).join() + x.kind;
-  function similar(q, seed, any) {
+  function similar(q, seed, not) {
     const r = G.rng(seed * 31 + 17), c = q.c, u = q.u || [], t = q.t || [], seen = (G.S.prac && G.S.prac.log) || {}, best = L => { if (!L.length) return null; const w = L.map(id => { const m = G.prac.meta(id); return [(m.u || []).some(x => u.includes(x)) ? 4 : 0, m.t.some(x => t.includes(x)) ? 3 : 0, seen[id] ? 0 : 1, r.f()].reduce((a, b) => a + b, 0); }); return L[w.indexOf(Math.max(...w))]; };
-    const ids = G.prac.allIds().filter(i => i[0] !== 'r' && i !== q.id && G.prac.meta(i)), sd = Math.floor(r.f() * 1e9);
-    if (q.gg) { let x = null; for (let k = 0; k < 120 && !(x && x.c === q.c && x.m === q.m && (k > 90 || askKind(x) === askKind(q))); k++) x = G.question(q.id, sd + k * 97); return x; } if (q.kind === 'mc' && c !== 'I') { const L = ids.filter(i => { const m = G.prac.meta(i); return m.c === 'W' && m.m === 1; }); return G.question(best(L), sd); }
+    const ids = G.prac.allIds().filter(i => i[0] !== 'r' && i !== q.id && i !== not && G.prac.meta(i)), sd = Math.floor(r.f() * 1e9);
+    if (q.gg) { let x = null; for (let k = 0; k < 120 && !(x && x.c === q.c && x.m === q.m && (k > 90 || askKind(x) === askKind(q))); k++) x = G.question(q.id, sd + k * 97); return x; } /* multiple choice. A paper with no mark scheme has kind 'write' here, as the right answer isn’t known */
+    if ((q.kind === 'mc' || c === 'W') && c !== 'I') { const L = ids.filter(i => { const m = G.prac.meta(i); return m.c === 'W' && m.m === 1; }), two = q.m === 2 ? ids.filter(i => { const m = G.prac.meta(i); return m.c === 'W' && m.m === 2; }) : []; return G.question(best(two.length ? two : L), sd); }
     if (/[XDOASJE]/.test(c)) { const id = best(ids.filter(i => i[0] === 'b' && G.prac.meta(i).c === c)); return id && G.question(id, sd); }
     if (/[GF]/.test(c)) { const id = best(ids.filter(i => i[0] === 'n' && G.prac.meta(i).c === c)); return id && G.question(id, sd); }
     if (c === 'I' && !q.gg && q.id && q.id[0] === 'n') { const id = best(ids.filter(i => i[0] === 'n' && /[IG]/.test(G.prac.meta(i).c))); if (id) return G.question(id, sd); }
@@ -168,8 +169,8 @@
   /* "Your turn": the first steps are done. I do the last one, next time the last two, then all of them */
   function turnFor(L, lv) {
     const seed = L.seed + 1000 + lv * 13; let q = null, st = null;
-    if (/^C:/.test(L.type) && G.SUMS[L.type.slice(2)] && !L.own) { const k = L.type.slice(2), g = G.SUMS[k].gen(G.rng(seed)); q = turnSum(k, g); st = sumSteps(k, g.v); }
-    else if (L.again) { const M = L.again(seed); q = M.q; st = M.S; } else { q = similar(L.q, seed); if (!q) return null; const M = lesson(q, seed); if (!M) return null; st = M.S; }
+    if (L.skey || /^C:/.test(L.type) && G.SUMS[L.type.slice(2)] && !L.own) { const k = L.skey || L.type.slice(2), F = G.SUMS[k]; let g = F.gen(G.rng(seed)); for (let i = 1; i < 6 && L.like && JSON.stringify(g.v) === JSON.stringify(L.like.sum && L.like.sum[1]); i++) g = F.gen(G.rng(seed + i * 101)); q = turnSum(k, g); st = sumSteps(k, g.v); }
+    else if (L.again) { const M = L.again(seed); q = M.q; st = M.S; } else { q = similar(L.q, seed, L.like && L.like.id) || similar(L.q, seed); if (!q) return null; const M = lesson(q, seed); if (!M) return null; st = M.S; }
     st = st.filter(s => s.o && s.fact === undefined || s.d && s.tell); let n = st.filter(s => s.o).length, left = lv > 2 ? n : Math.min(n, lv), from = st.length; for (let i = st.length - 1, k = 0; i >= 0 && k < left; i--) if (st[i].o) { k++; from = i; }
     /* in multiple choice every answer is tested, so the last step is the last one that isn't crossed out yet */
     if (st[0] && st[0].mc && lv <= 2) { const ok = st.findIndex(s => s.lab), rest = st.map((_, i) => i).filter(i => i !== ok), ord = rest.slice(0, Math.max(0, rest.length - lv)); st = ord.map(i => st[i]).concat([pickStep(st.filter((_, i) => !ord.includes(i)))]); from = st.length - 1; }
