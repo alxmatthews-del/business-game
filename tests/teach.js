@@ -8,7 +8,7 @@ const start = async (dir, size) => { const o = { viewport: size || { width: 390,
 
 /* runs in the page */
 const DATA = async () => {
-  if (G.papers && G.papers.load) await G.papers.load(); const bad = [], n = { q: 0, steps: 0, sums: 0, real: 0, general: 0, turns: 0 }, plain = t => G.plain(String(t || '')).replace(/[\^~_*]/g, '').trim(), long = [];
+  G.S.set.j25 = 1; if (G.papers && G.papers.load) await G.papers.load(); const bad = [], n = { q: 0, steps: 0, sums: 0, real: 0, general: 0, turns: 0 }, plain = t => G.plain(String(t || '')).replace(/[\^~_*]/g, '').trim(), long = [];
   /* a second way to do the sum: read what is on screen and work it out from that */
   const num = t => { const s = plain(t).replace(/,/g, '').replace(/−/g, '-'), m = s.match(/-?\d+(\.\d+)?/); return m ? (/^-£|^-/.test(s) ? -Math.abs(+m[0]) : +m[0]) : NaN; };
   const calc = e => { const s = plain(String(e).replace(/\{\w:([^|}]*)[^}]*\}/g, '$1')).replace(/\(i+\)/, '').replace(/([\d.]+)%/g, /×/.test(e) ? '($1/100)' : '$1').replace(/£|,|\$|€/g, '').replace(/−/g, '-').replace(/×/g, '*').replace(/÷/g, '/').replace(/(\d)\s+(?:[a-z][a-z ]*)?(?=[-+*/)]|$)/gi, '$1 '); if (!/^[\d\s.()+*/-]+$/.test(s)) return null; try { return Function('return ' + s)(); } catch (x) { return null; } };
@@ -25,7 +25,7 @@ const DATA = async () => {
   };
   const one = (id, L, real) => { if (!L) { bad.push(id + ': no lesson'); return; } n.q++; if (!L.S.length) return bad.push(id + ': no steps'); if (!plain(L.want)) bad.push(id + ': does not say what it wants'); if (!plain(L.keep)) bad.push(id + ': nothing to remember'); look(id, L.S, 'do'); if (L.gen) n.general++;
     if (!L.noturn) for (const lv of [1, 2, 3]) { let t = null; try { t = G.teach.turnFor(L, lv); } catch (e) { bad.push(`${id} turn ${lv}: ${e.message}`); } if (t) { n.turns++; look(id, t.S, 'turn ' + lv); if (!t.S.length || t.from >= t.S.length) bad.push(id + ' turn ' + lv + ': nothing to do'); } else if (lv === 1 && !real) (window.NOTURN = window.NOTURN || []).push(id); } };
-  for (const id of G.prac.allIds()) { const q = G.question(id, 7); if (!q) continue; if (q.real) n.real++; let L = null; try { L = G.teach.lesson(q, 7); } catch (e) { bad.push(id + ': ' + e.message); continue; } one(id, L, q.real); if (q.real && L && L.gen) (window.GEN = window.GEN || []).push(id); }
+  for (const id of G.prac.allIds()) { const q = G.question(id, 7); if (!q) continue; if (q.real) n.real++; let L = null; try { L = G.teach.lesson(q, 7); } catch (e) { bad.push(id + ': ' + e.message); continue; } one(id, L, q.real); if (L && q.c === 'C' && typeof q.ans === 'number') { n.ends = (n.ends || 0) + 1; const e = L.S.filter(s => s.line && s.o).slice(-1)[0], g = e ? num(e.o.find(o => o.ok).t) : NaN, k = Math.abs(q.ans); if (!(Math.abs(Math.abs(g) - k) < .006 || Math.abs(Math.abs(g) - k * 1e6) < 1 || Math.abs(Math.abs(g) * 1e6 - k) < 1)) bad.push(`${id}: the lesson ends at ${g}, the answer is ${q.ans}`); if (q.real && q.figs.length && q.figs[0].hi && q.figs[0].hi.length) L.S.forEach((s, i) => { if (s.look >= q.figs[0].hi.length) bad.push(`${id} step ${i + 1}: points at a number that isn’t there`); }); } if (q.real && L && L.gen) (window.GEN = window.GEN || []).push(id); }
   /* the formulas, many times over */
   for (const k in G.SUMS) for (let s = 1; s <= 120; s++) { try { const g = G.SUMS[k].gen(G.rng(s * 31)); look('formula ' + k + ' ' + s, G.teach.sumSteps(k, g.v), 'do'); } catch (e) { bad.push('formula ' + k + ': ' + e.message); break; } }
   /* the rounds */

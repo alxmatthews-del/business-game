@@ -3,7 +3,7 @@
   const R = 'That’s sent **by the business**. Check who sends it.', B = 'The **person** sends that to the business.';
   G.teachAdd({
     's2': {
-      '2c': { c: ['gm', { g: 90000, r: 300000 }] },
+      '2c': { c: ['gm', { g: 90000, r: 300000 }, [1, 0]] },
       '1d': { s: ['Staff feel that the business cares about them.|It gives its staff training.|@rep', 'This means they’re happier and want to stay.|They also get faster.|@also', 'As a result, it spends less on finding new people.|As a result, it’s an advantage.|@rep'] },
       '2a': { m: ['There’s no document with that name.', 'That isn’t one of the two names. Don’t mix them up.', 'It says what kind of **person** the business wants.', 'It says what the **job** is.', 'There’s no document with that name.'], k: 'Job description = the job. Person specification = the person.' },
       '2d': { s: ['Staff may miss something important.|There are too many messages.|@rep', 'This is because it’s hidden in a long list of emails.|They also waste time.|@also', 'As a result, they make a mistake, like sending the wrong order.|As a result, it has an impact.|@rep'] },
@@ -13,8 +13,8 @@
         ['Local managers may also work harder.|They choose what suits customers.|You’ve already said that. This paragraph needs a **different** point.', 'This is because they feel trusted to make decisions.|This is because they have no choice in anything.|@flip', 'As a result, they stay for longer and do a better job.|As a result, they leave sooner.|@flip', 'Therefore, the business spends less on finding new managers.|Therefore, it’s a benefit.|@rep']], k: 'Decentralised = decisions are made in each branch, not at head office.' }
     },
     '19-2': {
-      '2c': { c: ['arr', { a: 100000, c: 400000 }] }, '3b': { c: ['ch', { a: 750000, b: 1500000, la: '2015', lb: '2016' }] },
-      '5a': { c: ['cos', { a: 30560692, b: 22190385 }] }, '5b': { c: ['gm', { g: 22190385, r: 30560692 }] },
+      '2c': { c: ['arr', { a: 100000, c: 400000 }, [0, 1]] }, '3b': { c: ['ch', { a: 750000, b: 1500000, la: '2015', lb: '2016' }, [0, 1]] },
+      '5a': { c: ['cos', { a: 30560692, b: 22190385 }, [0, 1]] }, '5b': { c: ['gm', { g: 22190385, r: 30560692 }, [1, 0]] },
       '2a': { m: ['The person fills it in and sends it.', 'The person writes it and sends it. It lists what they’ve done.', R, R, R], k: 'Check **who** sends it: the person or the business.' },
       '3d': { s: ['A message may be hard to read.|People don’t understand.|That isn’t clear enough. Say **what** the barrier is.', 'This is because it was written too fast and has mistakes in it.|There may also be too many messages.|@also', 'As a result, staff do the wrong thing, and it takes time to put it right.|As a result, it’s a barrier.|@rep'] },
       '3e': { p: [['Staff know they’ll have a job next month.|They get permanent contracts.|@rep', 'This means they can relax and think about their work.|This means they worry more.|@flip', 'As a result, they give customers better service.|As a result, service gets worse.|@flip', 'Therefore, customers come back, and sales grow.|Therefore, it’s good.|@vague'],
@@ -28,7 +28,7 @@
         ev: { 0: 'It wants to save a lot of money. Higher wages make that harder.', 8: 'It’s cutting office jobs. That could worry other workers.', 9: 'It says how much more it paid its shop workers.', 10: 'A rival pays more. So its workers could leave.', 11: 'It says what the training is for: better service.' } }
     },
     '20-2': {
-      '2c': { c: ['gp', { a: 625000, b: 145000 }] }, '3b': { c: ['po', { a: 700000, la: 'product X', L: [700000, 150000, 350000] }] },
+      '2c': { c: ['gp', { a: 625000, b: 145000 }, [0, 1]] }, '3b': { c: ['po', { a: 700000, la: 'product X', L: [700000, 150000, 350000] }, [0]] },
       '7b': { s: ['What does “smallest change” mean?=>The number closest to zero|The number with the biggest minus|A big minus is a **big** change. It just went down.', 'One year is −4.4%. Is that a small change?=>No, it’s a big fall|Yes, it’s the lowest number|Sales dropped by 4.4%. That’s the biggest change of all.', 'Which year is closest to zero, at 1.1%?=>2013|2015|2015 is −4.4%. That’s the furthest from zero.'], k: 'Smallest change = closest to zero, up **or** down.' },
       '1a': { m: ['That’s money.', 'That’s money for each sale.', 'Doing different jobs. No extra money, but less boring.', 'That means pay. It’s money.'], k: 'Non-financial = no extra money: job rotation, job enrichment, autonomy.' },
       '1b': { m: ['That’s a type of **contract**.', 'Lots of layers, from the boss at the top to workers at the bottom.', 'That’s a type of **contract**.', 'That’s a type of **contract**.'], k: 'Structures: hierarchical or flat. Contracts: permanent, temporary or freelance.' },
@@ -41,7 +41,7 @@
         ev: { 2: 'It’s making good profit. So it can afford to hire people.', 6: 'It’s a new kind of shop. Nobody knows yet if it will work.', 7: 'The shops are very big. So they need lots of staff.', 8: 'It wants customers who earn more. They expect good service.' } }
     },
     '21-2': {
-      '2c': { c: ['np', { a: 575000, b: 200000 }] }, '5a': { c: ['ch', { a: 50000, b: 35000, la: '2017', lb: '2019', pre: '$' }] }, '5b': { c: ['av', { L: [50000, 41000, 35000], pre: '$' }] },
+      '2c': { c: ['np', { a: 575000, b: 200000 }, [0, 1]] }, '5a': { c: ['ch', { a: 50000, b: 35000, la: '2017', lb: '2019', pre: '$' }, [0, 1]] }, '5b': { c: ['av', { L: [50000, 41000, 35000], pre: '$' }] },
       '7b': { s: ['The graph is in pence. How many pence is £70?=>7,000|700|£1 is 100 pence. So £70 is 70 × 100 = 7,000.', 'So where do you look?=>Where the line goes above 7,000|Where the line starts|The start is where the price was **low**.', 'Follow that point down. Which year is it?=>2018|2014|The line is well below 7,000 there.'], k: 'Check the unit on the side first. £1 = 100 pence.' },
       '1a': { m: ['That’s about **where** decisions are made. It isn’t a shape.', 'There are only a few layers. So it’s flat.', 'That one has lots of layers. Count them.', 'That’s working from home.'], k: 'Few layers = flat. Lots of layers = hierarchical.' },
       '1b': { m: ['The **person** fills that in.', 'The **person** writes that. It lists what they’ve done.', 'That says what the **job** is.', 'That says what kind of **person** the business wants.'], k: 'Job description = the job. Person specification = the person.' },
@@ -49,14 +49,14 @@
       '3d': { s: ['The people who are left have more to do.|There are fewer workers.|@rep', 'This is because there’s the same amount of work, but fewer people to do it.|It also saves money.|@also', 'As a result, they get tired and make mistakes, so quality falls.|As a result, it has an impact.|@rep'] }
     },
     '22-2': {
-      '2c': { c: ['arr', { a: 200000, c: 200000 }] }, '3b': { c: ['av', { L: [10000, 70000, 30000, 90000] }] }, '5a': { c: ['gp', { a: 1029347000, b: 373487000 }] }, '5b': { c: ['nm', { g: 82568000, r: 1029347000 }] },
-      '7b': { s: ['Look at the key. What does each colour stand for?=>One social media site|One year|Read the title again. It’s all from the same year.', 'What are you looking for?=>The smallest percentage|The biggest percentage|The question says **smallest**.', 'Which site has only 1.33%?=>Vkontakte|The one with 3.41%|1.33 is smaller than 3.41.'], k: 'Find the smallest number. Then match its colour to the key.' },
+      '2c': { c: ['arr', { a: 200000, c: 200000 }, [0, 1]] }, '3b': { c: ['av', { L: [10000, 70000, 30000, 90000] }] }, '5a': { c: ['gp', { a: 1029347000, b: 373487000, tip: 'The table says £ (000). So put three more zeros on.' }, [0, 1]] }, '5b': { c: ['nm', { g: 82568000, r: 1029347000, tip: 'The table says £ (000). So put three more zeros on.' }, [1, 0]] },
+      '7b': { s: ['Look at the key. What does each colour stand for?=>One social media site|One year|Read the title again. It’s all from the same year.', 'What are you looking for?=>The smallest percentage|The biggest percentage|The question says **smallest**.', 'Which site has only 1.33%?=>Vkontakte|The one with 3.41%|1.33 is smaller than 3.41.'], l: ['all', 'all', 1], k: 'Find the smallest number. Then match its colour to the key.' },
       '1b': { m: ['New facts are what a message is **for**.', 'A machine doesn’t stop a message.', 'Difficult words that only experts know. Others don’t understand.', 'That’s a document that says what a job is.'], k: 'Barrier = something that stops a message being understood.' },
       '1c': { s: ['It can stay open for longer.|People choose their hours.|@rep', 'This is because some people want to work early, and others want to work late.|People may also be happier.|@also', 'As a result, it can serve more customers each day and sell more.|As a result, it’s a benefit.|@rep'] },
       '2d': { s: ['They give customers better service.|They like their job.|@rep', 'This is because they care about doing it well.|They may also stay for longer.|@also', 'As a result, customers come back, so sales go up.|As a result, it’s an advantage.|@rep'] }
     },
     '23-2': {
-      '2c': { c: ['nm', { g: 400000, r: 900000 }] }, '5a': { c: ['av', { L: [55, 65, 110, 60] }] }, '5b': { c: ['rg', { c: 591.8, g: 1164.8, u: 'million' }] },
+      '2c': { c: ['nm', { g: 400000, r: 900000 }, [1, 0]] }, '5a': { c: ['av', { L: [55, 65, 110, 60] }] }, '5b': { c: ['rg', { c: 1164.8, g: 591.8, u: 'million' }, [0, 1]] },
       '1c': { s: ['It can find out what training each person needs.|It talks to its staff.|@rep', 'This is because a manager looks at what they do well and what they find hard.|Staff may also feel cared for.|@also', 'As a result, they get the right help and do their job better.|As a result, it’s a review.|@rep'], k: 'Performance review = a worker and a manager talk about how the work is going.' },
       '2a': { m: ['The business makes the blank form for people to fill in.', B, 'That’s letting workers make their own choices.', B, 'It says what kind of person the business wants.'], k: 'Check **who** makes it: the business or the person.' },
       '2e': { s: ['It wants to cut its costs.|It has too many workers.|Say **why** it would want fewer.', 'This is because wages are often one of its biggest bills.|It could also use machines.|@also', 'As a result, it can lower its prices and compete with rivals.|As a result, it has fewer workers.|@rep'] },
@@ -68,7 +68,7 @@
         ev: { 5: 'It wants to make new things. It needs clever people for that.', 7: 'It’s a **choice**, not a rule. That matters.', 8: 'It only **thinks** people will do as much work. It can’t be sure.', 9: 'It says who it could hire, and why they can’t come to Dublin.', 10: 'It says how it saves money, and names its rivals.' } }
     },
     '24-2': {
-      '2c': { c: ['arr', { t: 500000, y: 5, c: 200000 }] }, '5a': { c: ['av', { L: [6.5, 6.25, 1, 3.5, 2.75] }] }, '5b': { c: ['po', { a: 6.25, la: 'chicken wings', L: [6.5, 6.25, 1, 3.5, 2.75] }] },
+      '2c': { c: ['arr', { t: 500000, y: 5, c: 200000 }, [0, 1, 2]] }, '5a': { c: ['av', { L: [6.5, 6.25, 1, 3.5, 2.75] }] }, '5b': { c: ['po', { a: 6.25, la: 'chicken wings', L: [6.5, 6.25, 1, 3.5, 2.75] }, [0]] },
       '2a': { m: ['The person fills it in and sends it.', 'The person writes it and sends it. It lists what they’ve done.', R, 'That’s a talk about how someone’s job is going.', R], k: 'Check **who** sends it: the person or the business.' },
       '2e': { s: ['There are fewer chances to move up.|It has few layers.|That’s what flat **means**. Why is it a problem?', 'This is because there are only a few managers’ jobs.|Managers also have a lot to do.|@also', 'As a result, good workers may leave to get a better job somewhere else.|As a result, it’s a disadvantage.|@rep'] },
       '3d': { s: ['It’s harder to see how much work people are doing.|People aren’t in the office.|@rep', 'This is because a manager can’t walk over and check.|People may also feel alone.|@also', 'As a result, some may do less, so the business gets less done.|As a result, it’s a disadvantage.|@rep'] },
