@@ -9,11 +9,13 @@ const { chromium } = require('playwright'), path = require('path');
     const c = await b.newContext({ viewport: { width: size[0], height: size[1] }, hasTouch: touch }), p = await c.newPage(), errs = [];
     p.on('pageerror', e => errs.push('CRASH ' + e.message));
     await p.goto('file://' + path.join(__dirname, '..', 'index.html'));
-    await p.evaluate(() => { G.S.started = true; G.S.set.calm = true; G.S.town.seen = { map: 1, film: 1 }; G.S.town.q.cash = { n: 'plan', seed: 5, v: {}, slips: 0 }; G.quest.open('cash'); });
+    await p.evaluate(() => { G.S.started = true; G.S.set.calm = true; G.S.town.seen = { map: 1, film: 1 }; G.S.town.q.cash = { n: 'move', seed: 5, v: { k: 0, at: { tyres: 1, rent: 2, parts: 4, hotel: 5 } }, slips: 0 }; G.quest.open('cash'); });
+    /* one bill is on the screen at a time */
+    const show = m => p.evaluate(m => { const q = G.S.town.q.cash; q.n = 'move'; q.v.k = ['tyres', 'parts', 'hotel', 'rent'].indexOf(m); G.quest.open('cash'); }, m);
     const cdp = await c.newCDPSession(p);
     const at = () => p.evaluate(() => JSON.parse(JSON.stringify(G.S.town.q.cash.v.at)));
     /* the days a thing may go to, as the game lights them up when it is tapped */
-    const days = m => p.evaluate(m => { const q = () => G.$(`[data-m="${m}"]`); if (q().classList.contains('sel')) q().click(); q().click(); const o = G.$$('.calr.can').map(e => +e.dataset.d); q().click(); return o; }, m);
+    const days = m => p.evaluate(m => { return G.$$('.calr.can').map(e => +e.dataset.d); }, m);
     const send = async (kind, x, y) => {
       if (touch) return cdp.send('Input.dispatchTouchEvent', { type: { down: 'touchStart', move: 'touchMove', up: 'touchEnd' }[kind], touchPoints: kind === 'up' ? [] : [{ x, y }] });
       if (kind === 'up') return p.mouse.up();
@@ -34,16 +36,18 @@ const { chromium } = require('playwright'), path = require('path');
     let n = 0; const things = Object.keys(await at() || {}).length ? Object.keys(await at()) : [];
     if (!things.length) errs.push('nothing to drag');
     for (const m of things) for (const d of [1, 2, 3, 4, 5]) {
+      if (d === 1) await show(m);
       const was = (await at())[m], can = await days(m); await drag(m, d); n++;
       const now = (await at())[m], want = can.includes(d) ? d : was;
       if (now !== want) errs.push(`${m} to day ${d}: it is on ${now}, not ${want}`);
       if (await p.locator('.evc.drag').count()) errs.push('something still hangs in the air');
     }
     if (things.length) {
-      const was = JSON.stringify(await at()); await drag(things[0], null);
+      await show(things[0]); const was = JSON.stringify(await at()); await drag(things[0], null);
       if (JSON.stringify(await at()) !== was) errs.push('letting go outside moved something');
       await p.locator(`[data-m="${things[0]}"]`).first().evaluate(e => e.scrollIntoView({ block: 'center' })); await p.waitForTimeout(100); const q = await mid(`[data-m="${things[0]}"]`); if (touch) await p.touchscreen.tap(...q); else await p.mouse.click(...q);
-      await p.waitForTimeout(200); if (!await p.locator('.calr.can').count()) errs.push('tapping does not work any more: ' + await p.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); return e ? e.className + ' ' + (e.dataset.m || '') : 'nothing there'; }, q));
+      const d2 = await p.evaluate(() => +G.$('.calr.can').dataset.d), q2 = await p.locator(`.calr[data-d="${d2}"]`).evaluate(e => e.scrollIntoView({ block: 'center' })).then(() => mid(`.calr[data-d="${d2}"]`)); if (touch) await p.touchscreen.tap(...q2); else await p.mouse.click(...q2);
+      await p.waitForTimeout(200); if ((await at())[things[0]] !== d2) errs.push('tapping does not work any more: ' + await p.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); return e ? e.className + ' ' + (e.dataset.m || '') : 'nothing there'; }, q));
     }
     if (errs.length) bad++;
     console.log(`${errs.length ? 'PROBLEM' : 'ok'} ${name}: ${n} drags`); errs.slice(0, 8).forEach(e => console.log('    ' + e)); await c.close();
