@@ -26,9 +26,10 @@
     hop: () => tone(420, 0, .12, 'sine', .1, 760),
     door: () => { puff(0, .1, .18, 420); tone(1318, .06, .3, 'sine', .07); tone(1046, .2, .4, 'sine', .06); },
     splash: () => { puff(0, .3, .3, 1500); tone(500, 0, .2, 'sine', .08, 180); },
+    voice: n => tone(330 * Math.pow(2, n / 12), 0, .075, 'triangle', .06, 330 * Math.pow(2, (n + 2) / 12)),
     win: () => [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * .09, .34, 'triangle', .12))
   };
-  G.snd = n => { if (G.quiet || !G.S || !G.S.set.sound || !ctx()) return; try { S[n] && S[n](); } catch (e) {} };
+  G.snd = (n, x) => { if (G.quiet || !G.S || !G.S.set.sound || !ctx()) return; try { S[n] && S[n](x); } catch (e) {} };
   G.rain = on => {
     if (rain) { try { rain.stop(); } catch (e) {} rain = null; }
     if (!on || !ctx()) return;

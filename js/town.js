@@ -10,7 +10,7 @@
   const topics = () => G.TOPICS.filter(t => G.topics[t.id]).map(t => t.id);
   const finished = t => G.nightsOf(t).every(n => G.S.done[n.id]);
   N.sun = () => Object.values(S().sun).reduce((a, b) => a + b, 0);
-  N.bright = () => { const s = N.sun(); return s / (s + 35); };
+  N.bright = () => { if (show) return show.lh; const s = N.sun(); return s / (s + 35); };
   const give = (n, topic) => { S().sun[topic] = (S().sun[topic] || 0) + n; G.save(); return n; };
   /* an older save: finished topics and fixed mistakes become Sunlight */
   N.settle = () => {
@@ -29,7 +29,9 @@
   N.quests = quests;
   const helped = id => quests(id).filter(q => S().won[q.id]).length;
   const roundsAt = p => { const a = G.nightsOf(p.topic); return [a.filter(n => G.S.done[n.id]).length, a.length]; };
-  N.light = id => { const p = G.place(id), q = quests(id).length, k = helped(id); if (q && k === q) return 1; const [a, b] = roundsAt(p); return clamp(.08 + .37 * a / b + (q ? .4 * k / q : 0) + (S().sun[p.topic] ? .05 : 0), 0, .9); };
+  /* the opening scene can switch lights on and off without changing anything that is saved */
+  let show = null;
+  N.light = id => { if (show) return show[id] || .03; const p = G.place(id), q = quests(id).length, k = helped(id); if (q && k === q) return 1; const [a, b] = roundsAt(p); return clamp(.08 + .37 * a / b + (q ? .4 * k / q : 0) + (S().sun[p.topic] ? .05 : 0), 0, .9); };
   const awake = id => quests(id).length > 0 && helped(id) === quests(id).length;
   const seenLight = id => S().glow[id] === undefined ? Math.min(.12, N.light(id)) : S().glow[id];
 
@@ -118,7 +120,7 @@
   const state = f => { if (f.quest) { const id = f.quest.id; return S().q[id] ? 'Halfway' : S().won[id] ? 'Helped' : 'Needs help'; } if (f.giver) { const [a, b] = roundsAt(P.place); return a === b ? 'Rounds done' : `Rounds: ${a} of ${b}`; } return 'Say hello'; };
 
   function open(id, o) {
-    o = o || {}; const pl = G.place(id); if (!pl) return N.map(); G.ui.stop(); G.unpop(); dress(); const s = S(); s.at = id; const first = !s.been[id]; s.been[id] = 1; s.x = undefined; G.save();
+    o = o || {}; const pl = G.place(id); if (!pl) return N.map(); show = null; G.ui.stop(); G.unpop(); dress(); const s = S(); s.at = id; const first = !s.been[id]; s.been[id] = 1; s.x = undefined; G.save();
     const xs = pl.props.map(q => q.x).concat(folkOf(pl).map(f => f.x)), min = Math.min(...xs) - 190, max = Math.max(...xs) + 190, i = G.RING.indexOf(id), prev = G.place(G.RING[(i + 7) % 8]), next = G.place(G.RING[(i + 1) % 8]);
     const folk = folkOf(pl), start = o.who ? (folk.find(f => f.id === o.who) || folk[0]).x - 90 : o.side === 'l' ? min + 120 : o.side === 'r' ? max - 120 : pl.giver.x - 110;
     const who = ['dot', 'stilt', 'mole', 'hedge', 'goose', 'rabbit', 'duck', 'olive'].filter(w => !folk.some(f => f.art === w)), L = N.light(id), r = G.rng(G.seed()), n = awake(id) ? 7 : 2 + Math.round(L * 5);
@@ -210,8 +212,24 @@
 
   /* ---------------- a place comes back to life ---------------- */
   function big(pl) {
-    const s = S(); s.seen['awake-' + pl.id] = 1; G.save(); P.glow = Math.min(P.glow, .45); P.look = 0; P.me.to = P.me.x; const end = () => { P.look = undefined; close(); };
-    talk({ say: `**${pl.name} is waking up!** The rain is stopping. Look: the lights are coming on.`, opts: [{ t: 'Look around', main: 1, fn: () => { G.snd('win'); W.party(); close(); G.toast(`${pl.name} is awake again!`); } }] }); W.party();
+    const s = S(), done = () => { P.look = undefined; talk({ say: `**${pl.name} is waking up!** The rain has stopped. Everybody came out to look.`, opts: [{ t: 'Look around', main: 1, fn: () => { G.snd('win'); W.party(); close(); G.toast(`${pl.name} is awake again!`); } }] }); W.party(); };
+    s.seen['awake-' + pl.id] = 1; G.save(); if (G.calm()) return done();
+    /* dark first. Then the lights come on one by one while we move along the street, and people jump as the light reaches them */
+    const p = P, x0 = p.me.x; p.glow = .06; p.aim = .06; p.me.to = p.me.x; p.crowd.forEach(a => { a.keep = a.y; }); const el = h('<button type="button" class="tfilm" aria-label="Skip"><span></span></button>'); $('.town', app).appendChild(el); $('.town', app).classList.add('film');
+    const say = t => { const e = $('span', el); e.textContent = t; e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); }; let over = false; const t0 = performance.now(), hopped = new Set(), D = 5600;
+    const stop = () => { if (over) return; over = true; el.remove(); if (P !== p || !$('.town', app)) return; $('.town', app).classList.remove('film'); p.glow = p.aim = 1; p.free = false; p.me.x = p.me.to = x0; W.party(); done(); };
+    el.onclick = stop; say('Wait… something is happening.');
+    const f = () => { if (over) return; if (P !== p || !el.isConnected) { over = true; return; } const u = (performance.now() - t0) / D; if (u >= 1) return stop(); if (u > .16) { p.aim = 1; p.glow = Math.max(p.glow, clamp((u - .16) / .72, .06, 1)); G.tuneLevel(p.glow); }
+      const n = Math.floor(p.glow * 9); if (n !== f.n) { if (f.n !== undefined) G.note([0, 2, 4, 7, 9, 12, 14, 16, 19, 24][n]); f.n = n; } if (u > .3 && !f.a) { f.a = 1; say('The lights are coming on!'); } if (u > .66 && !f.b) { f.b = 1; say('And the rain has stopped.'); W.party(); }
+      p.free = true; const e = clamp((u - .12) / .8, 0, 1), q = e * e * (3 - 2 * e); K.cam = p.min + 200 + (p.max - p.min - 400) * q; p.folk.forEach(o => { if (u > .16 && o.x < K.cam + 90 && !hopped.has(o)) { hopped.add(o); o.hop = 1; o.m = 'happy'; G.snd('hop'); } }); p.crowd.forEach((a, k) => { if (u > .3 && !hopped.has(a) && Math.abs(a.x - K.cam) < 260) { hopped.add(a); a.hop = 1; } }); K.wake(); requestAnimationFrame(f); }; f();
+  }
+  /* ---------------- the opening: how the town went dark. Once, about 8 seconds, and a tap skips it ---------------- */
+  function opening(then) {
+    const t = $('.town[data-p=map]', app); if (!t) return; const ids = ['lantern', 'docks', 'hall', 'coin', 'factory', 'market', 'workshop', 'harbour']; show = { lh: 1 }; ids.forEach(i => { show[i] = 1; }); W.wet = 0; P.base = null; t.classList.add('film'); K.wake();
+    const el = h('<button type="button" class="tfilm" aria-label="Skip"><span></span></button>'); t.appendChild(el); let over = false, tm = 0; const say = q => { const e = $('span', el); e.textContent = q; e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); };
+    const stop = () => { if (over) return; over = true; clearTimeout(tm); show = null; el.remove(); if (P) P.base = null; W.wet = 1; if (t.isConnected) { t.classList.remove('film'); then(); } K.wake(); };
+    const steps = [[0, () => say('Mizzle used to be a bright, busy town.')], [2300, () => { say('Then the lighthouse went dark.'); show.lh = 0; G.snd('no'); }], [1500, () => { W.wet = .4; }]].concat(ids.map((q, i) => [i ? 260 : 500, () => { show[q] = 0; P.base = null; W.wet = .4 + i * .08; G.note(12 - i * 2); }]), [[500, () => say('It has rained ever since.')], [2000, stop]]);
+    el.onclick = stop; const next = () => { const q = steps.shift(); if (!q) return; tm = setTimeout(() => { if (over) return; if (!t.isConnected || !P || !P.map) { over = true; show = null; return; } q[1](); K.wake(); next(); }, q[0]); }; next();
   }
   function hello(pl) { const L = N.light(pl.id); bubble(P.me.x, 230, quests(pl.id).length ? 'Tap someone to talk. Tap anything to see what happens.' : `${pl.about}. Tap anything to see what happens.`); if (!S().seen.walk) { S().seen.walk = 1; G.save(); } }
 
@@ -258,7 +276,7 @@
   const arrive = id => { G.snd('door'); if (id === 'mine') N.mine(); else open(id); };
   N.go = (id, o) => { S().been[id] = 1; if (id === 'mine') N.mine(); else open(id, o); };
   N.map = function () {
-    G.ui.stop(); G.unpop(); dress(); const s = S(); if (!A0(s.at)) s.at = 'mine';
+    show = null; G.ui.stop(); G.unpop(); dress(); const s = S(); if (!A0(s.at)) s.at = 'mine';
     const lab = id => { if (id === 'mine') return ['My street', 'Shop']; const p = G.place(id), q = quests(id).length, k = helped(id), [a, b] = roundsAt(p); return [p.name, awake(id) ? 'Awake!' : q ? (q - k === 1 ? '1 needs help' : `${q - k} need help`) : a === b ? 'Rounds done' : a ? `Round ${a} of ${b}` : 'Rounds']; };
     app.innerHTML = `<div class="scr town" data-p="map">${head('Go to the home screen', G.ICON.home, 'Mizzle', 'Tap a place to go there')}<div class="tmap">${NODES().map(id => { const [n, t] = lab(id), w = /need/.test(t); return `<button type="button" class="tplace ${w ? 'want' : ''}" data-p="${id}"><span><b>${n}</b><small>${t}</small></span></button>`; }).join('')}<button type="button" class="tlh" data-a="lh" aria-label="The lighthouse"></button></div><div class="tme">${G.art('you', { umb: ['coral', ''], mood: 'happy' })}</div><div class="tbot"><div class="trow"><button type="button" class="btn" data-a="book">Notebook</button><button type="button" class="btn main" data-a="what">What should I do?</button></div></div></div>`;
     bindHead(() => { G.home(); }); $('[data-a=book]', app).onclick = () => N.book(); $('[data-a=what]', app).onclick = () => N.what();
@@ -267,7 +285,8 @@
     P = { map: 1, A, x: A[s.at].x, y: A[s.at].y + A[s.at].h * .12 + 24, crowd: who.slice(0, n).map((w, i) => { const ns = NODES(), a = ns[i % ns.length], o = ns.filter(m => near(A, a, m)); return { who: w, a, b: o[i % o.length], u: (i * .3) % 1, k: i }; }) }; W.scene = atlas; K.wake();
     $$('.tplace', app).forEach(e => { const q = A[e.dataset.p]; Object.assign(e.style, { left: q.x - q.w / 2 - box.left + 'px', top: q.y - q.h / 2 - box.top + 'px', width: q.w + 'px', height: q.h + 'px' }); e.onclick = () => walkTo(e.dataset.p); });
     const lh = $('.tlh', app), z = A.lh; Object.assign(lh.style, { left: z.x - 34 - box.left + 'px', top: z.y - z.h - box.top + 'px', width: '68px', height: z.h * .8 + 'px' }); lh.onclick = () => { G.snd('hop'); G.pop(`<h3>The lighthouse</h3><p>${N.sun() ? `It has <b>${N.sun()} Sunlight</b>. The more it has, the brighter it shines.` : 'It has been dark for years. Nobody will say why.'}</p><p>You get Sunlight when you finish a topic, pass a mixed check, or fix an old mistake.</p>`); };
-    drag($('.tme', app)); if (!s.seen.map) { s.seen.map = 1; G.save(); setTimeout(() => $('.town[data-p=map]', app) && G.pop('<h3>Welcome to Mizzle</h3><p>It never stops raining. Shops are closing. People have stopped trying.</p><p>Tap a place to walk there. Help people fix their businesses, and the lights come back on.</p>'), G.calm() ? 0 : 500); } else N.nudge();
+    drag($('.tme', app)); const hi = !s.seen.map, wel = () => { if (hi) G.pop('<h3>You have one umbrella stall</h3><p>And some very good ideas.</p><p>Tap a place to walk there. Help people fix their businesses, and the <b>lights come back on</b>.</p>'); else N.nudge(); };
+    if (hi || !s.seen.film) { s.seen.map = s.seen.film = 1; G.save(); if (G.calm()) setTimeout(() => $('.town[data-p=map]', app) && wel(), 0); else opening(wel); } else N.nudge();
   };
   const A0 = id => id === 'mine' || !!G.place(id);
   function walkTo(id) { const p = P; if (!p || p.go) return; G.snd('tick'); const s = S(); if (id === s.at) return arrive(id); const L = path(p.A, s.at, id), been = id === 'mine' || s.been[id]; p.go = { L: been ? [s.at, id] : L, u: 0, v: been ? 2.6 : Math.max(2.4, (L.length - 1) / 1.3), jump: been }; s.at = id; G.save(); K.wake(); }
