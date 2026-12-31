@@ -99,7 +99,7 @@
     cx.save(); cx.globalCompositeOperation = 'lighter'; const fz = calm ? 0 : Math.sin(k.t * 9) * .012;
     p.lamps.forEach((q, i) => { const u = clamp(p.glow * p.lamps.length * 1.25 - i, 0, 1); if (u > 0) k.light(q.x, 276, 190, (.36 + fz) * u); }); back.filter(q => q.a === 'front' && (ok(q) || L > .3) && (optOf(q) || {}).open !== false).forEach(q => k.light(q.x - 40, 90, 170, .2 * (ok(q) ? 1 : L) + fz)); cx.restore();
     p.crowd.forEach(a => { if (!calm) { a.x += a.v * dt; if (a.x > p.max + 60) a.v = -Math.abs(a.v); if (a.x < p.min - 60) a.v = Math.abs(a.v); } if (a.hop > 0) { a.hop -= dt * 2; k.wake(); } const st = calm ? 0 : Math.sin(k.t * 5.5 + a.ph); k.draw('w' + a.who + (a.umb ? a.umb.join('') : 'wet'), () => G.art(a.who, { umb: a.umb, wet: !a.umb && L < 1, mood: a.umb || L > .6 ? 'happy' : 'sad' }), a.x, a.y + Math.abs(st) * 5 + (a.hop > 0 ? Math.sin(a.hop * Math.PI) * 46 : 0), 176, { rot: st * .035, flip: a.v < 0 }); });
-    p.folk.forEach(f => { const bob = calm ? 0 : Math.sin(k.t * 2 + f.x) * 1.6; if (f.hop > 0) { f.hop -= dt * 2; k.wake(); } k.draw('f' + f.id + f.m + (f.umb || ''), () => G.art(f.art, f.isWho ? { mood: f.m, umb: f.umb ? [f.umb, 'dot'] : null, arm: f.arm } : {}), f.x, -2 + bob + (f.hop > 0 ? Math.sin(f.hop * Math.PI) * 40 : 0), f.h, { w: 1, flip: f.isWho && me.x < f.x }); });
+    p.folk.forEach(f => { const bob = calm ? 0 : Math.sin(k.t * 2 + f.x) * 1.6; if (f.hop > 0) { f.hop -= dt * 2; k.wake(); } k.draw('f' + f.id + f.art + f.m + (f.umb || ''), () => G.art(f.art, f.isWho ? { mood: f.m, umb: f.umb ? [f.umb, 'dot'] : null, arm: f.arm } : {}), f.x, -2 + bob + (f.hop > 0 ? Math.sin(f.hop * Math.PI) * 40 : 0), f.h, { w: 1, flip: f.isWho && me.x < f.x }); });
     if (pet) k.draw('pet', () => G.art('cat', { mood: 'sly' }), pet.x, -12 + Math.abs(Math.sin(pet.w || 0)) * 7 + (pet.hop > 0 ? Math.sin(pet.hop * Math.PI) * 40 : 0), 136, { flip: pet.f });
     const step = Math.sin(me.w); if (!me.off) k.draw('me' + G.S.coat + (L >= .97 ? 'dry' : ''), () => G.art('you', { mood: 'happy', umb: L >= .97 ? null : ['coral', ''], arm: L >= .97 ? 'wave' : null }), me.x, -16 + Math.abs(step) * 9, 196, { rot: step * .05, flip: me.f, w: 1 });
     pl.props.filter(q => q.z === 2).forEach(prop);
@@ -135,7 +135,7 @@
     if (first && !o.quiet) hello(pl); else if (!N.news()) N.nudge();
   }
   N.open = open;
-  const subOf = pl => { const q = quests(pl.id).length; return awake(pl.id) ? 'Awake again!' : q ? `Helped ${helped(pl.id)} of ${q} people` : pl.about; };
+  const subOf = pl => { const q = quests(pl.id).length; return awake(pl.id) ? 'Awake again!' : q ? `Helped ${helped(pl.id)} of ${q} people` : `Topic ${pl.topic}`; };
   /* the camera and the ground. The size never changes while you talk, so nothing jumps */
   function layout(fresh) { const b = $('.tbot', app) || $('.tpanel', app); if (!b || !P) return; const top = b.getBoundingClientRect().top, wide = innerWidth > 700; if (fresh) { const z = clamp(Math.min((top - 60) / 560, innerWidth / 470), .42, 1.15); W.zoom = Math.round(z * 20) / 20; } W.view('town', Math.round(top - Math.min(58, top * .12)), K.cam, 0); }
   N.relay = () => { const t = $('.town', app); if (!t) return; if (t.dataset.p === 'map') return N.map(); if (t.dataset.p === 'mine') return N.mine(); if (P && !$('.tpanel', app)) { bar(); layout(true); } else layout(); };
@@ -146,7 +146,7 @@
     $$('.tman', b).forEach(e => e.onclick = () => visit(P.folk.find(f => f.id === e.dataset.f))); $('[data-a=book]', b).onclick = () => N.book(); $('[data-a=what]', b).onclick = () => N.what();
   }
   const walk = (x, fn) => { const p = P; p.free = false; p.look = undefined; p.me.to = clamp(x, p.min + 20, p.max - 20); p.then = fn || null; K.wake(); };
-  function visit(f) { if (!f) return; G.snd('tick'); close(); const side = P.me.x < f.x ? -1 : 1; walk(f.x + side * 104, () => { P.me.f = side > 0; meet(f); }); }
+  function visit(f) { if (!f) return; G.snd('tick'); close(); const side = P.me.x < f.x ? -1 : 1; walk(f.x + side * 104, () => { if (!P || !P.folk || !P.folk.includes(f)) return; P.me.f = side > 0; meet(f); }); }
 
   /* ---------------- talking ---------------- */
   /* o: name, say, opts:[{t, main, fn}] */
