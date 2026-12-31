@@ -158,13 +158,15 @@
   }
   const close = () => { const b = $('.tpanel', app); if (b) { b.className = 'tbot'; P.look = undefined; bar(); layout(); } };
   N.talk = talk; N.close = close;
+  /* nobody is locked out, but it helps to have done the round first */
+  const first = q => { const L = G.nightsOf(q.topic.slice(0, 3)).filter(n => n.id.startsWith(q.topic)); return L.length && !L.some(n => G.S.done[n.id]) ? ' It’s easier after round ' + q.topic + '.' : ''; };
   const faceOf = f => f.isWho ? G.face(f.art, f.m === 'sad' ? 'sad' : f.m) : G.art(f.art);
   function meet(f) {
     if (!P || !$('.town', app)) return; const at = (P.me.x + f.x) / 2, bye = { t: 'Bye', fn: close }; f.hop = 1; G.snd('hop'); K.wake(); const base = { name: f.name, face: faceOf(f), at };
     if (f.quest) { const q = f.quest, run = S().q[q.id], won = S().won[q.id];
       if (run) return talk(Object.assign(base, { say: q.back || 'You’re back! Shall we carry on?', opts: [bye, { t: 'Carry on', main: 1, fn: () => G.quest.open(q.id) }] }));
       if (won) return talk(Object.assign(base, { say: q.after(S().mem), opts: [bye, { t: 'Help again', fn: () => G.quest.open(q.id) }] }));
-      return talk(Object.assign(base, { say: q.hook, html: `<p class="tinfo"><b>${q.name}</b><br>About ${q.mins} minutes. You’ll need: ${q.idea}.</p>`, opts: [{ t: 'Not now', fn: close }, { t: `Help ${f.name}`, main: 1, fn: () => G.quest.open(q.id) }] }));
+      return talk(Object.assign(base, { say: q.hook, html: `<p class="tinfo"><b>${q.name}</b><br>About ${q.mins} minutes. You’ll need: ${q.idea}.${first(q)}</p>`, opts: [{ t: 'Not now', fn: close }, { t: `Help ${f.name}`, main: 1, fn: () => G.quest.open(q.id) }] }));
     }
     if (f.giver) { const ns = G.nightsOf(P.place.topic), nx = (G.S.cur && ns.find(n => n.id === G.S.cur.n)) || ns.find(n => !G.S.done[n.id]);
       const all = { t: 'All rounds here', fn: () => rounds(P.place) };
