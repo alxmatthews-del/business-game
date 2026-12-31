@@ -8,11 +8,11 @@
     { id: 'pots', name: 'Flower pots', p: 60, prop: 'pots', x: -205, y: -5, h: 86, z: 2, about: 'They love the rain. Somebody has to.', tap: 'The flowers wave back.' },
     { id: 'bench', name: 'Dry bench', p: 90, prop: 'bench', x: 330, y: -5, h: 76, z: 2, about: 'It has its own little drain. People stop and stay.', tap: 'Dry! Actually dry!' },
     { id: 'post', name: 'Red postbox', p: 120, prop: 'postbox', x: -318, y: -4, h: 132, z: 2, about: 'Letters get wet much more slowly in here.', tap: 'Something inside says “Thank you”.' },
-    { id: 'lights', name: 'Paper lanterns', p: 150, prop: 'lanterns', x: 0, y: 398, h: 88, z: 3, light: [420, 240], about: 'Six lanterns over your stall. They glow all night.', tap: 'They swing, and the whole street changes colour.' },
+    { id: 'lights', name: 'Paper lanterns', p: 150, prop: 'lanterns', x: 0, y: 398, h: 88, z: 3, light: [300, 120], about: 'Six lanterns over your stall. They glow all night.', tap: 'They swing, and the whole street changes colour.' },
     { id: 'rack', name: 'Umbrella stand', p: 180, prop: 'rack', x: 470, y: -4, h: 150, z: 2, about: 'People can see more of what you sell.', tap: 'Fwump, fwump, fwump. All open.' },
     { id: 'tree', name: 'Rain tree', p: 220, prop: 'tree', x: -470, y: -4, h: 268, z: 2, about: 'The driest place in Mizzle is under it.', tap: 'Drip. Right down your neck.' },
     { id: 'cocoa', name: 'Cocoa cart', p: 290, prop: 'cocoa', x: 660, y: -4, h: 178, z: 2, about: 'Hot chocolate for people who are waiting in the rain.', tap: 'Two cups, please. Both for you.' },
-    { id: 'neon', name: 'Neon sign', p: 360, prop: 'neon', x: 0, y: 432, h: 128, z: 1, light: [500, 220], about: 'It says “Stay dry”. You can see it from the Docks.', tap: 'Bzzz. It winks at you.' },
+    { id: 'neon', name: 'Neon sign', p: 360, prop: 'neon', x: 0, y: 432, h: 128, z: 1, light: [360, 130], about: 'It says “Stay dry”. You can see it from the Docks.', tap: 'Bzzz. It winks at you.' },
     { id: 'clock', name: 'Street clock', p: 480, prop: 'streetclock', x: -620, y: -4, h: 300, z: 2, light: [252, 120], about: 'Nobody can say they were late because of the rain.', tap: 'Ding! It’s always nearly teatime.' },
     { id: 'harp', name: 'Rain organ', p: 560, prop: 'harp', x: 850, y: -4, h: 200, z: 2, about: 'Seven pipes. The rain plays them. Tap it to join in.', tap: 'The rain knows this song.', harp: 1 },
     { id: 'pond', name: 'Duck fountain', p: 640, prop: 'fountain', x: -830, y: -4, h: 190, z: 2, about: 'More water. In Mizzle. Pip says it’s art.', tap: 'The duck looks very proud.' },
@@ -28,7 +28,7 @@
   N.mine = function (cam) {
     G.ui.stop(); G.unpop(); const s = S(); s.at = 'mine'; G.save(); const n = SHOP.filter(i => s.own[i.id]).length;
     document.body.classList.toggle('calm', G.calm());
-    app.innerHTML = `<div class="scr town" data-p="mine">${N.head('Go to the map', G.ICON.map, 'My street', n ? `${n} of ${SHOP.length} things bought` : G.S.name || 'Your stall')}<div class="tags"></div><div class="tbot"><div class="trow"><button type="button" class="btn" data-a="photo">Take a photo</button><button type="button" class="btn main" data-a="shop">Open the shop</button></div></div></div>`;
+    app.innerHTML = `<div class="scr town" data-p="mine">${N.head('Go to the map', G.ICON.map, 'My street', n ? `${n} of ${SHOP.length} things bought` : G.S.name || 'Your stall')}<div class="tags"></div><div class="tbot"><div class="trow"><button type="button" class="btn" data-a="photo">Photo</button><button type="button" class="btn main" data-a="shop">Open the shop</button></div></div></div>`;
     N.bindHead(() => { G.snd('tick'); N.map(); }); $('[data-a=shop]', app).onclick = () => { G.snd('door'); N.shop(); }; $('[data-a=photo]', app).onclick = N.photo;
     W.view('home', Math.min(innerHeight * .8, $('.tbot', app).getBoundingClientRect().top - 40), cam || 0, 0); W.refresh(); G.tune([0, 4, 7, 9, 12, 9, 7, 4], 220, .5);
   };

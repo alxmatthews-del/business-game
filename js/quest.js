@@ -6,6 +6,7 @@
   Q.add = q => G.QUESTS.push(q);
   const FIRST = 120, AGAIN = 5; Q.pay = FIRST;
   let c = null;
+  const first = q => G.NAMES[q.who].split(',')[0];
   const get = id => G.QUESTS.find(q => q.id === id);
   Q.now = () => c;
 
@@ -17,7 +18,7 @@
   const again = q => { const s = S(); s.q[q.id] = { n: q.redo || 'start', seed: G.seed(), v: {}, slips: 0, again: s.won[q.id] ? 1 : 0, t: (s.q[q.id].t || 0) + 1 }; s.clue[q.id] = []; G.save(); show(q); };
 
   function show(q) {
-    const st = S().q[q.id], order = Object.keys(q.nodes), i = END[st.n] ? order.length : order.indexOf(st.n), el = G.ui.shell(q.name, Math.min(1, (i + (END[st.n] ? END[st.n].at : 0)) / (order.length + 1)));
+    const st = S().q[q.id], order = Object.keys(q.nodes), i = END[st.n] ? order.length : order.indexOf(st.n), el = G.ui.shell('', Math.min(1, (i + (END[st.n] ? END[st.n].at : 0)) / (order.length + 1)));
     const scr = $('.scr', app); scr.classList.add('quest'); document.body.classList.toggle('calm', G.calm());
     const hb = $('[data-a=home]', app); hb.innerHTML = G.ICON.map; hb.setAttribute('aria-label', 'Save and go back to town'); hb.onclick = () => { G.save(); G.tune(null); N.open(q.place, { quiet: 1 }); };
     const right = $('.r', el.foot), d = q.make ? q.make(G.rng(st.seed)) : {};
@@ -32,7 +33,7 @@
     Object.assign(c, make(el));
     const top = el.stage.getBoundingClientRect(); N.backdrop(q.place, q.x, Math.round(top.bottom - 14)); G.ui.observe(el);
     $('[data-a=help]', app).onclick = () => { const t = (q.help || {})[st.n] || q.tip; G.pop(`<h3>Another way to see it</h3><p>${T(t)}</p>`); };
-    const n = q.nodes[st.n] || END[st.n].show; n(c); G.ui.refit(el); requestAnimationFrame(() => G.ui.refit(el)); N.tick();
+    c.count(`Helping ${first(q)}`); const n = q.nodes[st.n] || END[st.n].show; n(c); G.ui.refit(el); requestAnimationFrame(() => G.ui.refit(el)); N.tick();
   }
 
   /* ---------------- the scenes ---------------- */
@@ -55,20 +56,20 @@
     X.yes = (b, t, label, next) => { $$('.opt', el.inn).forEach(x => { x.disabled = true; if (x !== b) x.style.display = 'none'; }); b.classList.add('ok'); $$('.fbbox', el.inn).forEach(x => x.remove()); G.snd('ok'); G.setFb(c, 'yes', t); c.main(label, typeof next === 'string' ? () => c.go(next) : next); };
     /* tick two, then check */
     X.tick = o => { X.scene(o.pic, o.room); const idx = c.r.shuffle(o.opts.map((_, i) => i)), on = new Set();
-      el.inn.innerHTML = X.words(Object.assign({ ask: 1 }, o)) + `<div class="opts">${idx.map(i => `<button type="button" class="opt" aria-pressed="false" data-i="${i}"><span>${T(o.opts[i].t)}</span></button>`).join('')}</div>`; const ready = () => c.main('Check', check, on.size !== o.n);
+      el.inn.innerHTML = X.words(Object.assign({ ask: 1 }, o)) + `<div class="opts ${o.duo ? 'duo' : ''}">${idx.map(i => `<button type="button" class="opt" aria-pressed="false" data-i="${i}"><span>${T(o.opts[i].t)}</span></button>`).join('')}</div>`; const ready = () => c.main('Check', check, on.size !== o.n);
       $$('.opt', el.inn).forEach(b => b.onclick = () => { if (b.disabled) return; const i = +b.dataset.i; if (on.has(i)) on.delete(i); else { if (on.size >= o.n) return G.toast(`Pick only ${o.n}. Tap one again to undo it.`); on.add(i); } b.classList.toggle('sel', on.has(i)); b.setAttribute('aria-pressed', on.has(i)); G.snd('tick'); ready(); });
       const check = () => { const bad = [...on].filter(i => !o.opts[i].ok); if (!bad.length) { $$('.opt', el.inn).forEach(b => { b.disabled = true; if (on.has(+b.dataset.i)) { b.classList.remove('sel'); b.classList.add('ok'); } else b.style.display = 'none'; }); G.snd('ok'); G.setFb(c, 'yes', o.yes); return c.main(o.t || 'Next', () => c.go(o.go)); } c.slip(); const i = bad[0], b = $$('.opt', el.inn).find(x => +x.dataset.i === i); on.delete(i); b.classList.remove('sel'); b.classList.add('no'); b.disabled = true; G.setFb(c, 'no', o.opts[i].no); ready(); }; ready(); };
-    /* a place to look around. spots: [{id, a, o, x, y, h, name, say, html, clue, need}] */
+    /* a place to look around. spots: [{id, a, o, name, say, html, clue, need}] */
     X.look = o => {
       const seen = st().seen = st().seen || [], need = o.spots.filter(s => s.need); X.scene([], o.room); el.stage.classList.add('looking');
-      const box = h('<div class="hots"></div>'); el.stage.appendChild(box);
+      const box = h(`<div class="hots n${o.spots.length}"></div>`); el.stage.appendChild(box);
       const say = s => { el.inn.innerHTML = s ? `<div class="found"><p class="kicker">${s.need ? 'Clue: ' : ''}${s.name}</p>${G.sayHTML(s.say)}${s.html || ''}</div>` : X.words(o); const got = need.filter(q => seen.includes(q.id)).length; c.count(`${got} of ${need.length} ${o.thing || 'clues'}`); c.main(got < need.length ? 'Keep looking' : o.t, () => c.go(o.go), got < need.length); G.ui.refit(el); };
-      o.spots.forEach(s => { const e = h(`<button type="button" class="hot ${seen.includes(s.id) ? 'got' : ''} ${G.CAST[s.a] ? 'whoh' : ''}" data-id="${s.id}" style="left:${s.x}%;bottom:${s.y || 0}%;height:${s.h}%"><span class="im">${G.art(s.a, s.o)}</span><b>${s.name}</b></button>`); e.onclick = () => { G.snd(s.need ? 'pop' : 'drop'); if (!seen.includes(s.id)) { seen.push(s.id); if (s.clue) c.clue(s.clue); G.save(); } $$('.hot', box).forEach(x => x.classList.remove('on')); e.classList.add('got', 'on'); say(s); }; box.appendChild(e); });
+      o.spots.forEach(s => { const e = h(`<button type="button" class="hot ${seen.includes(s.id) ? 'got' : ''}" data-id="${s.id}"><span class="im ${G.CAST[s.a] ? 'big' : ''}">${G.art(s.a, s.o).replace('<svg ', '<svg preserveAspectRatio="xMidYMax meet" ')}</span><b>${s.name}</b></button>`); e.onclick = () => { G.snd(s.need ? 'pop' : 'drop'); if (!seen.includes(s.id)) { seen.push(s.id); if (s.clue) c.clue(s.clue); G.save(); } $$('.hot', box).forEach(x => x.classList.remove('on')); e.classList.add('got', 'on'); say(s); }; box.appendChild(e); });
       say(null);
     };
     const st = () => c.st;
     /* type a number. Every wrong try gets a reason */
-    X.num = o => { X.scene(o.pic, o.room); if (!o.tall) c.flat(); G.askNumber(c, { unit: o.unit, html: X.words(Object.assign({ ask: 1 }, o)), check: n => { if (Math.abs(Math.abs(n) - o.ans) < .005) return true; c.slip(); return (o.no && o.no(Math.abs(n))) || o.hint; }, done: () => { G.snd('ok'); G.setFb(c, 'yes', o.yes); c.main(o.t || 'Next', () => c.go(o.go)); } }); };
+    X.num = o => { c.want = o.ans; X.scene(o.pic, o.room); if (!o.tall) c.flat(); G.askNumber(c, { unit: o.unit, html: X.words(Object.assign({ ask: 1 }, o)), check: n => { if (Math.abs(Math.abs(n) - o.ans) < .005) return true; c.slip(); return (o.no && o.no(Math.abs(n))) || o.hint; }, done: () => { G.snd('ok'); G.setFb(c, 'yes', o.yes); c.main(o.t || 'Next', () => c.go(o.go)); } }); };
     /* lines appear one at a time */
     X.lines = (list, done) => { const box = h('<div class="qlines"></div>'); el.inn.appendChild(box); c.main(null); const q = list.slice(), me = c; const f = () => { if (me !== c || !box.isConnected) return; const x = q.shift(); if (x === undefined) { done(); G.ui.refit(el); return; } box.appendChild(h(`<div class="qline ${x.c || ''}">${T(x.t || x)}</div>`)); G.snd(x.s || 'tick'); el.inn.scrollTop = 1e5; setTimeout(f, G.calm() ? 0 : 620); }; f(); };
     X.solved = k => { c.st.k = k; if (c.st.slips > c.q.limit) return c.go('shaky'); c.go('exam'); };
@@ -79,7 +80,7 @@
   const END = {
     shaky: { at: .2, show: c => { const q = c.q, w = q.who; c.talk({ pic: [{ a: w, m: 'sad' }, { a: 'cat', m: 'sly' }], who: 'cat', say: `It’s fixed, but we made **${c.st.slips} wrong choices** on the way. Do we really know why it worked?`, html: `<p class="press">Make ${q.limit} or fewer to finish this quest.</p>`, t: 'Try it again', go: () => again(q) }); c.alt('Leave it for now', () => { delete S().q[q.id]; G.save(); N.open(q.place, { quiet: 1 }); }); } },
     exam: { at: .4, show: c => {
-      const q = c.q, id = c.st.ex || (c.st.ex = c.r.pick(q.exam)), k = G.skills[id]; if (!k) return c.go('end'); const s = k.make(G.rng(c.st.seed + 5), {}); let set = false; c.isQ = true; c.step = s; c.guided = false; c.night = null; c.cur = {}; c.sub = c.st.sub; c.count('Exam-style question');
+      const q = c.q, id = c.st.ex || (c.st.ex = c.r.pick(q.exam)), k = G.skills[id]; if (!k) return c.go('end'); const s = k.make(G.rng(c.st.seed + 5), {}); let set = false; c.isQ = true; c.step = s; c.guided = false; c.night = null; c.cur = {}; G.now = { s, ctx: c, skill: k, e: {} }; c.sub = c.st.sub; c.count('Exam-style question');
       c.next = () => c.go('end'); c.right = msg => { if (set) return; set = true; G.snd('ok'); if (msg) G.setFb(c, 'yes', msg); c.st.exok = 1; const sun = G.mark(id, true); G.S.jar += 6; G.save(); c.main('Finish', c.next); if (sun) G.toast('1 Sunlight: you fixed an old mistake'); }; c.wrong = m => { if (set) return; set = true; G.snd('no'); G.mark(id, false); c.inn.innerHTML = `<div class="steps"><div class="s"><em>What you did</em><span>${T(m.did)}</span></div>${m.why ? `<div class="s"><em>Why it’s an easy mistake</em><span>${T(m.why)}</span></div>` : ''}<div class="s"><em>What to change</em><span>${T(m.fix || '')}</span></div></div>`; c.main('Finish', c.next); };
       G.W[s.type](s, c); } },
     end: { at: 1, show: c => {
