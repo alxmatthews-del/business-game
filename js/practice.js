@@ -17,8 +17,8 @@
     Object.values(G.nights).forEach(n => n.steps.forEach(s => { if (s.q && !nightOf[s.q]) nightOf[s.q] = n; }));
     Object.values(G.bank).forEach(b => { const o = (G.PASK[b.id] || []), n = nightOf[b.id], t = o[1] || (n && ntTopic(n.topic) ? [n.topic] : null); if (t) META['b:' + b.id] = { t, r: o[2] || G.PROUND[b.id] || n.id, c: CODE[b.cmd], m: b.marks }; });
     Object.keys(G.skills).forEach(k => {
-      const sk = G.skills[k], n = nightOf[k], t = ntTopic(sk.topic) || (/^t1-(profit|be)$/.test(k) ? '1.3' : k === 't1-identify' ? '1.2' : k === 'x-dpcalc' ? '1.5' : null); if (!t || !n) return;
-      const r = k === 't1-identify' ? '1.2.4' : k === 't1-profit' ? '1.3.2a' : k === 't1-be' ? '1.3.2b' : k === 'x-dpcalc' ? '1.5.4a' : G.PROUND[k] || n.id;
+      const sk = G.skills[k], n = nightOf[k], t = ntTopic(sk.topic) || (/^t1-(profit|be)$/.test(k) ? '1.3' : k === 't1-identify' ? '1.2' : /^p2c?-(gm|arr)$/.test(k) ? '2.4' : k === 'p2-beat' ? '2.2' : k === 'x-dpcalc' ? '1.5' : null); if (!t || !n) return;
+      const r = k === 'p2-gm' ? '2.4.1b' : k === 'p2c-arr' ? '2.4.1c' : k === 'p2-beat' ? '2.2.5' : k === 't1-identify' ? '1.2.4' : k === 't1-profit' ? '1.3.2a' : k === 't1-be' ? '1.3.2b' : k === 'x-dpcalc' ? '1.5.4a' : G.PROUND[k] || n.id;
       if (G.PMC[k]) META['s:' + k] = { t: [t], r, c: 'W', m: /two$|-why$/.test(k) ? 2 : 1 };
       else if (k !== 'chart-read' && !/^(be-units|interest|profit)$/.test(k)) { let s; try { s = sk.make(G.rng(9), {}); } catch (e) { return; } if (s.type === 'calc') META['s:' + k] = { t: [t], r, c: 'C', m: 2 }; }
     });

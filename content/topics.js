@@ -13,7 +13,7 @@
     { id: '2.3', name: 'Making operational decisions', about: 'Production, suppliers, quality and sales', subs: { '2.3.1': 'Production', '2.3.2': 'Stock and suppliers', '2.3.3': 'Quality', '2.3.4': 'The sales process' } },
     { id: '2.4', name: 'Making financial decisions', about: 'Profit, margins and using data', subs: { '2.4.1': 'Business calculations', '2.4.2': 'Understanding business performance' } },
     { id: '2.5', name: 'Making human resource decisions', about: 'Structure, hiring, training and motivation', subs: { '2.5.1': 'Organisational structures', '2.5.2': 'Recruitment', '2.5.3': 'Training and development', '2.5.4': 'Motivation' } },
-    { id: 'theme2', name: 'Theme 2: the big one' }
+    { id: 'theme2', name: 'Theme 2: practice paper' }
   ];
   /* '1.3' or '1.3.2' to its name */
   G.topicName = t => { const x = G.TOPICS.find(y => y.id === String(t).slice(0, 3)); return !x ? '' : t.length > 3 ? (x.subs || {})[t] || '' : x.name; };

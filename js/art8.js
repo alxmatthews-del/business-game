@@ -6,6 +6,12 @@
   A.sums = o => { let g = rc(10, 8, 100, 134, 12, o.col || '#2F6F8F', out) + rc(22, 20, 76, 30, 5, '#DDF3D6', thin) + word(60, 43, o.n || '£', 24, '#24424C'); for (let y = 0; y < 3; y++) for (let x = 0; x < 3; x++) g += rc(22 + x * 27, 60 + y * 25, 21, 18, 4, x === 2 ? '#FFC928' : '#F6FBF8', thin); return svg('0 0 120 150', g); };
   /* a bar of soap with bubbles */
   A.soap = o => svg('0 0 160 120', rc(18, 48, 122, 58, 22, o.col || '#F7A8C4', out) + rc(34, 60, 90, 34, 14, 'none', `stroke="#fff" stroke-width="5" opacity=".75"`) + word(79, 85, o.t || 'soap', 21, '#7A2C4B') + [[30, 32, 13], [56, 18, 9], [128, 28, 15], [102, 14, 7]].map(q => c(q[0], q[1], q[2], '#E3F4FF', thin) + c(q[0] - q[2] * .3, q[1] - q[2] * .3, q[2] * .25, '#fff')).join(''));
+  /* a wrapped present */
+  A.gift = () => svg('0 0 130 130', rc(14, 52, 102, 70, 6, '#FF5A45', out) + rc(6, 34, 118, 24, 6, '#FF7A66', out) + rc(54, 34, 22, 88, 0, '#FFC928', thin) + p('M65 34 Q26 32 32 12 Q46 -2 65 34Z M65 34 Q104 32 98 12 Q84 -2 65 34Z', '#FFC928', out));
+  /* a kite, a small tent and a book */
+  A.kite = o => svg('0 0 130 190', ln('M65 118 Q40 138 66 152 T62 186', '#CFE3E6', 5) + p('M65 6 L118 56 L65 120 L12 56Z', o.col || '#FF5A45', out) + p('M65 6 L118 56 H65Z', '#FFC928') + p('M65 120 L12 56 H65Z', '#6FC2E8') + ln('M65 6 V120 M12 56 H118', INK, 4) + p('M52 134 L66 142 L52 150Z', '#FFC928', thin) + p('M80 156 L66 164 L80 172Z', '#6FC2E8', thin));
+  A.tent = () => svg('0 0 180 130', p('M8 120 L76 18 H112 L172 120Z', '#2FA39A', out) + p('M76 18 L52 120 H108Z', '#F6D9A6', out) + p('M76 18 L70 120 H90Z', '#17323D') + ln('M2 122 H178', '#C99A6A', 6));
+  A.book = () => svg('0 0 150 120', p('M75 26 Q44 8 10 18 V104 Q44 94 75 112 Q106 94 140 104 V18 Q106 8 75 26Z', '#F6FBF8', out) + ln('M75 26 V112', INK, 4) + ln('M24 38 Q44 32 62 42 M24 56 Q44 50 62 60 M24 74 Q44 68 62 78 M88 42 Q106 32 126 38 M88 60 Q106 50 126 56 M88 78 Q106 68 126 74', '#8FA6AD', 4));
   /* a hot pudding with custard */
   A.pudding = o => svg('0 0 170 140', p('M8 112 H162 Q150 134 120 134 H50 Q20 134 8 112Z', '#F6FBF8', out) + p('M38 114 Q40 54 85 52 Q130 54 132 114Z', '#A5602F', out) + p('M46 78 Q52 50 85 50 Q118 50 124 78 Q122 96 114 92 Q108 78 100 86 Q96 108 86 104 Q80 84 70 88 Q62 104 54 96 Q46 92 46 78Z', '#FFD75E', thin) + c(85, 46, 9, '#E23B3B', thin) + ln('M56 34 q-8 -10 0 -20 M85 28 q-8 -10 0 -20 M114 34 q-8 -10 0 -20', '#CFE3E6', 5));
   /* who is in charge of who: a tall shape and a flat one */

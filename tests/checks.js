@@ -14,6 +14,8 @@ const get = (d, re) => { const x = d.filter(q => re.test(q.t)); if (x.length !==
 /* a part of a whole, as a percentage to 2 decimal places, by long division */
 const part = (whole, bit) => { let left = bit * 100, out = 0; for (const p of [1, .1, .01, .001]) { let n = 0; while (left >= whole - 1e-9) { left -= whole; n++; } out += n * p; left *= 10; } return Math.round(out * 100 + 1e-6) / 100; };
 const LONG = {
+  'p2-gm': d => part(get(d, /revenue/), add(get(d, /revenue/), -get(d, /cost of sales/))),
+  'p2c-arr': d => part(get(d, /cost of the machine/), get(d, /total profit/) / get(d, /^years$/)),
   'work-calc': d => { const h = get(d, /hours a week/); let t = 0; for (let i = 0; i < get(d, /part-time staff/); i++) t = add(t, times(get(d, /pay for one hour/), h)); return t; },
   'hire-calc': d => add(get(d, /^advert$/), times(get(d, /each interview/), get(d, /^interviews$/)), get(d, /^training$/)),
   'left-calc': d => part(get(d, /in total/), get(d, /who left/)),
@@ -130,6 +132,9 @@ module.exports = { LONG, add, times, get };
   if (part('shape')) {
   const shape = await p1.evaluate(() => {
     const out = [], ALL = [].concat(...Object.keys(G.topics).map(t => G.nightsOf(t)));
+    /* every picture must be a drawing that exists */
+    const look = (o, at, d) => { if (!o || typeof o !== 'object' || d > 9) return; if (typeof o.a === 'string' && !G.A[o.a] && !('sum' in o) && at !== 'eq') out.push(`${at}: no drawing called ${o.a}`); Object.keys(o).forEach(k => look(o[k], at, d + 1)); };
+    ALL.forEach(n => { look(n.steps, n.id, 0); look(n.ways, n.id + ' ways', 0); }); Object.keys(G.skills).forEach(k => { for (let i = 1; i < 9; i++) look(G.skills[k].make(G.rng(i * 7), {}), k, 0); });
     ALL.forEach(n => {
       const kind = s => { const o = s.q && !s.type ? G.skills[s.q].make(G.rng(5), {}) : s.type ? s : s.make(G.rng(5), {}); return o.type + (o.grow || o.move ? ' with a slider' : ''); }, ph = s => s.ph || 'learn';
       const ls = n.steps.filter(s => ph(s) === 'learn' && !(n.isCase)), pr = n.steps.filter(s => ph(s) === 'prove' && !['talk', 'read', 'versus'].includes(s.type)), pl = n.steps.filter(s => ph(s) === 'play');
