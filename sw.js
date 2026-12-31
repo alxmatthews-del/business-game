@@ -11,7 +11,7 @@ const FILES = {
   'css/exam.css': 'ac787a8c274064d5',
   'css/town.css': 'efca4a9d36e28dd4',
   'css/teach.css': '398c3578a247a3c6',
-  'css/again.css': '9902ca16b3981d32',
+  'css/again.css': '6000b7628423530b',
   'css/formula.css': 'b34d5f8fbdf154b6',
   'css/added.css': 'dcb7800a54601abd',
   'js/maths.js': '7a1ba728aa874517',
@@ -84,18 +84,18 @@ const FILES = {
   'content/teach-2-3.js': '99d801a2def56a1b',
   'content/teach-2-4.js': 'cda83b538454fe58',
   'content/teach-25.js': '716cdd5fc5f2b215',
-  'js/again.js': '0178ce2efcc005cb',
+  'js/again.js': 'ebd4fed1d15639d9',
   'js/formula.js': 'ac29fe305cc15984',
   'js/practice.js': '671e0b551c5e8b0d',
   'js/exam.js': '42d6132dd1dca4be',
-  'js/flow.js': 'fcdc78c6bad4d876',
+  'js/flow.js': '046f8dc0f83091fb',
   'js/app.js': 'b2a4551c719c10cd',
   'lib/pdf.min.js': '978fd1b2d134a98e',
   'lib/pdf.worker.min.js': '38cde5311957b86b',
   'icons/icon-192.png': '477b1dd5f390798e',
   'icons/icon-512.png': 'b2915e979c6a2662'
 };
-const VERSION = '75da4779b9';
+const VERSION = 'd22a679b0c';
 /* the old name of the game stays here, so an update still finds and clears the old copy */
 const PRE = 'rainy-day-money-', NAME = PRE + VERSION, HERE = self.registration.scope;
 
