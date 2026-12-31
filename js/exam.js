@@ -182,7 +182,8 @@
   }
   /* keep this try, with a copy of anything I wrote by hand. The copy stays even if I rub the page out or start the paper again */
   async function keepTry(s, n, k, D) {
-    const x = q(n), was = JSON.parse(JSON.stringify({ a: s.a[n] === undefined ? null : s.a[n], w: s.w[n], pap: s.pap[n] ? 1 : undefined, got: k === 'done' ? s.mk[n] || 0 : 0 })), id = s.quick ? n : qid(s.p, n), ik = inked(s, n); let Z = [], W = [];
+    /* its id comes from this sitting: by now another paper may be open */
+    const id = s.quick ? n : qid(s.p, n), x = G.question(id, 0); if (!x) return {}; const was = JSON.parse(JSON.stringify({ a: s.a[n] === undefined ? null : s.a[n], w: s.w[n], pap: s.pap[n] ? 1 : undefined, got: k === 'done' ? s.mk[n] || 0 : 0 })), ik = inked(s, n); let Z = [], W = [];
     try { if (ik && !s.quick) Z = await zoneInk(s, n, D); W = (await G.ink.load(wkOf(s, n))).w || []; } catch (e) { /* nothing written by hand */ }
     const t = G.tries.paper(s, n, id, x, k, was, Z.filter(z => z[2].length), W); await t.put; return t;
   }

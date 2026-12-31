@@ -14,7 +14,7 @@ function inspect() {
 (async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rdm-')); if (prof) fs.cpSync(prof, dir, { recursive: true });
   const ctx = await chromium.launchPersistentContext(dir, { viewport: { width: w, height: h } }); let p = ctx.pages()[0], at = 'start';
-  const watch = q => { q.on('pageerror', e => bad.push(at + ': ' + e.message)); }; watch(p);
+  const watch = q => { q.on('pageerror', e => bad.push(at + ': ' + e.message + (process.env.STACK ? e.stack : ''))); }; watch(p);
   const tap = s => p.click(s, { timeout: 9000 }), look = async t => (await p.evaluate(inspect)).forEach(x => bad.push(`${at} [${t}] ${x}`)), sit = () => p.evaluate(() => G.S.past.sits[G.S.past.cur]);
   await p.goto(url); await p.evaluate(async () => { G.S.started = 1; G.S.set.calm = true; G.S.past = null; G.S.prac.log = {}; G.save(); await G.papers.load(); });
   const info = id => p.evaluate(id => { const q = G.question(id, 0); return { k: q.kind, m: q.m, a: [].concat(q.ans || []), opts: (q.opts || []).length, real: !!q.real }; }, id);
@@ -47,7 +47,7 @@ function inspect() {
       max += k.m; await answer(q, k, mode); if (late.includes(n)) continue; await tap(q + '[data-a=chk]');
       if (done === 3) { await reopen(); if (!await p.$('.one1')) bad.push(at + ': did not reopen on the check'); }
       /* try again: the other way round first */
-      if (done % 6 === 1) { await tap('[data-a=again]'); const v = await p.evaluate(q => { const t = document.querySelector(q + '.xta:not(.w)'), i = document.querySelector(q + 'input'), x = document.querySelector(q + '.xo[aria-pressed=true]'); return [t && t.value, i && i.value, !!x, !!document.querySelector(q + '.xckd')]; }, q); if ((k.k === 'write' && !v[0]) || (k.k !== 'write' && (v[1] || v[2])) || v[3]) bad.push(at + ': try again: ' + v.join()); await answer(q, k, mode); await tap(q + '[data-a=chk]'); }
+      if (done % 6 === 1) { await tap('[data-a=again]'); await p.waitForFunction(() => !document.querySelector('.sch')); const v = await p.evaluate(q => { const t = document.querySelector(q + '.xta:not(.w)'), i = document.querySelector(q + 'input'), x = document.querySelector(q + '.xo[aria-pressed=true]'); return [t && t.value, i && i.value, !!x, !!document.querySelector(q + '.xckd')]; }, q); const kept = await p.evaluate(([pre, n]) => JSON.stringify(G.S).includes(pre + n), [pre, n]); if (v[0] || v[1] || v[2] || v[3] || !kept) bad.push(at + ': try again: ' + v.join() + kept); /* a new try starts empty. The first one is kept */ await answer(q, k, mode); await tap(q + '[data-a=chk]'); }
       exp += await mark(k, mode); if ((await sit()).mk[n] !== (mode === 'right' ? k.m : k.k === 'num' ? 1 : 0)) bad.push(`${at}: ${(await sit()).mk[n]} of ${k.m}`); await after(k, mode); done++;
       const nx = L[L.indexOf(n) + 1]; if (nx && !(await p.$(`.xq[data-n="${nx}"]`)) && !(await p.$('.xcs'))) bad.push(at + ': next question did not open'); if (!nx && !await p.$('.xover')) bad.push(at + ': no finish at the end');
     }
@@ -58,7 +58,16 @@ function inspect() {
   }
   /* ---- a real exam changed to Practice halfway ---- */
   if (!pi) {
-    const id = papers[0]; at = id + ' change'; await p.evaluate(() => { G.S.past.sits = {}; G.pastPapers(); }); await tap(`[data-p="${id}"]`); await tap('[data-s="A"]'); await tap('[data-m="real"]'); await tap('[data-w="type"]'); const none = !await p.$('[data-a=chk]'); await tap('[data-a=all]'); await tap('[data-a=sw]'); say(none && !!await p.$('[data-a=chk]'), 'a real exam has no Check now, and can change to Practice');
+    const id = papers[0];
+    /* leave the results page at once and start a Quick go: every answer must still be kept with its own question */
+    at = id + ' leaving fast'; const kept = await p.evaluate(async id => {
+      const b = { sec: 'A', at: 0, w: {}, pap: {}, flag: {}, used: 0, timer: 0, tk: {}, own: {}, nt: {} }, N = G.exam.list(id, 'A'), real = G.PWHERE[id], pre = real ? `r:${id}:` : `m:${id}-`; G.S.prac.tries = undefined;
+      const ans = n => { const q = G.question(pre + n, 0); return q.kind === 'mc' ? ['A'] : q.kind === 'write' ? 'mine ' + n : ['1', '1']; };
+      G.S.past = { sits: { t: Object.assign({}, b, { p: id, id: 7001, ph: 'do', chk: 1, a: Object.fromEntries(N.map(n => [n, ans(n)])), mk: Object.fromEntries(N.map(n => [n, 0])), ck: Object.fromEntries(N.map(n => [n, 1])) })}, log: [], cur: 't' };
+      G.examView(); document.querySelector('[data-a=all]').click(); document.querySelector('.xover [data-a=f]').click(); (document.querySelector('.xover [data-a=f]') || { click() {} }).click(); const res = !!document.querySelector('.res'); await G.pastPapers(); document.querySelector('[data-q="5"]').click(); const go = document.querySelector('.xover .main'); if (go) go.click(); await new Promise(r => setTimeout(r, 1500));
+      const L = G.S.prac.tries || []; return [res, N.length, N.filter(n => L.some(t => t.id === pre + n && t.max === G.question(pre + n, 0).m && JSON.stringify(t.a) === JSON.stringify(ans(n)))).length];
+    }, id); say(kept[0] && kept[1] === kept[2], `leaving the results fast: ${kept[2]} of ${kept[1]} answers kept with their own question`);
+    at = id + ' change'; await p.evaluate(() => { G.S.past.sits = {}; G.pastPapers(); }); await tap(`[data-p="${id}"]`); await tap('[data-s="A"]'); await tap('[data-m="real"]'); await tap('[data-w="type"]'); const none = !await p.$('[data-a=chk]'); await tap('[data-a=all]'); await tap('[data-a=sw]'); say(none && !!await p.$('[data-a=chk]'), 'a real exam has no Check now, and can change to Practice');
   }
   /* ---- Quick go ---- */
   for (const m of [5, 10, 15]) {

@@ -164,7 +164,7 @@
     if (/[GF]/.test(c)) { const id = best(ids.filter(i => i[0] === 'n' && G.prac.meta(i).c === c)); return id && G.question(id, sd); }
     if (c === 'I' && !q.gg && q.id && q.id[0] === 'n') { const id = best(ids.filter(i => i[0] === 'n' && /[IG]/.test(G.prac.meta(i).c))); if (id) return G.question(id, sd); }
     if (c === 'I') { const id = best(ids.filter(i => i[0] === 'g' && (G.prac.meta(i).mk || []).includes(1) && !/avg/.test(i))); let x = null; for (let k = 0; k < 120 && !(x && x.c === 'I'); k++) x = G.question(id, sd + k * 97); return x; }
-    if (q.id && q.id[0] === 's') return G.question(q.id, sd); return any ? q : null;
+    if (q.id && q.id[0] === 's') return G.question(q.id, sd); return null;
   }
   /* "Your turn": the first steps are done. I do the last one, next time the last two, then all of them */
   function turnFor(L, lv) {
