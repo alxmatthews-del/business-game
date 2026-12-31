@@ -166,15 +166,28 @@
     $('[data-a=x]', app).onclick = () => { keep(1); G.pastPapers(); }; $('[data-a=all]', app).onclick = () => map(); $('[data-a=n]', app).onclick = finishAsk; paint(); run();
   }
   /* pictures of what I wrote, for the marking card */
+  /* everything written for one question: [page of the PDF, the part of the page, the strokes] */
+  async function zoneInk(s, n, D) {
+    const z = zones(s.p, s.sec).find(v => v.n === n), pg = sheets(s.p, s.sec), out = []; if (!z) return out; D = D || await G.ink.load('x' + s.id);
+    for (let i = z.a; i <= z.b; i++) { const L = (D[pg[i].n] || []).filter(e => { const y = e.v[1]; return (i > z.a || y >= z.y0) && (i < z.b || y < z.y1); }); if (!L.length && i > z.a) continue; const B = L.length ? G.ink.bounds(L) : [0, 0, 0, z.w], top = i === z.a ? z.y0 : Math.max(0, Math.min(40, B[1] - 10)); out.push([pg[i].n, [30, Math.min(top, Math.max(0, B[1] - 8)), 565, Math.min(842, Math.max(B[3] + 14, i === z.a ? z.w + 6 : 0))], L]); }
+    return out;
+  }
   async function shots(s, n) {
     const add = (box, c) => { const b = h('<button type="button" class="xfg ph" aria-label="Make it bigger"><img alt="What you wrote"></button>'), u = c.toDataURL('image/png'); $('img', b).src = u; b.onclick = () => zoom($('img', b)); box.appendChild(b); };
     const w = $('[data-wk]', app), k = $('[data-ink]', app); if (w) G.ink.shot(wkOf(s, n)).then(c => { if (c && w.isConnected) { w.hidden = false; add(w, c); } }).catch(() => 0);
     if (!k) return; try {
-      const z = zones(s.p, s.sec).find(v => v.n === n), pg = sheets(s.p, s.sec), D = await G.ink.load('x' + s.id), doc = await P.doc(src(s.p).q), out = [];
-      for (let i = z.a; i <= z.b; i++) { const L = (D[pg[i].n] || []).filter(e => { const y = e.v[1]; return (i > z.a || y >= z.y0) && (i < z.b || y < z.y1); }); if (!L.length && i > z.a) continue; const B = L.length ? G.ink.bounds(L) : [0, 0, 0, z.w], top = i === z.a ? z.y0 : Math.max(0, Math.min(40, B[1] - 10)), box = [30, Math.min(top, Math.max(0, B[1] - 8)), 565, Math.min(842, Math.max(B[3] + 14, i === z.a ? z.w + 6 : 0))]; out.push(G.ink.over(await P.show(doc, pg[i].n, 2, box), L, 2, box)); }
+      const doc = await P.doc(src(s.p).q), out = []; for (const [g, box, L] of await zoneInk(s, n)) out.push(G.ink.over(await P.show(doc, g, 2, box), L, 2, box));
       if (!k.isConnected) return; k.innerHTML = ''; out.forEach(c => add(k, c));
     } catch (e) { console.warn(e); k.innerHTML = '<p>Your writing didn’t open. Go back to the page to see it. It’s saved.</p>'; }
   }
+  /* keep this try, with a copy of anything I wrote by hand. The copy stays even if I rub the page out or start the paper again */
+  async function keepTry(s, n, k, D) {
+    const x = q(n), was = JSON.parse(JSON.stringify({ a: s.a[n] === undefined ? null : s.a[n], w: s.w[n], pap: s.pap[n] ? 1 : undefined, got: k === 'done' ? s.mk[n] || 0 : 0 })), id = s.quick ? n : qid(s.p, n), ik = inked(s, n); let Z = [], W = [];
+    try { if (ik && !s.quick) Z = await zoneInk(s, n, D); W = (await G.ink.load(wkOf(s, n))).w || []; } catch (e) { /* nothing written by hand */ }
+    return G.tries.paper(s, n, id, x, k, was, Z.filter(z => z[2].length), W);
+  }
+  /* pictures of the handwriting kept with an old try */
+  G.exam.hand = async t => { const out = [], D = t.hw ? await G.ink.load('t' + t.n) : {}, k = t.id.split(':'); if (t.hw && t.hw.z.length && P.has(k[1])) { const doc = await P.doc(src(k[1]).q); for (const [g, box] of t.hw.z) out.push(G.ink.over(await P.show(doc, g, 2, box), D[g] || [], 2, box)); } if (t.hw && t.hw.w) { const c = await G.ink.shot('t' + t.n); if (c) out.push(c); } return out; };
   function wireBook(s, p, sec, ns, key) {
     const bb = $('[data-a=book]', app);
     if (bb) {
@@ -251,7 +264,7 @@
   /* "I don't get it" in Practice and Quick go: a hint or a lesson */
   function stuck(n) { const x = q(n), teach = () => stuckTeach(n); keep(1); G.teach.choose(G.teach.typeOf(x), () => G.teach.hints(x, teach), teach); }
   function stuckTeach(n) {
-    const s = sit(), x = q(n), A = all(s), mark = () => { if (hd(s, n)) return; s.hd = s.hd || {}; s.hd[n] = 1; G.prac.helped(idOf(n)); keep(1); };
+    const s = sit(), x = q(n), A = all(s), mark = () => { if (hd(s, n)) return; s.hd = s.hd || {}; s.hd[n] = 1; G.prac.helped(idOf(n)); keep(1); keepTry(s, n, 'help'); };
     const open = G.teach.open(x, { seed: x.seed || 1, next: A.indexOf(n) === A.length - 1 ? 'Carry on' : 'Next question', learned: mark, back: seen => { if (seen) mark(); view(); }, done: () => after(n) }); if (open) leave(); else G.teach.hints(x, () => 0);
   }
   /* several questions on one page: ask which one */
@@ -259,21 +272,23 @@
   /* on to the next question */
   function after(n) {
     const s = sit(), Q = all(s), i = Q.indexOf(n), last = i === Q.length - 1; s.now = undefined;
-    if (s.quick) { if (last) return quickDone(); s.at = i + 1; keep(1); return quickView(); }
+    if (s.quick) return quickOn(i);
     if (last) { keep(1); doView(n); return finishAsk(); }
     const nx = Q[i + 1], L = screens(s.p, s.sec), sec = secOf(nx), news = sec !== secOf(n) && L.findIndex(c => c.cs === sec); s.at = news >= 0 && news !== false ? news : L.findIndex(c => c.n && c.n.includes(nx)); if (s.wr && news >= 0 && news !== false) { const g = sheets(s.p, s.sec).find(x => x.s === sec); s.pos = { n: g.n, y: 0 }; keep(1); return doView(); } keep(1); doView(nx);
   }
   function checkView() {
     const s = sit(), n = s.now, x = q(n), Q = all(s), i = Q.indexOf(n), last = i === Q.length - 1; G.hush(false); G.unpop();
-    app.innerHTML = `<div class="scr xm mkg one1"><header class="xbar"><button type="button" class="xb sm" data-a="x">Leave</button><div class="xttl"><b>${s.quick ? 'Quick go' : name(s.p)}</b><span>${s.quick ? `Question ${i + 1} of ${Q.length}` : `Checking ${lab(n)}`}</span></div><span></span>${G.look.btn('xb sm')}</header><main class="xbody one"><div class="xans">${card(s, n)}</div></main><footer class="xfoot"><button type="button" class="xb" data-a="again">Try again</button><span class="xgot"></span><button type="button" class="xb main" data-a="n">${last ? (s.quick ? 'See my result' : 'Finish') : 'Next question'}</button></footer></div>`;
-    wireCard(s, n, () => { if (has(s, n)) s.ck[n] = 1; });
+    app.innerHTML = `<div class="scr xm mkg one1"><header class="xbar"><button type="button" class="xb sm" data-a="x">Leave</button><div class="xttl"><b>${s.quick ? 'Quick go' : name(s.p)}</b><span>${s.quick ? `Question ${i + 1} of ${Q.length}` : `Checking ${lab(n)}`}</span></div><span></span>${G.look.btn('xb sm')}</header><main class="xbody one"><div class="xans">${card(s, n)}</div></main><footer class="xfoot"><button type="button" class="xb" data-a="again">Try again</button><span class="xgot"></span><button type="button" class="xb main" data-a="n">${s.quick && (s.top || 0) > i ? 'Carry on' : last ? (s.quick ? 'See my result' : 'Finish') : 'Next question'}</button></footer></div>`; if (s.quick) quickRow(s);
+    /* a second try shows both */
+    const T0 = s.ag && s.ag[n] && G.tries.mine(s, n).find(t => t.k === 'done'), both = T0 && h('<p class="xnote xtry"></p>'); if (both) $('.xans', app).insertBefore(both, $('.xans', app).children[1] || null);
+    wireCard(s, n, () => { if (has(s, n)) s.ck[n] = 1; if (both) both.innerHTML = `First try: <b>${T0.got} out of ${T0.max}</b>. Now: <b>${s.mk[n]} out of ${x.m}</b>.`; });
     if (hd(s, n)) $('.xans', app).appendChild(h('<p class="xnote"><b>Learned with help.</b> This one isn’t counted in your marks.</p>'));
     else { const k = G.teach.kind(G.teach.typeOf(x)); if (has(s, n) && x.kind !== 'write' && s.mk[n] < x.m * .6 && k.w >= 1 && !k.o && !s.nt[n]) { k.o = 1; const b = h(G.teach.offerHTML); $('.xans', app).appendChild(b); $('.btn', b).onclick = () => stuckTeach(n); keep(1); } }
     $('[data-a=x]', app).onclick = () => { keep(1); G.pastPapers(); };
     /* a written answer stays, so you can make it better. A choice or a number is cleared */
-    $('[data-a=again]', app).onclick = () => { delete s.now; delete s.ck[n]; if (x.kind !== 'write' && s.a[n]) delete s.a[n]; if (s.pap[n]) s.pap[n] = 1; keep(1); s.quick ? quickView() : doView(n); };
+    $('[data-a=again]', app).onclick = () => { if (has(s, n) && !hd(s, n)) { keepTry(s, n, 'done'); s.ag = s.ag || {}; s.ag[n] = 1; } delete s.now; delete s.ck[n]; if (x.kind !== 'write' && s.a[n]) delete s.a[n]; if (s.pap[n]) s.pap[n] = 1; keep(1); s.quick ? quickView() : doView(n); };
     const on = () => {
-      if (has(s, n) && !hd(s, n)) { G.prac.note(idOf(n), s.mk[n], x.m, !!s.nt[n]); if (!s.nt[n]) G.teach.mark(G.teach.typeOf(x), s.mk[n], x.m); s.nt[n] = 1; } after(n);
+      if (has(s, n) && !hd(s, n)) { G.prac.note(idOf(n), s.mk[n], x.m, !!s.nt[n]); if (!s.nt[n]) G.teach.mark(G.teach.typeOf(x), s.mk[n], x.m); s.nt[n] = 1; keepTry(s, n, 'done'); } after(n);
     };
     $('[data-a=n]', app).onclick = () => {
       if ((x.kind !== 'write' && !byHand(s, n, x)) || s.tk[n].length || s.own[n] || !has(s, n)) return on();
@@ -291,11 +306,17 @@
   }
   function quick(m) { const L = pick(m); if (!L.length) { G.toast('Turn on a topic in Topics first.'); return; } S().sits.quick = Object.assign({ quick: m, L, id: Date.now(), at: 0, a: {}, w: {}, pap: {}, flag: {}, used: 0, timer: S().qt ? 1 : 0, paper: 0, ph: 'do' }, checks()); S().cur = 'quick'; G.save(); view(); }
   G.exam.pick = pick;
+  /* back to any question in this Quick go. top: how far I've got, so Carry on goes there */
+  function quickRow(s) {
+    s.top = Math.max(s.top || 0, s.at); const N = s.L.slice(0, s.top + 1).map(n => ({ st: hd(s, n) ? 'help' : s.ck[n] ? (s.mk[n] >= W(n).m ? 'ok' : s.mk[n] ? 'part' : 'no') : s.sk && s.sk[n] ? 'skip' : '' })); if (N.length < 2) return;
+    const go = i => { if (i === s.at) return; s.at = i; s.now = s.ck[s.L[i]] ? s.L[i] : undefined; keep(1); leave(); view(); }; $('.xm', app).insertBefore(G.tries.row(N, s.at, go, s.at ? () => go(s.at - 1) : null), $('.xbody', app));
+  }
+  function quickOn(i) { const s = sit(), far = s.top || 0; s.now = undefined; if (far > i) { s.at = far; s.now = s.ck[s.L[far]] ? s.L[far] : undefined; keep(1); return view(); } if (i === s.L.length - 1) return quickDone(); s.at = i + 1; keep(1); quickView(); }
   function quickView() {
-    const s = sit(), n = s.L[s.at], x = q(n), { p, k } = pk(n), sec = secOf(k), hasBook = sec !== 'A' && src(p).cs[sec], last = s.at === s.L.length - 1; G.hush(true); G.unpop();
-    app.innerHTML = `<div class="scr xm do qk"><header class="xbar"><button type="button" class="xb sm" data-a="x">Leave</button><div class="xttl"><b>Quick go</b><span>Question ${s.at + 1} of ${s.L.length}</span></div><span class="xtime" role="timer"></span>${hasBook ? '<button type="button" class="xb sm" data-a="book" aria-expanded="false">Case study</button>' : ''}${G.look.btn('xb sm')}</header><main class="xbody"><div class="xbook" hidden></div><div class="xans"><p class="xsrc">${x.real ? `${name(p)}, question ${lab(n)}` : name(p)}</p>${hasBook ? '<p class="xsrc"><b>Read the case study first.</b> Tap Case study at the top.</p>' : ''}${question(s, n, true)}</div></main><footer class="xfoot"><button type="button" class="xb" data-a="skip">Skip</button><button type="button" class="xb" data-a="idk2">I don’t get it</button><button type="button" class="xb main" data-a="chk2">Check now</button></footer></div>`;
+    const s = sit(), n = s.L[s.at], x = q(n), { p, k } = pk(n), sec = secOf(k), hasBook = sec !== 'A' && src(p).cs[sec]; G.hush(true); G.unpop();
+    app.innerHTML = `<div class="scr xm do qk"><header class="xbar"><button type="button" class="xb sm" data-a="x">Leave</button><div class="xttl"><b>Quick go</b><span>Question ${s.at + 1} of ${s.L.length}</span></div><span class="xtime" role="timer"></span>${hasBook ? '<button type="button" class="xb sm" data-a="book" aria-expanded="false">Case study</button>' : ''}${G.look.btn('xb sm')}</header><main class="xbody"><div class="xbook" hidden></div><div class="xans"><p class="xsrc">${x.real ? `${name(p)}, question ${lab(n)}` : name(p)}</p>${hasBook ? '<p class="xsrc"><b>Read the case study first.</b> Tap Case study at the top.</p>' : ''}${question(s, n, true)}</div></main><footer class="xfoot"><button type="button" class="xb" data-a="skip">${(s.top || 0) > s.at ? 'Carry on' : 'Skip'}</button><button type="button" class="xb" data-a="idk2">I don’t get it</button><button type="button" class="xb main" data-a="chk2">Check now</button></footer></div>`;
     $$('.xq', app).forEach(e => wire(s, e)); wireBook(s, p, sec, [n], p + sec);
-    inkOff(); $('[data-a=x]', app).onclick = () => { keep(1); G.pastPapers(); }; $('[data-a=chk2]', app).onclick = () => check(n); $('[data-a=idk2]', app).onclick = () => stuck(n); $('[data-a=skip]', app).onclick = () => { if (last) return quickDone(); s.at++; keep(1); quickView(); };
+    inkOff(); $('[data-a=x]', app).onclick = () => { keep(1); G.pastPapers(); }; $('[data-a=chk2]', app).onclick = () => check(n); $('[data-a=idk2]', app).onclick = () => stuck(n); $('[data-a=skip]', app).onclick = () => { if (!s.ck[n] && !hd(s, n) && !(s.sk && s.sk[n])) { s.sk = s.sk || {}; s.sk[n] = 1; keepTry(s, n, 'skip'); } quickOn(s.at); }; quickRow(s);
     paint(); run();
   }
   function quickDone() { const s = sit(), T = s.L.filter(n => s.ck[n] && !hd(s, n)), got = sum(T.map(n => s.mk[n])); leave(); s.ph = 'done'; s.pay = T.length ? 1 + Math.ceil(got / 2) : 0; keep(1); quickEnd(); if (s.pay) G.earn(s.pay, $('.xbig', app)); }
@@ -315,6 +336,7 @@
     L.forEach(n => G.prac.note(qid(s.p, n), s.mk[n] || 0, src(s.p).qs[n].m, !!old || !!(s.nt && s.nt[n]))); s.ph = 'done'; delete s.todo;
     if (old) { old.got = got; } else { const first = !S().log.some(x => x.p === s.p && x.sec === s.sec); S().log.push({ id: s.id, p: s.p, sec: s.sec, got, max, day: G.day() }); S().log = S().log.slice(-40); s.pay = first && L.length > 4 ? 5 + Math.ceil(got / 2) : L.length > 4 ? 5 : 1 + Math.ceil(got / 2); }
     keep(1); result(); if (!old) G.earn(s.pay, $('.xbig', app));
+    (async () => { let D; try { if (s.ik) D = await G.ink.load('x' + s.id); } catch (e) { /* no handwriting */ } for (const n of L) if (has(s, n)) await keepTry(s, n, 'done', D); })();
   }
   const table = (s, by) => { const o = {}; tried(s).forEach(n => by(n).forEach(k => { o[k] = o[k] || [0, 0]; o[k][0] += s.mk[n] || 0; o[k][1] += src(s.p).qs[n].m; })); return o; };
   const topics = s => table(s, n => G.qMeta(qid(s.p, n)).t), tname = t => (G.TOPICS.find(x => x.id === t) || {}).name || { 2.4: 'Making financial decisions', 2.5: 'Making human resource decisions' }[t] || '';

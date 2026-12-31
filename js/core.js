@@ -28,12 +28,14 @@
     catch (e) { G.canStore = false; }
   };
   const sumOf = s => { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h.toString(36); };
-  G.exportCode = () => { const j = unescape(encodeURIComponent(JSON.stringify(G.S))); const b = btoa(j); return 'RDM1-' + sumOf(b) + '-' + b; };
+  /* what old screens looked like stays on this device: it would make the save code very long */
+  const noPic = (k, v) => k === 'hh' ? undefined : v;
+  G.exportCode = () => { const j = unescape(encodeURIComponent(JSON.stringify(G.S, noPic))); const b = btoa(j); return 'RDM1-' + sumOf(b) + '-' + b; };
   G.importCode = code => {
     /* spaces, quotes or other words copied with it do not matter */
     const m = String(code).replace(/[^A-Za-z0-9+/=-]+/g, '').match(/RDM1-([a-z0-9]+)-([A-Za-z0-9+/]+=*)/);
     if (!m || sumOf(m[2]) !== m[1]) return false;
-    try { const o = JSON.parse(decodeURIComponent(escape(atob(m[2])))); G.S = pour(fresh(), o); newOn(); G.save(); return true; } catch (e) { return false; }
+    try { const o = JSON.parse(decodeURIComponent(escape(atob(m[2]))), noPic); G.S = pour(fresh(), o); newOn(); G.save(); return true; } catch (e) { return false; }
   };
   G.wipe = () => { const l = G.S.set.look; G.S = fresh(); G.S.set.look = l; G.town && G.town.settle(); G.save(); };
   G.day = () => { const d = new Date(Date.now() + (G.dayShift || 0) * 864e5); return Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / 864e5); };

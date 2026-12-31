@@ -1,0 +1,17 @@
+/* going back: the row of small numbers, My questions, and looking at an old try */
+.nums{flex:none;display:flex;align-items:center;gap:8px;padding:0 0 6px;min-width:0}.nums .nback{flex:none;min-height:44px;padding:6px 8px;font-size:16.5px}.nums .nback[disabled]{opacity:.4}
+.nrow{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0;padding:3px;scrollbar-width:none}.nrow::-webkit-scrollbar{display:none}
+.nq{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:44px;height:46px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:16px;line-height:1.05;padding:0 4px}.nq b{font-weight:750}.nq i{font-style:normal;font-size:14px;line-height:1;min-height:14px;font-weight:700}
+.nq.ok{background:var(--green)}.nq.part,.nq.no{background:var(--warnbg)}.nq.help{background:var(--hintbg)}.nq.skip{background:var(--wet)}.nq.now{border-color:var(--ink);border-width:3px}
+.tries{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;background:var(--fact);color:var(--ink);border-radius:13px;padding:10px 13px;font-size:18px;line-height:1.35}
+.seg.s2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mfil{display:flex;flex-wrap:wrap;gap:8px}.mfil .btn{min-height:46px;padding:8px 13px 10px;font-size:16px}.mfil .on{background:var(--solid);color:var(--on)}
+.mql{display:grid;gap:9px;margin-top:6px}.mq{display:flex;gap:7px;align-items:stretch}.mqb{flex:1;min-width:0;text-align:left;border:0;background:var(--card);color:var(--ink);border-radius:14px;padding:10px 13px;box-shadow:0 2px 0 var(--line);display:grid;gap:4px;font-size:17px;line-height:1.35}.mqb small{color:var(--sub);font-size:15px}.mqq{overflow-wrap:anywhere}
+.mqr{justify-self:start;border-radius:9px;padding:2px 9px;font-size:15px;font-weight:700;background:var(--wet);color:var(--ink)}.mqr.ok{background:var(--green)}.mqr.part,.mqr.no{background:var(--warnbg)}.mqr.help{background:var(--hintbg)}
+.mstar{flex:none;width:58px;border:0;border-radius:14px;background:var(--card);color:var(--ink);box-shadow:0 2px 0 var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center}.mstar i{font-style:normal;font-size:25px;line-height:1.1;color:var(--sun-d)}.mstar small{font-size:14px}
+.wksh img{max-width:100%}
+@media (max-height:520px){.nq{height:40px}.nums{padding-bottom:2px}}
+/* the same row on the exam pages: black, white and grey */
+.xm>.nums{padding:6px 12px 2px;background:var(--xpg,var(--card))}.xm .nq,.xm .nq.ok,.xm .nq.part,.xm .nq.no,.xm .nq.help,.xm .nq.skip{background:none;border-color:currentColor;border-width:1px;border-radius:4px;color:inherit}.xm .nq.now{border-width:3px}.xm .nback{color:inherit}
+/* an old question in a round: to read, not to tap */
+.olds{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}.olds button,.olds input,.olds textarea{pointer-events:none;opacity:1;animation:none}.olds2{border-top:3px solid var(--line);padding-top:10px;display:grid;gap:10px}

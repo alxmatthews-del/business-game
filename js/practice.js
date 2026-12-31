@@ -129,11 +129,12 @@
   G.practice = async function () {
     G.ui.stop(); await P.load(); if (P.stale) { G.ui.sheet('Topic practice', '<p class="say">The game has been updated, so it’s sorting your papers again. It only does this once. It can take up to a minute.</p><p class="job pt" aria-live="polite"></p>'); await P.tidy((i, n) => { const e = $('.pt', app); if (e) e.textContent = `Paper ${i + 1} of ${n}`; }); }
     const n = P.count(), c = S().cur, weak = G.weakTopic(), back = dueNow();
-    G.ui.sheet('Topic practice', `<p class="job">There’s no timer, and you can stop at any time. If you’re stuck, tap <b>I don’t get it</b>.</p>` + (c ? `<button type="button" class="btn main xtr" data-a="on">Carry on<small>${tfull(c.t)}</small></button>` : '') + `<button type="button" class="btn ${c ? '' : 'main'} xtr" data-a="pick">Choose a topic for me<small>Your weakest so far: ${tfull(weak)}</small></button>` + (back.length ? `<button type="button" class="nbtn" data-a="back"><span>Try these again: ${qs(back.length)}</span><span class="d" style="background:var(--amber)">Today</span></button>` : '')
+    G.ui.sheet('Topic practice', `<p class="job">There’s no timer, and you can stop at any time. If you’re stuck, tap <b>I don’t get it</b>.</p>` + (c ? `<button type="button" class="btn main xtr" data-a="on">Carry on<small>${tfull(c.t)}</small></button>` : '') + `<button type="button" class="btn ${c ? '' : 'main'} xtr" data-a="pick">Choose a topic for me<small>Your weakest so far: ${tfull(weak)}</small></button>` + (G.tries.count() ? `<button type="button" class="nbtn" data-a="mine"><span>My questions<br><small>Look at old ones and try them again</small></span><span class="d" style="background:var(--price)">${G.tries.count()}</span></button>` : '') + (back.length ? `<button type="button" class="nbtn" data-a="back"><span>Try these again: ${qs(back.length)}</span><span class="d" style="background:var(--amber)">Today</span></button>` : '')
       + `<div class="tcard"><div class="h"><b>Choose a topic</b></div>${TOP.map(t => `<button type="button" class="nbtn" data-t="${t}"><span><b>${tfull(t)}</b>: ${qs(pool(t, 'mix', 'all').length)}<br><small>${topicOf(t).about}</small></span></button>`).join('')}<button type="button" class="nbtn" data-t=""><span><b>All topics</b>: ${qs(pool(null, 'mix', 'all').length)}</span></button></div>`
       + `<div class="tcard"><div class="h"><b>My papers</b></div><p class="job">${n ? `${n} paper${n === 1 ? '' : 's'} added. Real questions are mixed in and labelled.` : 'These are all new questions, written like the real exam. Add your past papers to get the real ones too.'}</p><button type="button" class="btn" data-a="add">${n ? 'See my papers' : 'Add my papers'}</button></div>`);
     $$('[data-t]', app).forEach(b => b.onclick = () => b.dataset.t ? smaller(b.dataset.t) : marks(null)); $('[data-a=add]', app).onclick = () => P.page(G.practice);
     if (c) $('[data-a=on]', app).onclick = resume; if (back.length) $('[data-a=back]', app).onclick = () => begin(null, 'back');
+    const mq = $('[data-a=mine]', app); if (mq) mq.onclick = () => { S().my = 0; G.tries.page(); };
     $('[data-a=pick]', app).onclick = () => { G.toast(tfull(weak)); begin(weak, 'mix'); };
   };
   /* the parts of one topic, by name */
@@ -159,13 +160,13 @@
     const w = A.map(id => { const m = meta(id), l = L[id]; let v = Math.random() * 3; if (due.has(id)) v += 6; if (l) v -= 1.5 * l.n + (l.day === d ? 4 : 0); if (rec.slice(-8).includes(id)) v -= m.mk ? 2 : 20; if (f === 'mix' && lm && m.c === lm.c) v -= 2; if (last && isReal(id) !== isReal(last)) v += .8; if (f === 'mix') v -= m.m >= 9 ? 1.4 : m.m === 6 ? .5 : 0; return [v, id]; }).sort((a, b) => b[0] - a[0]);
     return w[0][1];
   }
-  function begin(t, f) { S().t = t; S().f = f; S().set = 0; nextQ(t, f); }
+  function begin(t, f) { S().t = t; S().f = f; S().set = 0; delete S().hold; delete S().look; nextQ(t, f); }
   function nextQ(t, f) { const id = swap(choose(t, f), t); if (!id) { G.toast('You’ve done all of these for now.'); S().cur = null; G.save(); return G.practice(); } const s = S(); s.t = t; s.f = f; s.cur = { t, f, id, seed: G.seed(), ph: '', a: null }; s.rec = (s.rec || []).concat(id).slice(-12); G.save(); view(); }
-  function resume() { const c = S().cur; S().t = c.t; S().f = c.f; if (!meta(c.id) || !ready(c.id)) return nextQ(c.t, c.f); view(); }
+  function resume() { if (S().look && G.tries.last(S().look.k)) return lookBack(); const c = S().cur; if (!c) return G.practice(); S().t = c.t; S().f = c.f; if (!meta(c.id) || !ready(c.id)) return nextQ(c.t, c.f); view(); }
 
   /* ---------------- the question screen ---------------- */
   let Q = null, el = null;
-  const keep = () => G.save(), cur = () => S().cur;
+  let old = null; const keep = () => G.save(), cur = () => old || S().cur;
   const face = ['cat', 'duck', 'dot', 'goose', 'mole', 'hedge', 'rabbit', 'fox'];
   const scene = (mood, line) => { G.pic(el.stage, [{ a: Q.id[0] === 'g' ? 'cat' : face[Math.abs(cur().seed) % face.length], m: mood || 'ok', umb: ['sky', 'dot'], say: line, h: 92 }]); requestAnimationFrame(() => G.fitPic(el.stage)); };
   const main = (t, fn, off) => { const r = $('.r', el.foot); if (!t) { r.innerHTML = ''; return; } r.innerHTML = '<button type="button" class="btn main"></button>'; const b = $('.btn', r); b.textContent = t; b.disabled = !!off; b.onclick = fn; };
@@ -181,23 +182,54 @@
   function frame(sub, flat, see) {
     const c = cur(), k = (S().set || 0) % 5; el = G.ui.shell(`${sub ? '' : `Question ${k + 1} of 5`}`, (k + .3) / 5); if (sub) $('.lt', app).textContent = sub === 'Done' ? `Question ${(k + 4) % 5 + 1} of 5 done` : sub === '5 of 5' ? '5 questions done' : sub;
     G.world.view('step', $('.stage', app).getBoundingClientRect().bottom - 20, -900 + 220 * k, .36); if (flat !== false) $('.scr', app).classList.add('flat'); $('.scr', app).classList.add('prac'); G.ui.observe(el); document.body.classList.toggle('calm', G.calm());
-    $('[data-a=home]', app).onclick = () => { keep(); G.practice(); }; $('[data-a=home]', app).setAttribute('aria-label', 'Save and go back'); $('[data-a=help]', app).onclick = askHelp; if (sub !== 'Done' && sub !== '5 of 5') withStory(see);
+    $('[data-a=home]', app).onclick = () => { keep(); G.practice(); }; $('[data-a=home]', app).setAttribute('aria-label', 'Save and go back'); $('[data-a=help]', app).onclick = askHelp; if (sub !== 'Done' && sub !== '5 of 5') withStory(see); numbers();
   }
+  /* Back, and a small number for each question I've done today */
+  function numbers() {
+    const L = G.tries.today(), c = S().cur, look = S().look, mine = look && look.from === 'mine'; if (mine) return;
+    const at = look ? L.indexOf(look.k) : c ? L.indexOf(G.tries.key(c.id, c.seed)) : -1, N = L.map(k => ({ st: G.tries.state(G.tries.last(k)) })), fresh = c && !L.includes(G.tries.key(c.id, c.seed)); if (!L.length || (L.length === 1 && at === 0 && !look)) return; if (fresh) N.push({ st: '' });
+    const i = at < 0 ? N.length - 1 : at, go = j => j === i ? 0 : j >= L.length ? carryOn() : G.prac.look(L[j]); el.panel.insertBefore(G.tries.row(N, i, go, i > 0 ? () => go(i - 1) : null), el.inn);
+  }
+  /* the next question, or back to where I was if this was a second try */
+  function onward() { const s = S(), c = s.cur; if (c && c.again) return carryOn(); nextQ(c.t, c.f === 'back' && !dueNow().length ? 'mix' : c.f); }
+  function carryOn() { const s = S(), from = s.look ? s.look.from : s.cur && s.cur.from; old = null; delete s.look; if (s.cur && s.cur.again) { s.cur = s.hold || null; delete s.hold; } keep(); G.snd('tick'); if (from === 'mine') return G.tries.page(); if (s.cur) view(); else G.practice(); }
+
+  /* ---------------- looking at an old question ---------------- */
+  G.prac.look = (key, from) => { const s = S(); s.look = { k: key, from: from || '' }; keep(); lookBack(); };
+  async function lookBack() {
+    await P.load(); const s = S(), k = s.look.k, L = G.tries.of(k), t0 = L[Math.min(L.length - 1, s.look.i === undefined ? L.length - 1 : s.look.i)] || G.tries.list().find(t => G.tries.key(t.id, t.seed) === k); if (!t0 || !ready(t0.id)) { delete s.look; return G.practice(); }
+    G.ui.stop(); old = t0; Q = G.question(t0.id, t0.seed); const q = Q, c = t0, skip = c.k === 'skip', help = c.k === 'help', blank = c.old || (c.a === undefined || c.a === null || c.a === '' || (Array.isArray(c.a) && !c.a.some(Boolean)));
+    frame('Looking back', true, 1); scene('ok', skip ? 'You skipped this one.' : help ? 'We did this one together.' : 'Here’s your answer.');
+    const own = q.kind === 'write' ? `<div class="cmp"><div class="slate ansm"><b>Your answer</b>${c.pap ? '<p>You wrote this one on paper.</p>' : blank ? `<p>${c.old ? 'This one is from before the game kept your answers.' : skip ? 'You skipped it.' : help ? 'You learned this one with help.' : 'You left it blank.'}</p>` : c.a.split(/\n+/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('')}</div><div>${scheme(q)}</div></div>` : (blank && !skip && !help ? `<p class="job">${c.old ? 'This one is from before the game kept your answers.' : 'You wrote this one by hand.'}</p>` : '') + marked(q, c, !blank);
+    el.inn.innerHTML = tagRow(q) + (q.odd ? '<div class="ppic xodd">Opening your paper…</div>' : words(q)) + pics(q) + (L.length > 1 ? G.tries.line(L) + `<div class="seg s${Math.min(3, L.length)} tsel" role="group" aria-label="Which try">${L.slice(-3).map((t, i) => { const j = L.length - Math.min(3, L.length) + i; return `<button type="button" data-j="${j}" class="${t === t0 ? 'on' : ''}">${j ? j === L.length - 1 ? 'Newest try' : `Try ${j + 1}` : 'First try'}</button>`; }).join('')}</div>` : '') + (help || skip || c.old && !c.max ? '' : dots(c.got, c.max)) + '<div class="hwr"></div>' + own + (q.real && q.kind !== 'write' && q.start && c.got < c.max ? `<p class="job">${esc(q.start)}</p>` : '');
+    zoom(el.inn); if (q.odd) P.crop(meta(q.id).p, meta(q.id).n).then(X => { const d = $('.xodd', app); if (d) { d.innerHTML = ''; X.forEach(x => { x.style.width = '100%'; d.appendChild(x); }); } }).catch(() => 0);
+    $$('[data-j]', el.inn).forEach(b => b.onclick = () => { s.look.i = +b.dataset.j; keep(); G.snd('tick'); lookBack(); }); if (c.src) hand(c); else workShot();
+    row(starBtn(), q.real && ['See it in the paper', seePaper]); const again = () => redo(k, t0);
+    $('[data-a=help]', app).outerHTML = '<button type="button" class="btn quiet" data-a="on2"></button>'; const b2 = $('[data-a=on2]', app), good = c.k === 'done' && c.got >= c.max, on = s.look.from === 'mine' ? 'Back to my questions' : 'Carry on';
+    b2.textContent = good ? 'Answer it again' : on; b2.onclick = good ? again : carryOn; main(good ? on : 'Answer it again', good ? carryOn : again); G.ui.refit(el);
+  }
+  /* pictures of what I wrote with the Pencil on a paper */
+  async function hand(t) { const box = $('.hwr', el.inn); try { const L = await G.exam.hand(t); if (!box.isConnected || !L.length) return; box.innerHTML = '<div class="slate wksh"><b>What you wrote</b></div>'; L.forEach(c => { const i = h('<img alt="What you wrote">'); i.src = c.toDataURL('image/png'); box.firstChild.appendChild(i); }); G.ui.refit(el); } catch (e) { /* the paper isn't here any more */ } }
+  /* a clean try. The old one is kept */
+  function redo(k, t) { const s = S(), from = s.look && s.look.from, fixed = !/^[sg]:/.test(t.id); if (s.cur && !s.cur.again) s.hold = s.cur; old = null; delete s.look; const m = meta(t.id); s.cur = { t: (s.hold || {}).t || m.t[0], f: (s.hold || {}).f || 'mix', id: t.id, seed: fixed && !isReal(t.id) ? G.seed() : t.seed, ph: '', a: null, again: 1, from: from || '', tn: G.tries.of(k).length + 1 }; keep(); G.snd('tick'); view(); }
+  const starBtn = () => { const c = cur(), k = G.tries.key(c.id, c.seed), on = G.tries.star(k); return [on ? '★ I want to redo this' : '☆ I want to redo this', e => { const n = !G.tries.star(k); G.tries.star(k, n); G.snd('tick'); e.currentTarget.textContent = n ? '★ I want to redo this' : '☆ I want to redo this'; }]; };
+  const record = (kind, got) => { const c = S().cur; return G.tries.add({ id: c.id, seed: c.seed, k: kind, got: got || 0, max: Q.m, a: c.a === null ? undefined : c.a, w: c.w, pap: c.pap ? 1 : undefined, tn: c.tn }); };
+
   function view() {
-    const c = cur(); G.ui.stop(); Q = G.question(c.id, c.seed); if (!Q) return nextQ(c.t, c.f);
+    old = null; delete S().look; const c = cur(); G.ui.stop(); Q = G.question(c.id, c.seed); if (!Q) return nextQ(c.t, c.f);
     if (c.hp) return helpView();
     if (c.ph === 'mark') return markView(); if (c.ph === 'done') return doneView();
     askView();
   }
-  const skipBtn = () => ['Skip this question', () => { G.snd('tick'); const c = cur(); nextQ(c.t, c.f); }];
+  const skipBtn = () => cur().again ? ['Go back to where I was', carryOn] : ['Skip this question', () => { G.snd('tick'); const c = cur(); if (c.ph === 'ask') record('skip'); nextQ(c.t, c.f); }];
   /* squared paper beside the question */
-  const wkDoc = () => `p${cur().id}.${cur().seed}`, workBtn = () => ['Working out', () => G.ink.pad(wkDoc(), words(Q))];
+  const wkDoc = () => `p${cur().id}.${cur().seed}${cur().tn ? '.' + cur().tn : ''}`, workBtn = () => ['Working out', () => G.ink.pad(wkDoc(), words(Q))];
   const workShot = () => { const on = el.inn; G.ink.shot(wkDoc()).then(c => { if (!c || !on.isConnected) return; const b = h('<div class="slate wksh"><b>Your working out</b><img alt="Your working out"></div>'); $('img', b).src = c.toDataURL('image/png'); on.appendChild(b); G.ui.refit(el); }).catch(() => 0); };
   /* "I don't get it": a hint, or be taught how to do this very question */
   const hint = () => { cur().hp = 1; keep(); helpView(); };
-  const teachMe = () => { const c = cur(), id = c.id; delete c.hp; keep(); if (!G.teach.open(Q, { seed: c.seed, next: 'Next question', learned: () => { G.prac.helped(id); c.hd = 1; keep(); }, back: seen => { if (seen && !c.hd) { G.prac.helped(id); c.hd = 1; keep(); } view(); }, done: () => { S().n = (S().n || 0) + 1; S().set = (S().set || 0) + 1; nextQ(c.t, c.f === 'back' && !dueNow().length ? 'mix' : c.f); } })) hint(); };
+  const teachMe = () => { const c = cur(), id = c.id; delete c.hp; keep(); if (!G.teach.open(Q, { seed: c.seed, next: 'Next question', learned: () => { G.prac.helped(id); c.hd = 1; keep(); }, back: seen => { if (seen && !c.hd) { G.prac.helped(id); c.hd = 1; keep(); } view(); }, done: () => { if (c.ph !== 'done') record(c.hd ? 'help' : 'skip'); if (!c.again) { S().n = (S().n || 0) + 1; S().set = (S().set || 0) + 1; } onward(); } })) hint(); };
   const askHelp = () => G.teach.choose(G.teach.typeOf(Q), hint, teachMe);
-  const extras = () => [workBtn(), Q.real && ['See it in the paper', seePaper], skipBtn()];
+  const extras = () => [workBtn(), Q.real && ['See it in the paper', seePaper], starBtn(), skipBtn()];
   async function seePaper() { G.pop('<h3>In your paper</h3><div class="ppic">Opening…</div>' + G.look.btn('btn')); G.look.sync(); const go = async () => { try { const c = await P.crop(meta(Q.id).p, meta(Q.id).n); const d = $('#pop .ppic'); if (d) { d.innerHTML = ''; c.forEach(x => { const b = h('<button type="button" class="xfig" data-zoom="1"><span class="xin"><img alt="This question in your paper"></span><small>Tap to zoom</small></button>'); $('img', b).src = x.toDataURL('image/png'); d.appendChild(b); }); zoom(d); } } catch (e) { const d = $('#pop .ppic'); if (d) d.textContent = 'I couldn’t open that page. Try closing the game and opening it again.'; } }; const d0 = $('#pop .ppic'); if (d0) G.look.live(d0, go); await go(); }
 
   const parse = s => { const t = String(s).replace(/[£$€%,\s]/g, '').replace(/[−–]/g, '-').replace(/[a-z]+$/i, ''); return /^\(?-?\d*\.?\d+\)?$/.test(t) ? (/^\(/.test(t) ? -1 : 1) * parseFloat(t.replace(/[()]/g, '')) : null; };
@@ -250,16 +282,22 @@
   G.schemeHTML = scheme;
   const work = q => q.work && q.work.length ? `<div class="wrk">${q.work.map(w => `<div><b>${T(w[0])}</b><span>${T(w[1])}</span></div>`).join('')}</div>` : '';
   const dots = (got, m) => `<div class="mdots" aria-label="${got} of ${m} marks">${Array.from({ length: m }, (_, i) => `<i class="${i < got ? 'on' : ''}">${i < got ? '✓' : ''}</i>`).join('')}<b>${got} of ${m}</b></div>`;
-  function markView() {
-    const c = cur(), q = Q; if (q.kind === 'write') return selfMark(); frame('Marks', true); const got = c.auto, full = got === q.m; scene(full ? 'happy' : 'ok', full ? 'That’s right!' : got ? 'Nearly right!' : 'Not quite.');
-    let html = dots(got, q.m);
-    if (q.kind === 'mc') { html += `<div class="opts">${q.opts.map((o, i) => { const l = 'ABCDE'[i], ok = q.ans.includes(l), mine = c.a.includes(l); return ok || mine ? `<div class="opt ${ok ? 'ok' : 'no'}" style="animation:none"><span class="l">${l}</span><span>${esc(o)}<small class="wy">${ok ? (mine ? 'Right. 1 mark.' : 'This is the right answer.') : `You picked this. ${q.why && q.why[i] ? G.plain(q.why[i]) : 'This answer is wrong.'}`}</small></span></div>` : ''; }).join('')}</div>`; if (q.real) html += scheme(q); if (!full && q.start) html += `<p class="job">${esc(q.start)}</p>`; }
+  /* my answer next to the right one. has1: there is an answer to show */
+  function marked(q, c, has1) {
+    const got = c.auto === undefined ? c.got || 0 : c.auto, full = got === q.m;
+    let html = '';
+    if (q.kind === 'mc') { html += `<div class="opts">${q.opts.map((o, i) => { const l = 'ABCDE'[i], ok = q.ans.includes(l), mine = has1 && c.a.includes(l); return ok || mine ? `<div class="opt ${ok ? 'ok' : 'no'}" style="animation:none"><span class="l">${l}</span><span>${esc(o)}<small class="wy">${ok ? (mine ? 'Right. 1 mark.' : 'This is the right answer.') : `You picked this. ${q.why && q.why[i] ? G.plain(q.why[i]) : 'This answer is wrong.'}`}</small></span></div>` : ''; }).join('')}</div>`; if (q.real) html += scheme(q); if (!full && q.start) html += `<p class="job">${esc(q.start)}</p>`; }
     else {
       const f = v => (v < 0 ? '−' : '') + (q.pre || '') + (q.dp || (q.pre && !Number.isInteger(v)) ? Math.abs(v).toFixed(2) : G.num(Math.abs(v))) + (q.unit ? (q.unit === '%' ? '%' : ' ' + q.unit) : ''), vals = [].concat(q.ans), names = vals.length > 1 ? ['Gap (i)', 'Gap (ii)'] : ['Answer'];
-      html += vals.map((v, i) => { const mine = parse(c.a[i]), ok = G.numRight(mine, v, q); return `<div class="opt ${ok ? 'ok' : 'no'}" style="animation:none"><span>${names[i]}: ${esc(f(v))}<small class="wy">${ok ? (vals.length > 1 ? 'Right. 1 mark.' : `Right. ${q.m === 1 ? '1 mark' : `All ${q.m} marks`}.`) : `You wrote ${esc((q.pre || '') + c.a[i].replace(/£/g, '') + (q.unit === '%' ? '%' : ''))}.`}</small></span></div>`; }).join('');
-      if (!full && vals.length === 1) { const m = (q.wrong || []).find(w => G.numRight(parse(c.a[0]), w[0], { tol: .02 })); if (m) html += `<div class="steps"><div class="s"><em>What you did</em><span>${T(m[1])}</span></div><div class="s"><em>What to change</em><span>${T(m[2])}</span></div></div>`; }
+      html += vals.map((v, i) => { const mine = has1 ? parse(c.a[i]) : null, ok = has1 && G.numRight(mine, v, q); if (!has1) return `<div class="opt ok" style="animation:none"><span>${names[i]}: ${esc(f(v))}<small class="wy">This is the right answer.</small></span></div>`; return `<div class="opt ${ok ? 'ok' : 'no'}" style="animation:none"><span>${names[i]}: ${esc(f(v))}<small class="wy">${ok ? (vals.length > 1 ? 'Right. 1 mark.' : `Right. ${q.m === 1 ? '1 mark' : `All ${q.m} marks`}.`) : `You wrote ${esc((q.pre || '') + String(c.a[i] || 'nothing').replace(/£/g, '') + (q.unit === '%' ? '%' : ''))}.`}</small></span></div>`; }).join('');
+      if (has1 && !full && vals.length === 1) { const m = (q.wrong || []).find(w => G.numRight(parse(c.a[0]), w[0], { tol: .02 })); if (m) html += `<div class="steps"><div class="s"><em>What you did</em><span>${T(m[1])}</span></div><div class="s"><em>What to change</em><span>${T(m[2])}</span></div></div>`; }
       html += work(q) + (q.gg && q.html ? `<div class="xg">${q.html(4)}</div>` : '') + (q.real ? scheme(q) : '') + (q.end && full ? `<p class="job">${esc(q.end)}</p>` : '');
     }
+    return html;
+  }
+  function markView() {
+    const c = cur(), q = Q; if (q.kind === 'write') return selfMark(); frame('Marks', true); const got = c.auto, full = got === q.m; scene(full ? 'happy' : 'ok', full ? 'That’s right!' : got ? 'Nearly right!' : 'Not quite.');
+    const html = dots(got, q.m) + marked(q, c, 1);
     el.inn.innerHTML = html; zoom(el.inn); workShot();
     if (!full && q.kind === 'num' && q.m === 2) { el.inn.insertAdjacentHTML('beforeend', `<div class="slate">${say('Did you write the **right sum** in your working? If you did, you still get 1 mark.', 'small')}<div class="opts two"><button type="button" class="opt" data-w="1">Yes, 1 mark</button><button type="button" class="opt" data-w="0">No</button></div></div>`); $$('[data-w]', el.inn).forEach(b => b.onclick = () => finish(+b.dataset.w)); main(null); }
     else main('Next', () => finish(got));
@@ -300,17 +338,25 @@
   const swap = (id, t) => { const L = S().log, l = L[id]; if (!l || !l.hp || l.n || !(l.back || []).some(x => x <= G.day())) return id; const m = meta(id), A = pool(null, 'mix', 'all').filter(x => { const y = meta(x); return !L[x] && y.c === m.c && y.m === m.m && y.t.some(z => m.t.includes(z)) && (!t || has(y, t)); }); if (!A.length) return id; l.back = l.back.filter(x => x > G.day()); if (!l.back.length) delete l.back; return G.rng(G.seed()).pick(A); };
   G.practise = (t, f) => begin(t, f || 'mix');
   function finish(got, how) {
-    const c = cur(), s = S(), { first, low } = c.hd ? { first: 0, low: false } : G.prac.note(c.id, got, Q.m); if (!c.hd) G.teach.mark(G.teach.typeOf(Q), got, Q.m);
-    const pay = c.hd ? 1 : got ? (first ? 2 : 1) + Math.ceil(got / 2) : 1; c.ph = 'done'; c.got = got; c.pay = pay; c.low = low; s.n = (s.n || 0) + 1; s.set = (s.set || 0) + 1; G.earn(pay, $('.mdots,.mkv,.mrow', app) || $('.panel', app)); keep(); setTimeout(doneView, how || G.calm() ? 0 : 380);
+    const c = cur(), s = S(); record(c.hd ? 'help' : 'done', got); const { first, low } = c.hd ? { first: 0, low: false } : G.prac.note(c.id, got, Q.m); if (!c.hd) G.teach.mark(G.teach.typeOf(Q), got, Q.m);
+    const pay = c.hd || c.again ? 1 : got ? (first ? 2 : 1) + Math.ceil(got / 2) : 1; c.ph = 'done'; c.got = got; c.pay = pay; c.low = low; if (!c.again) { s.n = (s.n || 0) + 1; s.set = (s.set || 0) + 1; } G.earn(pay, $('.mdots,.mkv,.mrow', app) || $('.panel', app)); keep(); setTimeout(doneView, how || G.calm() ? 0 : 380);
   }
   function doneView() {
-    const c = cur(); if (!c) return; if (!$('.prac', app) && app.children.length && !el) return; const end = (S().set || 0) % 5 === 0 && S().set, n = Q.r && G.nights[Q.r]; S().set = S().set || 0; frame(end ? '5 of 5' : 'Done', false); if (end) $('.bar i', app).style.width = '100%';
+    const c = cur(); if (!c) return; if (c.again) return againDone(); if (!$('.prac', app) && app.children.length && !el) return; const end = (S().set || 0) % 5 === 0 && S().set, n = Q.r && G.nights[Q.r]; S().set = S().set || 0; frame(end ? '5 of 5' : 'Done', false); if (end) $('.bar i', app).style.width = '100%';
     scene(c.low ? 'ok' : 'happy', c.hd ? 'You learned how to do it.' : c.low ? 'You’ll get to try it again.' : end ? 'You’ve done 5 questions!' : 'Well done!');
     el.inn.innerHTML = dots(c.got, Q.m) + say(c.hd ? '**Learned with help.** It isn’t counted as right or wrong. One like it will come back another day.' : c.low ? 'You’ll get this question again on **another day**. Trying again helps you remember it.' : c.got === Q.m ? 'Full marks!' : 'You got most of the marks.', 'center') + `<p class="center">${T(`{g:+${gbp(c.pay)}|into your savings}`)}</p>` + (n ? `<button type="button" class="nbtn" data-a="learn"><span>Learn this topic: ${n.title}<br><small>${G.nightLabel(n)}</small></span><span class="d" style="background:var(--price)">Play</span></button>` : '');
     if (c.low && (c.of || (c.of = G.teach.offer(G.teach.typeOf(Q)) ? 1 : 0))) { const b = h(G.teach.offerHTML); $('.mdots', el.inn).after(b); $('.btn', b).onclick = teachMe; }
     const l = $('[data-a=learn]', app); if (l) l.onclick = () => { S().cur = null; keep(); G.open(Q.r); };
     $('[data-a=help]', app).outerHTML = '<button type="button" class="btn" data-a="stop">Stop here</button>'; $('[data-a=stop]', app).onclick = () => { S().cur = null; keep(); G.home(); };
     main(end ? '5 more questions' : 'Next question', () => { const f = c.f === 'back' && !dueNow().length ? 'mix' : c.f; if (f !== c.f) G.toast('You’ve done them all. Here are some new ones.'); nextQ(c.t, f); });
+  }
+
+  /* a second try is finished: both tries, side by side in words. Then back to my place */
+  function againDone() {
+    const c = cur(), k = G.tries.key(c.id, c.seed), L = G.tries.of(k), a = L[0], up = !c.hd && a && a.k === 'done' && c.got > a.got; if (!$('.prac', app) && app.children.length && !el) return; frame('Done', false); scene(up || c.got === Q.m ? 'happy' : 'ok', c.hd ? 'You learned how to do it.' : up ? 'That’s better than last time!' : c.got === Q.m ? 'Full marks!' : 'Good. You tried again.');
+    el.inn.innerHTML = (c.hd ? '' : dots(c.got, Q.m)) + G.tries.line(L) + say(c.low && !c.hd ? 'You’ll get this question again on **another day**.' : 'Your old answer is still saved.', 'center') + `<p class="center">${T(`{g:+${gbp(c.pay)}|into your savings}`)}</p>`;
+    $('[data-a=help]', app).outerHTML = '<button type="button" class="btn quiet" data-a="see">See both tries</button>'; $('[data-a=see]', app).onclick = () => { const f = c.from; s2(); G.prac.look(k, f); }; const s2 = () => { const s = S(); s.cur = s.hold || null; delete s.hold; };
+    main(c.from === 'mine' ? 'Back to my questions' : 'Carry on', carryOn);
   }
 
   /* ---------------- "I don't get it", one step at a time ---------------- */

@@ -81,7 +81,8 @@
 
   G.run = function () {
     const c = G.S.cur; if (!c) return G.home();
-    const n = G.nights[c.n], e = c.q[c.at]; if (!e) { G.S.cur = null; G.save(); return G.home(); }
+    if (c.look !== undefined && c.look !== null) return lookRound(c); if (c.re && c.re.end) return bothTries(c);
+    const n = G.nights[c.n], e = c.re ? c.re.e : c.q[c.at]; if (!e) { G.S.cur = null; G.save(); return G.home(); }
     if (e.v) return special(e, c, n);
     let s, skill = null, r = G.rng(e.seed || 1);
     if (e.w) { return showWay(e.w, () => advance(), c); }
@@ -90,18 +91,54 @@
     const left = c.q.length - c.at - 1, el = shell(`${left} step${left === 1 ? '' : 's'} left`, c.at / (c.q.length - 1));
     G.world.view('step', $('.stage', app).getBoundingClientRect().bottom - 20, s.cam === undefined ? -900 : s.cam, s.ph === 'problem' ? .28 : .42);
     observe(el);
-    const isQ = !!skill && !raw0(e, n).guided && s.ph !== 'learn';
+    const isQ = !!skill && !raw0(e, n).guided && s.ph !== 'learn'; if (isQ) rowOf(c, el);
     const W = G.W[s.type]; if (!W) { console.error('No activity called ' + s.type); return; }
     ctx = make(el, s, r, e, c, n, skill, isQ); G.now = { s, ctx, skill, e };
     document.body.classList.toggle('calm', G.calm());
     W(s, ctx); ctx.fit = () => refit(el); G.book.step(ctx, skill); refit(el); requestAnimationFrame(() => refit(el));
-    $('[data-a=help]', app).onclick = () => help(skill, n, c, s);
+    $('[data-a=help]', app).onclick = () => help(skill, n, c, s); if (c.re) ctx.alt('Go back to where I was', () => carryOn(c));
     clearInterval(tick); if (G.S.set.timer && s.ph === 'prove') { const t0 = Date.now(); tick = setInterval(() => { const ct = $('.ct', app); if (!ct || !el.inn.isConnected) return clearInterval(tick); const q = Math.floor((Date.now() - t0) / 1000); ct.textContent = `Time ${Math.floor(q / 60)}:${String(q % 60).padStart(2, '0')}`; }, 1000); }
   };
+  /* ---------------- going back to a question in this round ----------------
+     c.hist: one entry for each question I've done: { i: which step, e: the question, t: [{ ok: 1 right, 0 wrong, 2 learned with help, -1 skipped; hh: what the screen looked like }] } */
+  const STATE = ['no', 'ok', 'help'], WORD = { 1: 'right', 0: 'not right', 2: 'learned with help', '-1': 'skipped' }, lastOf = H => H.t[H.t.length - 1], stateOf = H => lastOf(H).ok < 0 ? 'skip' : STATE[lastOf(H).ok];
+  const hist = c => c.hist = c.hist || [], looking = c => c.look !== undefined && c.look !== null;
+  /* what the screen says now: my answer, what was right and why */
+  const snap = x => { const d = x.inn.cloneNode(true), a = $$('textarea,input', x.inn); $$('textarea,input', d).forEach((q, i) => { if (q.tagName === 'TEXTAREA') q.textContent = a[i].value; else { q.setAttribute('value', a[i].value); if (a[i].checked) q.setAttribute('checked', ''); } }); $$('.altb,.press,.toffer', d).forEach(q => q.replaceWith('')); return d.innerHTML; };
+  function noteQ(c, e, ok, hh) {
+    const L = hist(c), H = c.re ? L[c.re.i] : L.find(q => q.i === c.at), t = { ok, hh: hh && hh.length < 40000 ? hh : '' };
+    if (H) H.t.push(t); else { const k = { seed: e.seed, g: e.g, why: 'fixed' }; if (e.q) k.q = e.q; else k.k = e.k; L.push({ i: c.at, e: k, t: [t] }); }
+  }
+  function rowOf(c, el) {
+    const L = hist(c); if (!L.length) return; const N = L.map(H => ({ st: stateOf(H) })), at = looking(c) ? c.look : c.re ? c.re.i : N.length; N.push({ st: '' });
+    const go = i => { if (i === at && !c.re) return; if (i >= L.length) return carryOn(c); if (c.re) { c.re = null; c.sub = null; } else if (!looking(c)) { c.hold = { sub: c.sub, slips: c.slips }; c.sub = null; } c.look = i; c.lt = null; G.save(); G.run(); };
+    el.panel.insertBefore(G.tries.row(N, at, go, at > 0 ? () => go(at - 1) : null), el.inn);
+  }
+  /* back to where I was, with what I had put in */
+  function carryOn(c) { const b = c.hold || {}; c.look = c.lt = c.re = c.hold = null; c.sub = b.sub === undefined ? null : b.sub; c.slips = b.slips || 0; G.save(); G.snd('tick'); G.run(); }
+  function again(c, i) { c.look = c.lt = null; c.sub = null; c.slips = 0; c.re = { i, e: Object.assign({}, hist(c)[i].e) }; G.save(); G.snd('tick'); G.run(); }
+  const triesLine = H => H.t.length < 2 ? '' : `<p class="tries"><span>First try: <b>${WORD[H.t[0].ok]}</b>.</span> <span>Now: <b>${WORD[lastOf(H).ok]}</b>.</span></p>`;
+  function stepOf(e, n) { const r = G.rng(e.seed || 1); if (e.q) return G.skills[e.q] && G.skills[e.q].make(r, { guided: e.g }); const raw = n && n.steps.find(x => x.key === e.k); if (!raw) return null; return raw.q && !raw.type ? G.skills[raw.or ? G.rng((e.seed || 1) * 3 + 1).pick([raw.q].concat(raw.or)) : raw.q].make(r, { guided: raw.guided }) : raw.make ? raw.make(r, {}) : raw; }
+  function lookRound(c) {
+    const H = hist(c)[c.look], s = H && stepOf(H.e, G.nights[c.n]); if (!s) return carryOn(c); const n = H.t.length, j = c.lt === undefined || c.lt === null ? n - 1 : c.lt, t = H.t[j], good = lastOf(H).ok === 1;
+    const el = shell('Looking back', c.at / (c.q.length - 1)); clearInterval(tick); G.world.view('step', $('.stage', app).getBoundingClientRect().bottom - 20, -900, .42); observe(el); G.scene({ stage: el.stage, inn: el.inn }, s); rowOf(c, el);
+    const from = n - Math.min(3, n), tabs = n > 1 ? `<div class="seg s${Math.min(3, n)}" role="group" aria-label="Which try">${H.t.slice(from).map((q, k) => { const m = from + k; return `<button type="button" data-j="${m}" class="${m === j ? 'on' : ''}">${m ? m === n - 1 ? 'Newest try' : `Try ${m + 1}` : 'First try'}</button>`; }).join('')}</div>` : '';
+    el.inn.innerHTML = triesLine(H) + tabs + (t.ok === 1 ? '' : `<p class="say center">${{ 0: 'You got this one wrong.', 2: 'You learned this one with help.', '-1': 'You skipped this one.' }[t.ok]}</p>`) + `<div class="olds">${t.hh || G.sayHTML(s.say || s.q || '')}</div>`;
+    $$('.olds button,.olds input,.olds textarea', el.inn).forEach(b => { b.tabIndex = -1; b.disabled = true; }); $$('[data-j]', el.inn).forEach(b => b.onclick = () => { c.lt = +b.dataset.j; G.save(); G.snd('tick'); G.run(); });
+    const A = ['Answer it again', () => again(c, c.look)], C = ['Carry on', () => carryOn(c)]; if (good) foot(A, C); else foot(C, A); refit(el); requestAnimationFrame(() => refit(el));
+  }
+  const foot = (a, b) => { const q = $('[data-a=help]', app), r = $('.foot .r', app); q.textContent = a[0]; q.dataset.a = 'on2'; q.onclick = a[1]; r.innerHTML = '<button type="button" class="btn main"></button>'; $('.btn', r).textContent = b[0]; $('.btn', r).onclick = b[1]; };
+  /* after a second try: both, then back to my place */
+  function bothTries(c) {
+    const i = c.re.i, H = hist(c)[i]; if (!H) return carryOn(c); const l = lastOf(H).ok, up = l === 1 && H.t[0].ok !== 1;
+    const el = shell('Done', c.at / (c.q.length - 1)); clearInterval(tick); G.world.view('step', $('.stage', app).getBoundingClientRect().bottom - 20, -900, .42); observe(el); G.pic(el.stage, [{ a: 'pip', m: l === 1 ? 'happy' : 'ok', umb: ['sky', 'dot'], say: up ? 'That’s better than last time!' : l === 1 ? 'Right again!' : 'Good. You tried again.', h: 94 }]);
+    rowOf(c, el); el.inn.innerHTML = triesLine(H) + G.sayHTML('Your old answer is still saved.', 'center'); foot(['See both tries', () => { c.re = null; c.look = i; c.lt = null; G.save(); G.run(); }], ['Carry on', () => carryOn(c)]); requestAnimationFrame(() => refit(el));
+  }
+
   const raw0 = (e, n) => (n && e.k && n.steps.find(x => x.key === e.k)) || {};
 
   function make(el, s, r, e, c, n, skill, isQ) {
-    const right = $('.r', el.foot); let settled = false, turns = 0;
+    const right = $('.r', el.foot); let settled = false, turns = 0, won = 0, was = '';
     const x = {
       stage: el.stage, inn: el.inn, panel: el.panel, r, isQ, sub: c.sub, guided: !!e.g, cur: c, night: n, step: s,
       save: v => { x.sub = v; c.sub = v; G.save(); },
@@ -111,25 +148,25 @@
       turns: t => { turns = t; }, slip: () => { c.slips = (c.slips || 0) + 1; },
       alt: (t, fn) => { $$('.altb', el.inn).forEach(q => q.remove()); if (t) { const b = h(`<button type="button" class="btn quiet altb" style="align-self:center;margin:-6px 0">${t}</button>`); b.onclick = fn; el.inn.appendChild(b); } },
       flat: () => el.panel.parentNode.classList.add('flat'),
-      next: () => advance(),
+      next: () => { if (isQ && settled && !e.hd) noteQ(c, e, won, won ? snap(x) : was + `<div class="olds2">${snap(x)}</div>`); advance(); },
       right: (msg, from, miss) => {
         if (settled) return; settled = true;
         /* a game is not won by tapping at random: too many wrong choices means play it again, or skip it */
         if (s.ph === 'play' && !isQ && turns && (c.slips || 0) > Math.max(1, Math.floor(turns / 4))) { const k = c.slips; G.snd('no'); x.count(''); x.inn.innerHTML = G.sayHTML(`You got to the end, but you made **${k} wrong choices**. You need **${Math.max(1, Math.floor(turns / 4))} or fewer** to win.`); x.main('Play it again', () => { c.sub = null; c.slips = 0; G.save(); G.run(); }); x.alt('Skip this game', () => advance()); return; }
-        G.snd('ok');
+        G.snd('ok'); won = 1;
         if (msg) G.setFb(x, 'yes', msg);
         if (isQ) score(skill, true, e, c, from);
         else if (s.ph === 'play') { const m = c.again ? 2 : 10; c.earned += m; G.earn(m, from); }
         x.main('Next', x.next); x.count('');
       },
       wrong: m => {
-        if (settled) return; settled = true; G.snd('no'); if (isQ) score(skill, false, e, c); miss3(x, m, e, c, n, skill);
+        if (settled) return; settled = true; G.snd('no'); if (isQ) { if (s.opts) $$('.opt[data-i]', x.inn).forEach(b => { const o = s.opts[b.dataset.i]; if (o && o.ok) { b.classList.remove('dim'); b.classList.add('ok'); } }); was = snap(x); } if (isQ) score(skill, false, e, c); miss3(x, m, e, c, n, skill);
       }
     };
     return x;
   }
 
-  function advance() { const c = G.S.cur; if (!c) return G.home(); c.at++; c.sub = null; c.slips = 0; G.save(); G.run(); }
+  function advance() { const c = G.S.cur; if (!c) return G.home(); if (c.re) { c.re.end = 1; c.sub = null; c.slips = 0; G.save(); return G.run(); } c.at++; c.sub = null; c.slips = 0; G.save(); G.run(); }
   /* the button says what is coming */
   const ASKS = /^(mcq|gap|sort|give|order|spot|build|answer|chain|write|charttap|bartap|table|calc|versus|weak)$/;
   function comingUp(c, n) {
@@ -143,7 +180,7 @@
     const old = x.inn.innerHTML; x.count('');
     x.inn.innerHTML = `<div class="steps"><div class="s"><em>What you did</em><span>${T(m.did)}</span></div>${m.why ? `<div class="s"><em>Why it’s an easy mistake</em><span>${T(m.why)}</span></div>` : ''}<div class="s"><em>What to change</em><span>${T(m.fix || '')}</span></div></div>`;
     const id = skill && (skill.as || skill.id), ins = [], add = (o) => ins.push(o);
-    const third = e.why === 'fixed' || e.g;
+    const third = e.why === 'fixed' || e.g || !!c.re;
     if (skill && !third) {
       const w = pickWay(id, n || skillNight(id)); if (w) add({ w });
       add({ q: id, seed: G.seed(), why: e.why === 'retry' ? 'fixed' : 'retry', g: e.why === 'retry' ? 1 : 0 });
@@ -161,6 +198,8 @@
 
   function score(skill, good, e, c, from) {
     const d = G.day(), id = skill.as || skill.id, k = G.S.skills[id] = G.S.skills[id] || { r: 0, w: 0 };
+    /* a second try at an old question earns very little, and changes nothing else */
+    if (c.re && !e.hd) { if (good) { c.earned += 1; G.earn(1, from); } G.save(); return; }
     /* taught first: it doesn't count as right or wrong */
     if (e.hd) { if (good) { c.earned += 1; G.earn(1, from); } G.save(); return; }
     const L = lesson(G.now.s, skill, e, null); if (L) G.teach.mark(L.type, good ? 1 : 0, 1);
@@ -195,7 +234,7 @@
   const lesson = (s, skill, e, n) => { try { return G.teach.round(s, skill || { id: 'x:' + (e.k || ''), topic: n && n.topic }, e.seed || 1); } catch (x) { return null; } };
   function teachMe(L, skill, e, c) {
     const id = skill && (skill.as || skill.id), learned = () => { e.hd = 1; if (id) { const d = G.day(), k = G.S.skills[id] = G.S.skills[id] || { r: 0, w: 0 }; k.hp = d; k.due = [...new Set((k.due || []).filter(x => x > d).concat(d + 1, d + 4))].sort((a, b) => a - b); } if (e.ins) { c.q.splice(c.at + 1, e.ins); delete e.ins; } G.save(); };
-    return G.teach.open(L, { seed: e.seed || 1, next: 'Carry on', learned, day: id ? undefined : false, back: () => G.run(), done: () => advance() });
+    return G.teach.open(L, { seed: e.seed || 1, next: 'Carry on', learned, day: id ? undefined : false, back: () => G.run(), done: () => { if (skill && !raw0(e, G.nights[c.n]).guided) noteQ(c, e, e.hd ? 2 : -1, ''); advance(); } });
   }
   function help(skill, n, c, s) {
     const e = c && c.q && c.q[c.at], L = e && G.teach.can(s.type) ? lesson(s, skill, e, n) : null; if (!L) return hint(skill, n, c, s);
