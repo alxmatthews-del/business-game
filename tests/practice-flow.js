@@ -25,7 +25,7 @@ const say = (ok, t) => { console.log((ok ? 'ok   ' : 'BAD  ') + t); if (!ok) bad
   const id1 = await p.evaluate(() => G.S.prac.cur.id); await p.fill('.answ textarea', 'It finds a gap. This is because');
   await p.reload(); await p.click('[data-a=prac]'); await p.click('[data-a=on]'); await p.waitForSelector('.answ textarea');
   say(await p.evaluate(() => G.S.prac.cur.id) === id1 && await p.inputValue('.answ textarea') === 'It finds a gap. This is because', 'closed halfway: same question, and my words are still there');
-  await p.click('[data-a=help]'); await main(); await p.reload(); await p.click('[data-a=prac]'); await p.click('[data-a=on]');
+  await p.click('[data-a=help]'); await p.click('[data-c=hint]'); await main(); await p.reload(); await p.click('[data-a=prac]'); await p.click('[data-a=on]');
   say(/Help 2/.test(await p.textContent('.prog .t')), 'closed in the middle of the hints: same hint'); await p.click('[data-a=bk]');
   await p.click('text=Skip this question'); await p.waitForTimeout(200); say(await p.evaluate(() => G.S.prac.cur.id) !== id1, 'skip gives a different question');
   /* get it wrong, stop, then come back tomorrow */

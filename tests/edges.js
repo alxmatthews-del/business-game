@@ -22,7 +22,7 @@ const [,, size = 'app', prof] = process.argv, [w, h, ...safe] = SIZE[size], bad 
       await tap('.csopen'); await look('case study ' + id); if (await p.isVisible('.bkqs')) { await tap('.bkqs'); await look('bigger question ' + id); }
       if (await p.$('.bkt [data-zoom]')) { await tap('.bkt [data-zoom]'); await look('photo ' + id); await tap('.zoomv > .btn'); } await tap('.bkx');
     }
-    await tap('[data-a=help]'); await look('help ' + id);
+    await tap('[data-a=help]'); await look('two kinds of help ' + id); await tap('[data-c=hint]'); await look('help ' + id);
   } catch (e) { bad.add(id + ' STUCK ' + e.message.split('\n')[0]); }
   const ps = await p.evaluate(() => ['m1'].concat(G.papers.order().filter(G.papers.has).slice(-1)));
   for (const q of ps) for (const sec of ['A', 'B', 'C']) try {

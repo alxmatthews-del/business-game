@@ -52,7 +52,7 @@ function inspect() {
       }, id);
       if (q.cs && !(await p.$('.csopen'))) bad.push(id + ': no case study button'); /* what it opens is checked by tests/stories.js */
       await look('ask');
-      await p.click('[data-a=help]');
+      await p.click('[data-a=help]'); await p.click('[data-c=hint]');
       for (let i = 0; i < 9; i++) { await look('hint ' + (i + 1)); const t = await label(); await main(); if (/Try the question/.test(t)) break; }
       if (q.kind === 'mc') {
         const L = 'ABCDE'.slice(0, q.opts.length).split(''), pick = mode === 'right' ? q.ans : L.filter(l => !q.ans.includes(l)).slice(0, q.ans.length);
