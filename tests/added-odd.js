@@ -1,0 +1,34 @@
+/* Awkward files: another copy of a known paper, a paper with its answers in the same file, a photo of a paper,
+   a paper that was added before the game could split it, and a question that went missing.
+   Usage: node tests/added-odd.js <folder of PDFs> <folder with "school copy of a paper.pdf" and "paper and answers.pdf"> */
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), os = require('os');
+const [,, dir, odd] = process.argv, url = 'file://' + path.join(__dirname, '..', 'index.html'), bad = [], say = (ok, t) => { console.log((ok ? 'ok   ' : 'BAD  ') + t); if (!ok) bad.push(t); };
+const go = async (hide, fn) => {
+  const ctx = await chromium.launchPersistentContext(fs.mkdtempSync(path.join(os.tmpdir(), 'odd-')), { viewport: { width: 390, height: 664 } });
+  if (hide) await ctx.addInitScript(HIDE => { const G = window.G = window.G || {}, F = {}; let W; Object.defineProperty(G, 'PWHERE', { get: () => W, set(v) { HIDE.forEach(i => { F[i] = v[i]; delete v[i]; }); W = v; } }); window.addEventListener('DOMContentLoaded', () => { Object.values(F).forEach(f => { delete G.PFILES[f.q]; delete G.PFILES[f.a]; }); HIDE.forEach(i => { delete G.PHELP[i]; delete G.PTEACH[i]; }); window.HID = F; }); }, hide);
+  const p = ctx.pages()[0]; p.on('pageerror', e => bad.push(e.message)); p.on('console', m => /error|warning/.test(m.type()) && bad.push(m.text())); await p.goto(url); await p.evaluate(() => { G.S.started = 1; G.S.set.calm = true; G.save(); });
+  const add = async list => { await p.evaluate(() => G.papers.page(G.practice)); await p.waitForSelector('.addb'); await p.evaluate(() => { document.querySelector('.msg').className = 'msg'; }); await p.setInputFiles('input[type=file]', list); await p.waitForSelector('.msg.good', { timeout: 60000 }); return p.textContent('.msg'); };
+  await fn(p, add, ctx); await ctx.close();
+};
+(async () => {
+  await Promise.all([
+    go(null, async (p, add) => { const m = await add([path.join(odd, 'school copy of a paper.pdf')]), r = await p.evaluate(() => [G.papers.has('24-2'), Object.keys(G.papers.auto).length, G.papers.realReady().length]); say(r[0] && !r[1] && r[2] === 27, 'another copy of a paper it knows is treated as that paper'); const m2 = await add([path.join(dir, '1bs0-02-rms-20240822.pdf'), path.join(odd, 'school copy of a paper.pdf')]); say(/already added/.test(m2) && await p.evaluate(() => !!G.papers.cuts['24-2'].a), 'its real mark scheme still fits, and a second copy is noticed'); }),
+    go(['24-2'], async (p, add, ctx) => {
+      await add([path.join(odd, 'paper and answers.pdf')]); say(await p.evaluate(() => { const a = Object.values(G.papers.auto)[0]; return !!a && a.a === a.q && Object.values(a.w.qs).every(q => q.a) && G.papers.realReady().length === 27; }), 'a paper with its answers in the same file works');
+      /* a photo */
+      const one = await ctx.newPage(), f = path.join(os.tmpdir(), 'scan of a paper.pdf'); await one.setContent('<svg width="600" height="700"><rect width="600" height="700" fill="#ddd"/><path d="M50 90h400M50 130h380" stroke="#333" stroke-width="9"/></svg>'); await one.pdf({ path: f }); await one.close(); await p.evaluate(() => G.papers.page(G.practice)); await p.setInputFiles('input[type=file]', [f]); await p.waitForSelector('.askc'); say(/photo of a paper/.test(await p.textContent('.askc')), 'a photo of a paper: it says it can’t read the words'); await p.click('[data-yes]'); await p.waitForSelector('.msg.good'); say(/can’t split it/.test(await p.textContent('.msg')) && await p.evaluate(() => G.papers.other.length === 1), 'I can still keep it to read');
+      /* sorted again when the sorter gets better: what I changed by hand stays */
+      await p.evaluate(async () => { const id = Object.keys(G.papers.auto)[0]; G.papers.auto[id].pick['1a'] = ['2.5.4']; G.papers.auto[id].fix['1c'] = [2, 400, 520]; G.papers.auto[id].sv = 0; await G.papers.kit.put('cuts', { id: 'auto', papers: G.papers.auto }); }); await p.reload(); await p.evaluate(() => G.practice()); await p.waitForSelector('[data-t]', { timeout: 30000 }); say(await p.evaluate(() => { const a = Object.values(G.papers.auto)[0]; return a.sv === G.SORTER && a.hp['1a'].u[0] === '2.5.4' && a.w.qs['1c'].box[1] === 400; }), 'sorted again after an update, keeping what I changed by hand');
+    }),
+    go(['23-2'], async (p) => {
+      /* added long ago: only the PDF was kept */
+      const data = fs.readFileSync(path.join(dir, '1bs0-02-que-20230613.pdf')).toString('base64'); await p.evaluate(async d => { await G.papers.load(); const b = Uint8Array.from(atob(d), c => c.charCodeAt(0)).buffer; await G.papers.kit.put('files', { id: 'x-old', name: '1bs0-02-que-20230613.pdf', n: 28, data: b }); G.papers.other = [{ id: 'x-old', name: '1bs0-02-que-20230613', n: 28, ok: true }]; await G.papers.kit.keepList(); }, data);
+      await p.reload(); await p.evaluate(() => G.practice()); await p.waitForSelector('[data-t]', { timeout: 30000 }); say(await p.evaluate(() => G.papers.realReady().length === 27 && !G.papers.other.length), 'a paper added before this update is split by itself');
+      /* a question that went missing: drag the box to it */
+      await p.evaluate(async () => { const id = '23-2', a = G.papers.auto[id]; a.w.qs['3d'] = { m: 3, c: 'X', q: [[a.w.qs['3c'].q[0][0], 300, 420]], gone: 1 }; a.uns['3d'] = ['gone']; delete a.hp['3d']; G.papers.page(G.practice); }); await p.click('.ownp [data-k=cut]'); await p.waitForSelector('.edb'); say(/couldn’t find this question/.test(await p.textContent('.edq')), 'it owns up to a missing question'); const t = await p.evaluate(() => { const q = HID['23-2'].qs['3d'].q[0]; return q; }), pg = await p.evaluate(() => G.papers.auto['23-2'].w.qs['3d'].q[0][0]);
+      for (let k = pg; k < t[0]; k++) { await p.click('[data-a=n]'); await p.waitForTimeout(250); } await p.waitForSelector('.edb'); for (let g = 0; g < 80; g++) { const y = await p.evaluate(() => { const b = document.querySelector('.edb'), w = document.querySelector('.edw'); return [parseFloat(b.style.top) / w.offsetHeight * 842, (parseFloat(b.style.top) + parseFloat(b.style.height)) / w.offsetHeight * 842]; }); const a = t[1] - 8, z = t[2] + 14; if (y[1] < z) await p.click('[data-m="1,12"]'); else if (y[0] < a - 12) await p.click('[data-m="0,12"]'); else if (y[0] > a) await p.click('[data-m="0,-12"]'); else if (y[1] > z + 12) await p.click('[data-m="1,-12"]'); else break; }
+      await p.click('[data-a=ok]'); await p.waitForSelector('.addb', { timeout: 15000 }); say(await p.evaluate(() => { const q = G.question('r:23-2:3d', 1), t = HID['23-2'].qs['3d']; return q && q.m === t.m && q.c === t.c && q.odd && q.q.length > 25; }), 'after I move the box, that question works');
+    })
+  ]);
+  console.log(bad.length ? `${bad.length} problems\n` + bad.join('\n') : 'ALL GOOD'); process.exit(bad.length ? 1 : 0);
+})();
