@@ -27,6 +27,8 @@ Eight places, one for each topic, around your own street, with the lighthouse on
 | Market Square | Everyone says yes (Olive) | ask people in the square | market research | depends on who you ask |
 | Market Square | The empty corner (Hattie) | build a map of the market | market maps, segments | two groups of customers can work |
 
+**You watch what your choice does.** Customers walk in, coins fly and the money moves one sale at a time. The scene ends on the same number as the sum on the next screen. Skip is always there, and Calm mode goes straight to the end. Silly choices happen on screen too.
+
 A poor choice always makes something happen, shows why, and lets you try again. Each quest ends with its topic and one short exam-style question with the marks shown.
 
 ## People remember
