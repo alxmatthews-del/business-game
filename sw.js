@@ -46,8 +46,8 @@ const FILES = {
   'js/sorter.js': 'fc55d7697b20ab36',
   'js/book.js': 'a80c6dcca87f2273',
   'js/ink.js': 'cfdc858941b7f97a',
-  'js/sums.js': 'd63ff845fdb2615e',
-  'js/teach.js': 'cd31f353d247aea7',
+  'js/sums.js': 'efe4081d8e2344e9',
+  'js/teach.js': '34410acd9e75634d',
   'content/topics.js': 'd203acf671f6316d',
   'content/answers.js': '1ecc4da59dee0c15',
   'content/topic-1-1.js': 'a41e28465fd6e0e5',
@@ -60,7 +60,7 @@ const FILES = {
   'content/topic-2-2.js': '00855541b7ef23c8',
   'content/topic-2-3.js': '2d4457b45d95acec',
   'content/topic-2-4.js': 'e244c6a66a08da7d',
-  'content/topic-2-5.js': 'd17948994e519d38',
+  'content/topic-2-5.js': 'c81fce2f4d34db4a',
   'content/theme-2.js': '864428dc6b193967',
   'content/training.js': '2c30819f389cb77a',
   'content/practice.js': '80da3eda581539a2',
@@ -103,7 +103,7 @@ const FILES = {
   'icons/icon-192.png': '477b1dd5f390798e',
   'icons/icon-512.png': 'b2915e979c6a2662'
 };
-const VERSION = 'b56912ad23';
+const VERSION = '3e80f24519';
 /* the old name of the game stays here, so an update still finds and clears the old copy */
 const PRE = 'rainy-day-money-', NAME = PRE + VERSION, HERE = self.registration.scope;
 

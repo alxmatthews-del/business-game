@@ -326,7 +326,7 @@
   };
 
   /* ---------------- questions in the rounds ---------------- */
-  const FORM = { revenue: 'rev', berev: 'rev', total: 'tc', profit: 'pro', be: 'be', mos: 'mos', interest: 'ip', net: 'ncf', closing: 'cb', pct: 'ch' };
+  const FORM = { revenue: 'rev', berev: 'rev', total: 'tc', profit: 'pro', be: 'be', mos: 'mos', interest: 'ip', net: 'ncf', closing: 'cb', pct: 'ch', gp: 'gp', np: 'np', gm: 'gm', nm: 'nm', arr: 'arr' };
   /* what a round question wants, when its words say the same thing twice */
   const DO = { give: 'Match each one to the right card.', sort: 'Put each card in the box it fits.', gap: 'Find the word that makes the sentence true.', order: 'Put these in order. Start with what happens first.', spot: 'Find the line with the mistake.', bartap: 'Read the bars. Find the right one.', charttap: 'Find the right place on the picture.', map: 'Find the right place on the picture.' };
   function fromRound(s, skill, seed) {
