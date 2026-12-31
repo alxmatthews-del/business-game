@@ -10,7 +10,7 @@ function inspect() {
   const o = [], W = innerWidth, panel = document.querySelector('.panel');
   if (!panel) return ['no panel'];
   const lost = Array.from(panel.querySelectorAll('*')).filter(e => {
-    if (e.closest('svg,.sr')) return false;
+    if (e.closest('svg,.sr,.nrow')) return false; /* the row of numbers slides sideways */
     const r = e.getBoundingClientRect(); return r.width && (r.right > W + 1.5 || r.left < -1.5);
   });
   if (lost.length) o.push('too wide: ' + lost[0].tagName + '.' + lost[0].className);

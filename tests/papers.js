@@ -9,7 +9,7 @@ const url = 'file://' + path.join(__dirname, '..', 'index.html'), bad = [], say 
 function inspect() {
   document.getAnimations().forEach(a => { try { a.finish(); } catch (e) { /* endless ones */ } });
   const o = [], W = innerWidth, panel = document.querySelector('.panel'); if (!panel) return ['no panel'];
-  const lost = Array.from(panel.querySelectorAll('*')).filter(e => { if (e.closest('svg,.sr')) return false; const r = e.getBoundingClientRect(); return r.width && (r.right > W + 1.5 || r.left < -1.5); });
+  const lost = Array.from(panel.querySelectorAll('*')).filter(e => { if (e.closest('svg,.sr,.nrow')) return false; const r = e.getBoundingClientRect(); return r.width && (r.right > W + 1.5 || r.left < -1.5); });
   if (lost.length) o.push('too wide: ' + lost[0].tagName + '.' + lost[0].className);
   const m = document.querySelector('.foot .r .btn'); if (m) { const r = m.getBoundingClientRect(); if (r.bottom > innerHeight + 1) o.push('main button off screen'); }
   if (/(undefined|NaN|\[object|\bnull\b)/.test(panel.innerText)) o.push('odd text');

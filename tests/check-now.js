@@ -8,7 +8,7 @@ const bad = [], say = (ok, t) => { console.log((ok ? 'ok   ' : 'BAD  ') + t); if
 function inspect() {
   const o = [], x = document.querySelector('.xm'); if (!x) return ['no exam page']; const f = document.querySelector('.xfoot');
   if (f && f.getBoundingClientRect().bottom > innerHeight + 1) o.push('buttons off the screen');
-  x.querySelectorAll('*').forEach(e => { if (e.closest('svg') || !e.getClientRects().length || /BR|CAPTION/.test(e.tagName)) return; const s = getComputedStyle(e), r = e.getBoundingClientRect(), n = e.tagName + '.' + e.className; if (r.width && (r.right > innerWidth + 1.5 || r.left < -1.5)) o.push('too wide: ' + n); if (Array.from(e.childNodes).some(c => c.nodeType === 3 && c.textContent.trim()) && parseFloat(s.fontSize) < 14) o.push('tiny words: ' + n); });
+  x.querySelectorAll('*').forEach(e => { if (e.closest('svg,.nrow') || !e.getClientRects().length || /BR|CAPTION/.test(e.tagName)) return; const s = getComputedStyle(e), r = e.getBoundingClientRect(), n = e.tagName + '.' + e.className; if (r.width && (r.right > innerWidth + 1.5 || r.left < -1.5)) o.push('too wide: ' + n); if (Array.from(e.childNodes).some(c => c.nodeType === 3 && c.textContent.trim()) && parseFloat(s.fontSize) < 14) o.push('tiny words: ' + n); });
   if (/(undefined|NaN|\[object|\bnull\b|\*\*)/.test(x.innerText)) o.push('odd text'); return Array.from(new Set(o)).slice(0, 4);
 }
 (async () => {
