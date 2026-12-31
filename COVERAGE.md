@@ -6,7 +6,7 @@ Questions also come back later as “regular customers”, after 1, 3 and 7 days
 The topics and formulas below were checked against Pearson’s 1BS0 specification, Issue 2 (July 2022), on 30 December 2026.
 Averages are practised in Topic Practice.
 
-**Not built yet:** 2.5 Hiring a team.
+**Every topic is built.**
 
 ## 1.1 The idea
 
@@ -455,60 +455,60 @@ Averages are practised in Topic Practice.
 | Financial information: how it helps | “What numbers can tell you” (2.4.2) step 4, 5 | Using data (2.4.2 step 12); Case: what went wrong (case study step 3) |
 | Financial information: its limits | “What numbers can tell you” (2.4.2) step 6, 7, 8 | What numbers can’t tell you (2.4.2 step 7); Using data (2.4.2 step 12); Explain: the limits of data (2.4.2 step 14) |
 
-## 2.5 Hiring a team (not built yet)
+## 2.5 Your team
 
 ### 2.5.1 Organisational structures
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Hierarchical | – | – |
-| Flat | – | – |
-| Centralised | – | – |
-| Decentralised | – | – |
-| Communication problems | – | – |
-| Part-time and full-time | – | – |
-| Flexible hours | – | – |
-| Permanent, temporary and freelance | – | – |
-| Technology and remote working | – | – |
+| Hierarchical | “Who’s in charge?” (2.5.1 part 1) step 2, 4 | Hierarchical or flat? (2.5.1a step 3); Which shape suits it? (2.5.1a step 10); Case: what shape is it? (case study step 3) |
+| Flat | “Who’s in charge?” (2.5.1 part 1) step 2, 4 | Hierarchical or flat? (2.5.1a step 3); Which shape suits it? (2.5.1a step 10); Explain: a flat structure (2.5.1a step 13) |
+| Centralised: when it’s right | “Who’s in charge?” (2.5.1 part 1) step 5, 6, 8 | Who decides? (2.5.1a step 7); Which shape suits it? (2.5.1a step 10); Case: what shape is it? (case study step 3) |
+| Decentralised: when it’s right | “Who’s in charge?” (2.5.1 part 1) step 6, 8 | Who decides? (2.5.1a step 7); Which shape suits it? (2.5.1a step 10) |
+| Too little or too much communication: efficiency and motivation | “Did they get the message?” (2.5.1 part 2) step 5, 7 | Too little or too much? (2.5.1b step 6); Why communication matters (2.5.1b step 9); Explain: too much communication (2.5.1b step 12); Case: state a sign (case study step 5) |
+| Barriers to communication | “Did they get the message?” (2.5.1 part 2) step 1, 2, 3, 7 | What stopped the message? (2.5.1b step 4); Why communication matters (2.5.1b step 9) |
+| Part-time and full-time | “Ways of working” (2.5.1 part 3) step 2, 7 | How do they work? (2.5.1c step 3); What will it cost? (2.5.1c step 9); Choosing a way of working (2.5.1c step 11) |
+| Flexible hours | “Ways of working” (2.5.1 part 3) step 2 | How do they work? (2.5.1c step 3) |
+| Permanent, temporary and freelance | “Ways of working” (2.5.1 part 3) step 4, 7 | Which contract? (2.5.1c step 5); Choosing a way of working (2.5.1c step 11) |
+| Technology: efficiency and remote working | “Ways of working” (2.5.1 part 3) step 6 | Choosing a way of working (2.5.1c step 11); Discuss: working from home (2.5.1c step 13) |
 
 ### 2.5.2 Effective recruitment
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Job roles and responsibilities | – | – |
-| Job description | – | – |
-| Person specification | – | – |
-| Application form | – | – |
-| CV | – | – |
-| Internal recruitment | – | – |
-| External recruitment | – | – |
+| Job roles: directors, senior managers, supervisors, operational and support staff | “The right person for the job” (2.5.2 part 1) step 2 | Whose job is it? (2.5.2a step 3); The right document (2.5.2a step 9) |
+| Job description | “The right person for the job” (2.5.2 part 1) step 4 | Job or person? (2.5.2a step 5); Case: which document? (case study step 6) |
+| Person specification | “The right person for the job” (2.5.2 part 1) step 4, 7 | Job or person? (2.5.2a step 5); The right document (2.5.2a step 9); Explain: person specification (2.5.2a step 12) |
+| Application form | “The right person for the job” (2.5.2 part 1) step 6 | The right document (2.5.2a step 9) |
+| CV | “The right person for the job” (2.5.2 part 1) step 6, 7 | The right document (2.5.2a step 9) |
+| Internal recruitment | “Look inside or outside?” (2.5.2 part 2) step 2, 3, 6 | From inside or outside? (2.5.2b step 5); Choosing where to look (2.5.2b step 9); Case: justify (case study step 11) |
+| External recruitment | “Look inside or outside?” (2.5.2 part 2) step 4, 6 | From inside or outside? (2.5.2b step 5); The cost of hiring (2.5.2b step 8); Choosing where to look (2.5.2b step 9); Discuss: hiring from outside (2.5.2b step 11); Case: justify (case study step 11) |
 
 ### 2.5.3 Effective training and development
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Formal training | – | – |
-| Informal training | – | – |
-| Self-learning | – | – |
-| Ongoing training | – | – |
-| Targets and performance reviews | – | – |
-| Why train: motivation | – | – |
-| Why train: keeping staff | – | – |
-| Why train: new technology | – | – |
+| Formal training | “Teaching your team” (2.5.3) step 2 | Which kind of training? (2.5.3 step 3); Training at work (2.5.3 step 11) |
+| Informal training | “Teaching your team” (2.5.3) step 2 | Which kind of training? (2.5.3 step 3) |
+| Self-learning | “Teaching your team” (2.5.3) step 2 | Which kind of training? (2.5.3 step 3) |
+| Ongoing training | “Teaching your team” (2.5.3) step 4 | Training at work (2.5.3 step 11) |
+| Targets and performance reviews | “Teaching your team” (2.5.3) step 4, 7 | Training at work (2.5.3 step 11) |
+| Why train: motivation and keeping staff | “Teaching your team” (2.5.3) step 6, 7 | Why training keeps staff (2.5.3 step 6); How many staff left? (2.5.3 step 9); Explain: training and staying (2.5.3 step 13) |
+| Why train: new technology | “Teaching your team” (2.5.3) step 1, 5, 7 | Training at work (2.5.3 step 11) |
 
 ### 2.5.4 Motivation
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Why motivation matters | – | – |
-| Pay | – | – |
-| Bonus | – | – |
-| Commission | – | – |
-| Promotion | – | – |
-| Fringe benefits | – | – |
-| Job rotation | – | – |
-| Job enrichment | – | – |
-| Autonomy | – | – |
+| Why it matters: attracting staff, keeping them, and productivity | “Why people work hard” (2.5.4) step 2 | Why motivation matters (2.5.4 step 11) |
+| Pay | “Why people work hard” (2.5.4) step 3, 7 | Which kind of reward? (2.5.4 step 4); Wage and commission (2.5.4 step 9); Case: the cost of a pay rise (case study step 7) |
+| Bonus | “Why people work hard” (2.5.4) step 3 | Which kind of reward? (2.5.4 step 4); Is it about money? (2.5.4 step 6) |
+| Commission | “Why people work hard” (2.5.4) step 3 | Which kind of reward? (2.5.4 step 4); Wage and commission (2.5.4 step 9) |
+| Promotion | “Why people work hard” (2.5.4) step 3, 7 | Which kind of reward? (2.5.4 step 4); Is it about money? (2.5.4 step 6) |
+| Fringe benefits | “Why people work hard” (2.5.4) step 3 | Which kind of reward? (2.5.4 step 4); Is it about money? (2.5.4 step 6); Why motivation matters (2.5.4 step 11) |
+| Job rotation | “Why people work hard” (2.5.4) step 5, 7 | Is it about money? (2.5.4 step 6); Why motivation matters (2.5.4 step 11); Discuss: motivating without money (2.5.4 step 13); Case: outline (case study step 9) |
+| Job enrichment | “Why people work hard” (2.5.4) step 5 | Is it about money? (2.5.4 step 6) |
+| Autonomy | “Why people work hard” (2.5.4) step 5, 7 | Is it about money? (2.5.4 step 6); Why motivation matters (2.5.4 step 11); Discuss: motivating without money (2.5.4 step 13) |
 
 ## Formulas
 
@@ -538,16 +538,16 @@ Each one is built from pieces, watched line by line, done with help, then done a
 
 | Type | Where you practise it |
 |---|---|
-| Multiple choice | “Where do ideas come from?” (1.1.1); “Why would anyone pay that?” (1.1.3); “The jeans rescue” (case study); “What do customers want?” (1.2.1); “Ask before you make” (1.2.2 part 1); “Can you trust it?” (1.2.2 part 2) and 51 more |
+| Multiple choice | “Where do ideas come from?” (1.1.1); “Why would anyone pay that?” (1.1.3); “The jeans rescue” (case study); “What do customers want?” (1.2.1); “Ask before you make” (1.2.2 part 1); “Can you trust it?” (1.2.2 part 2) and 59 more |
 | Define | “Where do ideas come from?” (1.1.1); “Short and quick” (case study) |
-| State | “The jeans rescue” (case study); “Silver Steps” (case study); “Cat’s Cradle” (case study); “Wobbly Board” (case study); “Squeaky Soles” (case study); “Big Crunch” (case study) and 5 more |
+| State | “The jeans rescue” (case study); “Silver Steps” (case study); “Cat’s Cradle” (case study); “Wobbly Board” (case study); “Squeaky Soles” (case study); “Big Crunch” (case study) and 6 more |
 | Complete the table | “Will the cash last?” (1.3.3 part 2); “Short and quick” (case study); “Squeaky Soles” (case study) |
-| Calculate | “The jeans rescue” (case study); “Silver Steps” (case study); “Did we make money?” (1.3.2 part 1); “How many must I sell?” (1.3.2 part 2); “How safe is my stall?” (1.3.2 part 3); “What does borrowing cost?” (1.3.2 part 4) and 35 more |
-| Outline | “The jeans rescue” (case study); “Silver Steps” (case study); “The toastie van” (case study); “Cat’s Cradle” (case study); “Wobbly Board” (case study); “Squeaky Soles” (case study) and 6 more |
-| Explain | “Where do ideas come from?” (1.1.1); “Is it worth the risk?” (1.1.2); “Why would anyone pay that?” (1.1.3); “What do customers want?” (1.2.1); “Ask before you make” (1.2.2 part 1); “Who is it for?” (1.2.3) and 29 more |
-| Discuss | “Can you trust it?” (1.2.2 part 2); “Money for something big” (1.3.4 part 2); “Using a famous name” (1.4.1 part 2); “Mr Croke wants a plan” (1.4.4); “Cash only” (1.5.2); “Interest rates and the pound” (1.5.4 part 2) and 12 more |
+| Calculate | “The jeans rescue” (case study); “Silver Steps” (case study); “Did we make money?” (1.3.2 part 1); “How many must I sell?” (1.3.2 part 2); “How safe is my stall?” (1.3.2 part 3); “What does borrowing cost?” (1.3.2 part 4) and 40 more |
+| Outline | “The jeans rescue” (case study); “Silver Steps” (case study); “The toastie van” (case study); “Cat’s Cradle” (case study); “Wobbly Board” (case study); “Squeaky Soles” (case study) and 7 more |
+| Explain | “Where do ideas come from?” (1.1.1); “Is it worth the risk?” (1.1.2); “Why would anyone pay that?” (1.1.3); “What do customers want?” (1.2.1); “Ask before you make” (1.2.2 part 1); “Who is it for?” (1.2.3) and 33 more |
+| Discuss | “Can you trust it?” (1.2.2 part 2); “Money for something big” (1.3.4 part 2); “Using a famous name” (1.4.1 part 2); “Mr Croke wants a plan” (1.4.4); “Cash only” (1.5.2); “Interest rates and the pound” (1.5.4 part 2) and 15 more |
 | Analyse | “The jeans rescue” (case study); “Silver Steps” (case study); “Squeaky Soles” (case study); “Analyse” (case study); “Analyse practice” (case study) |
-| Justify | “The toastie van” (case study); “Cat’s Cradle” (case study); “Amara’s big decision” (case study); “Big Crunch” (case study); “Snug” (case study); “Lathercap” (case study) and 3 more |
+| Justify | “The toastie van” (case study); “Cat’s Cradle” (case study); “Amara’s big decision” (case study); “Big Crunch” (case study); “Snug” (case study); “Lathercap” (case study) and 4 more |
 | Evaluate | “Wobbly Board” (case study); “Amara’s big decision” (case study); “Wibble” (case study); “Evaluate” (case study); “Evaluate practice” (case study) |
 
 ## Exam training
@@ -590,14 +590,14 @@ New questions written for this game, by topic and marks. Graph questions make ne
 | Making marketing decisions | 31 | 17 | 5 | 7 | 2 | 3 | 4 | 11 | 1 | 4 | 49 |
 | Making operational decisions | 26 | 14 | 6 | 4 | 1 | 1 | 3 | 10 | 1 | 4 | 56 |
 | Making financial decisions | 28 | 17 | 5 | 4 | 1 | 1 | 2 | 13 | 1 | 6 | 33 |
-| Making human resource decisions | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 41 |
+| Making human resource decisions | 32 | 14 | 6 | 6 | 1 | 1 | 2 | 9 | 1 | 6 | 41 |
 
 | Graph or table the game draws | Topics |
 |---|---|
 | Break-even chart | 1.3 |
 | Cash-flow table | 1.3 |
-| Bar chart | 1.2, 1.1, 1.3, 1.4, 1.5, 2.1, 2.2, 2.3, 2.4 |
-| Line graph | 1.1, 1.3, 1.4, 1.5, 2.1, 2.2, 2.3, 2.4 |
+| Bar chart | 1.2, 1.1, 1.3, 1.4, 1.5, 2.1, 2.2, 2.3, 2.4, 2.5 |
+| Line graph | 1.1, 1.3, 1.4, 1.5, 2.1, 2.2, 2.3, 2.4, 2.5 |
 | Pie chart | 1.2, 2.2 |
 | Market map | 1.2 |
 | Product life cycle | 2.2 |
@@ -605,7 +605,7 @@ New questions written for this game, by topic and marks. Graph questions make ne
 | Exchange rate graph | 1.5, 2.1 |
 | Inflation graph | 1.5 |
 | Interest rate graph | 1.5, 1.3 |
-| Averages | 1.1, 1.2, 1.3, 1.4, 1.5, 2.1, 2.2, 2.4, 2.3 |
+| Averages | 1.1, 1.2, 1.3, 1.4, 1.5, 2.1, 2.2, 2.4, 2.5, 2.3 |
 
 ## Past Papers
 
@@ -661,5 +661,5 @@ All the businesses in them are invented.
 | 2.2 | Wibble |
 | 2.3 | Snug |
 | 2.4 | Lathercap |
-| 2.5 | – |
+| 2.5 | Puddinghood |
 | All of Theme 2 | – |

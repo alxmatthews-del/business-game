@@ -18,8 +18,10 @@
     const st = ctx.sub || { on: Object.assign({}, s0.start), n: 0 }, RS = s0.rounds; let busy = false, s = s0;
     /* rounds: the same shop, then new customers who want something else */
     const use = () => { if (RS) { st.k = Math.min(st.k || 0, RS.length - 1); s = Object.assign({}, s0, RS[st.k]); ctx.count(`${st.k + 1} of ${RS.length}`); } }; use();
+    /* sent: the picture shows what happened after each try */
+    const pic = mark => { if (s.draw) G.chartOn(ctx.stage, () => s.draw(ctx.stage, st.on, mark)); else G.pic(ctx.stage, s.art(st.on, mark)); };
     const draw = mark => {
-      if (s.draw) G.chartOn(ctx.stage, () => s.draw(ctx.stage, st.on, mark)); else G.pic(ctx.stage, s.art(st.on, mark)); if (st.n || st.t) $$('.sp .im', ctx.stage).forEach(e => { e.style.animation = 'none'; });
+      pic(mark); if (st.n || st.t) $$('.sp .im', ctx.stage).forEach(e => { e.style.animation = 'none'; });
       ctx.inn.innerHTML = (st.n ? '' : say(s.say)) + (s.people ? folk(s.people, mark) : '') + `<div class="mix${s.slots.length > 3 ? ' two' : ''}">${s.slots.map(q => { const o = q.opts.find(x => x.id === st.on[q.id]); return `<button type="button" class="mixrow" data-s="${q.id}" aria-label="${q.t}: ${G.plain(o.t)}. Tap to change."><span class="mt">${q.t}</span><span class="mv">${G.TF(o.t)}</span><span class="mi">${TURN}</span></button>`; }).join('')}</div>` + (s.read ? `<div class="data">${s.read(st.on).map(T).join('')}</div>` : '');
       $$('.mixrow', ctx.inn).forEach(b => b.onclick = () => { if (busy) return; const q = s.slots.find(x => x.id === b.dataset.s), i = q.opts.findIndex(o => o.id === st.on[q.id]); st.on[q.id] = q.opts[(i + 1) % q.opts.length].id; st.t = 1; ctx.save(st); G.snd('tick'); draw(); const f = $(`.mixrow[data-s="${q.id}"]`, ctx.inn); if (f) { f.focus({ preventScroll: true }); f.classList.add('bump'); } });
       ctx.main(s.btn || 'Open up', test);
@@ -27,7 +29,7 @@
     const clear = () => { const m = $('.mix', ctx.inn), p = $('.say', ctx.inn); if (m) m.remove(); if (p) p.remove(); };
     const won = el => { const yes = typeof s.yes === 'function' ? s.yes(st.on) : s.yes; clear(); if (!RS || st.k >= RS.length - 1) return ctx.right(yes, el()); G.snd('ok'); G.setFb(ctx, 'yes', yes); ctx.main(s0.next || 'New customers', () => { st.k++; st.n = 0; ctx.save(st); use(); draw(); }); };
     const test = () => {
-      if (busy) return; const bad = s.rule && s.rule(st.on); if (bad) { G.snd('no'); st.n++; ctx.save(st); const p = $('.say', ctx.inn); if (p) p.remove(); return G.setFb(ctx, 'no', bad); }
+      if (busy) return; const bad = s.rule && s.rule(st.on); if (s.sent) pic(1); if (bad) { G.snd('no'); st.n++; ctx.save(st); const p = $('.say', ctx.inn); if (p) p.remove(); return G.setFb(ctx, 'no', bad); }
       st.n++; ctx.save(st);
       if (!s.people) { G.snd('ok'); return won(() => ctx.inn.firstElementChild); }
       const res = s.people.map(q => !!q.ok(st.on)), good = res.filter(Boolean).length; busy = true; ctx.main(s.btn || 'Open up', null, true);
@@ -79,14 +81,14 @@
       crowd(mark); if (st.n || st.t) $$('.sp .im', ctx.stage).forEach(e => { e.style.animation = 'none'; });
       ctx.inn.innerHTML = say(s.say) + `<div class="duel"><div class="dr hd"><span class="lf">${left()} dot${left() === 1 ? '' : 's'} left</span><b>You</b><span></span><b>${s.name}</b></div>${s.feats.map(f => `<div class="dr"><span class="ft">${f.t}</span>${dots(lv(f.id), st.add[f.id] || 0)}<span class="pm"><button type="button" data-f="${f.id}" data-d="-1" aria-label="Less ${f.t}" ${st.add[f.id] ? '' : 'disabled'}>−</button><button type="button" data-f="${f.id}" data-d="1" aria-label="More ${f.t}" ${left() > 0 && lv(f.id) < MAX ? '' : 'disabled'}>+</button></span>${dots(s.them[f.id], 0, true)}</div>`).join('')}</div>`;
       $$('.pm button', ctx.inn).forEach(b => b.onclick = () => { if (busy) return; st.add[b.dataset.f] = (st.add[b.dataset.f] || 0) + +b.dataset.d; st.t = 1; ctx.save(st); G.snd('tick'); draw(); });
-      ctx.main('Open the stalls', test);
+      ctx.main(s.btn || 'Open the stalls', test);
     };
     const test = () => {
       if (busy) return; if (left() > 0) { G.snd('no'); return G.setFb(ctx, 'hint', `You still have ${left()} dot${left() === 1 ? '' : 's'} to add. Tap **+**.`); }
-      st.n++; ctx.save(st); const res = s.people.map(q => lv(q.c) > s.them[q.c]), good = res.filter(Boolean).length; busy = true; ctx.main('Open the stalls', null, true);
+      st.n++; ctx.save(st); const res = s.people.map(q => lv(q.c) > s.them[q.c]), good = res.filter(Boolean).length; busy = true; ctx.main(s.btn || 'Open the stalls', null, true);
       reveal(ctx, res.length, i => crowd(res.map((x, k) => k < i ? x : undefined)), () => {
         busy = false; if (good >= s.need) { $$('.pm button', ctx.inn).forEach(b => { b.disabled = true; }); return ctx.right(s.yes, $('.duel', ctx.inn)); }
-        G.snd('no'); G.setFb(ctx, 'no', `**${good} of the ${res.length} customers chose you.** You need ${s.need}. ${s.hint}`); ctx.main('Try again', test);
+        G.snd('no'); G.setFb(ctx, 'no', `**${good} of the ${res.length} ${s.word || 'customers'} chose you.** You need ${s.need}. ${s.hint}`); ctx.main('Try again', test);
       });
     };
     draw();

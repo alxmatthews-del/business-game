@@ -90,7 +90,11 @@
     ['2.3', '2.3.4', 'Complaints to a phone shop', 'Month', 'Complaints', ['June', 'July', 'Aug', 'Sept'], [5, 10, 20], 0, 1, 'complaints', 'number of complaints'],
     ['2.4', '2.4.2', 'Net profit of a garden centre', 'Year', 'Net profit (£)', ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5'], [1000, 2000, 5000], 1, 1, '', 'net profit'],
     ['2.4', '2.4.2', 'Sales revenue from each kind of product', 'Kind of product', 'Sales revenue (£)', ['Hats', 'Coats', 'Shoes', 'Bags'], [500, 1000, 2000], 1, 0, '', 'sales revenue'],
-    ['2.4', '2.4.2', 'Cost of sales at a sandwich shop', 'Month', 'Cost of sales (£)', ['Jan', 'Feb', 'March', 'April'], [200, 500, 1000], 1, 1, '', 'cost of sales']
+    ['2.4', '2.4.2', 'Cost of sales at a sandwich shop', 'Month', 'Cost of sales (£)', ['Jan', 'Feb', 'March', 'April'], [200, 500, 1000], 1, 1, '', 'cost of sales'],
+    ['2.5', '2.5.4', 'Staff who left a hotel', 'Year', 'Number of staff', ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5'], [2, 5, 10], 0, 1, 'staff', 'number of staff who left'],
+    ['2.5', '2.5.3', 'What a business spends on training', 'Year', 'Training costs (£)', ['Year 1', 'Year 2', 'Year 3', 'Year 4'], [500, 1000, 2000], 1, 1, '', 'cost of training'],
+    ['2.5', '2.5.2b', 'How people heard about a job', 'Where they saw it', 'Number of people', ['Job website', 'Shop window', 'Newspaper', 'A friend'], [5, 10, 20], 0, 0, 'people', 'number of people'],
+    ['2.5', '2.5.1c', 'Staff working from home at an office', 'Month', 'Number of staff', ['Jan', 'Feb', 'March', 'April'], [5, 10, 20], 0, 1, 'staff', 'number of staff working from home']
   ];
   const lc = t => (/^(Age|Average|Number|Sales|Total|Cost|Price|Hours|Revenue|Monthly|Interest|New shops|Scores|Views)\b/.test(t) ? 'the ' : '') + t.charAt(0).toLowerCase() + t.slice(1);
   const series = (r, want, isLine) => {
@@ -188,6 +192,7 @@
     ['2.1', '2.1.1a', 'New shops opened by a chain', 'Year', 'New shops', ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5'], 2, 18, 1, 0, 'shops', 'number of new shops each year'], ['2.1', '2.1.3a', 'Cost of sending one parcel abroad', 'Country', 'Cost (£)', ['France', 'India', 'Japan', 'Brazil'], 6, 32, .5, 1, '', 'cost of sending one parcel'],
     ['2.2', '2.2.2', 'What shops charge for the same game', 'Shop', 'Price (£)', ['Play On', 'Level Up', 'Game Den', 'Pixel'], 24, 55, .5, 1, '', 'price of the game'], ['2.2', '2.2.3a', 'Views of an online advert', 'Day', 'Views', ['Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5'], 200, 900, 10, 0, 'views', 'number of views each day'],
     ['2.4', '2.4.2', 'Net profit of a small shop', 'Year', 'Net profit (£)', ['Year 1', 'Year 2', 'Year 3', 'Year 4'], 4000, 15000, 500, 1, '', 'net profit each year'], ['2.4', '2.4.1c', 'Profit made by a new machine', 'Year', 'Profit (£)', ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5'], 500, 3000, 50, 1, '', 'yearly profit'],
+    ['2.5', '2.5.4', 'Toys made by each worker', 'Worker', 'Toys', ['Ada', 'Ben', 'Cleo', 'Dev', 'Ema'], 20, 80, 1, 0, 'toys', 'number of toys made by each worker'], ['2.5', '2.5.1c', 'Hours worked by part-time staff', 'Worker', 'Hours', ['Ada', 'Ben', 'Cleo', 'Dev'], 6, 24, 1, 0, 'hours', 'number of hours worked by each person'], ['2.5', '2.5.2b', 'What it cost to fill a job', 'Job', 'Cost (£)', ['Chef', 'Driver', 'Manager'], 200, 1800, 25, 1, '', 'cost of filling a job'],
     ['2.3', '2.3.1b', 'Boxes packed by a machine', 'Hour', 'Boxes', ['Hour 1', 'Hour 2', 'Hour 3', 'Hour 4', 'Hour 5'], 40, 110, 1, 0, 'boxes', 'number of boxes packed each hour'], ['2.3', '2.3.2b', 'How late a supplier was', 'Delivery', 'Days late', ['First', 'Second', 'Third', 'Fourth'], 0, 9, 1, 0, 'days', 'number of days late']
   ];
   add('avg', 'Averages', [...new Set(AV.map(a => a[0]))], (r, t) => {
