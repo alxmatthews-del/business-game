@@ -14,6 +14,7 @@
   const turn = (L, w, d, r) => { for (let i = 0; i < r; i++) { L = L.map(p => p.k === 'b' ? Object.assign({}, p, { x: d - p.y - p.d, y: p.x, w: p.d, d: p.w }) : Object.assign({}, p, { x: d - p.y, y: p.x })); [w, d] = [d, w]; } return L; };
   /* which of two boxes is behind the other: 1 a first, -1 b first, 0 they don't cover each other in a clear way */
   const E = .001, before = (a, b) => a[3] <= b[0] + E || a[4] <= b[1] + E || a[5] <= b[2] + E ? 1 : b[3] <= a[0] + E || b[4] <= a[1] + E || b[5] <= a[2] + E ? -1 : 0;
+  R.before = before;
   /* put things in drawing order: everything behind comes first. X: [box, thing] */
   R.order = X => {
     const n = X.length, out = [], left = X.map(() => 0), next = X.map(() => []), mid = X.map(q => q[0][0] + q[0][3] + q[0][1] + q[0][4] + (q[0][2] + q[0][5]) * .9);
@@ -50,7 +51,7 @@
   const pics = new Map();
   R.pic = (id, r, c, top, k) => {
     const key = `${id}|${r}|${(c || []).join()}|${top ? 1 : 0}|${k}`; let v = pics.get(key); if (v) return v; const d = R.BY[id], [w, dd] = R.size(id, r), m = 10, h = d.h + .15, x0 = top ? m : dd * A + m, y0 = top ? m : h * C + m, W = top ? w * S + m * 2 : (w + dd) * A + m * 2, H = top ? dd * S + m * 2 : (w + dd) * B + h * C + m * 2, cv = document.createElement('canvas'); cv.width = Math.ceil(W * k); cv.height = Math.ceil(H * k);
-    const g = cv.getContext('2d', { willReadFrequently: true }); g.scale(k, k); g.translate(x0, y0); if (!d.rug && !d.wall) { g.fillStyle = 'rgba(16,30,40,.2)'; if (top) { g.beginPath(); g.rect(4, 5, w * S - 4, dd * S - 4); g.fill(); } else poly(g, [iso(.06, .06), iso(w - .02, .06), iso(w - .02, dd - .02), iso(.06, dd - .02)], 'rgba(16,30,40,.2)'); }
+    const g = cv.getContext('2d'); g.scale(k, k); g.translate(x0, y0); if (!d.rug && !d.wall) { g.fillStyle = 'rgba(16,30,40,.2)'; if (top) { g.beginPath(); g.rect(4, 5, w * S - 4, dd * S - 4); g.fill(); } else poly(g, [iso(.06, .06), iso(w - .02, .06), iso(w - .02, dd - .02), iso(.06, dd - .02)], 'rgba(16,30,40,.2)'); }
     parts(id, r, c, top).forEach(p => (top ? above : side)(g, p)); if (pics.size > 420) pics.clear(); v = { cv, x: x0, y: y0, w: W, h: H, k }; pics.set(key, v); return v;
   };
   /* for the list of things to add */
