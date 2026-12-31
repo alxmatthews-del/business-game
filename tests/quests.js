@@ -21,7 +21,7 @@ const inPage = async ([id, mode, from, SEEDS]) => {
   };
   const look = async () => { if (mode === 'random' || !$('.quest', app)) return; sums(); const sig = node() + $('.panel', app).innerText.replace(/[\d.,]+/g, '#'); screens++; if (sigs.has(sig)) return; sigs.add(sig); await frame(); G.audit(`${id} ${node()}`).forEach(x => { x.id = id; const k = x.kind + x.tag + x.msg.replace(/\d+/g, '#').slice(0, 60); if (!found[k] || found[k].n < x.n) found[k] = x; }); };
   const press = async e => { if (!e || e.disabled) { errs.push(`${node()}: nothing to press`); throw new Error('stuck at ' + node()); } sums(); if (e.scrollIntoView) e.scrollIntoView({ block: 'nearest' }); e.click(); await zz(); await look(); };
-  const type = async n => { for (const k of String(n)) $(`.pad button[data-k="${k}"]`, app).click(); };
+  const type = async n => { if (!/^[\d.]+$/.test(String(n))) throw new Error(`no answer to type (${n}) at ${node()}: ${$('.panel', app).innerText.replace(/\s+/g, ' ').slice(0, 160)}`); for (const k of String(n)) $(`.pad button[data-k="${k}"]`, app).click(); };
   /* the sensible choice on each screen */
   const RIGHT = { cafe: { think: /costs more to make/, which: /Giant cake/, fix: v => [/Raise/, /smaller/, /Stop/][v % 3] }, cash: { why: /hasn’t come in/, next: v => [/collect/, /forecast/][v % 2] }, loan: { ask: /money is left|How long/, pick: /^Stilt/, much: v => [/Borrow all/, /use his savings/][v % 2], short: /overdraft/, risky: v => [/Madam Pye/, /lots of people/][v % 2] },
     lemon: { fenn: v => [/Tell everyone/, /Help him/, /Say nothing/][v % 3] }, survey: { why: /kind|too few|pushes/, words: /if any/, where: /market gate|bus stop|school gate/, data: v => [/Rain capes/, /Big umb/][v % 2], stock: v => [/Make 20,/, /Make \d+(Big|$)/][v % 2] },
@@ -29,7 +29,7 @@ const inPage = async ([id, mode, from, SEEDS]) => {
   const lemons = ['fresh', 'tap', 'range', 'gate'];
   const smart = async v => {
     const n = node(), re = RIGHT[id][n], R = typeof re === 'function' ? re(v) : re;
-    if ($('.pad', app)) { const w = G.quest.now().want; await type(w); return press(main()); }
+    if (n !== 'exam' && $('.pad', app)) { const w = G.quest.now().want; await type(w); return press(main()); }
     if ($('.hots', app)) { for (const h of $$('.hot', app)) await press(h); return press(main()); }
     if (n === 'exam') { if (main() && /Finish/.test(main().textContent)) return press(main()); const s = G.now.s; await bot.P[s.type](s, v % 4 === 3); await look(); return; }
     if (id === 'loan' && n === 'sum') { const b = { rabbit: /Rory/, mole: /Morris/ }[G.quest.now().d.bad]; if (main()) return press(main()); return press($$('.opt', app).find(o => b.test(o.textContent))); }
@@ -50,8 +50,8 @@ const inPage = async ([id, mode, from, SEEDS]) => {
   const moves = () => { const L = $$('.opt,.hot:not(.got),.cellm,.evc.mv,.calr.can,.altb', app).filter(e => !e.disabled && e.offsetParent); if (main() && !main().disabled) L.push(main()); if ($('input[type=range]', app)) L.push($('input[type=range]', app)); return L; };
   const name = e => `${node()} · ${(e.dataset.k || e.dataset.id || (e.classList.contains('cellm') ? e.getAttribute('aria-label') : '') || (e.classList.contains('calr') ? 'day' : '') || e.textContent || e.type).trim().replace(/[\d£.,]+/g, '#').slice(0, 44)}`;
   const tap = async pick => {
-    if ($('.pad', app)) { if (mode === 'random' || (mode === 'every' && Math.random() < .3)) { await type(Math.ceil(Math.random() * 99)); return press(main()); } await type(G.quest.now().want); return press(main()); }
     if (node() === 'exam' && !(main() && /Finish/.test(main().textContent))) { const s = G.now.s; await bot.P[s.type](s, Math.random() < .5); return look(); }
+    if ($('.pad', app)) { if (mode === 'random' || (mode === 'every' && Math.random() < .3)) { await type(Math.ceil(Math.random() * 99)); return press(main()); } await type(G.quest.now().want); return press(main()); }
     let L = moves(); for (let i = 0; i < 80 && !L.length; i++) { await zz(10); L = moves(); } if (!L.length) { errs.push(`${node()}: nothing left to tap`); throw new Error('stuck'); }
     L.forEach(e => { offered[name(e)] = 1; }); if (mode === 'every' && node() && L.every(e => picked[name(e)]) && Math.random() < .8) return smart(Math.floor(Math.random() * 12)); const e = pick(L); picked[name(e)] = 1; if (e.type === 'range') { const k = Math.floor(Math.random() * ((e.max - e.min) / e.step + 1)); e.value = +e.min + k * e.step; e.dispatchEvent(new Event('input')); return look(); } return press(e);
   };
@@ -70,7 +70,7 @@ const inPage = async ([id, mode, from, SEEDS]) => {
       }
       if (mode === 'solve' && st().slips > 0 && !(id === 'lemon')) errs.push(`seed ${s}: the sensible way counted ${st().slips} wrong choices`);
       if (mode !== 'random') { done++; await press(main()); if (st()) errs.push('the quest was not put away'); if (!$('.town', app)) errs.push('did not go back to the street'); }
-    } catch (e) { errs.push(`seed ${s}: ${e.message}`); if (errs.length > 6) break; }
+    } catch (e) { errs.push(`seed ${s}, at ${node()}: ${e.message} ${/null|undefined/.test(e.message) ? (e.stack || '').split('\n').slice(1, 4).join(' ') : ''}`); if (errs.length > 6) break; }
   }
   return { checked, id, done, wins, screens, errs: [...new Set(errs.concat(bot.errs))], found: Object.values(found), missed: Object.keys(offered).filter(k => !picked[k]), tried: Object.keys(picked).length, ends, exams: Object.keys(exams), limit: q.limit };
 };
