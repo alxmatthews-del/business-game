@@ -28,15 +28,15 @@
   N.mine = function (cam) {
     G.ui.stop(); G.unpop(); const s = S(); s.at = 'mine'; G.save(); const n = SHOP.filter(i => s.own[i.id]).length;
     document.body.classList.toggle('calm', G.calm());
-    app.innerHTML = `<div class="scr town" data-p="mine">${N.head('Go to the map', G.ICON.map, 'My street', n ? `${n} of ${SHOP.length} things bought` : G.S.name || 'Your stall')}<div class="tags"></div><div class="tbot"><div class="trow"><button type="button" class="btn" data-a="photo">Photo</button><button type="button" class="btn main" data-a="shop">Open the shop</button></div></div></div>`;
-    N.bindHead(() => { G.snd('tick'); N.map(); }); $('[data-a=shop]', app).onclick = () => { G.snd('door'); N.shop(); }; $('[data-a=photo]', app).onclick = N.photo;
+    app.innerHTML = `<div class="scr town" data-p="mine">${N.head('Go to the map', G.ICON.map, 'My street', n ? `${n} of ${SHOP.length} things bought` : G.S.name || 'Your stall')}<div class="tags"></div><div class="tbot"><div class="trow"><button type="button" class="btn" data-a="photo">Photo</button><button type="button" class="btn" data-a="shop">Street things</button><button type="button" class="btn main" data-a="room">Go inside</button></div></div></div>`;
+    N.bindHead(() => { G.snd('tick'); N.map(); }); $('[data-a=shop]', app).onclick = () => { G.snd('door'); N.shop(); }; $('[data-a=photo]', app).onclick = N.photo; $('[data-a=room]', app).onclick = () => { G.snd('door'); G.tune(null); G.room.open(); };
     W.view('home', Math.min(innerHeight * .8, $('.tbot', app).getBoundingClientRect().top - 40), cam || 0, 0); W.refresh(); G.tune([0, 4, 7, 9, 12, 9, 7, 4], 220, .5);
   };
 
   /* ---------------- the shop ---------------- */
   N.shop = function () {
     const own = S().own; G.tune(null);
-    G.ui.sheet('The shop', `<p class="shopm">You have {c:${gbp(G.S.jar)}|to spend}. Everything here goes on your street.</p>`.replace(/\{.*\}/, m => T(m)) + `<div class="shopg">${SHOP.map(i => `<button type="button" class="shopi ${own[i.id] ? 'own' : i.p > G.S.jar ? 'dear' : ''}" data-i="${i.id}"><span class="pc">${G.art(i.prop)}</span><b>${i.name}</b><small>${own[i.id] ? 'On your street' : gbp(i.p)}</small></button>`).join('')}</div>`, () => N.mine());
+    G.ui.sheet('Things for my street', `<p class="shopm">You have {c:${gbp(G.S.jar)}|to spend}. Everything here goes on your street.</p>`.replace(/\{.*\}/, m => T(m)) + `<div class="shopg">${SHOP.map(i => `<button type="button" class="shopi ${own[i.id] ? 'own' : i.p > G.S.jar ? 'dear' : ''}" data-i="${i.id}"><span class="pc">${G.art(i.prop)}</span><b>${i.name}</b><small>${own[i.id] ? 'On your street' : gbp(i.p)}</small></button>`).join('')}</div>`, () => N.mine());
     $$('.shopi', app).forEach(b => b.onclick = () => item(SHOP.find(i => i.id === b.dataset.i)));
   };
   function item(i) {

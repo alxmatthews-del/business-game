@@ -2,7 +2,7 @@
    It only looks after the game's own files. Progress and papers are kept somewhere else, and nothing here can reach them.
    The list below is written by: node tests/app-files.js   (run it before every release) */
 const FILES = {
-  'index.html': '32f3861e1ed007e8',
+  'index.html': '40ea026d5b52ac8f',
   'manifest.webmanifest': '6173e1881fb1bb40',
   'icons/icon-180.png': '693ed14958ea923b',
   'css/fonts.css': '68f8e478b218bd0d',
@@ -10,6 +10,7 @@ const FILES = {
   'css/game.css': 'ff48c4d6d974d82f',
   'css/exam.css': 'ac787a8c274064d5',
   'css/town.css': 'efca4a9d36e28dd4',
+  'css/room.css': 'a6d8027c8b25342f',
   'css/teach.css': '398c3578a247a3c6',
   'css/again.css': '6000b7628423530b',
   'css/formula.css': 'b34d5f8fbdf154b6',
@@ -69,7 +70,9 @@ const FILES = {
   'js/town.js': '351f5ee99437bb3a',
   'js/quest.js': 'ffe8dbb178a8f012',
   'js/live.js': '0ad6f41f3a0f04fd',
-  'js/myshop.js': 'c5af77102475738c',
+  'js/myshop.js': 'c6c18b4bafa4f7e4',
+  'js/roomart.js': '031fe5c4fbb3923b',
+  'js/room.js': 'b879635c5bde4cc5',
   'content/quests-coin.js': 'a12fc4774b536f0a',
   'content/quests-market.js': 'e1ee2c4fb6c5fe51',
   'js/papers.js': 'e7756b80724359da',
@@ -88,14 +91,14 @@ const FILES = {
   'js/formula.js': 'ac29fe305cc15984',
   'js/practice.js': '671e0b551c5e8b0d',
   'js/exam.js': '42d6132dd1dca4be',
-  'js/flow.js': '046f8dc0f83091fb',
+  'js/flow.js': 'e5cbc294a00aabc4',
   'js/app.js': 'b2a4551c719c10cd',
   'lib/pdf.min.js': '978fd1b2d134a98e',
   'lib/pdf.worker.min.js': '38cde5311957b86b',
   'icons/icon-192.png': '477b1dd5f390798e',
   'icons/icon-512.png': 'b2915e979c6a2662'
 };
-const VERSION = 'd22a679b0c';
+const VERSION = 'eac751ccc2';
 /* the old name of the game stays here, so an update still finds and clears the old copy */
 const PRE = 'rainy-day-money-', NAME = PRE + VERSION, HERE = self.registration.scope;
 

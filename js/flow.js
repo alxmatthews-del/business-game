@@ -302,7 +302,7 @@
     if (watch) watch.disconnect(); G.world.view('home', homeFloor(), 0, 0);
     if (!G.canStore) G.toast('This browser is blocking saves. Use a save code in Settings.');
   };
-  G.relayout = () => { if ($('.town', app)) return G.town.relay(); if ($('.quest', app)) return G.quest.relay(); if ($('.home', app)) G.world.view('home', homeFloor(), 0, 0); else if (G.S.cur && $('.play', app) && !$('.prac', app) && !$('textarea', app)) G.run(); };
+  G.relayout = () => { if ($('.roomv', app)) return G.room.relay(); if ($('.town', app)) return G.town.relay(); if ($('.quest', app)) return G.quest.relay(); if ($('.home', app)) G.world.view('home', homeFloor(), 0, 0); else if (G.S.cur && $('.play', app) && !$('.prac', app) && !$('textarea', app)) G.run(); };
 
   /* ---------------- topic map ---------------- */
   G.open = id => { unlook(); const c = G.S.cur; if (c && c.n === id && !c.paid) { fixCur(); G.run(); } else G.start(id); };
