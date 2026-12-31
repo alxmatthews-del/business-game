@@ -10,7 +10,7 @@ const FILES = {
   'css/game.css': 'ff48c4d6d974d82f',
   'css/exam.css': 'ac787a8c274064d5',
   'css/town.css': '0199dbc877836ad5',
-  'css/teach.css': '5e00d41dfd027051',
+  'css/teach.css': '398c3578a247a3c6',
   'css/again.css': 'ece0262923f11a52',
   'css/added.css': 'dcb7800a54601abd',
   'js/maths.js': '7a1ba728aa874517',
@@ -42,8 +42,8 @@ const FILES = {
   'js/sorter.js': 'af3abe6067072512',
   'js/book.js': 'a80c6dcca87f2273',
   'js/ink.js': 'cfdc858941b7f97a',
-  'js/sums.js': 'df4d4bdcf44ec4fe',
-  'js/teach.js': '763c575f844f36cb',
+  'js/sums.js': '774d2583732afa41',
+  'js/teach.js': '98d018787e517bcc',
   'content/topics.js': '5987d981ad2dfedc',
   'content/answers.js': '656ebe764c4f920f',
   'content/topic-1-1.js': 'a41e28465fd6e0e5',
@@ -72,16 +72,16 @@ const FILES = {
   'content/quests-market.js': 'fae22da221169a8c',
   'js/papers.js': '26d6a3c734e905ee',
   'js/added.js': 'f3aa697f2b02afb9',
-  'content/teach-1-1.js': 'be8ba2e8ce467484',
-  'content/teach-1-2.js': '3659363c72bee621',
-  'content/teach-1-3.js': '028dd75445bcfaf3',
-  'content/teach-1-4.js': '72fd610eb62c2359',
-  'content/teach-1-5.js': '7494dd20d8fcd483',
-  'content/teach-2-1.js': '0aac508226d982f3',
-  'content/teach-2-2.js': '250a9f7224bd1cad',
-  'content/teach-2-3.js': '840b2e3c57c59109',
-  'content/teach-2-4.js': 'b03923f8a2e75510',
-  'content/teach-25.js': '0082fc86b33f9d27',
+  'content/teach-1-1.js': '22f069f973660965',
+  'content/teach-1-2.js': '65aea07a56211ba3',
+  'content/teach-1-3.js': '267d472ba14ceb77',
+  'content/teach-1-4.js': '3ad793ef5d45056b',
+  'content/teach-1-5.js': 'a0b3ece8cee8dbc4',
+  'content/teach-2-1.js': '19611aaee121402a',
+  'content/teach-2-2.js': 'e76d55d140c53aa7',
+  'content/teach-2-3.js': '99d801a2def56a1b',
+  'content/teach-2-4.js': 'cda83b538454fe58',
+  'content/teach-25.js': '716cdd5fc5f2b215',
   'js/again.js': '0178ce2efcc005cb',
   'js/practice.js': '531b20b361850e09',
   'js/exam.js': '42d6132dd1dca4be',
@@ -92,7 +92,7 @@ const FILES = {
   'icons/icon-192.png': '477b1dd5f390798e',
   'icons/icon-512.png': 'b2915e979c6a2662'
 };
-const VERSION = '57543e9f9b';
+const VERSION = 'c48a97ed5c';
 /* the old name of the game stays here, so an update still finds and clears the old copy */
 const PRE = 'rainy-day-money-', NAME = PRE + VERSION, HERE = self.registration.scope;
 
