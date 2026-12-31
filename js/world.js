@@ -122,6 +122,7 @@
     last = now; dirty = false; if (!calm) t += dt;
     const k = calm ? 1 : Math.min(1, dt * 7); floor += (tFloor - floor) * k; camX += (tCam - camX) * k; dim += (tDim - dim) * k;
     cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (mode === 'town' || mode === 'map') { if (W.scene) W.scene(W.kit, dt, calm); fx(dt); return; }
     cx.drawImage(sky, 0, 0, 4, 256, 0, 0, vw, floor + 2);
     light(camX + 170, 150, 620, .3, '255,214,140');
     /* drifting storm cloud bands */
@@ -129,8 +130,8 @@
     tile(far, .35, 560); cx.fillStyle = 'rgba(94,154,142,.24)'; cx.fillRect(0, 0, vw, floor);
     tile(mid, .8, 640);
     if (mode !== 'home') { cx.fillStyle = `rgba(9,34,44,${dim})`; cx.fillRect(0, 0, vw, floor); }
-    const f = W.form(), show = ITEMS.filter(i => D(i.night) && !(i.maxForm !== undefined && f > i.maxForm)), item = i => draw('i' + (i.art || i.prop), () => i.art ? ART[i.art]() : G.art(i.prop, i.o), i.x, i.y || 0, i.h, { w: 1 });
-    show.filter(i => i.z === 1).forEach(item);
+    const f = W.form(), show = ITEMS.filter(i => (i.shop ? G.S.town && G.S.town.own[i.shop] : D(i.night)) && !(i.maxForm !== undefined && f > i.maxForm)), item = i => draw('i' + (i.art || i.prop), () => i.art ? ART[i.art]() : G.art(i.prop, i.o), i.x, (i.y || 0) + (i.bob && !calm ? Math.sin(t * .8) * i.bob : 0) + (i.hop > 0 ? Math.sin(i.hop * Math.PI) * 22 : 0), i.h, { w: 1 });
+    show.forEach(i => { if (i.hop > 0) { i.hop -= dt * 2; dirty = true; } }); show.filter(i => i.z === 1).forEach(item);
     const key = f + G.S.awn + Object.keys(G.S.done).length, big = f === 2, H = big ? 430 : 372;
     draw('sb' + key, ART.stallBack, 0, big ? -4 : -6, H, { w: 1 });
     const bob = calm ? 0 : Math.sin(t * 2) * 1.5;
@@ -151,6 +152,9 @@
     rainFall(dt, calm, .5, 0);
     ground(calm);
     rainFall(dt, calm, 1, 1);
+    fx(dt);
+  }
+  function fx(dt) {
     if (flash > 0) { cx.fillStyle = `rgba(255,240,190,${flash * .55})`; cx.fillRect(0, 0, vw, vh); flash -= dt * 1.6; dirty = true; }
     for (let i = spark.length - 1; i >= 0; i--) { const s = spark[i]; s.l -= dt; if (s.l <= 0) { spark.splice(i, 1); continue; } s.vy += 420 * dt; s.x += s.vx * dt; s.y += s.vy * dt; cx.globalAlpha = Math.min(1, s.l * 1.5); cx.fillStyle = s.c; cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 7); cx.fill(); cx.globalAlpha = 1; dirty = true; }
   }
@@ -161,8 +165,8 @@
     cx.fillStyle = INK; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(n, 0, 0); cx.restore();
   }
   function rainFall(dt, calm, z, front) {
-    const n = Math.round(vw / 14 * (front ? 1 : .8)), a = rainA[front] = rainA[front] || [];
-    while (a.length < n) a.push([Math.random() * 1.2, Math.random()]);
+    const n = Math.round(vw / 14 * (front ? 1 : .8) * (W.wet === undefined ? 1 : W.wet)), a = rainA[front] = rainA[front] || [];
+    if (n < 1) return; while (a.length < n) a.push([Math.random() * 1.2, Math.random()]);
     cx.strokeStyle = front ? 'rgba(214,246,240,.38)' : 'rgba(190,232,228,.24)'; cx.lineWidth = front ? 2 : 1.3; cx.beginPath();
     for (let i = 0; i < n; i++) { const d = a[i], L = (front ? 24 : 15); if (!calm) { d[1] += dt * (front ? 1.25 : .8); if (d[1] > 1) { d[1] = -.05; d[0] = Math.random() * 1.2; if (front && Math.random() < .3 && rip.length < 22) rip.push([Math.random() * vw, floor + Math.random() * (vh - floor), 0]); } } const x = d[0] * vw - d[1] * 60, y = d[1] * (front ? vh : floor); cx.moveTo(x, y); cx.lineTo(x - L * .16, y + L); }
     cx.stroke();
@@ -185,34 +189,38 @@
 
   /* ---------- size and camera ---------- */
   function size() {
-    vw = innerWidth; vh = innerHeight; cv.width = Math.round(vw * dpr); cv.height = Math.round(vh * dpr); fit(); dirty = true;
+    vw = innerWidth; vh = innerHeight; W.sized && W.sized(); cv.width = Math.round(vw * dpr); cv.height = Math.round(vh * dpr); fit(); dirty = true;
   }
   let lastScale = 0;
   function fit() {
-    const s = mode === 'home' ? Math.min(tFloor / 600, vw / 440, 1.25) : Math.max(.42, Math.min(1.1, tFloor / 520));
+    const s = mode === 'town' ? W.zoom || 1 : mode === 'home' ? Math.min(tFloor / 600, vw / 440, 1.25) : Math.max(.42, Math.min(1.1, tFloor / 520));
     scale = Math.round(s * 20) / 20 || .5;
     if (scale !== lastScale) { lastScale = scale; sprites = {}; paint(); }
     dirty = true;
   }
-  W.view = function (m, floorY, cam, dimTo) { mode = m; tFloor = floorY || vh * .7; tCam = cam || 0; tDim = dimTo === undefined ? .3 : dimTo; if (m !== W._m) { floor = tFloor; W._m = m; } fit(); crowd(); };
+  /* what the town map and its streets are painted with (js/town.js) */
+  W.kit = { draw, light, rainFall, ground, layer, sx, rip, get cx() { return cx; }, get vw() { return vw; }, get vh() { return vh; }, get dpr() { return dpr; }, get floor() { return floor; }, get scale() { return scale; }, get cam() { return camX; }, get t() { return t; }, set cam(v) { tCam = v; }, jump: v => { camX = tCam = v; }, wake: () => { dirty = true; } };
+  W.picture = () => cv;
+  W.view = function (m, floorY, cam, dimTo) { if (m !== 'town' && m !== 'map') { W.wet = undefined; if (W.scene) W.leave && W.leave(); } mode = m; tFloor = floorY || vh * .7; tCam = cam || 0; tDim = dimTo === undefined ? .3 : dimTo; if (m !== W._m) { floor = tFloor; W._m = m; } fit(); crowd(); };
   W.floorTo = y => { if (Math.abs(y - tFloor) > 1) { tFloor = y; fit(); } };
   W.refresh = () => { dirty = true; crowd(); };
   W.party = () => { W.cheer = 1.6; W.cat = 1; flash = G.calm() ? 0 : .6; if (!G.calm()) for (let i = 0; i < 60; i++) spark.push({ x: vw / 2 + (Math.random() - .5) * 160, y: floor - 150 * scale, vx: (Math.random() - .5) * 420, vy: -220 - Math.random() * 300, r: 3 + Math.random() * 5, l: 1 + Math.random() * .8, c: ['#FFC928', '#FF5A45', '#3CC495', '#FF8FA8', '#2F7DE1'][i % 5] }); dirty = true; };
   W.itemX = night => { const i = ITEMS.find(q => q.night === night); return i ? i.x : 0; };
-  W.extent = () => { let a = -430, b = 470; ITEMS.forEach(i => { if (D(i.night)) { a = Math.min(a, i.x); b = Math.max(b, i.x); } }); return [a, b]; };
+  W.extent = () => { let a = -430, b = 470; ITEMS.forEach(i => { if (i.shop ? G.S.town && G.S.town.own[i.shop] : D(i.night)) { a = Math.min(a, i.x); b = Math.max(b, i.x); } }); return [a, b]; };
   W.start = function () {
     cv = document.getElementById('world'); cx = cv.getContext('2d'); buf = document.createElement('canvas'); bx = buf.getContext('2d');
     dpr = Math.min(2, window.devicePixelRatio || 1); size();
     let lastW = innerWidth, lastH = innerHeight; addEventListener('resize', () => { size(); /* iPhone toolbars change the height a little all the time: only redraw the step when the shape really changes */ const big = innerWidth !== lastW || Math.abs(innerHeight - lastH) > 160; if (big) { lastW = innerWidth; lastH = innerHeight; G.relayout && G.relayout(); } });
     /* tap the street: people hop and open an umbrella, puddles splash. Drag to look along the street. */
     let sx0 = 0, cam0 = 0, moved = 0, down = false;
-    cv.addEventListener('pointerdown', e => { if (mode !== 'home') return; down = true; sx0 = e.clientX; cam0 = tCam; moved = 0; });
+    cv.addEventListener('pointerdown', e => { if (mode !== 'home') { if (W.hands && (mode === 'town' || mode === 'map')) W.hands(e); return; } down = true; sx0 = e.clientX; cam0 = tCam; moved = 0; });
     addEventListener('pointermove', e => { if (!down) return; const d = e.clientX - sx0; moved = Math.max(moved, Math.abs(d)); if (moved > 8) { const [a, b] = W.extent(); tCam = Math.max(a, Math.min(b, cam0 - d / scale)); dirty = true; } });
     addEventListener('pointerup', e => {
       if (!down) return; down = false; if (moved > 8) return;
       const x = camX + (e.clientX - vw / 2) / scale, y = (floor - e.clientY) / scale; dirty = true;
       const a = actors.find(q => Math.abs(q.x - x) < 60 && y > -30 && y < 190);
       if (a) { a.hop = 1; if (!a.umb) a.umb = [COL[Math.floor(Math.random() * 6)], Math.random() < .5 ? 'dot' : '']; G.snd('pop'); }
+      else if (W.onItem && W.onItem(x, y)) { /* js/myshop.js */ }
       else if (e.clientY > floor) { for (let i = 0; i < 3; i++) rip.push([e.clientX + (i - 1) * 9, e.clientY + i * 3, i * .12]); G.snd('splash'); }
       else if (Math.abs(x) < 210 && y < 390) { W.cheer = 1.2; W.cat = 1; G.snd('drop'); }
     });

@@ -13,14 +13,16 @@
     done: {}, cur: null, skills: {}, ways: {},
     mock: { '1.1': true, '1.2': true, '1.3': true, '1.4': true, '1.5': true, theme1: true, '2.1': true, '2.2': true, '2.3': true, '2.4': false, '2.5': false, theme2: false },
     set: { sound: false, calm: false, big: false, timer: false, look: 'auto' },
-    lastVisit: 0, plays: 0, exam: {}, prac: { log: {}, src: 'all', n: 0, cur: null }, past: {}
+    lastVisit: 0, plays: 0, exam: {}, prac: { log: {}, src: 'all', n: 0, cur: null }, past: {},
+    /* the town (js/town.js). v:0 means an older save whose progress still has to be turned into Sunlight */
+    town: { v: 0, at: 'home', been: {}, sun: {}, top: {}, q: {}, won: {}, own: {}, mem: {}, clue: {}, glow: {}, seen: {}, later: [], fenn: 0, n: 0 }
   });
   const pour = (base, old) => { Object.keys(old || {}).forEach(k => { if (old[k] && typeof old[k] === 'object' && !Array.isArray(old[k]) && base[k] && typeof base[k] === 'object') pour(base[k], old[k]); else if (old[k] !== undefined) base[k] = old[k]; }); return base; };
   const readKey = k => { try { const t = localStorage.getItem(k); return t ? JSON.parse(t) : null; } catch (e) { return null; } };
   G.canStore = true;
   G.load = () => { const old = readKey(KEY) || readKey(BAK); G.S = pour(fresh(), old || {}); newOn(); };
   /* a topic that has just been built is switched on once, even in an older save */
-  const newOn = () => { if (!G.S.on23) { G.S.mock['2.3'] = true; G.S.on23 = 1; } };
+  const newOn = () => { if (!G.S.on23) { G.S.mock['2.3'] = true; G.S.on23 = 1; } G.town && G.town.settle(); };
   G.save = () => {
     try { const t = JSON.stringify(G.S); localStorage.setItem(KEY, t); localStorage.setItem(BAK, t); G.canStore = true; }
     catch (e) { G.canStore = false; }
@@ -33,7 +35,7 @@
     if (!m || sumOf(m[2]) !== m[1]) return false;
     try { const o = JSON.parse(decodeURIComponent(escape(atob(m[2])))); G.S = pour(fresh(), o); newOn(); G.save(); return true; } catch (e) { return false; }
   };
-  G.wipe = () => { const l = G.S.set.look; G.S = fresh(); G.S.set.look = l; G.save(); };
+  G.wipe = () => { const l = G.S.set.look; G.S = fresh(); G.S.set.look = l; G.town && G.town.settle(); G.save(); };
   G.day = () => { const d = new Date(Date.now() + (G.dayShift || 0) * 864e5); return Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / 864e5); };
 
   /* ---------------- small helpers ---------------- */
@@ -72,7 +74,8 @@
     c: ['Cash', 'Money the business has in hand right now.'],
     q: ['How many', 'A count of things, like items or customers.'],
     i: ['Percentage', 'How many out of every 100.'],
-    x: ['Exchange rate', 'How much foreign money you get for £1.']
+    x: ['Exchange rate', 'How much foreign money you get for £1.'],
+    s: ['Sunlight', 'You earn it by showing you understand. It can’t be bought.']
   };
   const MARK = /\*\*(.+?)\*\*|\[\[(.+?)\]\]|\{([a-z]):([^|}]+)\|([^|}]*)(?:\|([^}]*))?\}/g;
   G.T = function (s) {

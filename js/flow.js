@@ -160,14 +160,16 @@
 
   function score(skill, good, e, c, from) {
     const d = G.day(), id = skill.as || skill.id, k = G.S.skills[id] = G.S.skills[id] || { r: 0, w: 0 };
-    k.last = d;
+    k.last = d; k.ok = good ? 1 : 0; let sun = 0;
     if (good) {
       const easy = c.again || c.n === 'mix';
       const pay = easy ? 1 : e.why === 'visit' ? 8 : e.why === 'retry' || e.why === 'fixed' ? 4 : e.why === 'later' ? 5 : 6;
-      k.r++; if (k.due) k.due = k.due.filter(x => x > d); c.earned += pay; G.earn(pay, from);
+      k.r++; sun = G.town.fixed(id, e.why); if (sun) setTimeout(() => G.toast('1 Sunlight: you fixed an old mistake'), 700); if (c.n === 'visit' || c.n === 'mix') c.good = (c.good || 0) + 1; if (k.due) k.due = k.due.filter(x => x > d); c.earned += pay; G.earn(pay, from);
     } else { k.w++; k.due = [d + 1, d + 3, d + 7]; }
     G.save();
   }
+  /* the exam-style question at the end of a quest counts in the same way */
+  G.mark = (id, good) => { const d = G.day(), k = G.S.skills[id] = G.S.skills[id] || { r: 0, w: 0 }; k.last = d; k.ok = good ? 1 : 0; let sun = 0; if (good) { k.r++; if (k.due) k.due = k.due.filter(x => x > d); sun = G.town.fixed(id, 'quest'); } else { k.w++; k.due = [d + 1, d + 3, d + 7]; } G.save(); return sun; };
 
   /* ---------------- another explanation ---------------- */
   function showWay(w, done, c) {
@@ -203,13 +205,14 @@
   function payday(c, n, pay) {
     const first = n && !G.S.done[n.id];
     if (!c.paid) {
-      c.paid = true; const bonus = !n ? 2 : first ? 20 : 2; c.earned += bonus; G.S.jar += bonus;
+      c.paid = true; G.S.town.n++; const bonus = !n ? 2 : first ? 20 : 2; c.earned += bonus; G.S.jar += bonus;
       if (n) { const d = G.S.done[n.id] = G.S.done[n.id] || { n: 0 }; d.n++; d.day = G.day(); if (first) (n.recall || []).forEach(k => { const s = G.S.skills[k] = G.S.skills[k] || { r: 0, w: 0 }; if (!s.due || !s.due.length) s.due = [G.day() + 1, G.day() + 3, G.day() + 7]; }); if (n.id === 'intro') G.S.started = true; }
-      else G.S.lastVisit = G.day();
+      else { G.S.lastVisit = G.day(); const t = c.q.filter(x => x.q).length; if (t >= 3 && (c.good || 0) >= t * .75) c.sun = G.town.checked(((G.skills[(c.q.find(x => x.q) || {}).q]) || {}).topic); }
+      if (n && !n.training) c.sun = G.town.topicWon(n.topic);
       G.save();
     }
-    app.innerHTML = `<div class="scr play">${hud('Payday', 1)}<section class="stage clear"></section><section class="panel"><div class="in">${G.sayHTML(typeof pay.up === 'function' ? pay.up() : pay.up)}<div class="slate" style="background:var(--fact);box-shadow:inset 0 0 0 3px var(--l-gold2)"><p class="kicker">Remember this</p>${G.sayHTML(pay.line, 'big')}</div>${G.sayHTML(`{g:+${gbp(c.earned)}|added to your savings|You earn game money for right answers. New questions, and old ones you still remember, pay the most.}`, 'center')}</div><div class="foot"><button type="button" class="btn" data-a="stop">Stop here</button><div class="r"><button type="button" class="btn main" data-a="more">${n && n.training ? 'More training' : 'Next round'}</button></div></div></section></div>`;
-    $('[data-a=home]', app).onclick = $('[data-a=stop]', app).onclick = () => { G.S.cur = null; G.save(); G.home(); };
+    app.innerHTML = `<div class="scr play">${hud('Payday', 1)}<section class="stage clear"></section><section class="panel"><div class="in">${G.sayHTML(typeof pay.up === 'function' ? pay.up() : pay.up)}<div class="slate" style="background:var(--fact);box-shadow:inset 0 0 0 3px var(--l-gold2)"><p class="kicker">Remember this</p>${G.sayHTML(pay.line, 'big')}</div>${G.sayHTML(`{g:+${gbp(c.earned)}|added to your savings|You earn game money for right answers. New questions, and old ones you still remember, pay the most.}${c.sun ? ` {s:+${c.sun}|Sunlight|You showed you understand, so the lighthouse gets brighter.}` : ''}`, 'center')}</div><div class="foot"><button type="button" class="btn" data-a="stop">${c.town && !G.S.set.rev ? 'Back to town' : 'Stop here'}</button><div class="r"><button type="button" class="btn main" data-a="more">${n && n.training ? 'More training' : 'Next round'}</button></div></div></section></div>`;
+    $('[data-a=home]', app).onclick = () => { G.S.cur = null; G.save(); G.home(); }; $('[data-a=stop]', app).onclick = () => { const t = c.town && !G.S.set.rev; G.S.cur = null; G.save(); if (t) { G.S.town.at = c.town; G.town.last(); } else G.home(); };
     $('[data-a=more]', app).onclick = () => { G.S.cur = null; G.save(); if (n && n.training) G.examMenu(); else G.play(); };
     $('[data-a=snd]', app).onclick = () => { G.setSound(!G.S.set.sound); $('[data-a=snd]', app).innerHTML = G.S.set.sound ? G.ICON.on : G.ICON.off; };
     G.world.refresh(); const st = $('.stage', app); G.world.view('step', st.getBoundingClientRect().bottom - 24, camTo(n), 0); observe({ stage: st, panel: $('.panel', app) }); G.snd('win'); setTimeout(() => G.world.party(), G.calm() ? 0 : 350);
@@ -226,15 +229,16 @@
     else if (p.go === 'visit') t = 'Next: quick questions on things you learned before';
     else if (p.go === 'night') { const n = G.nights[p.id]; t = `Next: ${n.title}<br>${label(n)}`; }
     else t = 'You’ve finished every round!<br>Next: 4 mixed questions';
-    app.innerHTML = `<div class="scr home"><div class="top"><div class="minis">${G.S.started ? `<button type="button" class="mini" data-a="map">${G.ICON.map}Topics</button>` : ''}<button type="button" class="mini" data-a="set">${G.ICON.cog}Settings</button></div><div class="minis"><button type="button" class="mini" data-a="snd" aria-label="Sound ${G.S.set.sound ? 'on' : 'off'}">${G.S.set.sound ? G.ICON.on : G.ICON.off}</button>${G.S.started ? `<div class="purse"><b>${gbp(G.S.jar)}</b>saved</div>` : ''}</div></div><h1 class="logo" style="pointer-events:none">Biz<span>Quest</span></h1><div style="flex:1;pointer-events:none"></div><div class="bot" style="pointer-events:none"><p class="nextup">${t}</p><button type="button" class="playbtn pulse" data-a="play" style="pointer-events:auto">Play</button>${G.S.started && G.practice ? `<div class="minis two" style="pointer-events:auto"><button type="button" class="mini big" data-a="prac">Topic practice</button>${G.pastPapers ? '<button type="button" class="mini big" data-a="past">Past papers</button>' : ''}</div>` : ''}</div></div>`;
+    app.innerHTML = `<div class="scr home"><div class="top"><div class="minis">${G.S.started ? `<button type="button" class="mini" data-a="map">${G.ICON.map}Topics</button>` : ''}<button type="button" class="mini" data-a="set">${G.ICON.cog}Settings</button></div><div class="minis"><button type="button" class="mini" data-a="snd" aria-label="Sound ${G.S.set.sound ? 'on' : 'off'}">${G.S.set.sound ? G.ICON.on : G.ICON.off}</button>${G.S.started ? `<div class="purse"><b>${gbp(G.S.jar)}</b>saved</div>` : ''}</div></div><h1 class="logo" style="pointer-events:none">Biz<span>Quest</span></h1><div style="flex:1;pointer-events:none"></div><div class="bot" style="pointer-events:none"><p class="nextup">${t}</p><button type="button" class="playbtn pulse" data-a="play" style="pointer-events:auto">Play</button>${G.S.started && !G.S.set.rev ? '<div class="minis" style="pointer-events:auto"><button type="button" class="mini big tgo" data-a="town">' + G.town.SUN + 'Explore the town</button></div>' : ''}${G.S.started && G.practice ? `<div class="minis two" style="pointer-events:auto"><button type="button" class="mini big" data-a="prac">Topic practice</button>${G.pastPapers ? '<button type="button" class="mini big" data-a="past">Past papers</button>' : ''}</div>` : ''}</div></div>`;
     $('[data-a=play]', app).onclick = () => { G.snd('ok'); G.play(); };
     if ($('[data-a=map]', app)) $('[data-a=map]', app).onclick = G.map; $('[data-a=set]', app).onclick = G.settings;
     if ($('[data-a=prac]', app)) $('[data-a=prac]', app).onclick = () => { G.snd('tick'); G.practice(); }; if ($('[data-a=past]', app)) $('[data-a=past]', app).onclick = () => { G.snd('tick'); G.pastPapers(); };
+    if ($('[data-a=town]', app)) $('[data-a=town]', app).onclick = () => { G.snd('ok'); G.town.map(); };
     $('[data-a=snd]', app).onclick = () => { G.setSound(!G.S.set.sound); G.home(); };
     if (watch) watch.disconnect(); G.world.view('home', homeFloor(), 0, 0);
     if (!G.canStore) G.toast('This browser is blocking saves. Use a save code in Settings.');
   };
-  G.relayout = () => { if ($('.home', app)) G.world.view('home', homeFloor(), 0, 0); else if (G.S.cur && $('.play', app) && !$('.prac', app) && !$('textarea', app)) G.run(); };
+  G.relayout = () => { if ($('.town', app)) return G.town.relay(); if ($('.quest', app)) return G.quest.relay(); if ($('.home', app)) G.world.view('home', homeFloor(), 0, 0); else if (G.S.cur && $('.play', app) && !$('.prac', app) && !$('textarea', app)) G.run(); };
 
   /* ---------------- topic map ---------------- */
   G.open = id => { const c = G.S.cur; if (c && c.n === id && !c.paid) { fixCur(); G.run(); } else G.start(id); };
@@ -251,7 +255,7 @@
   /* ---------------- settings ---------------- */
   G.settings = function () {
     const s = G.S.set, row = (id, name, about) => `<div class="setrow"><div><b>${name}</b><p>${about}</p></div>${sw(id, s[id], '')}</div>`;
-    sheet('Settings', G.look.pick() + row('sound', 'Sound', 'Rain and small sounds.') + row('calm', 'Reduce motion', 'Stops things moving.') + row('big', 'Bigger text', 'Makes the words larger.') + row('timer', 'Show a clock', 'Shows how long you take on each question. There’s no time limit.') +
+    sheet('Settings', G.look.pick() + row('sound', 'Sound', 'Rain and small sounds.') + row('calm', 'Reduce motion', 'Stops things moving.') + row('big', 'Bigger text', 'Makes the words larger.') + row('rev', 'Revision only', 'Hides the town. You see only rounds, practice and papers.') + row('timer', 'Show a clock', 'Shows how long you take on each question. There’s no time limit.') +
       (G.app ? G.app.how() : '') + `<div class="setcol"><b>Move your progress</b><p>Copy this code. Paste it in Settings on your other device or app.</p><p>It moves everything except your exam papers and your handwriting. Those stay on this device. Add your papers again on the other one.</p><textarea class="code" readonly aria-label="Your save code">${G.exportCode()}</textarea><button type="button" class="btn main" data-a="copy">Copy my code</button></div>
        <div class="setcol"><b>Do you have a code from another device?</b><textarea class="code" data-a="in" aria-label="Paste a save code" placeholder="Paste it here"></textarea><button type="button" class="btn" data-a="load">Load this code</button><p class="msg"></p></div>
        <div class="setcol"><b>Start again</b><p>This deletes your progress on this device.</p><button type="button" class="btn" data-a="wipe">Delete my progress</button></div>`);
