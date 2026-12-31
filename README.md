@@ -27,6 +27,7 @@ Cloudflare Workers, as plain files. There is nothing to build.
 - `js/` has the game itself. `css/` has how it looks.
 - `css/theme.css` has every colour twice: once for light, once for dark. Never write a colour anywhere else, or it will stay bright at night. `js/look.js` chooses which to use and turns real paper pages dark. Photos keep their own colours.
 - `lib/` has pdf.js, which reads the PDFs you add. Its licence is next to it.
+- The town (`content/places.js`, `js/town.js`), side quests (`js/quest.js`, `content/quests-*.js`) and your street with its shop (`js/myshop.js`). The plan is in `ADVENTURE.md`. Rounds, practice and papers never need the town.
 - `sw.js` keeps the game on your device for offline use and updates it. It never touches progress or papers. **Run `node tests/app-files.js` before every release**, or devices won't see the update.
 - `COVERAGE.md` lists every syllabus item and where the game teaches and tests it.
 
@@ -42,6 +43,8 @@ These need Node and Playwright.
     node tests/checks.js                 every sum, saving, reopening, save codes
     node tests/play.js phone right       plays every round (phone, small, ipad, laptop…)
     node tests/play.js phone wrong       the same, getting every question wrong first
+    node tests/quests.js phone every     every side quest: solve | every (silly choices too) | random (must not win)
+    node tests/town.js phone             every street, person, shop thing and button in the town, and old saves
     node tests/coverage.js               checks and rewrites COVERAGE.md
     node tests/answers.js                marks every model answer against its own tick-list
     node tests/graphs.js                 works out every graph question a second way
