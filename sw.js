@@ -34,7 +34,7 @@ const FILES = {
   'js/casestudy.js': '264d92b0c1b0dc71',
   'js/calcs.js': '29c8b33b5022d234',
   'js/short.js': '67a3c745fba9bee2',
-  'js/answer.js': '1c2995984c600e05',
+  'js/answer.js': 'e0c5ab9207501f1b',
   'js/graphs.js': 'da271e6e18326cd6',
   'js/reader.js': 'adcdf7d993c2d249',
   'js/book.js': 'a80c6dcca87f2273',
@@ -78,7 +78,7 @@ const FILES = {
   'content/teach-2-3.js': '36349c2dead657fc',
   'content/teach-2-4.js': 'b03923f8a2e75510',
   'content/teach-25.js': '0082fc86b33f9d27',
-  'js/practice.js': '775cc6775d56cd06',
+  'js/practice.js': '2481cfa223b8321a',
   'js/exam.js': 'fc77478de262f89f',
   'js/flow.js': 'fb49446a2324b173',
   'js/app.js': 'b2a4551c719c10cd',
@@ -87,7 +87,7 @@ const FILES = {
   'icons/icon-192.png': '477b1dd5f390798e',
   'icons/icon-512.png': 'b2915e979c6a2662'
 };
-const VERSION = '954c6d3b0e';
+const VERSION = '868c9e1c1c';
 /* the old name of the game stays here, so an update still finds and clears the old copy */
 const PRE = 'rainy-day-money-', NAME = PRE + VERSION, HERE = self.registration.scope;
 
