@@ -1,4 +1,4 @@
-/* The eight places in Mizzle, one for each topic. js/town.js draws them.
+/* The ten places in Mizzle, one for each topic. at: its square on a tall screen. wide: its square on a wide one. js/town.js draws them.
    x is how far along the street something is. z 1 is behind the people, z 2 is in front. say: what happens when you tap it, one line each time. */
 (function () {
   const G = window.G, M = () => G.S.town.mem;
@@ -48,12 +48,22 @@
     { id: 'factory', topic: '2.3', name: 'The Old Factory', at: [1, 2], about: 'Silent machines, waiting to start', tune: [0, 0, 7, 5, 3, 5], root: 147, wall: ['#5C4A45', '#4B5560', '#64504A'],
       giver: { who: 'robot', art: 'robot', name: 'The old robot', x: 60, h: 170, hi: 'BEEP. I have waited a long time. Shall we make something?' },
       map: [['mill', -8, 2, 54], ['robot', 42, 14, 26]],
-      props: [{ a: 'mill', x: -330, h: 360, z: 1, say: ['Silent. A bird has made a nest in the chimney.', 'On the wall: “Best factory in Mizzle”. The date is gone.'] }, { a: 'belt', x: 330, h: 130, z: 1, say: ['The belt moves one inch. Then it has a rest.', 'A single teddy rolls past. It has three ears.'] }, { a: 'shelf', x: 600, h: 200, z: 1, say: ['Stock from long ago. Mostly left shoes.'] }, { a: 'wonky', x: -90, h: 74, z: 2, say: ['It’s wonky. It would like to talk to quality control.'] }, { a: 'box', x: 210, h: 66, z: 2, say: ['You shake it. It shakes back.'] }] }
+      props: [{ a: 'mill', x: -330, h: 360, z: 1, say: ['Silent. A bird has made a nest in the chimney.', 'On the wall: “Best factory in Mizzle”. The date is gone.'] }, { a: 'belt', x: 330, h: 130, z: 1, say: ['The belt moves one inch. Then it has a rest.', 'A single teddy rolls past. It has three ears.'] }, { a: 'shelf', x: 600, h: 200, z: 1, say: ['Stock from long ago. Mostly left shoes.'] }, { a: 'wonky', x: -90, h: 74, z: 2, say: ['It’s wonky. It would like to talk to quality control.'] }, { a: 'box', x: 210, h: 66, z: 2, say: ['You shake it. It shakes back.'] }] },
+    { id: 'ledger', topic: '2.4', name: 'Ledger Lane', at: [0, 3], wide: [3, 1], about: 'Where every penny gets counted twice', tune: [0, 3, 5, 7, 10, 7, 5], root: 185, wall: ['#3F5B66', '#5E5A4A', '#4A5F58'],
+      giver: { who: 'banker', x: 70, hi: 'A big number can hide a small profit. Shall we look closer?' },
+      map: [['tally', -14, 4, 50], ['sums', 38, 12, 26]],
+      props: [{ a: 'tally', x: -330, h: 380, z: 1, say: ['The Counting House. It has 104 windows. They count them daily.', 'A sign says: “Quiet, please. We’re adding.”'] }, F('Margins', 430, { o: { wall: '#6B7A4E', icon: 'pie', roof: 1 }, say: ['It sells very thin notebooks. All edges, no middle.', 'The owner keeps 40p of every £1. He told you twice.'] }),
+        { a: 'sums', x: 200, h: 84, z: 2, say: ['A giant calculator. It says 0.7734. Turn it upside down.', 'You press “equals”. It says “Are you sure?”'] }, { a: 'soap', x: -170, h: 66, z: 2, say: ['A bar of soap from Lathercap. It’s very slippery.'] }, { a: 'bench', x: 690, h: 74, z: 2, say: ['Someone has worked out how long you can sit here.'] }, { a: 'chart', x: -640, h: 120, z: 1, say: ['The line goes up. Then it goes off the paper.'] }] },
+    { id: 'terrace', topic: '2.5', name: 'Team Terrace', at: [1, 3], wide: [3, 2], about: 'Busy teams, and jobs to fill', tune: [0, 4, 5, 7, 9, 12, 9, 7], root: 208, wall: ['#7A5A4B', '#5B6A86', '#6A5478'],
+      giver: { who: 'olive', x: 40, hi: 'I can’t make every umbrella myself. Who should we hire?' },
+      map: [['terrace', -10, 4, 48], ['briefcase', 40, 14, 24]],
+      props: [{ a: 'terrace', x: -340, h: 330, z: 1, say: ['Five doors. Behind each one, someone’s in a meeting.', 'A window opens. “Is it lunch yet?” It isn’t.'] }, F('Jobs!', 420, { o: { wall: '#A0603C', icon: 'briefcase', roof: 2 }, say: ['“Wanted: one umbrella tester. Must like rain.”', '“Wanted: someone to write these signs.”'] }),
+        { a: 'board', x: 190, h: 150, z: 2, say: ['The Worker of the Month is a mop. It’s the third time.'] }, { a: 'gradcap', x: -175, h: 70, z: 2, say: ['You try it on. You feel 4% cleverer.'] }, { a: 'medal', x: 660, h: 90, z: 2, say: ['For trying hard. It’s made of chocolate.', 'It was made of chocolate. Someone was hungry.'] }, { a: 'bench', x: -640, h: 74, z: 2, say: ['Two people are waiting for an interview. One is a seagull.'] }] }
   ];
   G.place = id => G.PLACES.find(p => p.id === id);
   G.placeOf = topic => G.PLACES.find(p => p.topic === String(topic).slice(0, 3));
   /* walk off one end of a street and you are in the next */
-  G.RING = ['harbour', 'market', 'workshop', 'hall', 'lantern', 'coin', 'docks', 'factory'];
+  G.RING = ['harbour', 'market', 'workshop', 'hall', 'lantern', 'coin', 'docks', 'factory', 'ledger', 'terrace'];
   /* what walkers say when you tap them */
   G.CHAT = [
     { say: 'Lovely weather for ducks.' }, { say: 'My umbrella has an umbrella.' }, { say: 'It’s only a bit wet. For the 9,000th day.' }, { say: 'I had a dry sock once.' }, { say: 'Is that you, from the umbrella stall?' }, { say: 'They say the lighthouse keeper just walked away.' }, { say: 'What’s a “picnic”? Grandad won’t explain.' }, { say: 'I like your boots.' },

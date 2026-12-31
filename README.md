@@ -45,6 +45,7 @@ No exam paper, question or mark scheme is stored here. You add your own PDFs ins
 - **Separate case studies.** If a paper's case studies are in their own PDF, add it too. The game joins them.
 - **Finished rounds.** Every question from your last three goes at a round can be seen again. `js/flow.js`, `js/again.js`.
 - **Difficulty.** Topic Practice has Easy, Medium, Hard and Catch me out, and you can choose more than one. The extra ones are in `content/hard.js`.
+- **The whole course.** Every topic from 1.1 to 2.5 is built, with practice for Paper 1 (`content/theme-1.js`) and Paper 2 (`content/theme-2.js`). Each topic has a place on the map (`content/places.js`).
 - **Formula check.** Three minutes: build each formula from memory, then use it. Missed ones come first next time. `js/formula.js`.
 
 ## Checking it works

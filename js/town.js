@@ -121,7 +121,7 @@
 
   function open(id, o) {
     o = o || {}; const pl = G.place(id); if (!pl) return N.map(); show = null; G.ui.stop(); G.unpop(); dress(); const s = S(); s.at = id; const first = !s.been[id]; s.been[id] = 1; s.x = undefined; G.save();
-    const xs = pl.props.map(q => q.x).concat(folkOf(pl).map(f => f.x)), min = Math.min(...xs) - 190, max = Math.max(...xs) + 190, i = G.RING.indexOf(id), prev = G.place(G.RING[(i + 7) % 8]), next = G.place(G.RING[(i + 1) % 8]);
+    const xs = pl.props.map(q => q.x).concat(folkOf(pl).map(f => f.x)), min = Math.min(...xs) - 190, max = Math.max(...xs) + 190, i = G.RING.indexOf(id), prev = G.place(G.RING[(i + G.RING.length - 1) % G.RING.length]), next = G.place(G.RING[(i + 1) % G.RING.length]);
     const folk = folkOf(pl), start = o.who ? (folk.find(f => f.id === o.who) || folk[0]).x - 90 : o.side === 'l' ? min + 120 : o.side === 'r' ? max - 120 : pl.giver.x - 110;
     const who = ['dot', 'stilt', 'mole', 'hedge', 'goose', 'rabbit', 'duck', 'olive'].filter(w => !folk.some(f => f.art === w)), L = N.light(id), r = G.rng(G.seed()), n = awake(id) ? 7 : 2 + Math.round(L * 5);
     const p = P = { place: pl, min, max, me: { x: start, to: start, w: 0, f: o.side === 'r' }, pet: pl.giver.who === 'cat' ? null : { x: start - 92 }, folk, glow: seenLight(id), aim: L, lamps: [], crowd: Array.from({ length: Math.min(n, who.length + 2) }, (_, j) => ({ who: who[j % who.length], x: min + r.f() * (max - min), v: (j % 2 ? 1 : -1) * (16 + r.f() * 16), y: 6 + (j % 3) * 6, umb: j % 3 === 0 || awake(id) ? [['coral', 'sun', 'sky', 'rose', 'mint'][j % 5], j % 2 ? 'dot' : ''] : null, ph: j })) };
@@ -225,7 +225,7 @@
   }
   /* ---------------- the opening: how the town went dark. Once, about 8 seconds, and a tap skips it ---------------- */
   function opening(then) {
-    const t = $('.town[data-p=map]', app); if (!t) return; const ids = ['lantern', 'docks', 'hall', 'coin', 'factory', 'market', 'workshop', 'harbour']; show = { lh: 1 }; ids.forEach(i => { show[i] = 1; }); W.wet = 0; P.base = null; t.classList.add('film'); K.wake();
+    const t = $('.town[data-p=map]', app); if (!t) return; const ids = ['lantern', 'docks', 'hall', 'coin', 'factory', 'market', 'ledger', 'workshop', 'terrace', 'harbour']; show = { lh: 1 }; ids.forEach(i => { show[i] = 1; }); W.wet = 0; P.base = null; t.classList.add('film'); K.wake();
     const el = h('<button type="button" class="tfilm" aria-label="Skip"><span></span></button>'); t.appendChild(el); let over = false, tm = 0; const say = q => { const e = $('span', el); e.textContent = q; e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); };
     const stop = () => { if (over) return; over = true; clearTimeout(tm); show = null; el.remove(); if (P) P.base = null; W.wet = 1; if (t.isConnected) { t.classList.remove('film'); then(); } K.wake(); };
     const steps = [[0, () => say('Mizzle used to be a bright, busy town.')], [2300, () => { say('Then the lighthouse went dark.'); show.lh = 0; G.snd('no'); }], [1500, () => { W.wet = .4; }]].concat(ids.map((q, i) => [i ? 260 : 500, () => { show[q] = 0; P.base = null; W.wet = .4 + i * .08; G.note(12 - i * 2); }]), [[500, () => say('It has rained ever since.')], [2000, stop]]);
@@ -242,10 +242,10 @@
   }
   W.sized = () => { Object.keys(pics).forEach(k => delete pics[k]); layers.key = ''; if (P && P.map) P.base = null; };
   function spots() {
-    const a = $('.tmap', app).getBoundingClientRect(), flat = a.height < 330, cols = flat ? 5 : 3, rowsN = flat ? 2 : 3, sky = flat ? 0 : Math.min(120, a.height * .17), cw = Math.min(a.width / cols, 330), ch = (a.height - sky) / rowsN, x0 = a.left + (a.width - cw * cols) / 2, at = {};
+    const a = $('.tmap', app).getBoundingClientRect(), flat = a.height < 330, broad = a.width > a.height * 1.05, cols = flat ? 6 : broad ? 4 : 3, rowsN = flat ? 2 : broad ? 3 : 4, sky = flat ? 0 : Math.min(120, a.height * .17), cw = Math.min(a.width / cols, 330), ch = (a.height - sky) / rowsN, x0 = a.left + (a.width - cw * cols) / 2, at = {};
     const put = (id, c, r) => { at[id] = { x: x0 + (c + .5) * cw, y: a.top + sky + (r + .5) * ch, w: cw, h: ch, c, r }; };
-    if (flat) { [['workshop', 0, 0], ['hall', 1, 0], ['lantern', 2, 0], ['coin', 3, 0], ['mine', 4, 0], ['market', 0, 1], ['harbour', 1, 1], ['factory', 2, 1], ['docks', 3, 1]].forEach(q => put(...q)); } else { G.PLACES.forEach(p => put(p.id, p.at[0], p.at[1])); put('mine', 1, 1); }
-    at.sky = sky; at.top = a.top; at.flat = flat; at.lh = flat ? { x: x0 + 4.5 * cw, y: a.top + ch * 1.95, h: ch * .95 } : { x: a.left + a.width / 2 + Math.min(cw * .5, 90), y: a.top + sky + ch * .08, h: Math.min(sky * 1.25, 190) }; return at;
+    if (flat) { [['workshop', 0, 0], ['hall', 1, 0], ['lantern', 2, 0], ['coin', 3, 0], ['mine', 4, 0], ['market', 0, 1], ['harbour', 1, 1], ['factory', 2, 1], ['docks', 3, 1], ['ledger', 5, 0], ['terrace', 4, 1]].forEach(q => put(...q)); } else { G.PLACES.forEach(p => put(p.id, ...(broad && p.wide || p.at))); put('mine', 1, 1); }
+    at.sky = sky; at.top = a.top; at.flat = flat; at.lh = flat ? { x: x0 + 5.5 * cw, y: a.top + ch * 1.95, h: ch * .95 } : { x: a.left + a.width / 2 + Math.min(cw * .5, 90), y: a.top + sky + ch * .08, h: Math.min(sky * 1.25, 190) }; return at;
   }
   const near = (A, a, b) => Math.abs(A[a].c - A[b].c) + Math.abs(A[a].r - A[b].r) === 1, NODES = () => G.PLACES.map(p => p.id).concat('mine');
   const path = (A, a, b) => { const from = { [a]: null }, q = [a]; while (q.length) { const n = q.shift(); if (n === b) break; NODES().forEach(m => { if (!(m in from) && near(A, n, m)) { from[m] = n; q.push(m); } }); } const L = [b]; let n = b; while (from[n]) { n = from[n]; L.unshift(n); } return L; };
@@ -256,7 +256,7 @@
     g.globalAlpha = .35; land(16, '#4FA3A8'); g.globalAlpha = 1; land(8, '#D9C79A'); land(2, '#3E6A63');
     n.forEach(i => { const [x, y] = pt(i), L = i === 'mine' ? .8 : N.light(i), r = Math.max(A[i].w, A[i].h) * .62, q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, mixc('#54706F', '#8DBF7A', L)); q.addColorStop(.55, mixc('#4C6869', '#74AE74', L).replace('rgb', 'rgba').replace(')', ',.8)')); q.addColorStop(1, 'rgba(62,106,99,0)'); g.fillStyle = q; g.beginPath(); g.ellipse(x, y, A[i].w * .5, A[i].h * .46, 0, 0, 7); g.fill(); });
     g.lineCap = 'round'; [[15, 'rgba(6,24,32,.28)', 2], [13, '#B9A77D', 0], [9, '#D6C597', 0]].forEach(([lw, col, dy]) => { g.strokeStyle = col; g.lineWidth = lw; n.forEach(a => n.forEach(b => { if (a < b && near(A, a, b)) { const [x, y] = pt(a), [u, v] = pt(b); g.beginPath(); g.moveTo(x, y + 14 + dy); g.quadraticCurveTo((x + u) / 2 + (y - v) * .08, (y + v) / 2 + 14 + dy + (u - x) * .05, u, v + 14 + dy); g.stroke(); } })); });
-    const r = G.rng(9); for (let i = 0; i < 70; i++) { const id = n[r.int(0, 8)], a = r.f() * 6.28, x = A[id].x + Math.cos(a) * A[id].w * .47, y = A[id].y + A[id].h * .12 + Math.sin(a) * A[id].h * .4, k = 4 + r.f() * 4; g.fillStyle = 'rgba(6,24,32,.25)'; g.beginPath(); g.ellipse(x, y + k, k * 1.1, k * .4, 0, 0, 7); g.fill(); g.fillStyle = r.pick(['#2F6B55', '#3B7F5E', '#285C52']); g.beginPath(); g.arc(x, y, k, 0, 7); g.arc(x + k * .7, y + k * .3, k * .7, 0, 7); g.fill(); }
+    const r = G.rng(9); for (let i = 0; i < 70; i++) { const id = n[r.int(0, n.length - 1)], a = r.f() * 6.28, x = A[id].x + Math.cos(a) * A[id].w * .47, y = A[id].y + A[id].h * .12 + Math.sin(a) * A[id].h * .4, k = 4 + r.f() * 4; g.fillStyle = 'rgba(6,24,32,.25)'; g.beginPath(); g.ellipse(x, y + k, k * 1.1, k * .4, 0, 0, 7); g.fill(); g.fillStyle = r.pick(['#2F6B55', '#3B7F5E', '#285C52']); g.beginPath(); g.arc(x, y, k, 0, 7); g.arc(x + k * .7, y + k * .3, k * .7, 0, 7); g.fill(); }
     return c;
   }
   function atlas(k, dt, calm) {
