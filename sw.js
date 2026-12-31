@@ -10,7 +10,7 @@ const FILES = {
   'css/game.css': 'ff48c4d6d974d82f',
   'css/exam.css': 'ac787a8c274064d5',
   'css/town.css': '0199dbc877836ad5',
-  'css/teach.css': '39e5b8ba07f6f188',
+  'css/teach.css': '5e00d41dfd027051',
   'css/again.css': 'ece0262923f11a52',
   'css/added.css': 'dcb7800a54601abd',
   'js/maths.js': '7a1ba728aa874517',
@@ -43,7 +43,7 @@ const FILES = {
   'js/book.js': 'a80c6dcca87f2273',
   'js/ink.js': 'cfdc858941b7f97a',
   'js/sums.js': 'df4d4bdcf44ec4fe',
-  'js/teach.js': 'a0dff4d1acc46c18',
+  'js/teach.js': '1922b0b5a46b745c',
   'content/topics.js': '5987d981ad2dfedc',
   'content/answers.js': '656ebe764c4f920f',
   'content/topic-1-1.js': 'a41e28465fd6e0e5',
@@ -92,7 +92,7 @@ const FILES = {
   'icons/icon-192.png': '477b1dd5f390798e',
   'icons/icon-512.png': 'b2915e979c6a2662'
 };
-const VERSION = '10f984cfed';
+const VERSION = 'd0f4283c89';
 /* the old name of the game stays here, so an update still finds and clears the old copy */
 const PRE = 'rainy-day-money-', NAME = PRE + VERSION, HERE = self.registration.scope;
 
