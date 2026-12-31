@@ -28,6 +28,7 @@ Cloudflare Workers, as plain files. There is nothing to build.
 - `css/theme.css` has every colour twice: once for light, once for dark. Never write a colour anywhere else, or it will stay bright at night. `js/look.js` chooses which to use and turns real paper pages dark. Photos keep their own colours.
 - `lib/` has pdf.js, which reads the PDFs you add. Its licence is next to it.
 - The town (`content/places.js`, `js/town.js`), side quests (`js/quest.js`, `js/live.js`, `content/quests-*.js`) and your street with its shop (`js/myshop.js`). The plan is in `ADVENTURE.md`. Rounds, practice and papers never need the town.
+- Inside your shop and its garden: `js/room.js` is the planner, `js/roomart.js` draws every thing from simple solid shapes, so each can be turned, coloured and seen from above. To add a thing, add one line there.
 - `sw.js` keeps the game on your device for offline use and updates it. It never touches progress or papers. **Run `node tests/app-files.js` before every release**, or devices won't see the update.
 - `COVERAGE.md` lists every syllabus item and where the game teaches and tests it.
 
@@ -41,6 +42,10 @@ No exam paper, question or mark scheme is stored here. You add your own PDFs ins
 - **Help.** Every question has two kinds: "Give me a hint" (a small clue) and "Teach me how" (one step at a time, then a new question to try alone). `js/teach.js`, `js/sums.js`, `content/teach-*.js`.
 - **Going back.** Tap a number to see an old question and answer it again. Both tries are kept. "My questions" lists them all. `js/again.js`.
 - **New papers.** Any 1BS0 paper you add is split into Topic Practice questions on your own device. If the game isn't sure, it shows you. `js/sorter.js`, `js/added.js`.
+- **Separate case studies.** If a paper's case studies are in their own PDF, add it too. The game joins them.
+- **Finished rounds.** Every question from your last three goes at a round can be seen again. `js/flow.js`, `js/again.js`.
+- **Difficulty.** Topic Practice has Easy, Medium, Hard and Catch me out, and you can choose more than one. The extra ones are in `content/hard.js`.
+- **Formula check.** Three minutes: build each formula from memory, then use it. Missed ones come first next time. `js/formula.js`.
 
 ## Checking it works
 
@@ -76,3 +81,8 @@ These need Node and Playwright.
     node tests/again-rounds.js phone    the same, inside every topic round
     node tests/added.js FOLDER phone    papers the game has never seen become questions
     node tests/added-offline.js FOLDER  the same with the internet off
+    node tests/hard.js 390x844           difficulty buttons, hard questions and catch-me-out questions
+    node tests/formula.js 390x844        Formula check: right, wrong, saved, missed ones first
+    node tests/booklet.js FOLDER ODD     case studies in a separate PDF: added, joined, taken off
+    node tests/rounds-after.js 390x844   seeing the questions again after a round has finished
+    node tests/room.js 390x844 dark      the shop planner: move, turn, paint, buy, layouts, customers, and random play

@@ -577,14 +577,14 @@ New questions written for this game, by topic and marks. Graph questions make ne
 
 | Topic | 1 mark | 2 marks | 3 marks | 6 marks | 9 marks | 12 marks | Graphs | Calculations | Averages | Define, Give, Identify | Real, from your papers |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Enterprise and entrepreneurship | 11 | 9 | 4 | 3 | 1 | 1 | 2 | 5 | 1 | 4 | 31 |
-| Spotting a business opportunity | 20 | 11 | 6 | 6 | 1 | 1 | 4 | 4 | 1 | 4 | 51 |
-| Putting a business idea into practice | 17 | 32 | 6 | 2 | 1 | 4 | 5 | 28 | 1 | 5 | 68 |
-| Making the business effective | 16 | 13 | 4 | 4 | 5 | 2 | 2 | 8 | 1 | 4 | 45 |
-| Understanding external influences | 22 | 16 | 7 | 3 | 1 | 1 | 5 | 11 | 1 | 4 | 51 |
-| Growing the business | 18 | 11 | 3 | 3 | 3 | 1 | 3 | 8 | 1 | 4 | 42 |
-| Making marketing decisions | 22 | 14 | 4 | 5 | 1 | 3 | 4 | 10 | 1 | 4 | 49 |
-| Making operational decisions | 18 | 13 | 4 | 2 | 1 | 1 | 3 | 10 | 1 | 4 | 56 |
+| Enterprise and entrepreneurship | 16 | 11 | 5 | 3 | 1 | 1 | 2 | 5 | 1 | 4 | 31 |
+| Spotting a business opportunity | 28 | 12 | 8 | 6 | 1 | 1 | 4 | 4 | 1 | 4 | 51 |
+| Putting a business idea into practice | 25 | 38 | 8 | 5 | 1 | 5 | 5 | 33 | 1 | 5 | 68 |
+| Making the business effective | 25 | 13 | 5 | 5 | 5 | 2 | 2 | 8 | 1 | 4 | 45 |
+| Understanding external influences | 31 | 19 | 9 | 5 | 2 | 1 | 5 | 12 | 1 | 4 | 51 |
+| Growing the business | 25 | 13 | 5 | 6 | 3 | 1 | 3 | 9 | 1 | 4 | 42 |
+| Making marketing decisions | 31 | 17 | 5 | 7 | 2 | 3 | 4 | 11 | 1 | 4 | 49 |
+| Making operational decisions | 26 | 14 | 6 | 4 | 1 | 1 | 3 | 10 | 1 | 4 | 56 |
 
 | Graph or table the game draws | Topics |
 |---|---|
