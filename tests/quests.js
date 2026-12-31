@@ -9,8 +9,16 @@ const inPage = async ([id, mode, from, SEEDS]) => {
   const $ = G.$, $$ = G.$$, app = document.getElementById('app'), zz = ms => new Promise(r => setTimeout(r, ms || 0)), found = {}, errs = [], picked = {}, offered = {}, q = G.QUESTS.find(x => x.id === id);
   G.S.set.calm = true; G.S.started = true; const T = () => G.S.town, st = () => T().q[id], node = () => st() && st().n, main = () => $('.foot .btn.main', app);
   const frame = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); let screens = 0; const sigs = new Set();
-  const look = async () => { if (mode === 'random' || !$('.quest', app)) return; const sig = node() + $('.panel', app).innerText.replace(/[\d.,]+/g, '#'); screens++; if (sigs.has(sig)) return; sigs.add(sig); await frame(); G.audit(`${id} ${node()}`).forEach(x => { x.id = id; const k = x.kind + x.tag + x.msg.replace(/\d+/g, '#').slice(0, 60); if (!found[k] || found[k].n < x.n) found[k] = x; }); };
-  const press = async e => { if (!e || e.disabled) { errs.push(`${node()}: nothing to press`); throw new Error('stuck at ' + node()); } if (e.scrollIntoView) e.scrollIntoView({ block: 'nearest' }); e.click(); await zz(); await look(); };
+  /* every sum is worked out again here, only from the numbers on the screen */
+  let checked = 0; const val = t => { const m = String(t).replace(/[£,\s]/g, '').replace('−', '-').replace('+', '').match(/-?[\d.]+/); return m ? +m[0] : 0; }, near = (a, b) => Math.abs(a - b) < .011;
+  const sums = () => {
+    const L = $$('.qline .n', app).map(e => [e.dataset.k, val(e.dataset.v)]), n = node();
+    if (L.length && 'gl'.includes(L[L.length - 1][0]) && ['day', 'open'].includes(n)) { const k = L.slice(0, -1).filter(x => x[0] !== 'q'), t = k.reduce((a, x) => a + x[1], 0); checked++; if (!near(t, L[L.length - 1][1])) errs.push(`${n}: ${k.map(x => x[1]).join(' ')} is ${t}, not ${L[L.length - 1][1]}`); }
+    if ($('.calq', app)) { const m = app.innerText.match(/starts with £([\d,]+)\. Your changes cost £([\d,]+)/); let c = val(m[1]); $$('.calr', app).forEach(r => { $$('.evc', r).forEach(e => { const q = e.innerText.match(/([+−])£([\d,]+)/); c += (q[1] === '+' ? 1 : -1) * val(q[2]); }); checked++; const end = val($('.end', r).firstChild.data); if (!near(c, end)) errs.push(`calendar: ${c}, not ${end}`); }); }
+    const f = $$('.fbbox', app).map(e => e.innerText).join(' '), eq = f.match(/£?([\d.,]+) ([−×]) £?([\d.,]+)[a-z ]* = £?([\d.,]+)/); if (eq) { checked++; const a = val(eq[1]), b = val(eq[3]), r = eq[2] === '×' ? a * b : a - b; if (!near(r, val(eq[4].replace(/\.$/, '')))) errs.push(`${n}: ${eq[0]} is wrong`); }
+  };
+  const look = async () => { if (mode === 'random' || !$('.quest', app)) return; sums(); const sig = node() + $('.panel', app).innerText.replace(/[\d.,]+/g, '#'); screens++; if (sigs.has(sig)) return; sigs.add(sig); await frame(); G.audit(`${id} ${node()}`).forEach(x => { x.id = id; const k = x.kind + x.tag + x.msg.replace(/\d+/g, '#').slice(0, 60); if (!found[k] || found[k].n < x.n) found[k] = x; }); };
+  const press = async e => { if (!e || e.disabled) { errs.push(`${node()}: nothing to press`); throw new Error('stuck at ' + node()); } sums(); if (e.scrollIntoView) e.scrollIntoView({ block: 'nearest' }); e.click(); await zz(); await look(); };
   const type = async n => { for (const k of String(n)) $(`.pad button[data-k="${k}"]`, app).click(); };
   /* the sensible choice on each screen */
   const RIGHT = { cafe: { think: /costs more to make/, which: /Giant cake/, fix: v => [/Raise/, /smaller/, /Stop/][v % 3] }, cash: { why: /hasn’t come in/, next: v => [/collect/, /forecast/][v % 2] }, loan: { ask: /money is left|How long/, pick: /^Stilt/, much: v => [/Borrow all/, /use his savings/][v % 2], short: /overdraft/, risky: v => [/Madam Pye/, /lots of people/][v % 2] },
@@ -45,7 +53,7 @@ const inPage = async ([id, mode, from, SEEDS]) => {
     let L = moves(); for (let i = 0; i < 80 && !L.length; i++) { await zz(10); L = moves(); } if (!L.length) { errs.push(`${node()}: nothing left to tap`); throw new Error('stuck'); }
     L.forEach(e => { offered[name(e)] = 1; }); if (mode === 'every' && node() && L.every(e => picked[name(e)]) && Math.random() < .8) return smart(Math.floor(Math.random() * 12)); const e = pick(L); picked[name(e)] = 1; if (e.type === 'range') { const k = Math.floor(Math.random() * ((e.max - e.min) / e.step + 1)); e.value = +e.min + k * e.step; e.dispatchEvent(new Event('input')); return look(); } return press(e);
   };
-  let wins = 0, done = 0; const ends = {}, exams = {}, sums = [];
+  let wins = 0, done = 0; const ends = {}, exams = {};
   for (let s = from; s < from + SEEDS; s++) {
     T().q[id] = { n: 'start', seed: 1000 + s * 7, v: {}, slips: 0 }; G.S.jar = 10; delete T().won[id]; T().later = []; G.quest.open(id); let g = 0; const at0 = new Set(); await look();
     try {
@@ -62,7 +70,7 @@ const inPage = async ([id, mode, from, SEEDS]) => {
       if (mode !== 'random') { done++; await press(main()); if (st()) errs.push('the quest was not put away'); if (!$('.town', app)) errs.push('did not go back to the street'); }
     } catch (e) { errs.push(`seed ${s}: ${e.message}`); if (errs.length > 6) break; }
   }
-  return { id, done, wins, screens, errs: [...new Set(errs.concat(bot.errs))], found: Object.values(found), missed: Object.keys(offered).filter(k => !picked[k]), tried: Object.keys(picked).length, ends, exams: Object.keys(exams), limit: q.limit };
+  return { checked, id, done, wins, screens, errs: [...new Set(errs.concat(bot.errs))], found: Object.values(found), missed: Object.keys(offered).filter(k => !picked[k]), tried: Object.keys(picked).length, ends, exams: Object.keys(exams), limit: q.limit };
 };
 (async () => {
   const [w, h] = SIZE[size], root = path.join(__dirname, '..'), b = await chromium.launch(); let bad = 0; const found = [], jobs = [];
@@ -71,7 +79,7 @@ const inPage = async ([id, mode, from, SEEDS]) => {
   const [c0, p0] = await open(), ids = (await p0.evaluate(() => G.QUESTS.map(q => q.id))).filter(i => !want.length || want.includes(i)); await c0.close();
   const out = await Promise.all(ids.map(async id => { const [c, p, errs] = await open(), r = await p.evaluate(inPage, [id, mode, 0, SEEDS]); r.errs = r.errs.concat([...new Set(errs)]); await c.close(); return r; }));
   out.forEach(r => { found.push(...r.found); if (mode === 'random' && r.wins / SEEDS > .2) r.errs.push('random taps win too often'); if (r.errs.length) bad++;
-    console.log(`${r.errs.length ? 'PROBLEM' : 'ok'} ${r.id}: ` + (mode === 'random' ? `random taps finished ${(100 * r.wins / SEEDS).toFixed(0)}% of ${SEEDS} tries` : `${r.done} of ${SEEDS} finished, ${r.screens} screens${mode === 'every' ? `, ${r.tried} different taps` : ''}, endings ${JSON.stringify(r.ends)}, exam questions ${r.exams.join(' ')}`)); r.errs.slice(0, 8).forEach(e => console.log('    ' + e)); if (mode === 'every' && r.missed.length) console.log('    not tried: ' + r.missed.slice(0, 12).join(' | ')); });
+    console.log(`${r.errs.length ? 'PROBLEM' : 'ok'} ${r.id}: ` + (mode === 'random' ? `random taps finished ${(100 * r.wins / SEEDS).toFixed(0)}% of ${SEEDS} tries` : `${r.done} of ${SEEDS} finished, ${r.screens} screens, ${r.checked} sums checked again${mode === 'every' ? `, ${r.tried} different taps` : ''}, endings ${JSON.stringify(r.ends)}, exam questions ${r.exams.join(' ')}`)); r.errs.slice(0, 8).forEach(e => console.log('    ' + e)); if (mode === 'every' && r.missed.length) console.log('    not tried: ' + r.missed.slice(0, 12).join(' | ')); });
   const by = {}; found.forEach(f => { (by[f.kind] = by[f.kind] || []).push(f); });
   Object.keys(by).forEach(k => { const l = by[k].sort((x, y) => y.n - x.n), max = +(process.env.MAX || 14); console.log(`\n${k}: ${l.length}`); l.slice(0, max).forEach(f => console.log(`  [${f.tag}] ${f.msg}`.slice(0, 330))); });
   await b.close(); process.exit(bad ? 1 : 0);

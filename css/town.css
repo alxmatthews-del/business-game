@@ -67,7 +67,7 @@
 .tcard .ct{font-size:18.5px}.clues{margin:0;padding-left:1.2em;font-size:17px;line-height:1.45}.clues li{margin:4px 0}
 .kn{background:var(--card);border-radius:16px;box-shadow:0 0 0 3px var(--line);padding:10px 14px;display:grid;gap:7px}.kn b{display:block;font-size:17px;line-height:1.25}.kn small{font-size:15.5px;font-weight:550}.kn i{height:12px;border-radius:7px;background:var(--wet);overflow:hidden;display:block}.kn em{display:block;height:100%;background:var(--profit)}
 .snap{flex:1;width:calc(100% - 24px);max-width:900px;margin-top:14px;border-radius:14px;box-shadow:0 0 0 5px var(--on),0 0 0 2000px rgba(6,24,32,.45);pointer-events:none!important}.snapp{margin:0;color:var(--on);text-align:center;font-weight:650;font-size:17px;text-shadow:0 2px 6px rgba(0,0,0,.8)}
-.flashy{position:fixed;inset:0;background:var(--on);z-index:300;animation:flashy .4s both;pointer-events:none}@keyframes flashy{to{opacity:0}}.calm .flashy{display:none}
+.flashy{position:fixed;inset:0;background:var(--on);z-index:300;animation:flashy .4s both;pointer-events:none}@keyframes flashy{to{opacity:0}}.dk .flashy{background:var(--line)}.calm .flashy{display:none}
 .tgo .sunic{color:var(--sun-d)}.dk .tgo .sunic{color:var(--sun)}
 @media (max-width:430px){.thud{padding:9px 9px 4px;gap:6px}.thud .ib{width:43px;height:43px}.tchip{padding:4px 7px;font-size:12.5px;min-height:43px;gap:4px}.tchip b{font-size:16px}.tchip .sunic{width:19px;height:19px}.tbot{padding:6px 9px 11px;gap:9px}.trow .btn{font-size:17.5px;padding:10px 13px 12px}.trow .btn.main{font-size:18px}.tpeople{gap:7px}}
 @media (max-height:600px) and (orientation:portrait){.tpanel.panel{max-height:82%}.quest .stage{min-height:120px}.quest .flat .stage,.quest.flat .stage{min-height:0!important}}
