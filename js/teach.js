@@ -101,7 +101,7 @@
   /* a sum with ÷ and × 100 does two things at once. So it becomes two screens, and a third one if it needs rounding */
   const dec4 = x => { const t = Math.floor(Math.abs(x) * 1e4 + 1e-7) / 1e4, ex = Math.abs(t - Math.abs(x)) < 1e-9; return (x < 0 ? '−' : '') + (ex ? String(t) : t.toFixed(4) + '…'); };
   function splitPct(l, key) {
-    const e = G.plain(l.e), val = t => +G.plain(t).replace(/−/g, '-').replace(/[^\d.-]/g, ''), why = G.sumWhy(l.a, key); let m = e.match(/^(.+?) ÷ (.+?) × 100$/), k = l.e.lastIndexOf(' × 100');
+    key = { h3: 'ch', h5: 'ip' }[key] || key; const e = G.plain(l.e), val = t => +G.plain(t).replace(/−/g, '-').replace(/[^\d.-]/g, ''), why = G.sumWhy(l.a, key); let m = e.match(/^(.+?) ÷ (.+?) × 100$/), k = l.e.lastIndexOf(' × 100');
     if (m) {
       const a = val(m[1]), b = val(m[2]), r = a / b, p = r * 100, two = Math.abs(p * 100 - Math.round(p * 100)) > 1e-6, D = dec4(r), P = dec4(p) + '%', sm = l.e.slice(0, k), of = { ip: 'the amount **borrowed**', arr: 'what it **cost**', gm: 'the **sales revenue**', nm: 'the **sales revenue**', po: 'the **total**' }[key] || (/borrowed/i.test(l.e) ? 'the amount **borrowed**' : /asked altogether|total/i.test(l.e) ? 'the **total**' : 'the **old** number');
       const bad = l.bad.filter(x => !/÷ ?100|× ?100|times 100/.test(x[1])), DIV = { ip: 'Divide the interest by the amount borrowed.', ch: 'Divide the change by the **old** number.', po: 'Divide the part by the total.', gm: 'Divide the gross profit by the sales revenue.', nm: 'Divide the net profit by the sales revenue.', arr: 'Divide the yearly profit by the cost.' }, out = [{ a: DIV[key] || 'First, divide.', y: `This compares it with ${of}.`, e: sm, s: D, bad: [[dec4(b / a), 'That’s the wrong way round. Divide **by** ' + G.plain(of) + '.'], [dec4(r * 10), 'That’s 10 times too big. Check the zeros.']], say: 'Leave this number on your calculator. Don’t round it yet.' },
@@ -168,7 +168,7 @@
       else return general(L, q, seed);
     } else if (q.gg) { L.S = graphSteps(q); L.keep = q.m > 1 ? KEEP.C : KEEP.I; L.how = q.m > 1 ? HOW.C : HOW.I; if (q.kind === 'two') L.how = HOW.T; }
     else if (q.kind === 'mc') { const A = q.ans.map(x => 'ABCDE'.indexOf(x)); L.S = mcSteps(q.opts, A, q.opts.map((_, i) => A.includes(i) ? (q.why && q.why[i]) || (A.length < 2 && q.yes) : q.why && q.why[i])); }
-    else if (q.sums) { const F = G.SUMS[q.sums[0]]; L.S = sumSteps(q.sums[0], q.sums[1]); L.keep = F.keep; L.how = F.how || L.how; L.rule = F.rule; }
+    else if (q.sums) { const F = G.SUMS[q.sums[0]]; L.S = sumSteps(q.sums[0], q.sums[1]); L.keep = F.keep; L.how = F.how || L.how; L.rule = F.rule; if (G.HSUM[q.sums[0]]) L.skey = q.sums[0]; }
     else if (q.help && q.help.length) { L.S = helpSteps(q.help, q.wrong, q); const k = L.type.slice(2); if (G.SUMS[k]) { L.keep = G.SUMS[k].keep; L.how = G.SUMS[k].how || L.how; } }
     else if (q.kind === 'two' && q.work) L.S = q.work.map((w, i) => ({ a: `Work out gap (${'i'.repeat(i + 1)}).`, y: 'Each gap is one short sum, worth 1 mark.', tell: `**${G.plain(w[0])}**\n${w[1]}`, d: w[0], lab: `Mark ${i + 1}`, line: 1 }));
     else if (q.work && q.work.length) L.S = q.work.map((w, i) => ({ a: i ? 'Now finish it.' : 'Start with the sum.', y: i ? 'This turns your sum into the answer.' : 'The sum can get 1 mark, even if your answer is wrong.', tell: `**${G.plain(w[0])}**\n${w[1]}`, d: w[0], lab: i === q.work.length - 1 ? 'Your answer' : 'Your sum', line: 1 }));

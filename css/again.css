@@ -15,3 +15,6 @@
 .xm>.nums{padding:6px 12px 2px;background:var(--xpg,var(--card))}.xm .nq,.xm .nq.ok,.xm .nq.part,.xm .nq.no,.xm .nq.help,.xm .nq.skip{background:none;border-color:currentColor;border-width:1px;border-radius:4px;color:inherit}.xm .nq.now{border-width:3px}.xm .nback{color:inherit}
 /* an old question in a round: to read, not to tap */
 .olds{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}.olds button,.olds input,.olds textarea{pointer-events:none;opacity:1;animation:none}.olds2{border-top:3px solid var(--line);padding-top:10px;display:grid;gap:10px}
+/* how hard: buttons that stay pressed */
+.difs{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media (min-width:700px){.difs{grid-template-columns:repeat(4,1fr)}}.dif{font:inherit;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:16px;padding:10px 11px;min-height:60px;text-align:left;cursor:pointer;display:grid;gap:2px;align-content:center}.dif b{font-size:17px;white-space:nowrap}.dif span{font-size:15px;color:var(--sub)}.dif.on{background:var(--pick);border-color:var(--ink)}.dif.on b::before{content:'✓ '}.dnote{margin:8px 0 14px;font-size:16px;color:var(--sub)}
+.trapb{background:var(--warnbg);border-radius:16px;padding:12px 15px;margin:12px 0}.trapb p{margin:4px 0 0;line-height:1.4}

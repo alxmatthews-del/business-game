@@ -2,7 +2,7 @@
    It only looks after the game's own files. Progress and papers are kept somewhere else, and nothing here can reach them.
    The list below is written by: node tests/app-files.js   (run it before every release) */
 const FILES = {
-  'index.html': '2fb5ed56e6bc4538',
+  'index.html': '6bf6165e304d8651',
   'manifest.webmanifest': '6173e1881fb1bb40',
   'icons/icon-180.png': '693ed14958ea923b',
   'css/fonts.css': '68f8e478b218bd0d',
@@ -11,7 +11,7 @@ const FILES = {
   'css/exam.css': 'ac787a8c274064d5',
   'css/town.css': '0199dbc877836ad5',
   'css/teach.css': '398c3578a247a3c6',
-  'css/again.css': 'ece0262923f11a52',
+  'css/again.css': 'bef2cedf824cc0d5',
   'css/added.css': 'dcb7800a54601abd',
   'js/maths.js': '7a1ba728aa874517',
   'js/art.js': 'da2a36e861c458fc',
@@ -42,8 +42,8 @@ const FILES = {
   'js/sorter.js': 'af3abe6067072512',
   'js/book.js': 'a80c6dcca87f2273',
   'js/ink.js': 'cfdc858941b7f97a',
-  'js/sums.js': '774d2583732afa41',
-  'js/teach.js': '98d018787e517bcc',
+  'js/sums.js': 'c6a116980c1a4569',
+  'js/teach.js': 'cd31f353d247aea7',
   'content/topics.js': '5987d981ad2dfedc',
   'content/answers.js': '656ebe764c4f920f',
   'content/topic-1-1.js': 'a41e28465fd6e0e5',
@@ -62,6 +62,7 @@ const FILES = {
   'content/papers-help.js': '154f727af87f412d',
   'content/mock-paper-1.js': '426a3477d7ec9dd4',
   'content/why.js': 'f185aa9670e64464',
+  'content/hard.js': 'b9e502964bfc0e28',
   'content/stories.js': 'ee33ca64c5d7310a',
   'content/places.js': '7f838218911c873a',
   'js/town.js': '351f5ee99437bb3a',
@@ -83,7 +84,7 @@ const FILES = {
   'content/teach-2-4.js': 'cda83b538454fe58',
   'content/teach-25.js': '716cdd5fc5f2b215',
   'js/again.js': '0178ce2efcc005cb',
-  'js/practice.js': '531b20b361850e09',
+  'js/practice.js': '931ca68afa5391af',
   'js/exam.js': '42d6132dd1dca4be',
   'js/flow.js': 'fcdc78c6bad4d876',
   'js/app.js': 'b2a4551c719c10cd',
@@ -92,7 +93,7 @@ const FILES = {
   'icons/icon-192.png': '477b1dd5f390798e',
   'icons/icon-512.png': 'b2915e979c6a2662'
 };
-const VERSION = 'c48a97ed5c';
+const VERSION = '9dbb7f257e';
 /* the old name of the game stays here, so an update still finds and clears the old copy */
 const PRE = 'rainy-day-money-', NAME = PRE + VERSION, HERE = self.registration.scope;
 

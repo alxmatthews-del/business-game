@@ -25,11 +25,12 @@
     G.XQ.forEach(q => { META['n:' + q.id] = { t: q.t, r: q.r, c: q.c, m: q.m }; });
     Object.keys(G.graph.kinds).forEach(k => { META['g:' + k] = { t: G.graph.kinds[k].topics, r: '', c: 'C', m: 0, g: k !== 'avg', avg: k === 'avg', mk: k === 'map' ? [1] : /cash|avg/.test(k) ? [2] : [1, 2] }; });
     (G.MOCK ? G.MOCK.list() : []).forEach(q => { if (q.t && !q.skip) META['m:' + q.id] = { t: q.t, r: q.r, c: q.c, m: q.m, g: !!q.fig }; });
+    Object.keys(G.HSUM).forEach(k => { const x = G.HSUM[k]; META['h:' + k] = { t: x.t, r: x.r, us: x.u, c: 'C', m: 2 }; });
     tidyMeta(META); tidyMeta(realMeta);
   };
   /* smaller topics ('1.3.2') for each question. A question that covers two is in both */
   const SUBG = { be: ['1.3.2'], cash: ['1.3.3'], pie: ['1.2.4', '2.2.1'], map: ['1.2.3'], life: ['2.2.1'], stock: ['2.3.2'], fx: ['1.5.4', '2.1.3'], infl: ['1.5.4'], rate: ['1.5.4', '1.3.2'] };
-  const subsOf = (id, m) => { const f = G.PSUB[id]; if (f) return f.split(','); if (id[0] === 'g') return SUBG[id.slice(2)] || G.graph.subs(id.slice(2)); return Array.from(new Set((m.rs || [m.r]).map(r => r.slice(0, 5)))); };
+  const subsOf = (id, m) => { if (m.us) return m.us; const f = G.PSUB[id]; if (f) return f.split(','); if (id[0] === 'g') return SUBG[id.slice(2)] || G.graph.subs(id.slice(2)); return Array.from(new Set((m.rs || [m.r]).map(r => r.slice(0, 5)))); };
   const tidyMeta = o => Object.keys(o).forEach(id => { const m = o[id]; m.u = subsOf(id, m); m.t = Array.from(new Set(m.t.concat(m.u.map(x => x.slice(0, 3))))); });
   const realMeta = {}, realAdd = p => Object.keys(G.PWHERE[p].qs).forEach(n => { const q = G.PWHERE[p].qs[n], hp = G.PHELP[p][n]; realMeta[`r:${p}:${n}`] = { t: Array.from(new Set(hp[0].split(',').map(x => x.trim().slice(0, 3)))), rs: hp[0].split(',').map(x => x.trim()), c: q.c, m: q.m, g: !!q.g, nb: q.nb, p, n }; }); Object.keys(G.PWHERE).forEach(realAdd);
   const has = (m, t) => !t || (t.length > 3 ? m.u.includes(t) : m.t.includes(t)); /* t: '1.3' or '1.3.2' */
@@ -39,14 +40,21 @@
   const wantsAvg = id => { if (!isReal(id)) return !!META[id].avg; const m = realMeta[id]; return m.c === 'C' && P.has(m.p) && /\b(average|mean)\b/i.test(P.cuts[m.p].qs[m.n].q); };
   const FILT = { mix: () => true, graph: m => m.g, calc: m => m.mk ? m.mk.includes(2) : m.c === 'C' || m.c === 'T', dgi: m => /[FGI]/.test(m.c) && m.m === 1 && !m.g, avg: (m, id) => wantsAvg(id) };
   const fits = (id, t, f) => { const m = meta(id); if (t ? !has(m, t) : !m.t.some(x => TOP.includes(x))) return false; if (FILT[f]) return !!FILT[f](m, id); return m.mk ? m.mk.includes(+f) : m.m === +f; };
+  /* how hard a question is: 1 easy, 2 medium, 3 hard, 4 catch me out. Mine are set by hand, the rest by what they ask me to do */
+  const LONG = /^(pro|upc|ip|beg|add|fcb|arr|pfr|ncf)$/, HARDS = /^(profit-exam|interest-exam|t1-profit|place-calc|price-calc|c13-interest|x-dpcalc)$/, XL = {};
+  const level = id => {
+    const m = meta(id), k = id.slice(2); if (!m) return 2; if (G.LV[id]) return G.LV[id]; if (id[0] === 'h') return 3; if (id[0] === 'n') { if (!XL.on) { XL.on = 1; G.XQ.forEach(x => { if (x.lv) XL[x.id] = x.lv; }); } if (XL[k]) return XL[k]; }
+    if (/[AJE]/.test(m.c)) return 3; if (m.c === 'C' && (HARDS.test(k) || isReal(id) && LONG.test(((G.teachData(id) || {}).c || [''])[0]))) return 3; return m.m === 1 ? 1 : 2;
+  };
+  const DIF = [[1, 'Easy'], [2, 'Medium'], [3, 'Hard'], [4, 'Catch me out']];
   const allIds = () => { build(); return Object.keys(realMeta).concat(Object.keys(META)); };
   /* the same paper in two layouts is only asked once */
   const once = id => !isReal(id) || !P.sameAs || !P.sameAs(realMeta[id].p);
-  const pool = (t, f, src) => allIds().filter(id => ready(id) && once(id) && (src === 'real' ? isReal(id) : src === 'new' ? !isReal(id) : true) && fits(id, t, f));
+  const pool = (t, f, src, dif) => allIds().filter(id => (!dif || !dif.length || dif.includes(level(id))) && ready(id) && once(id) && (src === 'real' ? isReal(id) : src === 'new' ? !isReal(id) : true) && fits(id, t, f));
   /* a paper was added, changed or taken away while the game is open */
   const realNow = p => { Object.keys(realMeta).filter(id => realMeta[id].p === p).forEach(id => delete realMeta[id]); if (!G.PWHERE[p]) return; realAdd(p); Object.keys(realMeta).filter(id => realMeta[id].p === p).forEach(id => { const m = realMeta[id]; m.u = subsOf(id, m); m.t = Array.from(new Set(m.t.concat(m.u.map(x => x.slice(0, 3))))); }); };
   P.realReady = () => Object.keys(realMeta).filter(id => ready(id) && once(id));
-  G.prac = { realNow, pool, meta, fits, allIds, ready };
+  G.prac = { realNow, level, pool, meta, fits, allIds, ready };
 
   /* the invented case studies are in content/stories.js. The page that shows them is js/book.js */
   const story = id => /^(State|Outline|Analyse|Justify|Evaluate)$/.test((G.bank[id] || {}).cmd || 'State') ? G.book.story(G.book.keyOf(id)) : null;
@@ -75,7 +83,7 @@
       const b = G.bank[key]; Object.assign(q, { name: 'New question', q: `${b.cmd} ${b.q}`, kind: 'write', bank: b, ask: (G.PASK[key] || [''])[0], start: G.starterOf({ t: b.paras[0][0], k: 0, p: 0 }) + '…', model: b.paras });
       if (/^(State|Outline|Analyse|Justify|Evaluate)$/.test(b.cmd)) { q.cs = story(key); q.sent = []; }
     } else if (kind === 'n') {
-      const x = G.XQ.find(z => z.id === key); Object.assign(q, { name: 'New question', q: x.q, ask: x.ask }); if (x.opts) options(q, x.opts.map(o => ({ t: o[0], why: o[1], ok: o[2] })), seed); else Object.assign(q, { kind: 'write', good: x.good, start: x.start });
+      const x = G.XQ.find(z => z.id === key); Object.assign(q, { name: 'New question', q: x.q, ask: x.ask, trap: x.trap }); if (x.opts) options(q, x.opts.map(o => ({ t: o[0], why: o[1], ok: o[2] })), seed); else Object.assign(q, { kind: 'write', good: x.good, start: x.start });
     } else if (kind === 's') {
       const s = G.skills[key].make(G.rng(seed), {}); q.name = 'New question'; if (/^c\d\d/.test(key) && s.type === 'mcq') q.cs = story(key);
       if (s.type === 'mcq') { q.q = G.plain(s.say); q.ask = ((G.PASKQ[key] || []).find(x => q.q.includes(x[0])) || [0, G.PMC[key]])[1]; q.info = s.info; q.yes = s.yes; options(q, s.opts.map(o => ({ t: G.plain(o.t), why: o.fix || '', ok: o.ok ? 1 : 0 })), seed); }
@@ -84,6 +92,9 @@
         const who = s.data.map(d => d.why).join(' '); q.stem = [G.plain(s.why)]; q.html = () => G.xtable('Information', [['What it is', 'Number']].concat(s.data.map(d => [G.cap(d.t), d.v])), null, 0); q.about = who; q.ask = `${G.plain(s.ask)} ${s.unit === '%' ? 'Your answer is a percentage (%).' : s.unit === '£' ? 'Your answer is in pounds (£).' : `Your answer is a number of ${s.unit}.`}`;
         q.unit = s.unit === '£' ? '' : s.unit || ''; q.pre = s.unit === '£' ? '£' : ''; q.ans = G.M.r2(s.ans); q.tol = s.tol; q.neg = s.ans < 0 || /minus|loss/.test(s.ask); q.wrong = (s.mistakes || []).filter(z => z && isFinite(z.v)).map(z => [z.v, G.plain(z.did), z.fix]); q.start = G.plain(s.first); q.work = (s.help || []).map(z => [z.done, z.say]); q.dp = Number.isInteger(G.M.r2(s.ans)) || q.pre === '£' && Math.abs(s.ans * 100 % 100) < 1e-6 ? 0 : 2; if (q.dp && !/decimal/.test(q.q)) q.q = q.q.replace(/^Calculate /, 'Calculate, to 2 decimal places, ').replace(/\.$/, '.'); q.end = G.plain(s.end || ''); q.help = s.help;
       }
+    } else if (kind === 'h') {
+      const F = G.SUMS[key], x = G.HSUM[key], g = F.gen(G.rng(seed)), L = F.lines(g.v), z = L[L.length - 1], pc = /%$/.test(z.s), mon = /£/.test(z.s);
+      Object.assign(q, { name: 'New question', kind: 'num', stem: [g.stem], q: g.q, html: g.tab ? () => G.xtable('Information', g.tab, null, 0) : null, ans: z.v, pre: mon ? '£' : '', unit: pc ? '%' : mon ? '' : g.v.it || '', dp: Number.isInteger(z.v) ? 0 : 2, neg: z.v < 0, ask: x.ask, trap: x.trap, sums: [key, g.v], start: `${G.plain(L[0].e)} = …`, work: L.map(l => [`${l.e} = ${l.s}`, l.say]), wrong: F.wrong(g.v).filter(w => isFinite(w[0]) && Math.abs(w[0] - z.v) > .02) });
     } else if (kind === 'm') { Object.assign(q, G.MOCK.make(key), { id, name: 'New question', real: false }); if (q.optsRaw) options(q, q.optsRaw, seed); if (q.bank) { q.start = G.starterOf({ t: q.bank.paras[0][0], k: 0, p: 0 }) + '…'; } }
     else if (kind === 'g') {
       const f = S().f, tt = S().t || null, t = tt && tt.slice(0, 3), r0 = G.rng(seed), sub = z => (z.keep || z.round).slice(0, 5); let g, i = 0; do g = G.graph.make(key, Math.floor(r0.f() * 4e9), t && G.graph.kinds[key].topics.includes(t) ? t : undefined); while ((/^[12]$/.test(f) && g.marks !== +f || (f === 'calc' && g.marks !== 2) || (t && !g.topics.includes(t)) || (tt && tt.length > 3 && !SUBG[key] && sub(g) !== tt)) && ++i < 600);
@@ -144,23 +155,27 @@
   };
   /* the parts of one topic, by name */
   function smaller(t) {
-    const src = P.count() ? S().src : 'all', n = pool(t, 'mix', src).length, x = topicOf(t);
-    G.ui.sheet(tfull(t), `<p class="job">${x.about}.</p>` + srcBar(src) + `<button type="button" class="btn main xtr" data-u="${t}" ${n ? '' : 'disabled'}>All of ${t}<small>${qs(n)}</small></button><p class="kicker">Or choose a smaller topic</p><div class="tcard">${Object.keys(x.subs).map(u => { const k = pool(u, 'mix', src).length; return `<button type="button" class="nbtn" data-u="${u}" ${k ? '' : 'disabled'}><span><b>${tfull(u)}</b>: ${k ? qs(k) : 'none yet'}</span></button>`; }).join('')}</div>`, G.practice);
-    $$('[data-u]', app).forEach(b => b.onclick = () => marks(b.dataset.u)); srcOn(() => smaller(t));
+    const src = P.count() ? S().src : 'all', n = pool(t, 'mix', src, difs()).length, x = topicOf(t);
+    G.ui.sheet(tfull(t), `<p class="job">${x.about}.</p>` + srcBar(src) + difBar(t, src) + `<button type="button" class="btn main xtr" data-u="${t}" ${n ? '' : 'disabled'}>All of ${t}<small>${qs(n)}</small></button><p class="kicker">Or choose a smaller topic</p><div class="tcard">${Object.keys(x.subs).map(u => { const k = pool(u, 'mix', src, difs()).length; return `<button type="button" class="nbtn" data-u="${u}" ${k ? '' : 'disabled'}><span><b>${tfull(u)}</b>: ${k ? qs(k) : 'none yet'}</span></button>`; }).join('')}</div>`, G.practice);
+    $$('[data-u]', app).forEach(b => b.onclick = () => marks(b.dataset.u)); srcOn(() => smaller(t)); difOn(() => smaller(t));
   }
+  /* how hard? I can choose more than one. None chosen means all of them */
+  const difs = () => S().dif = Array.isArray(S().dif) ? S().dif : [];
+  const difBar = (t, src) => `<p class="kicker">How hard? Choose one or more</p><div class="difs" role="group" aria-label="How hard">${DIF.map(([v, name]) => { const k = pool(t, 'mix', src, [v]).length, on = difs().includes(v); return `<button type="button" class="dif ${on ? 'on' : ''}" data-dif="${v}" aria-pressed="${on}"><b>${name}</b><span>${k ? qs(k) : 'None yet'}</span></button>`; }).join('')}</div><p class="dnote" aria-live="polite">${difs().length ? 'Only these will come up.' : 'All of them will come up.'}</p>`;
+  const difOn = again => $$('[data-dif]', app).forEach(b => b.onclick = () => { const v = +b.dataset.dif, d = difs(), y = $('.scr', app) ? $('.scr', app).scrollTop : 0; S().dif = d.includes(v) ? d.filter(x => x !== v) : d.concat(v).sort(); G.save(); G.snd('tick'); again(); app.getAnimations({ subtree: true }).forEach(z => { try { z.finish(); } catch (e) { /* the rain never ends */ } }); if ($('.scr', app)) $('.scr', app).scrollTop = y; const e = $(`[data-dif="${v}"]`, app); if (e) e.focus({ preventScroll: true }); });
   const srcBar = src => P.count() ? `<div class="seg" role="group" aria-label="Which questions">${[['all', 'Real and new'], ['real', 'Real only'], ['new', 'New only']].map(x => `<button type="button" data-src="${x[0]}" class="${src === x[0] ? 'on' : ''}">${x[1]}</button>`).join('')}</div>` : '';
   const srcOn = again => $$('[data-src]', app).forEach(b => b.onclick = () => { S().src = b.dataset.src; G.save(); G.snd('tick'); again(); });
   function marks(t) {
-    const src = P.count() ? S().src : 'all', tile = ([f, name]) => { const k = pool(t, f, src).length; return `<button type="button" class="opt pk" data-f="${f}" ${k ? '' : 'disabled'}>${name}<span>${k ? qs(k) : 'None yet'}</span></button>`; };
-    const all = pool(t, 'mix', src).length;
-    G.ui.sheet(tfull(t), srcBar(src) + `<button type="button" class="btn main xtr" data-f="mix" ${all ? '' : 'disabled'}>Mixed marks<small>${qs(all)}</small></button><p class="kicker">Or choose by marks</p><div class="opts two">${MK.map(tile).join('')}</div><p class="kicker">Or choose by type</p><div class="opts two">${KIND.map(tile).join('')}</div>`, () => t ? smaller(t.slice(0, 3)) : G.practice());
-    $$('[data-f]', app).forEach(b => b.onclick = () => begin(t, b.dataset.f)); srcOn(() => marks(t));
+    const src = P.count() ? S().src : 'all', tile = ([f, name]) => { const k = pool(t, f, src, difs()).length; return `<button type="button" class="opt pk" data-f="${f}" ${k ? '' : 'disabled'}>${name}<span>${k ? qs(k) : 'None yet'}</span></button>`; };
+    const all = pool(t, 'mix', src, difs()).length;
+    G.ui.sheet(tfull(t), srcBar(src) + difBar(t, src) + `<button type="button" class="btn main xtr" data-f="mix" ${all ? '' : 'disabled'}>Mixed marks<small>${qs(all)}</small></button><p class="kicker">Or choose by marks</p><div class="opts two">${MK.map(tile).join('')}</div><p class="kicker">Or choose by type</p><div class="opts two">${KIND.map(tile).join('')}</div>`, () => t ? smaller(t.slice(0, 3)) : G.practice());
+    $$('[data-f]', app).forEach(b => b.onclick = () => begin(t, b.dataset.f)); srcOn(() => marks(t)); difOn(() => marks(t));
   }
 
   /* ---------------- which question next ---------------- */
   const dueNow = () => { const d = G.day(), L = S().log; return Object.keys(L).filter(id => (L[id].back || []).some(x => x <= d) && meta(id) && ready(id)); };
   function choose(t, f) {
-    const L = S().log, rec = S().rec || [], src = P.count() ? S().src : 'all'; let A = f === 'back' ? dueNow() : pool(t, f, src); if (!A.length) return null;
+    const L = S().log, rec = S().rec || [], src = P.count() ? S().src : 'all'; let A = f === 'back' ? dueNow() : pool(t, f, src, S().dif); if (!A.length && f !== 'back') A = pool(t, f, src); if (!A.length) return null;
     /* questions I haven't done come first. Nothing comes round again until they're all done, except one I got wrong or learned with help that is due back */
     const last = rec[rec.length - 1], lm = last && meta(last), due = new Set(dueNow()), skip = new Set(G.tries.today().map(k => k.replace(/#.*$/, '')).filter(id => !L[id])), n = id => (L[id] ? L[id].n || 1 : 0) + (skip.has(id) ? .5 : 0);
     if (f !== 'back') { const back = A.filter(id => due.has(id) && !rec.slice(-3).includes(id)); if (back.length && Math.random() < .35) A = back; else { const B = A.filter(id => id !== last), low = Math.min(...(B.length ? B : A).map(n)); A = (B.length ? B : A).filter(id => n(id) === low); } }
@@ -202,6 +217,7 @@
   function carryOn() { const s = S(), from = s.look ? s.look.from : s.cur && s.cur.from; old = null; delete s.look; if (s.cur && s.cur.again) { s.cur = s.hold || null; delete s.hold; } keep(); G.snd('tick'); if (from === 'mine') return G.tries.page(); if (s.cur) view(); else G.practice(); }
 
   /* ---------------- looking at an old question ---------------- */
+  G.prac.next = () => nextQ(S().t, S().f);
   G.prac.look = (key, from) => { const s = S(); s.look = { k: key, from: from || '' }; keep(); lookBack(); };
   async function lookBack() {
     await P.load(); const s = S(), k = s.look.k, L = G.tries.of(k), t0 = L[Math.min(L.length - 1, s.look.i === undefined ? L.length - 1 : s.look.i)] || G.tries.list().find(t => G.tries.key(t.id, t.seed) === k); if (!t0 || !ready(t0.id)) { delete s.look; return G.practice(); }
@@ -301,6 +317,7 @@
       if (has1 && !full && vals.length === 1) { const m = (q.wrong || []).find(w => G.numRight(parse(c.a[0]), w[0], { tol: .02 })); if (m) html += `<div class="steps"><div class="s"><em>What you did</em><span>${T(m[1])}</span></div><div class="s"><em>What to change</em><span>${T(m[2])}</span></div></div>`; }
       html += work(q) + (q.gg && q.html ? `<div class="xg">${q.html(4)}</div>` : '') + (q.real ? scheme(q) : '') + (q.end && full ? `<p class="job">${esc(q.end)}</p>` : '');
     }
+    if (q.trap) html += `<div class="trapb"><b>The trap</b><p>${T(q.trap)}</p></div>`;
     return html;
   }
   function markView() {
