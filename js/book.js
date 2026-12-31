@@ -74,8 +74,23 @@
      o.q: { short, full, marks }   o.see: the question is already showing beside it   o.lit(): useful sentences   o.found: useful parts found in this round */
   let now = null; const ICO = '<svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true"><path d="M12 6C9 4 6 3.6 2.6 4v14.4c3.4-.4 6.4 0 9.4 2 3-2 6-2.4 9.4-2V4C18 3.6 15 4 12 6zm0 0v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>';
   const mine = cs => { const s = G.S.prac.hl = G.S.prac.hl || {}; return s[cs.key] || []; };
+  /* "Let me find them first". st: { p: sentences I picked, d: 1 once checked }.  T: the page   bar: where the words and buttons go
+     save(): keep it   end(): show them all, or done */
+  B.hunt = function (T, bar, q, st, save, end) {
+    const W = q.sent, need = Math.min(3, W.length), why = i => W.includes(i) ? `<b>Why it’s useful:</b> ${G.T(G.whyUse(q, i))}` : '<b>Not for this question.</b> It’s true, but it won’t get you a mark here.';
+    let note = '';
+    const paint = () => {
+      const good = st.p.filter(i => W.includes(i)).length;
+      $$('.sen', T).forEach(s => { const i = +s.dataset.s, a = st.p.includes(i), w = W.includes(i); s.classList.remove('mine', 'use', 'pick', 'nope', 'end'); if (!st.d) { if (a) s.classList.add('pick'); s.dataset.tag = ''; s.setAttribute('aria-pressed', a); return; } if (w) s.classList.add('use', 'end'); else if (a) s.classList.add('nope', 'end'); s.dataset.tag = w ? a ? 'You found it' : W.length > 3 ? 'Useful too' : 'You missed this' : a ? 'Not useful' : ''; });
+      bar.innerHTML = st.d ? `<p aria-live="polite">${note || `<b>You found ${good} useful sentence${good === 1 ? '' : 's'}${W.length <= 3 ? ` out of ${W.length}` : ''}.</b> Tap a coloured one to see why.`}</p><button type="button" class="btn main" data-a="hd">Done</button>`
+        : `<p><b>Find ${need} useful sentence${need === 1 ? '' : 's'}.</b> <span class="hn">${st.p.length} tapped</span></p><button type="button" class="btn quiet" data-a="hs">Show me</button><button type="button" class="btn main" data-a="hc" ${st.p.length ? '' : 'disabled'}>Check</button>`;
+      const on = (a, f) => { const b = $(`[data-a=${a}]`, bar); if (b) b.onclick = f; };
+      on('hc', () => { st.d = 1; G.snd(good ? 'good' : 'tick'); save(); paint(); const f = $('.sen.use', T); if (f) T.scrollTop = Math.max(0, f.getBoundingClientRect().top - T.getBoundingClientRect().top + T.scrollTop - 70); }); on('hs', () => end(1)); on('hd', () => end(0));
+    };
+    paint(); return i => { if (st.d) { if (!W.includes(i) && !st.p.includes(i)) return; note = why(i); paint(); return; } const k = st.p.indexOf(i); if (k < 0) st.p.push(i); else st.p.splice(k, 1); G.snd('tick'); save(); paint(); };
+  };
   B.attach = function (o) {
-    const cs = o.cs, c = o.c; now = null; if (!cs) return null; let el = null, wait = null;
+    const cs = o.cs, c = o.c; now = null; if (!cs) return null; let el = null, wait = null, tap = null, say = '';
     const bar = h(`<div class="csb"><button type="button" class="btn csopen" aria-expanded="false">${ICO}<span></span></button></div>`), btn = $('button', bar); o.panel.insertBefore(bar, o.inn);
     const name = () => { $('span', btn).textContent = c.bo ? 'Close case study' : 'Open case study'; btn.setAttribute('aria-expanded', !!c.bo); };
     const view = () => cs.real && (c.bv || (cs.bad ? 'page' : 'text')) === 'page' ? 'page' : 'text';
@@ -85,12 +100,12 @@
     const put = () => { const t = T(), a = view() === 'page' ? c.bp : c.bk, k = a && $$('.bkb', t)[a[0]]; if (k) { t.scrollTop = k.offsetTop + a[1] * k.offsetHeight; t.scrollLeft = a[2] || 0; } };
     const lit = () => o.lit ? o.lit() : [];
     const paint = () => {
-      if (!el || view() === 'page') return; const m = mine(cs), u = lit(), f = o.found ? o.found() : [];
-      $$('.sen', el).forEach(s => { const i = +s.dataset.s, a = m.includes(i), b = u.includes(i); s.classList.toggle('mine', a); s.classList.toggle('use', b); s.setAttribute('aria-pressed', a); s.dataset.tag = b && a ? 'Useful, and mine' : b ? 'Useful' : a ? 'Mine' : ''; const e = +s.dataset.s + 1; s.classList.toggle('end', (a || b) && !((a && m.includes(e)) || (b && u.includes(e))) || !s.nextElementSibling && (a || b)); });
+      if (!el) return; const W = $('.bkw', el); el.classList.toggle('finding', !!(c.hu && o.sq) && view() !== 'page'); if (view() === 'page') { W.hidden = true; return; } if (c.hu && o.sq) { W.hidden = false; $('.bkl', el).innerHTML = ''; tap = B.hunt(T(), W, o.sq, c.hu, G.save, all => { delete c.hu; if (o.light) o.light(); G.save(); paint(); if (all) show(); else close(); }); return; } tap = null; W.hidden = !say; W.innerHTML = say ? `<p aria-live="polite">${say}</p>` : ''; const m = mine(cs), u = lit(), f = o.found ? o.found() : [];
+      $$('.sen', el).forEach(s => { const i = +s.dataset.s, a = m.includes(i), b = u.includes(i); s.classList.remove('pick', 'nope'); s.classList.toggle('mine', a); s.classList.toggle('use', b); s.setAttribute('aria-pressed', a); s.dataset.tag = b && a ? 'Useful, and mine' : b ? 'Useful' : a ? 'Mine' : ''; const e = +s.dataset.s + 1; s.classList.toggle('end', (a || b) && !((a && m.includes(e)) || (b && u.includes(e))) || !s.nextElementSibling && (a || b)); });
       $$('.ev', el).forEach(e => e.classList.toggle('got', f.includes(cs.ev[e.dataset.i].card)));
       const any = m.length || u.length || f.length, L = $('.bkl', el);
-      L.innerHTML = `<span>${m.length ? '<mark class="h-my">Blue</mark> is mine. ' : ''}${u.length ? '<mark class="h-u">Yellow</mark> is useful for this question. ' : f.length ? '<mark class="h-u">Yellow</mark> is what I found. ' : ''}${any ? '' : 'Tap a sentence to highlight it.'}</span>${m.length || u.length ? '<button type="button" class="btn quiet" data-a="clear">Clear highlights</button>' : ''}`;
-      const k = $('[data-a=clear]', L); if (k) k.onclick = () => { delete G.S.prac.hl[cs.key]; if (o.unlit) o.unlit(); G.save(); paint(); };
+      L.innerHTML = `<span>${m.length ? '<mark class="h-my">Blue</mark> is mine. ' : ''}${u.length ? '<mark class="h-u">Yellow</mark> is useful for this question. Tap it to see why. ' : f.length ? '<mark class="h-u">Yellow</mark> is what I found. Tap it to see why. ' : ''}${any ? '' : 'Tap a sentence to highlight it.'}</span>${m.length || u.length ? '<button type="button" class="btn quiet" data-a="clear">Clear highlights</button>' : ''}`;
+      const k = $('[data-a=clear]', L); if (k) k.onclick = () => { delete G.S.prac.hl[cs.key]; say = ''; if (o.unlit) o.unlit(); G.save(); paint(); };
     };
     const body = () => {
       const t = T(), pg = view() === 'page'; t.classList.toggle('pg', pg);
@@ -101,22 +116,23 @@
     const size = big => { c.bq = big ? 1 : 0; const q = $('.bkq', el); q.classList.toggle('big', !!big); $('.bkqt', q).innerHTML = big ? o.q.full : o.q.short; const b = $('.bkqs', q); b.innerHTML = big ? 'Make smaller ▴' : 'Show all of it ▾'; b.setAttribute('aria-expanded', !!big); if (big) G.zoomPics(q); };
     const open = how => {
       c.bo = 1; name(); const S = o.scr;
-      el = h(`<section class="bk ${o.see ? 'see' : ''}" role="region" aria-label="The whole case study"><div class="bkq"><div class="bkqr"><b>Question</b>${o.q.marks ? `<span class="bkm">${o.q.marks} mark${o.q.marks === 1 ? '' : 's'}</span>` : ''}<button type="button" class="btn quiet bkqs"></button></div><div class="bkqt"></div></div><div class="bkt" tabindex="0" aria-label="Case study"></div><div class="bkf"><div class="bkv">${cs.real ? '<button type="button" class="btn" data-a="view"></button><button type="button" class="btn zb" data-z="-1" aria-label="Zoom out" hidden>−</button><button type="button" class="btn zb" data-z="1" aria-label="Zoom in" hidden>+</button><span class="pgw" hidden>' + G.look.btn('btn') + '</span>' : ''}</div><button type="button" class="btn main bkx">Close case study</button></div></section>`);
+      el = h(`<section class="bk ${o.see ? 'see' : ''}" role="region" aria-label="The whole case study"><div class="bkq"><div class="bkqr"><b>Question</b>${o.q.marks ? `<span class="bkm">${o.q.marks} mark${o.q.marks === 1 ? '' : 's'}</span>` : ''}<button type="button" class="btn quiet bkqs"></button></div><div class="bkqt"></div></div><div class="bkt" tabindex="0" aria-label="Case study"></div><div class="bkw" hidden></div><div class="bkf"><div class="bkv">${cs.real ? '<button type="button" class="btn" data-a="view"></button><button type="button" class="btn zb" data-z="-1" aria-label="Zoom out" hidden>−</button><button type="button" class="btn zb" data-z="1" aria-label="Zoom in" hidden>+</button><span class="pgw" hidden>' + G.look.btn('btn') + '</span>' : ''}</div><button type="button" class="btn main bkx">Close case study</button></div></section>`);
       S.appendChild(el); S.classList.add('bkon'); const t = T(); size(c.bq);
       $('.bkq', el).onclick = e => { if (e.target.closest('[data-zoom],.kw')) return; G.snd('tick'); size(!c.bq); G.save(); };
       $('.bkx', el).onclick = () => close(); const v = $('[data-a=view]', el);
       if (v) v.onclick = () => { keep(); c.bv = view() === 'page' ? 'text' : 'page'; G.save(); body(); };
       $$('[data-z]', el).forEach(b => b.onclick = () => { const L = [1, 1.5, 2.1, 3], i = L.indexOf(c.bz || 1), z = L[Math.max(0, Math.min(3, i + +b.dataset.z))]; keep(); c.bz = z; $$('canvas', t).forEach(x => { x.style.width = z * 100 + '%'; }); put(); G.save(); });
-      t.onclick = e => { const s = e.target.closest('.sen'); if (!s || e.target.closest('.kw') || String(getSelection())) return; const H = G.S.prac.hl = G.S.prac.hl || {}, a = H[cs.key] = H[cs.key] || [], i = +s.dataset.s, at = a.indexOf(i); if (at < 0) a.push(i); else a.splice(at, 1); if (!a.length) delete H[cs.key]; G.snd('tick'); G.save(); paint(); };
+      t.onclick = e => { const s = e.target.closest('.sen'); if (!s || e.target.closest('.kw') || String(getSelection())) return; const i = +s.dataset.s; if (tap) return tap(i); const u = lit().includes(i), H = G.S.prac.hl = G.S.prac.hl || {}, a = H[cs.key] = H[cs.key] || [], at = a.indexOf(i); say = u && o.sq ? `<b>Why it’s useful:</b> ${G.T(G.whyUse(o.sq, i))}` : ''; const g = e.target.closest('.ev.got'), f = g && cs.ev[g.dataset.i].why; if (f) say = `<b>Why it’s useful:</b> ${G.T(f)}`; if (at < 0) { if (!u && !f) a.push(i); } else a.splice(at, 1); if (!a.length) delete H[cs.key]; G.snd('tick'); G.save(); paint(); };
       t.addEventListener('scroll', () => { clearTimeout(wait); wait = setTimeout(() => { keep(); G.save(); }, 160); });
       G.look.live(t, () => { if (el && view() === 'page') { keep(); body(); } }); body(); if (how === 'lit') show(); else if (how) { if (wide()) t.focus({ preventScroll: true }); else $('.bkx', el).focus({ preventScroll: true }); } G.save();
     };
     const show = () => { const s = el && ($('.sen.use', el) || $('.xhi', el)); if (!s) return; const t = T(); t.scrollTop = Math.max(0, s.getBoundingClientRect().top - t.getBoundingClientRect().top + t.scrollTop - 70); keep(); G.save(); };
-    const close = () => { clearTimeout(wait); keep(); c.bo = 0; if (el) el.remove(); el = null; o.scr.classList.remove('bkon'); name(); G.save(); btn.focus({ preventScroll: true }); if (o.fit) o.fit(); };
+    const close = () => { clearTimeout(wait); keep(); say = ''; c.bo = 0; if (el) el.remove(); el = null; o.scr.classList.remove('bkon'); name(); G.save(); btn.focus({ preventScroll: true }); if (o.fit) o.fit(); };
     btn.onclick = () => { G.snd('tick'); if (c.bo && el) close(); else { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); open('tap'); if (o.fit) o.fit(); } };
     name(); if (c.bo) open();
     /* "I don't get it": colour the useful parts, then open the page at the first one */
     const api = now = { open: () => { if (!el) open('lit'); else { c.bv = 'text'; body(); show(); } }, close, paint, get on() { return !!el && el.isConnected; }, put: () => { if (el) put(); } };
+    api.hunt = () => { c.hu = { p: [] }; c.bv = 'text'; if (!el) open('tap'); else { body(); T().scrollTop = 0; } if (o.fit) o.fit(); };
     api.useful = () => { c.bv = 'text'; api.open(); if (o.fit) o.fit(); }; return api;
   };
   addEventListener('keydown', e => { if (e.key === 'Escape' && now && now.on && !$('.zoomv') && $('#pop').hidden) now.close(); });

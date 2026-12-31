@@ -46,3 +46,8 @@ svg.tfin{position:absolute;width:34px;height:42px;transform:translate(-45%,-14%)
 /* numbers with a label look written, not printed, on the lined paper */
 .tl .n{display:inline;background:none;box-shadow:none;border:0;padding:0;margin:0;color:inherit;font:inherit;min-height:0;border-radius:0;border-bottom:2px solid currentColor}
 .tl .n b,.tl .n i{display:inline;font:inherit;color:inherit;opacity:1}.tl .n i{font-size:.8em;margin-left:4px;font-style:normal}
+
+/* finding the useful sentences myself */
+.bkw{flex:none;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px 9px;padding:9px 12px;background:var(--fact);color:var(--ink);font-size:17px;line-height:1.35;box-shadow:0 -4px 14px rgba(16,48,59,.12);z-index:3}.bkw[hidden]{display:none}.bkw p{margin:0;flex:1 1 190px}.bk.finding .bkf{display:none}.bk.finding .bkw{padding-bottom:max(11px,var(--sb))}.bkw .btn{flex:none;min-height:48px;padding:8px 14px 10px;font-size:17.5px}.bkw .hn{white-space:nowrap}
+.sen.pick{background:var(--blue);box-shadow:inset 0 -3px 0 var(--l-blue);padding:1px 3px}.sen.nope{background:none;box-shadow:inset 0 -3px 0 var(--line);padding:1px 3px}
+.fnd{display:grid;gap:10px;margin-top:12px}.tstory .bkw{border-radius:12px;width:min(760px,100%);align-self:center}.tstory .tsq{background:var(--card);color:var(--ink);border-radius:12px;padding:9px 13px;font-size:17px;line-height:1.35;width:min(760px,100%);align-self:center}

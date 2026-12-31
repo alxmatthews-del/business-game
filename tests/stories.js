@@ -45,6 +45,14 @@ function look(o) {
   await p.evaluate(async () => { await G.papers.load(); if (G.papers.stale) await G.papers.tidy(); });
   const place = () => p.evaluate(() => { const t = document.querySelector('.bkt'); return [Math.round(t.scrollTop), t.scrollHeight - t.clientHeight]; });
   const shut = async () => { await p.click('.bkx'); if (await p.$('.bk')) bad.push(at + ': one tap did not close it'); };
+  /* find them myself first: one useful, one not. Then it shows what I got, and why */
+  const finding = sent => {
+    const o = [], $ = x => document.querySelector(x), $$ = x => Array.from(document.querySelectorAll(x)), t = i => $(`.sen[data-s="${i}"]`), W = () => $('.bkw p').textContent; $('[data-a=hunt]').click();
+    if ($$('.sen.use').length) o.push('it showed the answers before I looked'); const no = $$('.sen').map(e => +e.dataset.s).find(i => !sent.includes(i)), two = no === undefined ? 1 : 2; t(sent[0]).click(); if (two > 1) t(no).click();
+    if ($$('.sen.pick').length !== two) o.push('my taps did not show'); if (!G.S.prac.cur.hu) o.push('my taps are not kept'); $('[data-a=hc]').click();
+    if (!/You found 1 useful/.test(W())) o.push('wrong count: ' + W()); if (sent.some(i => !t(i).matches('.use'))) o.push('not every useful one is yellow'); if (two > 1 && !t(no).matches('.nope')) o.push('my wrong one is not marked');
+    sent.forEach(i => { t(i).click(); if (!/Why it’s useful: ./.test(W()) || /It’s a fact about this business that/.test(W())) o.push(`sentence ${i} has no reason`); if (W().split(/\s+/).length > 34) o.push(`long reason ${i}: ${W()}`); }); return o;
+  };
   /* open it, scroll, highlight, close, open again */
   const tryIt = async (o, mineOnly) => {
     if (!(await p.$('.bk'))) await p.click('.csopen', { timeout: 2500 }); await wait(30); opened++; add('open', await p.evaluate(look, o));
@@ -79,11 +87,11 @@ function look(o) {
         }
         await shut(); if (await got() !== a0) add('after closing', ['my answer changed']);
         /* "I don't get it": the useful parts show on the whole case study and stay there */
-        await p.click('[data-a=help]'); let lit = 0; for (let k = 0; k < 8; k++) { if (await p.$('[data-a=lit]')) { lit = 1; break; } const t = await p.textContent('.foot .r .btn'); if (/Try the question/.test(t)) break; await p.click('.foot .r .btn'); }
+        await p.click('[data-a=help]'); await p.click('[data-c=hint]'); let lit = 0; for (let k = 0; k < 8; k++) { if (await p.$('[data-a=lit]')) { lit = 1; break; } const t = await p.textContent('.foot .r .btn'); if (/Try the question/.test(t)) break; await p.click('.foot .r .btn'); }
         if (q.sent.length && !lit) add('help', ['no useful parts step']);
-        if (lit) {
+        if (lit) { add('find them', await p.evaluate(finding, q.sent)); await wait(20); add('find page', await p.evaluate(look, Object.assign({}, o, { see: 0 }))); await p.click('[data-a=hd]');
           await p.click('[data-a=lit]'); await wait(30); const u = await p.evaluate(() => { const T = document.querySelector('.bkt').getBoundingClientRect(), L = Array.from(document.querySelectorAll('.sen.use')), r = L[0] && L[0].getClientRects()[0]; return [L.map(x => +x.dataset.s).join(), !!r && r.top >= T.top - 2 && r.top < T.bottom - 10]; });
-          if (u[0] !== q.sent.slice().sort((a, b) => a - b).join()) add('help', [`coloured ${u[0]}, wanted ${q.sent}`]); if (!u[1]) add('help', ['did not go to the first useful part']); add('help page', await p.evaluate(look, Object.assign({}, o, { see: 0 }))); await shut();
+          if (u[0] !== q.sent.slice().sort((a, b) => a - b).join()) add('help', [`coloured ${u[0]}, wanted ${q.sent}`]); if (!u[1]) add('help', ['did not go to the first useful part']); add('help page', await p.evaluate(look, Object.assign({}, o, { see: 0 }))); add('why', await p.evaluate(() => { const e = document.querySelector('.sen.use:not(.mine)'); if (!e) return []; e.click(); return [/Why it’s useful/.test(document.querySelector('.bkw').textContent) ? '' : 'tapping yellow does not say why', e.matches('.mine') ? 'tapping yellow made it blue' : ''].filter(Boolean); })); await shut();
           await p.click('[data-a=bk]'); if (await got() !== a0) add('after help', ['my answer changed']); await p.click('.csopen'); if ((await p.$$('.sen.use')).length !== q.sent.length) add('after help', ['the useful parts did not stay']); if (r.s && !(await p.$(`.sen.mine[data-s="${r.s[0]}"]`))) add('after help', ['my highlight has gone']);
           await p.click('[data-a=clear]'); if (await p.$('.sen.use,.sen.mine')) add('clear', ['still coloured']); await shut();
         } else await p.evaluate(() => { delete G.S.prac.cur.hp; delete G.S.prac.hl; G.pracView(); });
