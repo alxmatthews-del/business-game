@@ -11,7 +11,7 @@ const FILES = {
   'css/exam.css': 'ac787a8c274064d5',
   'css/town.css': 'efca4a9d36e28dd4',
   'css/teach.css': '398c3578a247a3c6',
-  'css/again.css': 'bef2cedf824cc0d5',
+  'css/again.css': '9902ca16b3981d32',
   'css/formula.css': 'b34d5f8fbdf154b6',
   'css/added.css': 'dcb7800a54601abd',
   'js/maths.js': '7a1ba728aa874517',
@@ -40,7 +40,7 @@ const FILES = {
   'js/answer.js': 'd4c8b35a32085993',
   'js/graphs.js': 'dbdeb9dc425daa0a',
   'js/reader.js': 'adcdf7d993c2d249',
-  'js/sorter.js': 'af3abe6067072512',
+  'js/sorter.js': 'fc55d7697b20ab36',
   'js/book.js': 'a80c6dcca87f2273',
   'js/ink.js': 'cfdc858941b7f97a',
   'js/sums.js': 'c6a116980c1a4569',
@@ -72,8 +72,8 @@ const FILES = {
   'js/myshop.js': 'c5af77102475738c',
   'content/quests-coin.js': 'a12fc4774b536f0a',
   'content/quests-market.js': 'e1ee2c4fb6c5fe51',
-  'js/papers.js': '26d6a3c734e905ee',
-  'js/added.js': 'f3aa697f2b02afb9',
+  'js/papers.js': 'e7756b80724359da',
+  'js/added.js': '788752406051514c',
   'content/teach-1-1.js': '22f069f973660965',
   'content/teach-1-2.js': '65aea07a56211ba3',
   'content/teach-1-3.js': '267d472ba14ceb77',
@@ -95,7 +95,7 @@ const FILES = {
   'icons/icon-192.png': '477b1dd5f390798e',
   'icons/icon-512.png': 'b2915e979c6a2662'
 };
-const VERSION = '01033427bb';
+const VERSION = '75da4779b9';
 /* the old name of the game stays here, so an update still finds and clears the old copy */
 const PRE = 'rainy-day-money-', NAME = PRE + VERSION, HERE = self.registration.scope;
 

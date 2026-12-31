@@ -41,7 +41,10 @@
   const docs = {};
   /* isEvalSupported is off, so a PDF can never run code */
   const openPdf = async data => (await reader()).getDocument({ data: new Uint8Array(data.slice(0)), isEvalSupported: false, disableFontFace: true, useSystemFonts: false, verbosity: 0 }).promise;
-  P.doc = async key => { if (docs[key]) return docs[key]; const f = await get('files', key); if (!f) return null; const ks = Object.keys(docs); if (ks.length > 2) { const k = ks[0]; docs[k].destroy(); delete docs[k]; } return docs[key] = await openPdf(f.data); };
+  P.doc = async key => { if (docs[key]) return docs[key]; const f = await get('files', key); if (!f) return null; const ks = Object.keys(docs); if (ks.length > 2) { const k = ks[0]; docs[k].destroy(); delete docs[k]; } return docs[key] = await joined(await openPdf(f.data), (P.files[key] || {}).bk || []); };
+  /* case studies that came in a PDF of their own: its pages follow the paper's pages, as if they were one PDF */
+  async function joined(doc, bk) { const D = [doc]; for (const k of bk) { const f = await get('files', k); if (f) D.push(await openPdf(f.data)); } if (D.length < 2) return doc; return { own: doc.numPages, numPages: D.reduce((s, d) => s + d.numPages, 0), getPage(n) { let i = 0; while (i < D.length - 1 && n > D[i].numPages) n -= D[i++].numPages; return D[i].getPage(n); }, destroy() { D.forEach(d => d.destroy()); } }; }
+  const shut = key => { if (docs[key]) { docs[key].destroy(); delete docs[key]; } };
   /* draw a page, or a box cut out of it. box: [left, top, right, bottom], measured from the top left */
   P.draw = async function (doc, n, scale, box, note) {
     const pg = await doc.getPage(n), v = pg.getViewport({ scale }), [x0, y0, x1, y1] = box || [0, 0, v.width / scale, v.height / scale], c = document.createElement('canvas');
@@ -88,9 +91,10 @@
   /* ---------------- which paper is this? ---------------- */
   const known = (fp, name, n) => Object.keys(G.PFILES).find(k => G.PFILES[k].fp === fp) || Object.keys(G.PFILES).find(k => G.PFILES[k].n === n && k.toLowerCase() === name.toLowerCase().replace(/\s?\(\d+\)(?=\.pdf$)/, ''));
   const NAME = id => P.auto[id] ? P.auto[id].nm : id === 's1' ? 'Sample Paper 1' : id === 's2' ? 'Sample Paper 2' : `20${id.slice(0, 2)} Paper ${id[3]}`;
-  P.name = NAME; P.kit = { put, get, del, trim, readAll, openPdf, cutPaper, keepList: () => keepList() };
+  P.name = NAME; P.kit = { shut, put, get, del, trim, readAll, openPdf, cutPaper, keepList: () => keepList() };
   P.order = () => Object.keys(G.PWHERE).sort((a, b) => (a[0] === 's' ? '00' : a.slice(0, 2)).localeCompare(b[0] === 's' ? '00' : b.slice(0, 2)) || a.slice(-1).localeCompare(b.slice(-1)));
-  P.add = async function (list, step, sure) {
+  /* to: the paper that this booklet belongs to, when you chose it yourself */
+  P.add = async function (list, step, sure, to) {
     const res = { good: [], again: [], other: [], wrong: [], bad: [], own: [], scan: [], late: 0 }, touched = new Set(), fresh = []; await P.load(); const had = new Set(P.realReady());
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { /* not on this browser */ }
     for (let i = 0; i < list.length; i++) {
@@ -101,14 +105,14 @@
         else {
           /* a paper the game doesn't know: read it all, then see what it is */
           const id = 'x-' + fp, all = await readAll(doc), t = [1, 2, 3].map(n => (all.pages[n] || []).map(l => l.s).join(' ')).join(' '), i = G.whatPaper(t, f.name);
-          if (P.files[id] || P.other.some(o => o.id === id && o.tr === G.SORTER && !sure)) res.again.push(f.name);
-          else if (i.code !== '1BS0' && !sure) { res.wrong.push(f.name); P.ask = P.ask.filter(x => x.f.name !== f.name).concat({ f, code: i.code, scan: t.length < 40 }); }
+          if (P.files[id] || P.other.some(o => o.id === id && o.tr === G.SORTER && !sure && !to)) res.again.push(f.name);
+          else if (i.code !== '1BS0' && !sure && !to) { res.wrong.push(f.name); P.ask = P.ask.filter(x => x.f.name !== f.name).concat({ f, code: i.code, scan: t.length < 40 }); }
           else fresh.push({ id, name: f.name, n: doc.numPages, data, all, i });
         }
       } catch (e) { if (e.message === 'reader') throw e; res.bad.push(f.name); }
       if (doc) doc.destroy();
     }
-    if (fresh.length) { step(.4, 'Splitting your new paper into questions'); await P.sortNew(fresh, res, touched); }
+    if (fresh.length) { step(.4, 'Splitting your new paper into questions'); await P.sortNew(fresh, res, touched, to); }
     await keepList(); const T = Array.from(touched).filter(id => P.files[G.PWHERE[id].q]);
     for (let i = 0; i < T.length; i++) { const at = x => step(.4 + .6 * (i + x) / T.length, `Sorting ${NAME(T[i])}`); at(0); try { await cutPaper(T[i], at); } catch (e) { console.warn('Could not sort ' + T[i], e); res.bad.push(NAME(T[i])); } }
     await keepList(); res.gain = P.realReady().filter(id => !had.has(id)); step(1, 'Done'); return res;
@@ -127,10 +131,10 @@
   P.page = async function (back) {
     await P.load(); const sheet = G.ui.sheet;
     const have = f => !!P.files[f], L = P.order().filter(id => !P.off(id) && !P.auto[id]), late = P.order().some(id => /^25-/.test(id) && have(G.PWHERE[id].q)), n = P.count(), qs = P.order().filter(P.has).reduce((a, id) => a + Object.keys(P.cuts[id].qs).length, 0);
-    sheet('My papers', P.askHTML() + `<div class="setcol addp"><b>${n ? `${n} paper${n === 1 ? '' : 's'} added: ${qs} real questions` : 'Add your past papers'}</b><p>${n ? 'They’re saved on this device only. You can add more at any time.' : 'Save the PDFs on this device first. Then tap the button and pick them **all together**. Any Edexcel 1BS0 paper works. The game splits it into questions for you.'.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</p><label class="btn main addb">${n ? 'Add more papers' : 'Choose my PDFs'}<input type="file" accept="application/pdf,.pdf" multiple aria-label="Choose PDF papers"></label><div class="pgs" hidden><div class="bar"><i></i></div><p class="pt" aria-live="polite"></p></div><div class="msg" aria-live="polite"></div></div>`
+    sheet('My papers', P.askHTML() + `<div class="setcol addp"><b>${n ? `${n} paper${n === 1 ? '' : 's'} added: ${qs} real questions` : 'Add your past papers'}</b><p>${n ? 'They’re saved on this device only. You can add more at any time.' : 'Save the PDFs on this device first. Then tap the button and pick them **all together**. Any Edexcel 1BS0 paper works. If its case studies are in another PDF, pick that too.'.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</p><label class="btn main addb">${n ? 'Add more papers' : 'Choose my PDFs'}<input type="file" accept="application/pdf,.pdf" multiple aria-label="Choose PDF papers"></label><div class="pgs" hidden><div class="bar"><i></i></div><p class="pt" aria-live="polite"></p></div><div class="msg" aria-live="polite"></div></div>`
       + P.ownHTML() + `<div class="tcard"><div class="h"><b>Papers this game knows</b></div>${L.map(id => { const w = G.PWHERE[id], a = have(w.q), b = have(w.a); return `<div class="prow"><b>${NAME(id)}</b><span class="${a ? 'on' : ''}">${a ? '✓ Questions' : 'Questions: not added'}</span><span class="${b ? 'on' : ''}">${b ? '✓ Mark scheme' : 'Mark scheme: not added'}</span></div>`; }).join('')}</div>`
       + `<div class="setrow"><div><b>Show June 2025</b><p>${late ? 'You’ve added it. ' : ''}It’s hidden, because it might be your mock. Turn this on after your mocks.</p></div>${G.ui.sw('j25', G.S.set.j25, '')}</div>`
-      + (P.other.length ? `<div class="tcard"><div class="h"><b>Other papers</b></div><p class="job">The game couldn’t split these into questions. You can still read them here.</p>${P.other.map(o => `<button type="button" class="nbtn" data-o="${o.id}"><span>${G.esc(o.name)}${o.ok ? '' : '<br><small>I couldn’t find 1BS0 in this one. Check it’s the right course.</small>'}</span><span class="d">Read</span></button>`).join('')}</div>` : '')
+      + (P.other.length ? `<div class="tcard"><div class="h"><b>Other papers</b></div><p class="job">These aren’t split into questions. You can still read them here.</p>${P.other.map(o => `<button type="button" class="nbtn" data-o="${o.id}"><span>${G.esc(o.name)}${o.ok ? '' : '<br><small>I couldn’t find 1BS0 in this one. Check it’s the right course.</small>'}</span><span class="d">Read</span></button>${o.bk && P.short().length ? `<button type="button" class="btn" data-jn="${o.id}">Join it to its paper</button>` : ''}`).join('')}</div>` : '')
       + (Object.keys(P.files).length || P.other.length ? `<div class="setcol"><b>Take them off this device</b><p>This removes the PDFs from the game. Your progress stays.</p><button type="button" class="btn" data-a="clr">Remove my papers</button></div>` : ''), back);
     G.ui.flip($('[data-sw=j25]', app), v => { G.S.set.j25 = v; G.save(); P.page(back); });
     const inp = $('input[type=file]', app), box = $('.pgs', app), msg = $('.msg', app);

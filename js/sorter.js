@@ -4,7 +4,7 @@
 (function () {
   const G = typeof window === 'undefined' ? (globalThis.G = globalThis.G || {}) : (window.G = window.G || {});
 
-  G.SORTER = 1; /* change this when the sorter gets better: papers it sorted before are then sorted again */
+  G.SORTER = 2; /* change this when the sorter gets better: papers it sorted before are then sorted again */
 
   /* ---------------- where the photos are on a page ---------------- */
   /* ops: what pdf.js draws.  Gives [left, top, right, bottom] for each picture, from the top left */
@@ -78,12 +78,23 @@
   }
 
   /* ---------------- case studies ---------------- */
-  const HEAD = /^(SECTION [A-C]\b|Answer ALL|Read the following|Write your answers|Look at (the )?(Figure|Table)|Pearson Edexcel|Issue \d|P\d{5}|Turn over|\d{1,2}$|c$|You must|Source Booklet|Do not return|Paper reference|BLANK)/i, SRC = /^\(?(Sources?\b|©|photo|Adapted)/i;
-  function caseStudy(L, img, figs, sec, Q) {
-    const first = Q.find(q => q.num === (sec === 'B' ? 4 : 7)); if (!first) return null;
+  const HEAD = /^(SECTION [A-C]\b|Answer ALL|Read the following|Write your answers|Look at (the )?(Figure|Table)|Pearson Edexcel|Issue \d|P\d{5}|Turn over|\d{1,2}$|c$|You must|Source Booklet|Do not return|Paper reference|BLANK|Extract [A-C]$)/i, SRC = /^\(?(Sources?\b|©|photo|Adapted)/i;
+  /* a booklet of case studies: which lines are for this section? It may say Section B, or Extract A for Section B */
+  const MINE = { B: /^SECTION B\b|^Extract A\b|\b(for|in) Section B\b/i, C: /^SECTION C\b|^Extract B\b|\b(for|in) Section C\b/i };
+  function fromBook(L, sec, Q, bk) {
+    const B = L.filter(l => l.p >= bk && l.y < 800 && l.y > 30), oth = MINE[sec === 'B' ? 'C' : 'B'], short = l => l.s.length < 70; let best = [], heads = 0;
+    B.forEach((l, i) => { if (!short(l) || !MINE[sec].test(l.s) || oth.test(l.s)) return; heads++; let e = B.findIndex((z, k) => k > i && short(z) && oth.test(z.s) && !MINE[sec].test(z.s)); if (e < 0) e = B.length; if (e - i > best.length) best = B.slice(i, e); });
+    if (heads || B.some(l => short(l) && (MINE.B.test(l.s) || MINE.C.test(l.s)))) return best;
+    /* no headings: a page belongs to the questions that name the same business */
+    const say = f => L.filter((l, i) => l.p < bk && f(Q.filter(q => q.i <= i).pop())).map(l => l.s).join('\n'), QB = say(q => q && q.num > 3 && q.num < 7), QC = say(q => q && q.num === 7), pg = Array.from(new Set(B.map(l => l.p)));
+    const like = (p, t) => { const N = nameSet(B.filter(l => l.p === p).map(l => l.s)); return Array.from(N).reduce((n, x) => n + t.split(x).length - 1, 0); }; let was = 'B'; return B.filter(l => { if (l.p !== B[0].p && pg.length === 1) return false; const b = like(l.p, QB), c = like(l.p, QC); was = b === c ? was : b > c ? 'B' : 'C'; return was === sec; });
+  }
+  function caseStudy(L, img, figs, sec, Q, bk) {
+    const first = Q.find(q => q.num === (sec === 'B' ? 4 : 7)); if (!first && !bk) return null;
     /* in a source booklet at the end, or on the page just before the first question */
-    const end = Q[Q.length - 1].e, book = L.findIndex((l, i) => i > end && new RegExp(`^(SECTION|Section) ${sec}\\b|(for|in) (Section|SECTION) ${sec}\\b`).test(l.s)); let R;
-    if (book >= 0) { R = L.slice(book); const next = R.findIndex((l, i) => i > 2 && /^(SECTION|Section) [A-C]\b/.test(l.s) && !new RegExp(` ${sec}\\b`).test(l.s)); if (next > 0) R = R.slice(0, next); R = R.filter(l => l.y < 800); }
+    const end = Q.length ? Q[Q.length - 1].e : -1, book = bk ? 0 : L.findIndex((l, i) => i > end && new RegExp(`^(SECTION|Section) ${sec}\\b|(for|in) (Section|SECTION) ${sec}\\b`).test(l.s)); let R;
+    if (bk) R = fromBook(L, sec, Q, bk);
+    else if (book >= 0) { R = L.slice(book); const next = R.findIndex((l, i) => i > 2 && /^(SECTION|Section) [A-C]\b/.test(l.s) && !new RegExp(` ${sec}\\b`).test(l.s)); if (next > 0) R = R.slice(0, next); R = R.filter(l => l.y < 800); }
     else { const last = Q.filter(q => q.num === first.num - 1).pop(), st = L.findIndex((l, i) => i > (last ? last.e : 0) && new RegExp(`^SECTION ${sec}\\b`).test(l.s)); if (st < 0) return null; R = L.slice(st, first.i).filter(l => l.y < 797); }
     if (!R.length) return null; const pgs = Array.from(new Set(R.map(l => l.p))), P = [], F = [], y0 = R[0].y + R[0].dy;
     /* a caption beside the story shares a line with it: leave the caption out */
@@ -160,9 +171,11 @@
   };
 
   /* ---------------- the whole paper ---------------- */
+  /* does this PDF hold case studies and nothing else? */
+  G.isBooklet = function (all) { const L = flat(all.pages, all.size), figs = figures(L, all.img || {}), top = L.slice(0, 60).map(l => l.s).join(' '); return ['B', 'C'].filter(s => L.some(l => l.s.length < 70 && MINE[s].test(l.s)) || /source booklet/i.test(top)).some(s => { const c = caseStudy(L, all.img || {}, figs, s, [], 1); return c && c.words > 60; }); };
   /* q, a: { pages: { page number: lines }, size: { page number: [width, height] }, img: { page number: photos } }. a may be missing */
   G.sortPaper = function (q, a, paper) {
-    const L = flat(q.pages, q.size), M = a ? flat(a.pages, a.size) : [], Q = split(L), A = scheme(M), figs = figures(L, q.img || {}), w = { qs: {}, cs: {} }, unsure = {}, flag = (n, why) => { (unsure[n] = unsure[n] || []).push(why); }; if (!Q.length) return { w, Q: 0, unsure, marks: 0 };
+    const L = flat(q.pages, q.size), M = a ? flat(a.pages, a.size) : [], Q = split(q.bk ? L.filter(l => l.p < q.bk) : L), A = scheme(M), figs = figures(L, q.img || {}), w = { qs: {}, cs: {} }, unsure = {}, flag = (n, why) => { (unsure[n] = unsure[n] || []).push(why); }; if (!Q.length) return { w, Q: 0, unsure, marks: 0 };
     const last = {}; Q.forEach((x, at) => {
       const was = Q[at - 1], o = {}, open = x.n === '4a' || x.n === '7a', opts = L.slice(x.mk, x.e + 1), src0 = L.slice(x.from, x.i).filter(l => !open || (l.p === x.p && Q.length && L[x.i].p === l.p && !/./.test('')));
       /* order: a, b, c… and 1, 2, 3… with nothing missing */
@@ -178,7 +191,7 @@
       o.c = W && o.o ? 'W' : cm ? CMD[cm.toLowerCase()] : 'X'; if (!cm && !W) flag(x.n, 'words'); if (W && !o.o) flag(x.n, 'options'); if (!o.m) o.m = WORTH[o.c][0]; else if (!WORTH[o.c].includes(o.m)) flag(x.n, 'marks');
       const r = A[x.n]; if (r) o.a = span(M.slice(r.a, r.b + 1)); else if (a) flag(x.n, 'scheme'); w.qs[x.n] = o;
     });
-    ['B', 'C'].forEach(s => { const c = caseStudy(L, q.img || {}, figs, s, Q); if (c && c.words > 60) w.cs[s] = c.cs; });
+    ['B', 'C'].forEach(s => { let c = caseStudy(L, q.img || {}, figs, s, Q); if (q.bk && !(c && c.words > 60)) c = caseStudy(L, q.img || {}, figs, s, Q, q.bk); if (c && c.words > 60) w.cs[s] = c.cs; });
     const marks = Object.values(w.qs).reduce((t, o) => t + (o.gone ? 0 : o.m), 0); Object.keys(w.qs).forEach(n => { const s = +n[0] >= 7 ? 'C' : +n[0] >= 4 ? 'B' : 'A'; if (s !== 'A' && !w.cs[s] && !w.qs[n].f) w.qs[n].nb = 1; });
     /* topics: the question's own words count most, then the answers, then the mark scheme */
     w.hp = {}; const say = (pg, r) => G.linesIn(pg, r || []).map(l => l.s).join(' '); Object.keys(w.qs).forEach(n => { const o = w.qs[n], g = G.guessTopic([[say(q.pages, o.q), 3], [say(q.pages, o.s), o.c === 'J' ? 2.5 : 1], [say(q.pages, o.o), o.c === 'W' ? 1.2 : 0], [a ? say(a.pages, o.a).slice(0, 1400) : '', .35]], paper || 0); w.hp[n] = { u: g.u.length ? g.u : [/^[CIT]$/.test(o.c) ? paper === 2 ? '2.4.2' : '1.3.2' : paper === 2 ? '2.2.5' : '1.2.4'], sure: g.sure, top: g.top }; });
@@ -193,8 +206,9 @@
   /* how many questions a mark scheme covers, and where each one sits */
   G.schemeSpans = a => { const M = flat(a.pages, a.size), A = scheme(M), o = {}; Object.keys(A).forEach(n => { o[n] = span(M.slice(A[n].a, A[n].b + 1)); }); return o; };
   /* do this paper and this mark scheme belong together? Counts the names of businesses and people that are in both */
+  const DULL = /^(Figure|Table|Option|Section|Question|Pearson|Edexcel|Extract|Source|Answer|Level|Mark|Total|Award|Business|Select|Some|Paper|Theme|Candidates|Students|GCSE|January|February|March|April|June|July|August|September|October|November|December)/;
+  function nameSet(T) { const o = new Set(); T.forEach(t => (t.match(/(?<=[a-z,’'] )[A-Z][a-z]{3,}(?: [A-Z][a-z]+)?/g) || []).forEach(x => { if (!DULL.test(x)) o.add(x); })); return o; }
   G.fitScheme = function (q, a) {
-    const names = pg => { const o = new Set(); Object.values(pg.pages).flat().forEach(l => (l.s.match(/(?<=[a-z,’'] )[A-Z][a-z]{3,}(?: [A-Z][a-z]+)?/g) || []).forEach(x => o.add(x))); return o; }, dull = /^(Figure|Table|Option|Section|Question|Pearson|Edexcel|Extract|Source|Answer|Level|Mark|Total|Award|Business|Select|Some|Paper|Theme|Candidates|Students|GCSE|January|February|March|April|June|July|August|September|October|November|December)/;
-    const A = names(a), Q = Array.from(names(q)).filter(x => !dull.test(x)); return Q.filter(x => A.has(x)).length;
+    const names = pg => nameSet(Object.values(pg.pages).flat().map(l => l.s)), A = names(a), Q = Array.from(names(q)); return Q.filter(x => A.has(x)).length;
   };
 })();
