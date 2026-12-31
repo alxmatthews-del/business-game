@@ -11,7 +11,17 @@ const root = path.join(__dirname, '..'), url = 'file://' + root + '/index.html';
 const add = (...a) => a.reduce((x, y) => x + Math.round(y * 100), 0) / 100;
 const times = (a, n) => { let t = 0; for (let i = 0; i < n; i++) t += Math.round(a * 100); return t / 100; };
 const get = (d, re) => { const x = d.filter(q => re.test(q.t)); if (x.length !== 1) throw new Error(`${x.length} labels match ${re} in ${d.map(q => q.t).join(', ')}`); return x[0].n; };
+/* a part of a whole, as a percentage to 2 decimal places, by long division */
+const part = (whole, bit) => { let left = bit * 100, out = 0; for (const p of [1, .1, .01, .001]) { let n = 0; while (left >= whole - 1e-9) { left -= whole; n++; } out += n * p; left *= 10; } return Math.round(out * 100 + 1e-6) / 100; };
 const LONG = {
+  'gp-calc': d => add(times(get(d, /^price$/), get(d, /^sold$/)), -get(d, /cost of sales/)),
+  'np-calc': d => add(get(d, /sales revenue/), -get(d, /cost of sales/), -get(d, /other operating/), -get(d, /^interest$/)),
+  'gm-calc': d => { const r = get(d, /sales revenue/); return part(r, r - get(d, /cost of sales/)); },
+  'nm-calc': d => part(get(d, /sales revenue/), get(d, /gross profit/) - get(d, /other costs/)),
+  'arr-calc': d => { let y = 0; while (y * get(d, /^years$/) < get(d, /total profit/)) y += 50; return part(get(d, /^cost$/), y); },
+  'share-calc': d => part(get(d, /all sales/), get(d, /its sales/)),
+  'c24-gm': d => part(get(d, /sales revenue this/), get(d, /profit this year/)),
+  'c24-arr': d => part(get(d, /cost of the boxes/), get(d, /total profit/) / get(d, /^years$/)),
   pct: d => { const a = get(d, /last year|before/), ch = add(get(d, /this year|now/), -a); let n = 0; while (Math.abs(a * n / 100 - Math.abs(ch)) > 1e-9 && n < 1000) n++; return ch < 0 ? -n : n; },
   'fx-calc': d => { const each = get(d, /for each £1/), want = get(d, /price of/); let n = 0; while (Math.round(n * each * 100) < Math.round(want * 100)) n++; return n; },
   'c15-fx': d => { const each = get(d, /for each £1/), want = get(d, /price of/); let n = 0; while (Math.round(n * each * 100) < Math.round(want * 100)) n++; return n; },

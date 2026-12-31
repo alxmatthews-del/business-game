@@ -87,7 +87,10 @@
     ['2.2', '2.2.4', 'Online orders at a card shop', 'Month', 'Online orders', ['Sept', 'Oct', 'Nov', 'Dec'], [50, 100, 200], 0, 1, 'orders', 'number of online orders'],
     ['2.3', '2.3.3', 'Faulty chairs found by a factory', 'Month', 'Faulty chairs', ['Jan', 'Feb', 'March', 'April', 'May'], [2, 5, 10], 0, 1, 'chairs', 'number of faulty chairs'],
     ['2.3', '2.3.1b', 'Chairs made by each worker in a week', 'Year', 'Chairs per worker', ['Year 1', 'Year 2', 'Year 3', 'Year 4'], [2, 5, 10], 0, 1, 'chairs', 'number of chairs made by each worker'],
-    ['2.3', '2.3.4', 'Complaints to a phone shop', 'Month', 'Complaints', ['June', 'July', 'Aug', 'Sept'], [5, 10, 20], 0, 1, 'complaints', 'number of complaints']
+    ['2.3', '2.3.4', 'Complaints to a phone shop', 'Month', 'Complaints', ['June', 'July', 'Aug', 'Sept'], [5, 10, 20], 0, 1, 'complaints', 'number of complaints'],
+    ['2.4', '2.4.2', 'Net profit of a garden centre', 'Year', 'Net profit (£)', ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5'], [1000, 2000, 5000], 1, 1, '', 'net profit'],
+    ['2.4', '2.4.2', 'Sales revenue from each kind of product', 'Kind of product', 'Sales revenue (£)', ['Hats', 'Coats', 'Shoes', 'Bags'], [500, 1000, 2000], 1, 0, '', 'sales revenue'],
+    ['2.4', '2.4.2', 'Cost of sales at a sandwich shop', 'Month', 'Cost of sales (£)', ['Jan', 'Feb', 'March', 'April'], [200, 500, 1000], 1, 1, '', 'cost of sales']
   ];
   const lc = t => (/^(Age|Average|Number|Sales|Total|Cost|Price|Hours|Revenue|Monthly|Interest|New shops|Scores|Views)\b/.test(t) ? 'the ' : '') + t.charAt(0).toLowerCase() + t.slice(1);
   const series = (r, want, isLine) => {
@@ -184,6 +187,7 @@
     ['1.5', '1.5.2', 'Orders made on an app', 'Day', 'Orders', ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], 14, 90, 1, 0, 'orders', 'number of orders each day'], ['1.5', '1.5.4b', 'Interest rate over four years', 'Year', 'Interest rate (%)', ['Year 1', 'Year 2', 'Year 3', 'Year 4'], 1, 7, .5, 0, '%', 'interest rate'],
     ['2.1', '2.1.1a', 'New shops opened by a chain', 'Year', 'New shops', ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5'], 2, 18, 1, 0, 'shops', 'number of new shops each year'], ['2.1', '2.1.3a', 'Cost of sending one parcel abroad', 'Country', 'Cost (£)', ['France', 'India', 'Japan', 'Brazil'], 6, 32, .5, 1, '', 'cost of sending one parcel'],
     ['2.2', '2.2.2', 'What shops charge for the same game', 'Shop', 'Price (£)', ['Play On', 'Level Up', 'Game Den', 'Pixel'], 24, 55, .5, 1, '', 'price of the game'], ['2.2', '2.2.3a', 'Views of an online advert', 'Day', 'Views', ['Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5'], 200, 900, 10, 0, 'views', 'number of views each day'],
+    ['2.4', '2.4.2', 'Net profit of a small shop', 'Year', 'Net profit (£)', ['Year 1', 'Year 2', 'Year 3', 'Year 4'], 4000, 15000, 500, 1, '', 'net profit each year'], ['2.4', '2.4.1c', 'Profit made by a new machine', 'Year', 'Profit (£)', ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5'], 500, 3000, 50, 1, '', 'yearly profit'],
     ['2.3', '2.3.1b', 'Boxes packed by a machine', 'Hour', 'Boxes', ['Hour 1', 'Hour 2', 'Hour 3', 'Hour 4', 'Hour 5'], 40, 110, 1, 0, 'boxes', 'number of boxes packed each hour'], ['2.3', '2.3.2b', 'How late a supplier was', 'Delivery', 'Days late', ['First', 'Second', 'Third', 'Fourth'], 0, 9, 1, 0, 'days', 'number of days late']
   ];
   add('avg', 'Averages', [...new Set(AV.map(a => a[0]))], (r, t) => {

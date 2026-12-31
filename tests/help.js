@@ -44,7 +44,7 @@ const url = 'file://' + path.join(__dirname, '..', 'index.html'), bad = [], say 
   });
   }
   /* rounds: one question of each kind that can be taught */
-  if (what === 'rounds') for (const id of (await ev(() => { const o = []; for (const t of ['1.1', '1.2', '1.3', '1.4', '1.5', '2.1', '2.2', '2.3', 'x-']) o.push(...Object.keys(G.nights).filter(k => k.startsWith(t)).slice(0, 2)); return o; })).filter((_, i) => i % pn === pi)) await one('round ' + id, async () => {
+  if (what === 'rounds') for (const id of (await ev(() => { const o = []; for (const t of ['1.1', '1.2', '1.3', '1.4', '1.5', '2.1', '2.2', '2.3', '2.4', '2.5', 'x-']) o.push(...Object.keys(G.nights).filter(k => k.startsWith(t)).slice(0, 2)); return o; })).filter((_, i) => i % pn === pi)) await one('round ' + id, async () => {
     const at = await ev(id => { G.S.cur = null; G.open(id); const c = G.now.c || G.S.cur, o = [], s = {}; for (let i = 0; i < c.q.length; i++) { c.at = i; G.run(); const t = G.now.s && G.now.s.type; if (t && G.teach.can(t) && !s[t]) { s[t] = 1; o.push([i, t]); } } return o; }, id);
     for (const [i, type] of at) {
       await ev(([id, i]) => { G.S.cur = null; G.open(id); (G.now.c || G.S.cur).at = i; G.run(); }, [id, i]); await tap('[data-a=help]'); if (!(await both())) { say(false, `round ${id}: no choices on ${type}`); continue; } await tap('[data-c=teach]'); await lesson(3); await tap('.tch [data-a=stop]'); const s = await ev(() => G.now.s.type); await tap('[data-a=help]'); await tap('[data-c=teach]'); await lesson(); await wait(60);

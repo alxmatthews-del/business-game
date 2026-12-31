@@ -11,7 +11,7 @@
   const fresh = () => ({
     v: 1, started: false, name: '', coat: '#FF5A45', awn: '#FF5A45', jar: 0,
     done: {}, cur: null, skills: {}, ways: {},
-    mock: { '1.1': true, '1.2': true, '1.3': true, '1.4': true, '1.5': true, theme1: true, '2.1': true, '2.2': true, '2.3': true, '2.4': false, '2.5': false, theme2: false },
+    mock: { '1.1': true, '1.2': true, '1.3': true, '1.4': true, '1.5': true, theme1: true, '2.1': true, '2.2': true, '2.3': true, '2.4': true, '2.5': false, theme2: false },
     set: { sound: false, calm: false, big: false, timer: false, look: 'auto' },
     lastVisit: 0, plays: 0, exam: {}, prac: { log: {}, src: 'all', n: 0, cur: null }, past: {},
     /* the town (js/town.js). v:0 means an older save whose progress still has to be turned into Sunlight */
@@ -22,7 +22,7 @@
   G.canStore = true;
   G.load = () => { const old = readKey(KEY) || readKey(BAK); G.S = pour(fresh(), old || {}); newOn(); };
   /* a topic that has just been built is switched on once, even in an older save */
-  const newOn = () => { if (!G.S.on23) { G.S.mock['2.3'] = true; G.S.on23 = 1; } G.town && G.town.settle(); };
+  const newOn = () => { if (!G.S.on23) { G.S.mock['2.3'] = true; G.S.on23 = 1; } if (!G.S.on24) { G.S.mock['2.4'] = true; G.S.on24 = 1; } G.town && G.town.settle(); };
   G.save = () => {
     try { const t = JSON.stringify(G.S); localStorage.setItem(KEY, t); localStorage.setItem(BAK, t); G.canStore = true; }
     catch (e) { G.canStore = false; }

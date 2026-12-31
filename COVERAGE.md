@@ -6,7 +6,7 @@ Questions also come back later as “regular customers”, after 1, 3 and 7 days
 The topics and formulas below were checked against Pearson’s 1BS0 specification, Issue 2 (July 2022), on 30 December 2026.
 Averages are practised in Topic Practice.
 
-**Not built yet:** 2.4 Finance, 2.5 Hiring a team.
+**Not built yet:** 2.5 Hiring a team.
 
 ## 1.1 The idea
 
@@ -429,27 +429,31 @@ Averages are practised in Topic Practice.
 | After-sales service | “Good customer service” (2.3.4) step 3, 5, 7 | The sales process (2.3.4 step 4); Good service or bad? (2.3.4 step 10); Good service (2.3.4 step 11) |
 | Why good service matters | “Good customer service” (2.3.4) step 6 | Good service (2.3.4 step 11); Explain: product knowledge (2.3.4 step 13) |
 
-## 2.4 Finance (not built yet)
+## 2.4 Money decisions
 
 ### 2.4.1 Business calculations
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Gross profit | – | – |
-| Net profit | – | – |
-| Gross profit margin | – | – |
-| Net profit margin | – | – |
-| Average rate of return | – | – |
+| Gross profit | “Gross profit and net profit” (2.4.1 part 1) step 2, 4, 5, 8 | Which kind of cost? (2.4.1a step 3); Formula: gross profit (regular customers); Gross profit (2.4.1a step 9); Gross or net? (2.4.1a step 10) |
+| Net profit | “Gross profit and net profit” (2.4.1 part 1) step 2, 4, 7, 8 | Formula: net profit (regular customers); Net profit (2.4.1a step 11); Gross or net? (2.4.1a step 10); Explain: gross and net profit (2.4.1a step 14) |
+| Gross profit margin: working it out | “Profit margins” (2.4.1 part 2) step 3, 4, 5 | Formula: gross profit margin (regular customers); Gross profit margin (2.4.1b step 9); Case: gross profit margin (case study step 4) |
+| Net profit margin: working it out | “Profit margins” (2.4.1 part 2) step 2, 3, 6 | Formula: net profit margin (regular customers); Net profit margin (2.4.1b step 11) |
+| Margins: what they mean and what changes them | “Profit margins” (2.4.1 part 2) step 2, 7, 8 | What a margin tells you (2.4.1b step 10); Which margin changes? (2.4.1b step 7); Explain: a better margin (2.4.1b step 14); Case: outline (case study step 9) |
+| Average rate of return: working it out | “Is it worth buying?” (2.4.1 part 3) step 2, 3, 4, 6, 8 | Formula: average rate of return (regular customers); Steps for the rate of return (2.4.1c step 4); Average rate of return (2.4.1c step 9); Case: average rate of return (case study step 7) |
+| Average rate of return: what it means | “Is it worth buying?” (2.4.1 part 3) step 3, 5, 7, 8 | Using a rate of return (2.4.1c step 10); What it tells you (2.4.1c step 12); Discuss: rate of return (2.4.1c step 14); Case: justify (case study step 11) |
 
 ### 2.4.2 Understanding business performance
 
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
-| Reading graphs and charts | – | – |
-| Financial data | – | – |
-| Marketing data | – | – |
-| Market data | – | – |
-| Limits of financial information | – | – |
+| Using numbers to help with a decision, and to justify it | “What numbers can tell you” (2.4.2) step 4, 5 | Using data (2.4.2 step 12); Case: justify (case study step 11) |
+| Information from graphs and charts | “What numbers can tell you” (2.4.2) step 4, 8 | Read a chart (2.4.2 step 9) |
+| Financial data | “What numbers can tell you” (2.4.2) step 2, 3 | Three kinds of data (2.4.2 step 3); What numbers can’t tell you (2.4.2 step 7); Case: what went wrong (case study step 3) |
+| Marketing data | “What numbers can tell you” (2.4.2) step 2, 3 | Three kinds of data (2.4.2 step 3); Case: which kind of data (case study step 6) |
+| Market data | “What numbers can tell you” (2.4.2) step 2, 3, 8 | Three kinds of data (2.4.2 step 3); Market share (2.4.2 step 10); Using data (2.4.2 step 12) |
+| Financial information: how it helps | “What numbers can tell you” (2.4.2) step 4, 5 | Using data (2.4.2 step 12); Case: what went wrong (case study step 3) |
+| Financial information: its limits | “What numbers can tell you” (2.4.2) step 6, 7, 8 | What numbers can’t tell you (2.4.2 step 7); Using data (2.4.2 step 12); Explain: the limits of data (2.4.2 step 14) |
 
 ## 2.5 Hiring a team (not built yet)
 
@@ -521,29 +525,29 @@ Each one is built from pieces, watched line by line, done with help, then done a
 | Interest % = (total repayment − amount borrowed) ÷ amount borrowed × 100 | “What does borrowing cost?” (1.3.2 part 4) | Interest % (1.3.2d step 6); Interest, exam style (1.3.2d step 13); Formula: interest % (1.3.2d step 10) |
 | Net cash flow = cash in − cash out | “Will the cash last?” (1.3.3 part 2) | Net cash flow (1.3.3b step 5); Formula: net cash flow (regular customers) |
 | Closing balance = opening balance + net cash flow | “Will the cash last?” (1.3.3 part 2) | Closing balance (1.3.3b step 7); Complete the table (1.3.3b step 13); Formula: closing balance (regular customers) |
-| Gross profit = sales revenue − cost of sales | – | – |
-| Net profit = gross profit − other operating expenses and interest | – | – |
-| Gross profit margin % = gross profit ÷ sales revenue × 100 | – | – |
-| Net profit margin % = net profit ÷ sales revenue × 100 | – | – |
-| Average rate of return % = average annual profit ÷ cost of investment × 100 | – | – |
+| Gross profit = sales revenue − cost of sales | “Gross profit and net profit” (2.4.1 part 1) | Gross profit (2.4.1a step 9); Formula: gross profit (regular customers) |
+| Net profit = gross profit − other operating expenses and interest | “Gross profit and net profit” (2.4.1 part 1) | Net profit (2.4.1a step 11); Formula: net profit (regular customers) |
+| Gross profit margin % = gross profit ÷ sales revenue × 100 | “Profit margins” (2.4.1 part 2) | Gross profit margin (2.4.1b step 9); Case: gross profit margin (case study step 4); Formula: gross profit margin (regular customers) |
+| Net profit margin % = net profit ÷ sales revenue × 100 | “Profit margins” (2.4.1 part 2) | Net profit margin (2.4.1b step 11); Formula: net profit margin (regular customers) |
+| Average rate of return % = average annual profit ÷ cost of investment × 100 | “Is it worth buying?” (2.4.1 part 3) | Average rate of return (2.4.1c step 9); Case: average rate of return (case study step 7); Formula: average rate of return (regular customers) |
 | Percentage change = change ÷ original × 100 | “Why are sales falling?” (1.5.4 part 1) | Percentage change (1.5.4a step 10); Formula: percentage change (regular customers) |
 | Average = total ÷ how many | – | – |
-| Market share % = your sales ÷ total market sales × 100 | – | – |
+| Market share % = your sales ÷ total market sales × 100 | – | Market share (2.4.2 step 10) |
 
 ## Exam question types
 
 | Type | Where you practise it |
 |---|---|
-| Multiple choice | “Where do ideas come from?” (1.1.1); “Why would anyone pay that?” (1.1.3); “The jeans rescue” (case study); “What do customers want?” (1.2.1); “Ask before you make” (1.2.2 part 1); “Can you trust it?” (1.2.2 part 2) and 46 more |
+| Multiple choice | “Where do ideas come from?” (1.1.1); “Why would anyone pay that?” (1.1.3); “The jeans rescue” (case study); “What do customers want?” (1.2.1); “Ask before you make” (1.2.2 part 1); “Can you trust it?” (1.2.2 part 2) and 51 more |
 | Define | “Where do ideas come from?” (1.1.1); “Short and quick” (case study) |
-| State | “The jeans rescue” (case study); “Silver Steps” (case study); “Cat’s Cradle” (case study); “Wobbly Board” (case study); “Squeaky Soles” (case study); “Big Crunch” (case study) and 4 more |
+| State | “The jeans rescue” (case study); “Silver Steps” (case study); “Cat’s Cradle” (case study); “Wobbly Board” (case study); “Squeaky Soles” (case study); “Big Crunch” (case study) and 5 more |
 | Complete the table | “Will the cash last?” (1.3.3 part 2); “Short and quick” (case study); “Squeaky Soles” (case study) |
-| Calculate | “The jeans rescue” (case study); “Silver Steps” (case study); “Did we make money?” (1.3.2 part 1); “How many must I sell?” (1.3.2 part 2); “How safe is my stall?” (1.3.2 part 3); “What does borrowing cost?” (1.3.2 part 4) and 30 more |
-| Outline | “The jeans rescue” (case study); “Silver Steps” (case study); “The toastie van” (case study); “Cat’s Cradle” (case study); “Wobbly Board” (case study); “Squeaky Soles” (case study) and 5 more |
-| Explain | “Where do ideas come from?” (1.1.1); “Is it worth the risk?” (1.1.2); “Why would anyone pay that?” (1.1.3); “What do customers want?” (1.2.1); “Ask before you make” (1.2.2 part 1); “Who is it for?” (1.2.3) and 26 more |
-| Discuss | “Can you trust it?” (1.2.2 part 2); “Money for something big” (1.3.4 part 2); “Using a famous name” (1.4.1 part 2); “Mr Croke wants a plan” (1.4.4); “Cash only” (1.5.2); “Interest rates and the pound” (1.5.4 part 2) and 11 more |
+| Calculate | “The jeans rescue” (case study); “Silver Steps” (case study); “Did we make money?” (1.3.2 part 1); “How many must I sell?” (1.3.2 part 2); “How safe is my stall?” (1.3.2 part 3); “What does borrowing cost?” (1.3.2 part 4) and 35 more |
+| Outline | “The jeans rescue” (case study); “Silver Steps” (case study); “The toastie van” (case study); “Cat’s Cradle” (case study); “Wobbly Board” (case study); “Squeaky Soles” (case study) and 6 more |
+| Explain | “Where do ideas come from?” (1.1.1); “Is it worth the risk?” (1.1.2); “Why would anyone pay that?” (1.1.3); “What do customers want?” (1.2.1); “Ask before you make” (1.2.2 part 1); “Who is it for?” (1.2.3) and 29 more |
+| Discuss | “Can you trust it?” (1.2.2 part 2); “Money for something big” (1.3.4 part 2); “Using a famous name” (1.4.1 part 2); “Mr Croke wants a plan” (1.4.4); “Cash only” (1.5.2); “Interest rates and the pound” (1.5.4 part 2) and 12 more |
 | Analyse | “The jeans rescue” (case study); “Silver Steps” (case study); “Squeaky Soles” (case study); “Analyse” (case study); “Analyse practice” (case study) |
-| Justify | “The toastie van” (case study); “Cat’s Cradle” (case study); “Amara’s big decision” (case study); “Big Crunch” (case study); “Snug” (case study); “Justify” (case study) and 2 more |
+| Justify | “The toastie van” (case study); “Cat’s Cradle” (case study); “Amara’s big decision” (case study); “Big Crunch” (case study); “Snug” (case study); “Lathercap” (case study) and 3 more |
 | Evaluate | “Wobbly Board” (case study); “Amara’s big decision” (case study); “Wibble” (case study); “Evaluate” (case study); “Evaluate practice” (case study) |
 
 ## Exam training
@@ -585,13 +589,15 @@ New questions written for this game, by topic and marks. Graph questions make ne
 | Growing the business | 25 | 13 | 5 | 6 | 3 | 1 | 3 | 9 | 1 | 4 | 42 |
 | Making marketing decisions | 31 | 17 | 5 | 7 | 2 | 3 | 4 | 11 | 1 | 4 | 49 |
 | Making operational decisions | 26 | 14 | 6 | 4 | 1 | 1 | 3 | 10 | 1 | 4 | 56 |
+| Making financial decisions | 28 | 17 | 5 | 4 | 1 | 1 | 2 | 13 | 1 | 6 | 33 |
+| Making human resource decisions | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 41 |
 
 | Graph or table the game draws | Topics |
 |---|---|
 | Break-even chart | 1.3 |
 | Cash-flow table | 1.3 |
-| Bar chart | 1.2, 1.1, 1.3, 1.4, 1.5, 2.1, 2.2, 2.3 |
-| Line graph | 1.1, 1.3, 1.4, 1.5, 2.1, 2.2, 2.3 |
+| Bar chart | 1.2, 1.1, 1.3, 1.4, 1.5, 2.1, 2.2, 2.3, 2.4 |
+| Line graph | 1.1, 1.3, 1.4, 1.5, 2.1, 2.2, 2.3, 2.4 |
 | Pie chart | 1.2, 2.2 |
 | Market map | 1.2 |
 | Product life cycle | 2.2 |
@@ -599,7 +605,7 @@ New questions written for this game, by topic and marks. Graph questions make ne
 | Exchange rate graph | 1.5, 2.1 |
 | Inflation graph | 1.5 |
 | Interest rate graph | 1.5, 1.3 |
-| Averages | 1.1, 1.2, 1.3, 1.4, 1.5, 2.1, 2.2, 2.3 |
+| Averages | 1.1, 1.2, 1.3, 1.4, 1.5, 2.1, 2.2, 2.4, 2.3 |
 
 ## Past Papers
 
@@ -654,6 +660,6 @@ All the businesses in them are invented.
 | 2.1 | Big Crunch |
 | 2.2 | Wibble |
 | 2.3 | Snug |
-| 2.4 | – |
+| 2.4 | Lathercap |
 | 2.5 | – |
 | All of Theme 2 | – |

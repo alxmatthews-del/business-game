@@ -3,13 +3,13 @@
    The save only keeps question numbers, marks and what YOU wrote: never any words from a paper. */
 (function () {
   const G = window.G, { h, $, $$, T, esc, gbp } = G, say = G.sayHTML, P = G.papers, app = document.getElementById('app');
-  const S = () => G.S.prac, TOP = ['1.1', '1.2', '1.3', '1.4', '1.5', '2.1', '2.2', '2.3'];
+  const S = () => G.S.prac, TOP = ['1.1', '1.2', '1.3', '1.4', '1.5', '2.1', '2.2', '2.3', '2.4'];
   const NAME = { W: 'Multiple choice', X: 'Explain', D: 'Discuss', O: 'Outline', A: 'Analyse', S: 'State', G: 'Give', F: 'Define', I: 'Identify', C: 'Calculate', T: 'Complete the table', J: 'Justify', E: 'Evaluate' }, CODE = {}; Object.keys(NAME).forEach(k => { CODE[NAME[k]] = k; }); CODE.Complete = 'T';
   const FULL = { X: 'Explain', D: 'Discuss', O: 'Outline', A: 'Analyse', S: 'State', J: 'Justify', E: 'Evaluate' };
   G.QNAME = NAME;
 
   /* ---------------- one shape for every question, real or new ---------------- */
-  const nightOf = {}, case1 = { c11: 'case-1.1', c12: 'case-1.2', c13: 'case-1.3', c14: 'case-1.4', c15: 'case-1.5', c21: 'case-2.1', c22: 'case-2.2', c23: 'case-2.3' };
+  const nightOf = {}, case1 = { c11: 'case-1.1', c12: 'case-1.2', c13: 'case-1.3', c14: 'case-1.4', c15: 'case-1.5', c21: 'case-2.1', c22: 'case-2.2', c23: 'case-2.3', c24: 'case-2.4' };
   const ntTopic = t => /^\d\.\d$/.test(t) ? t : null;
   const META = {}; let made = false;
   const build = () => {

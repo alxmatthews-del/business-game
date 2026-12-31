@@ -19,7 +19,7 @@
     /* rounds: the same shop, then new customers who want something else */
     const use = () => { if (RS) { st.k = Math.min(st.k || 0, RS.length - 1); s = Object.assign({}, s0, RS[st.k]); ctx.count(`${st.k + 1} of ${RS.length}`); } }; use();
     const draw = mark => {
-      G.pic(ctx.stage, s.art(st.on, mark)); if (st.n || st.t) $$('.sp .im', ctx.stage).forEach(e => { e.style.animation = 'none'; });
+      if (s.draw) G.chartOn(ctx.stage, () => s.draw(ctx.stage, st.on, mark)); else G.pic(ctx.stage, s.art(st.on, mark)); if (st.n || st.t) $$('.sp .im', ctx.stage).forEach(e => { e.style.animation = 'none'; });
       ctx.inn.innerHTML = (st.n ? '' : say(s.say)) + (s.people ? folk(s.people, mark) : '') + `<div class="mix${s.slots.length > 3 ? ' two' : ''}">${s.slots.map(q => { const o = q.opts.find(x => x.id === st.on[q.id]); return `<button type="button" class="mixrow" data-s="${q.id}" aria-label="${q.t}: ${G.plain(o.t)}. Tap to change."><span class="mt">${q.t}</span><span class="mv">${G.TF(o.t)}</span><span class="mi">${TURN}</span></button>`; }).join('')}</div>` + (s.read ? `<div class="data">${s.read(st.on).map(T).join('')}</div>` : '');
       $$('.mixrow', ctx.inn).forEach(b => b.onclick = () => { if (busy) return; const q = s.slots.find(x => x.id === b.dataset.s), i = q.opts.findIndex(o => o.id === st.on[q.id]); st.on[q.id] = q.opts[(i + 1) % q.opts.length].id; st.t = 1; ctx.save(st); G.snd('tick'); draw(); const f = $(`.mixrow[data-s="${q.id}"]`, ctx.inn); if (f) { f.focus({ preventScroll: true }); f.classList.add('bump'); } });
       ctx.main(s.btn || 'Open up', test);

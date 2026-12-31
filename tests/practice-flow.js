@@ -13,7 +13,7 @@ const say = (ok, t) => { console.log((ok ? 'ok   ' : 'BAD  ') + t); if (!ok) bad
   say(s0.jar === 77 && s0.done && s0.prac, 'an old save keeps its money and rounds, and gets the new mode');
   await p.click('[data-a=prac]'); await p.waitForSelector('[data-t="1.3"]');
   say(/1\.3 Putting a business idea into practice: \d+ questions/.test((await p.textContent('[data-t="1.3"]')).replace(/\u00a0/g, ' ')), 'topics show their name and how many questions: ' + (await p.textContent('[data-t="1.3"]')).slice(0, 60));
-  const say2 = await p.evaluate(() => { const o = {}; ['1.1', '1.2', '1.3', '1.4', '1.5', '2.1', '2.2', '2.3'].forEach(t => { o[t] = ['1', '2', '3', '6', '9', '12', 'graph', 'calc', 'avg', 'dgi'].map(f => f + ':' + G.prac.pool(t, f, 'new').length).join(' '); }); return o; });
+  const say2 = await p.evaluate(() => { const o = {}; ['1.1', '1.2', '1.3', '1.4', '1.5', '2.1', '2.2', '2.3', '2.4', '2.5'].forEach(t => { o[t] = ['1', '2', '3', '6', '9', '12', 'graph', 'calc', 'avg', 'dgi'].map(f => f + ':' + G.prac.pool(t, f, 'new').length).join(' '); }); return o; });
   Object.keys(say2).forEach(t => console.log('     ' + t + '  ' + say2[t]));
   await p.click('[data-t="1.2"]'); await p.waitForSelector('[data-u="1.2.3"]'); say((await p.$$('[data-u]')).length === 5, 'a topic opens its smaller topics, and All');
   const sub = await p.evaluate(() => { const o = []; Object.keys(G.TOPICS).filter(t => G.prac.pool(t, 'mix', 'all').length).forEach(t => Object.keys(G.TOPICS[t].subs).forEach(u => { const L = G.prac.pool(u, 'mix', 'all'); if (!L.length && u !== '1.5.5') o.push(u + ' is empty'); L.forEach(id => { if (!G.qMeta(id).u.includes(u)) o.push(u + ' has ' + id); }); })); return o; });

@@ -11,7 +11,8 @@
     { id: '2.1', name: 'Growing the business', about: 'Growth, globalisation and ethics', subs: { '2.1.1': 'Business growth', '2.1.2': 'Changing aims and objectives', '2.1.3': 'Globalisation', '2.1.4': 'Ethics and the environment' } },
     { id: '2.2', name: 'Making marketing decisions', about: 'Product, price, promotion and place', subs: { '2.2.1': 'Product', '2.2.2': 'Price', '2.2.3': 'Promotion', '2.2.4': 'Place', '2.2.5': 'Using the whole marketing mix' } },
     { id: '2.3', name: 'Making operational decisions', about: 'Production, suppliers, quality and sales', subs: { '2.3.1': 'Production', '2.3.2': 'Stock and suppliers', '2.3.3': 'Quality', '2.3.4': 'The sales process' } },
-    { id: '2.4', name: 'Making financial decisions' }, { id: '2.5', name: 'Making human resource decisions' },
+    { id: '2.4', name: 'Making financial decisions', about: 'Profit, margins and using data', subs: { '2.4.1': 'Business calculations', '2.4.2': 'Understanding business performance' } },
+    { id: '2.5', name: 'Making human resource decisions' },
     { id: 'theme2', name: 'Theme 2: the big one' }
   ];
   /* '1.3' or '1.3.2' to its name */
