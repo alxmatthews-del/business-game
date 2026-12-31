@@ -39,7 +39,7 @@ const FILES = {
   'js/reader.js': 'adcdf7d993c2d249',
   'js/book.js': 'a80c6dcca87f2273',
   'js/ink.js': 'cfdc858941b7f97a',
-  'js/sums.js': '36f625eac24c79eb',
+  'js/sums.js': 'b51d0efb4860dd96',
   'js/teach.js': 'fd7888cdc692ce24',
   'content/topics.js': '5987d981ad2dfedc',
   'content/answers.js': '656ebe764c4f920f',
@@ -56,7 +56,7 @@ const FILES = {
   'content/practice.js': 'ac5e26783342118a',
   'content/practice-asks.js': '14f3cf6fd4ccd871',
   'content/papers-where.js': 'a29172e7790e474b',
-  'content/papers-help.js': 'cf761b8fccacc5d3',
+  'content/papers-help.js': '154f727af87f412d',
   'content/mock-paper-1.js': '426a3477d7ec9dd4',
   'content/why.js': 'f185aa9670e64464',
   'content/stories.js': 'ee33ca64c5d7310a',
@@ -68,14 +68,14 @@ const FILES = {
   'content/quests-coin.js': '3cf1e2b9e3c83c14',
   'content/quests-market.js': 'fae22da221169a8c',
   'js/papers.js': '9f06a3182337a8c0',
-  'content/teach-1-1.js': '0d108e234f04b4d8',
-  'content/teach-1-2.js': 'afa940f4f26dc9fb',
-  'content/teach-1-3.js': '357404e183a46b9d',
+  'content/teach-1-1.js': 'be8ba2e8ce467484',
+  'content/teach-1-2.js': '3659363c72bee621',
+  'content/teach-1-3.js': '028dd75445bcfaf3',
   'content/teach-1-4.js': '72fd610eb62c2359',
   'content/teach-1-5.js': '7494dd20d8fcd483',
-  'content/teach-2-1.js': '6a1ba7b8349b580e',
+  'content/teach-2-1.js': '0aac508226d982f3',
   'content/teach-2-2.js': '250a9f7224bd1cad',
-  'content/teach-2-3.js': '36349c2dead657fc',
+  'content/teach-2-3.js': '840b2e3c57c59109',
   'content/teach-2-4.js': 'b03923f8a2e75510',
   'content/teach-25.js': '0082fc86b33f9d27',
   'js/practice.js': '2481cfa223b8321a',
@@ -87,7 +87,7 @@ const FILES = {
   'icons/icon-192.png': '477b1dd5f390798e',
   'icons/icon-512.png': 'b2915e979c6a2662'
 };
-const VERSION = '868c9e1c1c';
+const VERSION = 'ba61bcda92';
 /* the old name of the game stays here, so an update still finds and clears the old copy */
 const PRE = 'rainy-day-money-', NAME = PRE + VERSION, HERE = self.registration.scope;
 

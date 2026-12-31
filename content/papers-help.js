@@ -444,7 +444,7 @@
       '1a': ['2.2.1b', 'Pick a stage in the life of a product.', 'It starts, it gets bigger, it stays, it falls. Which one matches?'],
       '1b': ['2.3.2a', 'Read the graph: on which of these days does stock hit its lowest safe level?', 'Buffer stock is the lowest dotted line. Which of the four days touches it?', [], 'Go along the bottom axis to each day, then straight up to the line.'],
       '1c': ['2.3.4', 'Say one good thing about looking after customers well.', 'One benefit is that customers will come back, which leads to…'],
-      '1d': ['2.1.4,2.2.5', 'How could a campaign group make a business change one of its 4 Ps?', 'One impact is that the business may have to change its product, because…'],
+      '1d': ['2.1.4,2.2.5', 'How could a campaign group make a business change one of its 4 Ps?', 'One impact is that the business may need to change its product, because…'],
       '2a': ['1.1.3', 'Pick two things that are done for you. You can’t hold them.', 'For each answer, ask: could I put it in a bag? If not, it’s a service.'],
       '2b': ['2.3.4', 'Pick two steps in selling to a customer.', 'For each answer, ask: is this something the seller does with a customer?'],
       '2c': ['2.4.1', 'What percentage of the machine’s cost comes back as profit each year?', 'First: total profit ÷ years. Then ÷ cost × 100.', [], 'You need all three rows.'],
