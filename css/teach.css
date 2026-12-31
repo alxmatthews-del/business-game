@@ -1,0 +1,44 @@
+/* "Teach me how": one small step on each screen, over whatever I was doing */
+.tch{position:fixed;inset:0;z-index:190;background:var(--paper);color:var(--ink);display:flex;justify-content:center;padding:max(8px,var(--st)) max(12px,var(--sr)) max(10px,var(--sb)) max(12px,var(--sl));font-family:"Lexend",system-ui,sans-serif}
+.tin{width:100%;max-width:760px;display:flex;flex-direction:column;min-height:0}
+.tbar{display:flex;align-items:center;gap:10px;padding:2px 0 8px}.tb{min-height:44px;padding:8px 14px 10px;font-size:17px;border-radius:14px;box-shadow:inset 0 0 0 2px var(--line)}.tb0{width:66px}
+.ttl{flex:1;text-align:center;min-width:0}.ttl b{display:block;font-size:19px;line-height:1.2}
+.tdots{display:inline-flex;gap:5px;margin-top:5px}.tdots i{width:22px;height:6px;border-radius:3px;background:var(--line)}.tdots i.on{background:var(--l-ok)}.tdots i.at{background:var(--sun-d)}
+.tmain{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:13px;padding:4px 4px 14px}
+.tmain>*{flex:none}.tstep{display:flex;flex-direction:column;gap:12px;min-width:0}.tcols{display:flex;flex-direction:column;gap:12px}
+.tfoot{display:flex;align-items:center;gap:8px;padding-top:8px;border-top:2px solid var(--line)}.tfoot .tmid{flex:1;text-align:center;font-size:15px;color:var(--sub-d)}.tfoot .btn.main{min-width:0;font-size:19px}
+.tch [hidden]{display:none!important}.tfoot .btn[hidden]{display:none!important}
+.tsay{margin:0;font-size:18.5px;line-height:1.42}.tsay.big{font-size:21px;font-weight:600;line-height:1.35}
+.tq{background:var(--card);border-radius:16px;box-shadow:inset 0 0 0 3px var(--line);padding:11px 13px;font-size:17px;line-height:1.45}.tq p{margin:0 0 5px}.tq .bko{margin:4px 0 0;padding-left:4px;list-style:none}.tq small{display:block;font-weight:650;color:var(--sub-d);font-size:14.5px;margin-bottom:3px}
+.tqs{background:var(--card);border-radius:14px;box-shadow:inset 0 0 0 2px var(--line);font-size:16px;line-height:1.4}.tqs summary{padding:9px 12px;cursor:pointer;font-weight:600;list-style-position:inside}.tqs:not([open]) summary{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3}.tqs .tq{box-shadow:none;padding-top:0}
+.tcardb{background:var(--gold1);border-radius:16px;padding:13px 15px;box-shadow:inset 0 0 0 3px var(--l-gold2)}.tcardb small{display:block;font-weight:650;font-size:15px;margin-bottom:3px}
+.tchips{display:grid;gap:7px}.tchips p{margin:0;background:var(--wet);border-radius:12px;padding:9px 12px;font-size:17px;line-height:1.4}
+.tnote{background:var(--hintbg);border-radius:12px;padding:9px 12px;font-size:16.5px;line-height:1.4}
+.thow{list-style:none;margin:0;padding:0;display:grid;gap:10px}.thow li{display:flex;align-items:center;gap:13px;background:var(--card);border-radius:16px;box-shadow:inset 0 0 0 3px var(--line);padding:12px 14px;font-size:19px;line-height:1.35}
+.tic{width:34px;height:34px;flex:none;color:var(--teal)}
+.task{margin:0;font-size:20.5px;line-height:1.32;font-weight:600}.tsum{background:var(--wet);border-radius:14px;padding:11px 13px;font-size:20px;line-height:1.4;font-weight:600;text-align:center}
+.tans .opts.row{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}.tans .opts.row .opt{justify-content:center;text-align:center;font-size:20px}.tans .opt{font-weight:550}.tans .opt.dim{opacity:.45}.tans .opt .n{pointer-events:none}
+.opts.csq .opt{font-weight:450;font-size:17px;line-height:1.45}.opt.use span{background:var(--useful);box-shadow:inset 0 -3px 0 var(--l-gold);border-radius:4px;padding:1px 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.tfb:empty{display:none}.tfb{border-radius:14px;padding:10px 13px;font-size:17.5px;line-height:1.42}.tfb.yes{background:var(--okbg)}.tfb.no{background:var(--fact)}.tmk{display:inline-block;background:var(--card);border-radius:8px;padding:0 8px;font-weight:650;font-size:15.5px;margin:0 3px}
+.trow{display:flex;gap:8px;align-items:flex-start}.trow .tqs{flex:1;min-width:0}.trow .tcs{flex:none;padding:8px 6px}.tall{align-self:flex-start;min-height:36px;padding:2px 4px;font-size:15.5px;margin-bottom:-8px}
+.tshow{align-self:center;margin-top:-4px}.tsm{margin:6px 0 0;font-size:15.5px;text-align:center;color:var(--sub-d)}.tans .tray{min-height:62px;margin-bottom:10px;justify-content:center}.tans .tray .card{font-size:17px;white-space:normal;text-align:left;line-height:1.35;max-width:100%}.tans .bin small{display:block;font-size:14.5px;line-height:1.3;font-weight:500;margin-top:5px}
+/* the teacher's handwriting, on lined paper */
+.tpaper{background:repeating-linear-gradient(transparent 0 32px,var(--line) 32px 33px) 0 7px,var(--story);border-radius:12px;box-shadow:inset 0 0 0 2px var(--story-l);padding:8px 13px 9px 16px}
+.tl{font-family:"Patrick Hand","Noteworthy","Bradley Hand","Segoe Print",cursive;font-size:22px;line-height:33px;color:var(--price-t);letter-spacing:.2px;overflow-wrap:break-word}.tl.np{margin-top:33px}.tl.xx{color:var(--sub-d);text-decoration:line-through;text-decoration-thickness:1.5px}.tl .aw{color:inherit;font-weight:inherit;padding:0 3px}.tl .n{font:inherit}
+.tl small{display:inline-block;font-family:"Lexend",system-ui,sans-serif;font-size:13.5px;line-height:1.3;font-weight:650;color:var(--c-0f5f47);background:var(--okbg);border-radius:7px;padding:2px 8px;margin-left:7px;vertical-align:middle}
+.aw.tev{background:var(--useful);box-shadow:inset 0 -3px 0 var(--l-gold)}.tleg{display:flex;flex-wrap:wrap;gap:8px;font-size:15.5px}
+.tl.in span{animation:twrite .9s steps(30) both}@keyframes twrite{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.calm .tl.in span{animation:none}@media (prefers-reduced-motion:reduce){.tl.in span{animation:none}.tfin.x{transition:none}}
+.tkeep{display:flex;gap:14px;align-items:center;margin-top:8vh;padding:20px 16px}.tfin{text-align:center}.tstar{margin:9vh auto 14px;width:86px;height:86px;border-radius:50%;background:var(--okbg);display:grid;place-items:center}.tstar .tic{width:52px;height:52px;color:var(--c-0f7a45)}div.tfin .tsay{margin-bottom:9px}
+svg.tfin{position:absolute;width:34px;height:42px;transform:translate(-45%,-14%);transition:left .55s ease,top .55s ease;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3));pointer-events:none;z-index:2}.calm svg.tfin{transition:none}
+.tpic .xfig img{max-height:34vh}.tpic .xg svg{max-height:36vh}.tpic .xg table{margin:0 auto}
+.tclone *{pointer-events:none}
+/* the two big choices */
+.tchoose{background:var(--chip);align-items:center;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}.tcho{width:100%;max-width:440px;display:grid;gap:15px;background:var(--paper);border-radius:24px;padding:22px 18px 14px;box-shadow:0 0 0 3px var(--line),0 14px 40px rgba(0,0,0,.25);text-align:center}
+.tbig{min-height:92px;font-size:24px;border-radius:22px}.tbig:not(.main){box-shadow:inset 0 0 0 3px var(--edge),0 5px 0 rgba(16,48,59,.28)}.tbig small{font-size:16px;margin-top:5px}
+.toffer{background:var(--hintbg);border-radius:16px;padding:12px 14px;display:grid;gap:9px;font-size:17px;line-height:1.4}.toffer p{margin:0}.toffer .btn{font-size:18px}
+.tstory .twhy{margin:0;background:var(--fact);border-radius:12px;padding:10px 13px;font-size:17px;line-height:1.4;width:min(760px,100%);align-self:center;color:var(--ink)}.tstory .sen.use{cursor:pointer}
+@media (min-width:900px) and (min-height:560px){.tin{max-width:1060px}.tmain>:not(.tcols){width:100%;max-width:760px;align-self:center}.tcols.two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}.tpic{position:sticky;top:0}.tpic .xfig img{max-height:60vh}.tpic .xg svg{max-height:58vh}.tcols:not(.two){width:100%;max-width:760px;align-self:center}}
+@media (max-height:520px){.tkeep{margin-top:8px}.tstar{margin:8px auto;width:60px;height:60px}.tbar{padding-bottom:3px}.ttl b{font-size:16px;display:inline;margin-right:8px}.tdots{margin:0}.tfoot{padding-top:4px}.tmain{gap:9px}.tcho{padding:12px;gap:9px}.tbig{min-height:60px}.tpic .xfig img,.tpic .xg svg{max-height:52vh}}
+@media (max-height:520px) and (min-width:640px){.tin{max-width:1060px}.tcols.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}}
+@media (max-width:400px){.tl{font-size:20.5px}.task{font-size:19px}.tsay.big{font-size:19.5px}.thow li{font-size:17.5px}}

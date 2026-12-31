@@ -62,7 +62,7 @@
     if (kind === 'r') {
       if (!ready(id)) return null; const w = G.PWHERE[m.p].qs[m.n], cut = P.cuts[m.p], c = cut.qs[m.n], hp = G.PHELP[m.p][m.n], cs = G.book.real(m.p, secOf(m.n));
       Object.assign(q, { name: `${paperName(m.p)}, question ${m.n[0]}(${m.n.slice(1)})`, stem: c.stem, q: c.q, opts: c.opts, ms: c.ms, af: c.af && cut.figs[c.af], figs: (c.f || []).map((k, i) => Object.assign({ hi: i ? null : w.h }, cut.figs[k])), ask: hp[1], start: hp[2], sent: hp[3] || [], where: hp[4], g: !!w.g });
-      if (cs) q.cs = cs;
+      if (cs) q.cs = cs; const td = G.teachData(id); if (td && td.ev) q.sent = Object.keys(td.ev).map(Number);
       q.kind = c.opts && Array.isArray(c.ans) && c.ans.length === m.m ? 'mc' : m.c === 'C' && typeof c.ans === 'number' ? 'num' : m.c === 'T' && Array.isArray(c.ans) && c.ans.length === 2 ? 'two' : 'write'; q.ans = c.ans;
       if (q.kind === 'num') { const ms = c.ms.join(' | '), a = ms.match(/Answer:\s*[^\d£$€]*([£$€]?)\s*[\d ,.]+\s*(%|[a-z]+)?/) || (/Answer:/.test(ms) ? [] : (ms.match(/=\s*[£$€]?\s*\d[\d ,.]*\s[A-Za-z]+/g) || []).slice(-1).map(x => ['', (x.match(/[£$€]/) || [''])[0], x.match(/[A-Za-z]+$/)[0].toLowerCase()])[0]) || []; q.pre = a[1] || ''; q.unit = a[2] === '%' || (!a[1] && !a[2] && /percentage|per cent/i.test(c.q)) ? '%' : /^(or|of|for)$/.test(a[2] || '') ? '' : a[2] || ''; if (/(without|include|omit)\s+(the\s+)?000/i.test(ms) && q.ans % 1000 === 0) q.alt = q.ans / 1000; }
       q.odd = c.q.length < 12 || /[\uFFFD\uE000-\uF8FF]/.test(c.q);
@@ -77,7 +77,7 @@
       else {
         q.kind = 'num'; q.q = G.examAsk(s.ask);
         const who = s.data.map(d => d.why).join(' '); q.stem = [G.plain(s.why)]; q.html = () => G.xtable('Information', [['What it is', 'Number']].concat(s.data.map(d => [G.cap(d.t), d.v])), null, 0); q.about = who; q.ask = `${G.plain(s.ask)} ${s.unit === '%' ? 'Your answer is a percentage (%).' : s.unit === '£' ? 'Your answer is in pounds (£).' : `Your answer is a number of ${s.unit}.`}`;
-        q.unit = s.unit === '£' ? '' : s.unit || ''; q.pre = s.unit === '£' ? '£' : ''; q.ans = G.M.r2(s.ans); q.tol = s.tol; q.neg = s.ans < 0 || /minus|loss/.test(s.ask); q.wrong = (s.mistakes || []).filter(z => z && isFinite(z.v)).map(z => [z.v, G.plain(z.did), z.fix]); q.start = G.plain(s.first); q.work = (s.help || []).map(z => [z.done, z.say]); q.dp = Number.isInteger(G.M.r2(s.ans)) || q.pre === '£' && Math.abs(s.ans * 100 % 100) < 1e-6 ? 0 : 2; if (q.dp && !/decimal/.test(q.q)) q.q = q.q.replace(/^Calculate /, 'Calculate, to 2 decimal places, ').replace(/\.$/, '.'); q.end = G.plain(s.end || '');
+        q.unit = s.unit === '£' ? '' : s.unit || ''; q.pre = s.unit === '£' ? '£' : ''; q.ans = G.M.r2(s.ans); q.tol = s.tol; q.neg = s.ans < 0 || /minus|loss/.test(s.ask); q.wrong = (s.mistakes || []).filter(z => z && isFinite(z.v)).map(z => [z.v, G.plain(z.did), z.fix]); q.start = G.plain(s.first); q.work = (s.help || []).map(z => [z.done, z.say]); q.dp = Number.isInteger(G.M.r2(s.ans)) || q.pre === '£' && Math.abs(s.ans * 100 % 100) < 1e-6 ? 0 : 2; if (q.dp && !/decimal/.test(q.q)) q.q = q.q.replace(/^Calculate /, 'Calculate, to 2 decimal places, ').replace(/\.$/, '.'); q.end = G.plain(s.end || ''); q.help = s.help;
       }
     } else if (kind === 'm') { Object.assign(q, G.MOCK.make(key), { id, name: 'New question', real: false }); if (q.optsRaw) options(q, q.optsRaw, seed); if (q.bank) { q.start = G.starterOf({ t: q.bank.paras[0][0], k: 0, p: 0 }) + '…'; if (q.cs) q.sent = useful(q.cs, q.bank); } }
     else if (kind === 'g') {
@@ -161,7 +161,7 @@
     return w[0][1];
   }
   function begin(t, f) { S().t = t; S().f = f; S().set = 0; nextQ(t, f); }
-  function nextQ(t, f) { const id = choose(t, f); if (!id) { G.toast('You’ve done all of these for now.'); S().cur = null; G.save(); return G.practice(); } const s = S(); s.t = t; s.f = f; s.cur = { t, f, id, seed: G.seed(), ph: '', a: null }; s.rec = (s.rec || []).concat(id).slice(-12); G.save(); view(); }
+  function nextQ(t, f) { const id = swap(choose(t, f), t); if (!id) { G.toast('You’ve done all of these for now.'); S().cur = null; G.save(); return G.practice(); } const s = S(); s.t = t; s.f = f; s.cur = { t, f, id, seed: G.seed(), ph: '', a: null }; s.rec = (s.rec || []).concat(id).slice(-12); G.save(); view(); }
   function resume() { const c = S().cur; S().t = c.t; S().f = c.f; if (!meta(c.id) || !ready(c.id)) return nextQ(c.t, c.f); view(); }
 
   /* ---------------- the question screen ---------------- */
@@ -182,7 +182,7 @@
   function frame(sub, flat, see) {
     const c = cur(), k = (S().set || 0) % 5; el = G.ui.shell(`${sub ? '' : `Question ${k + 1} of 5`}`, (k + .3) / 5); if (sub) $('.lt', app).textContent = sub === 'Done' ? `Question ${(k + 4) % 5 + 1} of 5 done` : sub === '5 of 5' ? '5 questions done' : sub;
     G.world.view('step', $('.stage', app).getBoundingClientRect().bottom - 20, -900 + 220 * k, .36); if (flat !== false) $('.scr', app).classList.add('flat'); $('.scr', app).classList.add('prac'); G.ui.observe(el); document.body.classList.toggle('calm', G.calm());
-    $('[data-a=home]', app).onclick = () => { keep(); G.practice(); }; $('[data-a=home]', app).setAttribute('aria-label', 'Save and go back'); $('[data-a=help]', app).onclick = () => { c.hp = 1; keep(); helpView(); }; if (sub !== 'Done' && sub !== '5 of 5') withStory(see);
+    $('[data-a=home]', app).onclick = () => { keep(); G.practice(); }; $('[data-a=home]', app).setAttribute('aria-label', 'Save and go back'); $('[data-a=help]', app).onclick = askHelp; if (sub !== 'Done' && sub !== '5 of 5') withStory(see);
   }
   function view() {
     const c = cur(); G.ui.stop(); Q = G.question(c.id, c.seed); if (!Q) return nextQ(c.t, c.f);
@@ -194,6 +194,10 @@
   /* squared paper beside the question */
   const wkDoc = () => `p${cur().id}.${cur().seed}`, workBtn = () => ['Working out', () => G.ink.pad(wkDoc(), words(Q))];
   const workShot = () => { const on = el.inn; G.ink.shot(wkDoc()).then(c => { if (!c || !on.isConnected) return; const b = h('<div class="slate wksh"><b>Your working out</b><img alt="Your working out"></div>'); $('img', b).src = c.toDataURL('image/png'); on.appendChild(b); G.ui.refit(el); }).catch(() => 0); };
+  /* "I don't get it": a hint, or be taught how to do this very question */
+  const hint = () => { cur().hp = 1; keep(); helpView(); };
+  const teachMe = () => { const c = cur(), id = c.id; delete c.hp; keep(); if (!G.teach.open(Q, { seed: c.seed, next: 'Next question', learned: () => { G.prac.helped(id); c.hd = 1; keep(); }, back: seen => { if (seen && !c.hd) { G.prac.helped(id); c.hd = 1; keep(); } view(); }, done: () => { S().n = (S().n || 0) + 1; S().set = (S().set || 0) + 1; nextQ(c.t, c.f === 'back' && !dueNow().length ? 'mix' : c.f); } })) hint(); };
+  const askHelp = () => G.teach.choose(G.teach.typeOf(Q), hint, teachMe);
   const extras = () => [workBtn(), Q.real && ['See it in the paper', seePaper], skipBtn()];
   async function seePaper() { G.pop('<h3>In your paper</h3><div class="ppic">Opening…</div>' + G.look.btn('btn')); G.look.sync(); const go = async () => { try { const c = await P.crop(meta(Q.id).p, meta(Q.id).n); const d = $('#pop .ppic'); if (d) { d.innerHTML = ''; c.forEach(x => { const b = h('<button type="button" class="xfig" data-zoom="1"><span class="xin"><img alt="This question in your paper"></span><small>Tap to zoom</small></button>'); $('img', b).src = x.toDataURL('image/png'); d.appendChild(b); }); zoom(d); } } catch (e) { const d = $('#pop .ppic'); if (d) d.textContent = 'I couldn’t open that page. Try closing the game and opening it again.'; } }; const d0 = $('#pop .ppic'); if (d0) G.look.live(d0, go); await go(); }
 
@@ -291,15 +295,20 @@
 
   /* remember a mark. Low marks come back after 1, 3 and 7 days. again: the same answer, marked a second time */
   G.prac.note = (id, got, m, again) => { const s = S(), d = G.day(), L = s.log[id] = s.log[id] || { n: 0, got: 0, max: 0 }, first = !L.n, low = got < m * .6; if (!again || first) L.n++; L.got = got; L.max = m; L.day = d; if (low) L.back = [d + 1, d + 3, d + 7]; else if (L.back) { L.back = L.back.filter(x => x > d); if (!L.back.length || got === m) delete L.back; } return { first, low }; };
+  /* taught step by step: it isn't right or wrong. One of the same kind comes back another day */
+  G.prac.helped = id => { const s = S(), d = G.day(), L = s.log[id] = s.log[id] || { n: 0, got: 0, max: 0 }; L.hp = d; L.back = [d + 1, d + 4]; G.save(); };
+  /* instead of the very same question, another one of the same kind that I haven't done */
+  const swap = (id, t) => { const L = S().log, l = L[id]; if (!l || !l.hp || l.n || !(l.back || []).some(x => x <= G.day())) return id; const m = meta(id), A = pool(null, 'mix', 'all').filter(x => { const y = meta(x); return !L[x] && y.c === m.c && y.m === m.m && y.t.some(z => m.t.includes(z)) && (!t || has(y, t)); }); if (!A.length) return id; l.back = l.back.filter(x => x > G.day()); if (!l.back.length) delete l.back; return G.rng(G.seed()).pick(A); };
   G.practise = (t, f) => begin(t, f || 'mix');
   function finish(got, how) {
-    const c = cur(), s = S(), { first, low } = G.prac.note(c.id, got, Q.m);
-    const pay = got ? (first ? 2 : 1) + Math.ceil(got / 2) : 1; c.ph = 'done'; c.got = got; c.pay = pay; c.low = low; s.n = (s.n || 0) + 1; s.set = (s.set || 0) + 1; G.earn(pay, $('.mdots,.mkv,.mrow', app) || $('.panel', app)); keep(); setTimeout(doneView, how || G.calm() ? 0 : 380);
+    const c = cur(), s = S(), { first, low } = c.hd ? { first: 0, low: false } : G.prac.note(c.id, got, Q.m); if (!c.hd) G.teach.mark(G.teach.typeOf(Q), got, Q.m);
+    const pay = c.hd ? 1 : got ? (first ? 2 : 1) + Math.ceil(got / 2) : 1; c.ph = 'done'; c.got = got; c.pay = pay; c.low = low; s.n = (s.n || 0) + 1; s.set = (s.set || 0) + 1; G.earn(pay, $('.mdots,.mkv,.mrow', app) || $('.panel', app)); keep(); setTimeout(doneView, how || G.calm() ? 0 : 380);
   }
   function doneView() {
     const c = cur(); if (!c) return; if (!$('.prac', app) && app.children.length && !el) return; const end = (S().set || 0) % 5 === 0 && S().set, n = Q.r && G.nights[Q.r]; S().set = S().set || 0; frame(end ? '5 of 5' : 'Done', false); if (end) $('.bar i', app).style.width = '100%';
-    scene(c.low ? 'ok' : 'happy', c.low ? 'You’ll get to try it again.' : end ? 'You’ve done 5 questions!' : 'Well done!');
-    el.inn.innerHTML = dots(c.got, Q.m) + say(c.low ? 'You’ll get this question again on **another day**. Trying again helps you remember it.' : c.got === Q.m ? 'Full marks!' : 'You got most of the marks.', 'center') + `<p class="center">${T(`{g:+${gbp(c.pay)}|into your savings}`)}</p>` + (n ? `<button type="button" class="nbtn" data-a="learn"><span>Learn this topic: ${n.title}<br><small>${G.nightLabel(n)}</small></span><span class="d" style="background:var(--price)">Play</span></button>` : '');
+    scene(c.low ? 'ok' : 'happy', c.hd ? 'You learned how to do it.' : c.low ? 'You’ll get to try it again.' : end ? 'You’ve done 5 questions!' : 'Well done!');
+    el.inn.innerHTML = dots(c.got, Q.m) + say(c.hd ? '**Learned with help.** It isn’t counted as right or wrong. One like it will come back another day.' : c.low ? 'You’ll get this question again on **another day**. Trying again helps you remember it.' : c.got === Q.m ? 'Full marks!' : 'You got most of the marks.', 'center') + `<p class="center">${T(`{g:+${gbp(c.pay)}|into your savings}`)}</p>` + (n ? `<button type="button" class="nbtn" data-a="learn"><span>Learn this topic: ${n.title}<br><small>${G.nightLabel(n)}</small></span><span class="d" style="background:var(--price)">Play</span></button>` : '');
+    if (c.low && (c.of || (c.of = G.teach.offer(G.teach.typeOf(Q)) ? 1 : 0))) { const b = h(G.teach.offerHTML); $('.mdots', el.inn).after(b); $('.btn', b).onclick = teachMe; }
     const l = $('[data-a=learn]', app); if (l) l.onclick = () => { S().cur = null; keep(); G.open(Q.r); };
     $('[data-a=help]', app).outerHTML = '<button type="button" class="btn" data-a="stop">Stop here</button>'; $('[data-a=stop]', app).onclick = () => { S().cur = null; keep(); G.home(); };
     main(end ? '5 more questions' : 'Next question', () => { const f = c.f === 'back' && !dueNow().length ? 'mix' : c.f; if (f !== c.f) G.toast('You’ve done them all. Here are some new ones.'); nextQ(c.t, f); });
@@ -329,6 +338,7 @@
     const c = cur(), L = helpSteps(), i = Math.min(L.length - 1, c.hp - 1), last = i === L.length - 1, back = () => { delete c.hp; if (!c.ph) c.ph = 'ask'; keep(); view(); };
     frame(`Help ${i + 1} of ${L.length}`, true); $('.bar i', app).style.width = (i + 1) / L.length * 100 + '%'; scene('happy', 'Here’s some help.');
     el.inn.innerHTML = `<p class="kicker">${L[i][0]}</p>` + L[i][1](); zoom(el.inn); const n = Q.r && G.nights[Q.r];
+    if (last) { const b = h('<button type="button" class="btn xtr" data-a="tch">Teach me how<small>We do it together, one step at a time</small></button>'); b.onclick = teachMe; el.inn.appendChild(b); }
     if (last && n) { const b = h(`<button type="button" class="nbtn"><span>Still stuck? Learn about it: ${n.title}<br><small>${G.nightLabel(n)}</small></span><span class="d" style="background:var(--price)">Play</span></button>`); b.onclick = () => { delete c.hp; keep(); G.open(Q.r); }; el.inn.appendChild(b); }
     $('[data-a=help]', app).outerHTML = `<button type="button" class="btn quiet" data-a="bk">${last ? (i ? 'Last hint' : '') : 'Back to my question'}</button>`; $('[data-a=bk]', app).onclick = last ? () => { c.hp = i; keep(); helpView(); } : back;
     main(last ? 'Try the question' : 'Next hint', last ? back : () => { c.hp = i + 2; keep(); G.snd('tick'); helpView(); }); G.ui.refit(el);
