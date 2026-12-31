@@ -2,7 +2,7 @@
    Every hard sum is worked out a second way, 400 times. Every small topic has something at each level, or the button says so. */
 const { chromium } = require('playwright'), path = require('path');
 (async () => {
-  const [w, hh] = (process.argv[2] || '390x844').split('x').map(Number), dark = process.argv[3] === 'dark', b = await chromium.launch(), p = await b.newPage({ viewport: { width: w, height: hh } }), bad = [];
+  const [w, hh] = (process.argv[2] || '390x844').split('x').map(Number), dark = process.argv[3] === 'dark', b = await chromium.launch(), p = await b.newPage({ viewport: { width: w, height: hh }, colorScheme: dark ? 'dark' : 'light' }), bad = [];
   p.on('pageerror', e => bad.push('page error: ' + e.message)); await p.goto('file://' + path.join(__dirname, '..', 'index.html')); await p.waitForFunction(() => window.G && G.S && G.practice);
   bad.push(...await p.evaluate(d => {
     if (d) document.documentElement.classList.add('dk'); G.S.started = 1; G.S.set.calm = true; const o = [], r2 = x => Math.round((x + 1e-9) * 100) / 100;

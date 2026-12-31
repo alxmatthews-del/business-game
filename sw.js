@@ -2,7 +2,7 @@
    It only looks after the game's own files. Progress and papers are kept somewhere else, and nothing here can reach them.
    The list below is written by: node tests/app-files.js   (run it before every release) */
 const FILES = {
-  'index.html': '6bf6165e304d8651',
+  'index.html': '32f3861e1ed007e8',
   'manifest.webmanifest': '6173e1881fb1bb40',
   'icons/icon-180.png': '693ed14958ea923b',
   'css/fonts.css': '68f8e478b218bd0d',
@@ -12,6 +12,7 @@ const FILES = {
   'css/town.css': '0199dbc877836ad5',
   'css/teach.css': '398c3578a247a3c6',
   'css/again.css': 'bef2cedf824cc0d5',
+  'css/formula.css': 'b34d5f8fbdf154b6',
   'css/added.css': 'dcb7800a54601abd',
   'js/maths.js': '7a1ba728aa874517',
   'js/art.js': 'da2a36e861c458fc',
@@ -84,7 +85,8 @@ const FILES = {
   'content/teach-2-4.js': 'cda83b538454fe58',
   'content/teach-25.js': '716cdd5fc5f2b215',
   'js/again.js': '0178ce2efcc005cb',
-  'js/practice.js': '931ca68afa5391af',
+  'js/formula.js': 'ac29fe305cc15984',
+  'js/practice.js': '671e0b551c5e8b0d',
   'js/exam.js': '42d6132dd1dca4be',
   'js/flow.js': 'fcdc78c6bad4d876',
   'js/app.js': 'b2a4551c719c10cd',
@@ -93,7 +95,7 @@ const FILES = {
   'icons/icon-192.png': '477b1dd5f390798e',
   'icons/icon-512.png': 'b2915e979c6a2662'
 };
-const VERSION = '9dbb7f257e';
+const VERSION = 'd4c0a9dc66';
 /* the old name of the game stays here, so an update still finds and clears the old copy */
 const PRE = 'rainy-day-money-', NAME = PRE + VERSION, HERE = self.registration.scope;
 
