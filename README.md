@@ -1,16 +1,27 @@
-# Rainy Day Money
+# BizQuest
 
 A game that teaches GCSE Business by letting you run one. You sell umbrellas in Mizzle, a town where it always rains.
 
 **To play:** open `index.html`. Nothing to install.
 
-**To play it as an app:** https://alxmatthews-del.github.io/business-game/
+**To play it as an app:** open its `workers.dev` address (Cloudflare shows it after the first deploy).
 
 1. iPhone or iPad: open the link in Safari, tap Share, then Add to Home Screen. Mac: File, then Add to Dock.
 2. Open the game from its new icon, once, with the internet on. After that it works offline.
 3. In Settings, paste your save code. Then add your papers.
 
-The link needs GitHub Pages: Settings, then Pages, then choose the `main` branch and Save.
+## Where it is hosted
+
+Cloudflare Workers, as plain files. There is nothing to build.
+
+1. In Cloudflare: Workers & Pages, Create, Import a repository, then choose this one. The name must be `bizquest`.
+2. Leave the build command empty. The deploy command is `npx wrangler deploy`.
+3. Every push to `main` then goes live by itself.
+
+- `wrangler.jsonc` has the settings. `.assetsignore` lists what is never put on the site.
+- The game was called Rainy Day Money before. Saved progress, papers and writing still use that name inside the code. **Never change those names**, or saves are lost.
+
+## What is in each folder
 
 - `content/` has one file for each topic.
 - `js/` has the game itself. `css/` has how it looks.
@@ -38,7 +49,7 @@ These need Node and Playwright.
     node tests/stories.js phone practice    opens every case study: whole, pictures, question in sight
     node tests/stories.js phone rounds      the same in the topic rounds (or: exam, for Past Papers)
     node tests/app-files.js             writes the list of files for offline use (before every release)
-    node tests/app.js FOLDER            installing, offline, updating, moving a save
+    node tests/app.js FOLDER            installing, offline, updating, moving a save (from the root, like Cloudflare)
     node tests/edges.js app             nothing under the notch or bottom bar (app, appside, appmini, appipad)
     node tests/practice-flow.js          skipping, stopping, reopening, coming back another day
     node tests/exam.js phone right       sits and marks a whole practice paper

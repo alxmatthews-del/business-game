@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Rainy Day Money",
-  "short_name": "Rainy Day",
+  "name": "BizQuest",
+  "short_name": "BizQuest",
   "description": "Learn GCSE Business by running an umbrella stall in a town where it always rains.",
   "lang": "en-GB",
   "start_url": "./",

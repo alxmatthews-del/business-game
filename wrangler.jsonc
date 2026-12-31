@@ -1,0 +1,8 @@
+{
+  "$schema": "https://unpkg.com/wrangler@latest/config-schema.json",
+  "name": "bizquest",
+  "compatibility_date": "2026-12-31",
+  "assets": {
+    "directory": "."
+  }
+}

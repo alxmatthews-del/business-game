@@ -6,6 +6,7 @@
   /* ---------------- saving ----------------
      Rule: an update must never delete progress. Old saves are always poured onto the newest shape,
      unknown bits are kept, and a second copy is written in case the first is damaged. */
+  /* the game was called Rainy Day Money before. Every saved thing keeps its old name, so nothing is lost: never change these */
   const KEY = 'rainy-day-money', BAK = KEY + '-copy';
   const fresh = () => ({
     v: 1, started: false, name: '', coat: '#FF5A45', awn: '#FF5A45', jar: 0,

@@ -2,12 +2,12 @@
    It only looks after the game's own files. Progress and papers are kept somewhere else, and nothing here can reach them.
    The list below is written by: node tests/app-files.js   (run it before every release) */
 const FILES = {
-  'index.html': '1d81047b44cf2c09',
-  'manifest.webmanifest': 'e0bd992bc85ff983',
-  'icons/icon-180.png': '04952b8142ca49c0',
+  'index.html': '543f25511713e71a',
+  'manifest.webmanifest': '6173e1881fb1bb40',
+  'icons/icon-180.png': '693ed14958ea923b',
   'css/fonts.css': 'bb1aa69a095a93cd',
   'css/theme.css': 'f7225bc221365621',
-  'css/game.css': 'ccbc18d6fa054b6f',
+  'css/game.css': 'ff48c4d6d974d82f',
   'css/exam.css': 'ac787a8c274064d5',
   'js/maths.js': '7a1ba728aa874517',
   'js/art.js': 'da2a36e861c458fc',
@@ -16,7 +16,7 @@ const FILES = {
   'js/art4.js': '245f35986fe81628',
   'js/art5.js': '01067af849d2e07a',
   'js/art6.js': 'ff9d98fb150c8820',
-  'js/core.js': 'c63f76029c2c6dd3',
+  'js/core.js': '486bb69433bf3274',
   'js/look.js': '11c241f3590f8c7b',
   'js/sound.js': 'c1fb2365f0f3da76',
   'js/world.js': 'd1c0df60dc885e3d',
@@ -56,25 +56,30 @@ const FILES = {
   'js/papers.js': '9f06a3182337a8c0',
   'js/practice.js': 'f82223111aab75a4',
   'js/exam.js': '73540ae49e0ee729',
-  'js/flow.js': '8b5095ababa053e5',
+  'js/flow.js': '9d5304fa8d20c971',
   'js/app.js': 'b2a4551c719c10cd',
   'lib/pdf.min.js': '978fd1b2d134a98e',
   'lib/pdf.worker.min.js': '38cde5311957b86b',
-  'icons/icon-192.png': '1cfa46971818b7a4',
-  'icons/icon-512.png': '18b59fd4a4c96c64'
+  'icons/icon-192.png': '477b1dd5f390798e',
+  'icons/icon-512.png': 'b2915e979c6a2662'
 };
-const VERSION = 'c48e2ff36b';
+const VERSION = 'f8de127a41';
+/* the old name of the game stays here, so an update still finds and clears the old copy */
 const PRE = 'rainy-day-money-', NAME = PRE + VERSION, HERE = self.registration.scope;
 
 const hex = b => Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 16);
 const right = async (r, want) => r && r.ok && hex(await crypto.subtle.digest('SHA-256', await r.clone().arrayBuffer())) === want;
+
+/* The page itself is asked for as "./". Cloudflare sends index.html on to "./", and a browser refuses to open a saved page that was sent on. */
+const at = f => new URL(f === 'index.html' ? './' : f, HERE).href;
+const plain = async r => r.redirected ? new Response(await r.blob(), { status: r.status, headers: r.headers }) : r;
 
 /* fetch every file, reusing any that has not changed. If one is missing or wrong, the old version simply carries on. */
 async function fill() {
   const c = await caches.open(NAME);
   await Promise.all(Object.keys(FILES).map(async f => {
     const url = new URL(f, HERE).href, want = FILES[f]; let r = await caches.match(url);
-    if (!(await right(r, want))) { r = await fetch(url + '?v=' + want, { cache: 'no-store' }); if (!(await right(r, want))) throw new Error('not ready: ' + f); }
+    if (!(await right(r, want))) { r = await plain(await fetch(at(f) + '?v=' + want, { cache: 'no-store' })); if (!(await right(r, want))) throw new Error('not ready: ' + f); }
     await c.put(url, r);
   }));
 }

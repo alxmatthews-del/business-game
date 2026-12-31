@@ -1,20 +1,21 @@
-/* The game as an installed app, served from /business-game/ the way GitHub Pages does it.
+/* The game as an installed app, served from the root of an address the way Cloudflare Workers does it.
+   BASE=/business-game/ serves it from a folder instead, the way GitHub Pages does.
    Usage: node tests/app.js [folder of PDFs] [folder holding an older copy of the game, to move a save from] */
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), os = require('os'), http = require('http'), { execFileSync } = require('child_process');
 const [,, pdfs, older] = process.argv, ROOT = path.join(__dirname, '..'), site = fs.mkdtempSync(path.join(os.tmpdir(), 'rdm-site-')), prof = fs.mkdtempSync(path.join(os.tmpdir(), 'rdm-app-')), bad = [], say = (ok, t) => { console.log((ok ? 'ok   ' : 'BAD  ') + t); if (!ok) bad.push(t); };
 const TYPE = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', png: 'image/png', webmanifest: 'application/manifest+json', txt: 'text/plain' };
 for (const f of ['index.html', 'sw.js', 'manifest.webmanifest', 'js', 'css', 'content', 'lib', 'icons', 'tests']) fs.cpSync(path.join(ROOT, f), path.join(site, f), { recursive: true });
-const errsAll = []; let srv, port = 0, hits = 0, broken = null;
-const up = () => new Promise(r => { srv = http.createServer((q, s) => { hits++; let u = decodeURIComponent(q.url.split('?')[0]); if (u === '/business-game') { s.writeHead(301, { location: '/business-game/' }); return s.end(); } if (!u.startsWith('/business-game/')) { s.writeHead(404); return s.end(); } u = u.slice(15) || 'index.html'; const f = path.join(site, u); if (!fs.existsSync(f)) { s.writeHead(404); return s.end('none'); } s.writeHead(200, { 'content-type': TYPE[u.split('.').pop()] || 'application/octet-stream', 'cache-control': 'max-age=600' }); s.end(u === broken ? 'half a file' : fs.readFileSync(f)); }).listen(port, () => { port = srv.address().port; r(); }); });
+const BASE = process.env.BASE || '/', CF = BASE === '/', errsAll = []; let srv, port = 0, hits = 0, broken = null;
+const up = () => new Promise(r => { srv = http.createServer((q, s) => { hits++; let u = decodeURIComponent(q.url.split('?')[0]); if (CF && u === '/index.html') { s.writeHead(307, { location: '/' + (q.url.split('?')[1] ? '?' + q.url.split('?')[1] : '') }); return s.end(); } if (!CF && u === BASE.slice(0, -1)) { s.writeHead(301, { location: BASE }); return s.end(); } if (!u.startsWith(BASE)) { s.writeHead(404); return s.end(); } u = u.slice(BASE.length) || 'index.html'; const f = path.join(site, u); if (!fs.existsSync(f)) { s.writeHead(404); return s.end('none'); } s.writeHead(200, { 'content-type': TYPE[u.split('.').pop()] || 'application/octet-stream', 'cache-control': 'max-age=600' }); s.end(u === broken ? 'half a file' : fs.readFileSync(f)); }).listen(port, () => { port = srv.address().port; r(); }); });
 const down = () => new Promise(r => { srv.closeAllConnections(); srv.close(r); });
 const release = () => execFileSync('node', [path.join(site, 'tests', 'app-files.js')]).toString();
 (async () => {
-  await up(); const URL = `http://localhost:${port}/business-game/`; let x, p; const errs = [];
+  await up(); const URL = `http://localhost:${port}${BASE}`; let x, p; const errs = [];
   const start = async () => { x = await chromium.launchPersistentContext(prof, { viewport: { width: 393, height: 852 } }); p = x.pages()[0]; p.on('pageerror', e => { errs.push(e.message); errsAll.push(e.message); }); p.setDefaultTimeout(8000); };
   await start(); await p.goto(URL);
   /* is it a proper app? */
   const m = await p.evaluate(async () => { const l = document.querySelector('link[rel=manifest]').href, j = await (await fetch(l)).json(), size = async u => { const i = new Image(); i.src = new URL(u, l); await i.decode(); return i.naturalWidth; }; return { j, start: new URL(j.start_url, l).href, sizes: await Promise.all(j.icons.map(i => size(i.src))), touch: await size(document.querySelector('link[rel=apple-touch-icon]').href), cap: document.querySelector('meta[name=apple-mobile-web-app-capable]').content, fit: /viewport-fit=cover/.test(document.querySelector('meta[name=viewport]').content) }; });
-  say(m.j.name === 'Rainy Day Money' && m.j.display === 'standalone' && m.start === URL && m.sizes.join() === '192,512,512' && m.touch === 180 && m.cap === 'yes' && m.fit, 'app name, icons and full screen');
+  say(m.j.name === 'BizQuest' && m.j.short_name === 'BizQuest' && m.j.display === 'standalone' && m.start === URL && m.sizes.join() === '192,512,512' && m.touch === 180 && m.cap === 'yes' && m.fit, 'app name, icons and full screen');
   const cdp = await x.newCDPSession(p), man = await cdp.send('Page.getAppManifest'); say(!man.errors.length && man.url === URL + 'manifest.webmanifest', 'the browser reads the app details with no errors'); const ins = await cdp.send('Page.getInstallabilityErrors'); say(!ins.installabilityErrors.length, 'can be installed ' + ins.installabilityErrors.map(e => e.errorId).join());
   await p.waitForFunction(() => G.app.ready, null, { timeout: 30000 }); say(true, 'everything saved for offline after the first open');
   /* move a save from the older version */
