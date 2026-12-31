@@ -42,3 +42,7 @@ svg.tfin{position:absolute;width:34px;height:42px;transform:translate(-45%,-14%)
 @media (max-height:520px){.tkeep{margin-top:8px}.tstar{margin:8px auto;width:60px;height:60px}.tbar{padding-bottom:3px}.ttl b{font-size:16px;display:inline;margin-right:8px}.tdots{margin:0}.tfoot{padding-top:4px}.tmain{gap:9px}.tcho{padding:12px;gap:9px}.tbig{min-height:60px}.tpic .xfig img,.tpic .xg svg{max-height:52vh}}
 @media (max-height:520px) and (min-width:640px){.tin{max-width:1060px}.tcols.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}}
 @media (max-width:400px){.tl{font-size:20.5px}.task{font-size:19px}.tsay.big{font-size:19.5px}.thow li{font-size:17.5px}}
+
+/* numbers with a label look written, not printed, on the lined paper */
+.tl .n{display:inline;background:none;box-shadow:none;border:0;padding:0;margin:0;color:inherit;font:inherit;min-height:0;border-radius:0;border-bottom:2px solid currentColor}
+.tl .n b,.tl .n i{display:inline;font:inherit;color:inherit;opacity:1}.tl .n i{font-size:.8em;margin-left:4px;font-style:normal}

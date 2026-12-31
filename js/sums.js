@@ -10,7 +10,7 @@
   G.sumNum = N; const it = v => v.it || 'units', one = v => v.one || 'unit';
   /* one number that goes in, and one line of working */
   const I = (k, v, t, why, pre, unit) => ({ k, v, s: N(v, pre === undefined ? '£' : pre, unit), t, why });
-  const L = (a, e, ans, fmt, t, say, bad) => ({ a, e, v: r2(ans), s: fmt(r2(ans)), t, say, bad: bad.filter(b => isFinite(b[0]) && Math.abs(r2(b[0]) - r2(ans)) > .004).map(b => [fmt(r2(b[0])), b[1]]) });
+  const L = (a, e, ans, fmt, t, say, bad) => ({ a, e, v: r2(ans), s: fmt(r2(ans)), t, say, bad: bad.filter(b => isFinite(b[0]) && Math.abs(r2(b[0]) - r2(ans)) > .004).map(b => [fmt(r2(b[0])), b[1]]).filter((b, i, A) => b[0] !== fmt(r2(ans)) && A.findIndex(z => z[0] === b[0]) === i) });
   const units = v => x => N(x, '', it(v)), days = x => N(x, '', 'days');
   /* invented businesses for the new questions */
   const BIZ = [['mugs', 'mug', 'A pottery stall', [6, 9, 12], [2, 3, 4]], ['candles', 'candle', 'A candle maker', [5, 8, 10], [1, 2, 3]], ['T-shirts', 'T-shirt', 'A market stall', [12, 15, 18], [4, 5, 7]], ['cakes', 'cake', 'A small bakery', [10, 14, 20], [4, 6, 8]], ['plant pots', 'plant pot', 'A garden shop', [7, 11, 16], [3, 4, 6]]];
@@ -137,4 +137,17 @@
 
   /* which formula a question from an unknown paper needs. The first that fits */
   G.sumFor = t => { t = t.toLowerCase(); const has = re => re.test(t); return has(/average rate of return/) ? 'arr' : has(/gross profit margin/) ? 'gm' : has(/net profit margin/) ? 'nm' : has(/margin of safety/) ? 'mos' : has(/monthly (re)?payment/) && !has(/percent/) ? 'mon' : has(/interest/) && has(/percent/) ? 'ip' : has(/percent\w*\s(increase|decrease|change|reduction|rise|fall)/) ? 'ch' : has(/percentage/) ? 'po' : has(/break[ -]?even/) && has(/decrease|increase|change|fall/) ? 'beg' : has(/break[ -]?even/) ? 'be' : has(/closing balance/) ? 'cb' : has(/net cash/) ? 'ncf' : has(/total costs?/) ? 'tc' : has(/cost of sales/) && has(/calculate[^.]*cost of sales/) ? 'cos' : has(/gross profit/) ? 'gp' : has(/net profit/) ? 'np' : has(/average/) ? 'av' : has(/€|euro/) ? 'fx' : has(/selling price|price (per|of)/) && has(/calculate[^.]*price/) ? 'price' : has(/profit/) ? 'pro' : has(/revenue/) ? 'rev' : has(/how many days|number of days/) ? 'days' : has(/stock|deliver/) ? 'stk' : null; };
+  /* the method for each one, as a short list */
+  const HOW = {
+    tc: ['Multiply: cost of one × how many.', 'Add the fixed costs.'], rev: ['Find how many were sold.', 'Multiply by the price.'], pro: ['Work out **all** the costs.', 'Revenue − total costs.'],
+    add: ['Work out each month.', 'Put all the months together.'], be: ['Price − cost of one. That’s what each sale leaves.', 'Divide the fixed costs by it.', 'Check: does that many pay the fixed costs?'], beg: ['Find the new break-even level.', 'Compare it with the old one.'],
+    mos: ['Find how many it sells.', 'Take away how many it needs to break even.'], price: ['Find the revenue.', 'Divide by how many were sold.'], upc: ['Find the rise in pounds.', 'Add it to the old cost.', 'Add the cost that didn’t change.'],
+    ncf: ['Find all the money coming in.', 'Find all the money going out.', 'Money in − money out.'], cb: ['Opening balance + money in.', 'Then take away money out.'], gaps: ['Find the row each gap is in.', 'Do that row’s sum.'],
+    ip: ['Find the total paid back.', 'Take away what was borrowed.', 'Divide by what was borrowed. Then × 100.'], mon: ['Turn the years into months.', 'Divide the total by the months.'], ch: ['New − old. That’s the change.', 'Divide by the **old** number.', 'Then × 100.'],
+    po: ['Find the total.', 'Divide the part by the total. Then × 100.'], gm: ['Divide gross profit by revenue.', 'Then × 100.'], nm: ['Divide net profit by revenue.', 'Then × 100.'], arr: ['Find the profit for **one** year.', 'Divide by the cost. Then × 100.'],
+    gp: ['Find the revenue.', 'Take away the cost of sales.'], cos: ['Find the revenue.', 'Take away the gross profit.'], np: ['Find the gross profit.', 'Take away the other costs.'], stk: ['Find the highest amount.', 'Take away the lowest amount.'],
+    days: ['Find the day it arrived.', 'Take away the day it was ordered.'], rg: ['Find the two numbers.', 'Add them.'], av: ['Add up all the numbers.', 'Divide by how many there are.'], left: ['Add up what you know.', 'Take it away from 100%.'],
+    fx: ['Find how much £1 is worth.', 'Divide the price by it.'], stks: ['For each one: top − bottom.', 'Add them all.']
+  };
+  const PIC = ['eye', 'sum', 'pen']; Object.keys(HOW).forEach(k => { if (F[k]) F[k].how = HOW[k].map((t, i) => [HOW[k].length === 2 && i ? 'pen' : PIC[i], t]); });
 })();

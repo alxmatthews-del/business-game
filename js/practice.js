@@ -73,7 +73,7 @@
       const x = G.XQ.find(z => z.id === key); Object.assign(q, { name: 'New question', q: x.q, ask: x.ask }); if (x.opts) options(q, x.opts.map(o => ({ t: o[0], why: o[1], ok: o[2] })), seed); else Object.assign(q, { kind: 'write', good: x.good, start: x.start });
     } else if (kind === 's') {
       const s = G.skills[key].make(G.rng(seed), {}); q.name = 'New question'; if (/^c\d\d/.test(key) && s.type === 'mcq') q.cs = story(key);
-      if (s.type === 'mcq') { q.q = G.plain(s.say); q.ask = G.PMC[key]; q.info = s.info; options(q, s.opts.map(o => ({ t: G.plain(o.t), why: o.fix || '', ok: o.ok ? 1 : 0 })), seed); }
+      if (s.type === 'mcq') { q.q = G.plain(s.say); q.ask = ((G.PASKQ[key] || []).find(x => q.q.includes(x[0])) || [0, G.PMC[key]])[1]; q.info = s.info; q.yes = s.yes; options(q, s.opts.map(o => ({ t: G.plain(o.t), why: o.fix || '', ok: o.ok ? 1 : 0 })), seed); }
       else {
         q.kind = 'num'; q.q = G.examAsk(s.ask);
         const who = s.data.map(d => d.why).join(' '); q.stem = [G.plain(s.why)]; q.html = () => G.xtable('Information', [['What it is', 'Number']].concat(s.data.map(d => [G.cap(d.t), d.v])), null, 0); q.about = who; q.ask = `${G.plain(s.ask)} ${s.unit === '%' ? 'Your answer is a percentage (%).' : s.unit === '£' ? 'Your answer is in pounds (£).' : `Your answer is a number of ${s.unit}.`}`;
@@ -317,16 +317,17 @@
   /* ---------------- "I don't get it", one step at a time ---------------- */
   const PLAN = { W: ['Read every option before you choose.', 'Cross out the ones you know are wrong.', 'Choose from the ones that are left. Never leave it blank.'], C: ['Write the sum first, with the numbers in it. That can get you 1 mark.', 'Work it out.', 'Write the answer, with its unit (like £ or %). Only round it if the question tells you to.'], T: ['Find the row and the month.', 'Use the numbers above or next to the gap.', 'Check that the numbers in the column still add up.'], S: ['Write one short sentence, with a fact from the case study.', 'Then stop. It’s only 1 mark, so you don’t need reasons.'], G: ['Write one short answer.', 'Then stop. It’s only 1 mark, so you don’t need reasons.'], F: ['Say what it means in one sentence.', 'Don’t use the same word to explain it.'], I: ['Find it in the question, graph or table.', 'Write only that. You don’t need reasons.'], O: ['One point that fits **this** business.', 'Then “as a result…” and what happens next. Use a case study fact.'], X: ['One point.', '“This is because…”', '“As a result…”'], D: ['**Paragraph 1:** one point, then 3 linked steps.', '**Paragraph 2:** a different point, then 3 linked steps.', 'Use the main business word from the question.'], A: ['**Paragraph 1:** one point, then 3 linked steps. Use case study facts.', '**Paragraph 2:** a different point, then 3 linked steps. Use more facts.', 'You don’t need a conclusion.'], J: ['**Paragraph 1:** choose one option. Say why it’s good.', '**Paragraph 2:** “However…” Say what’s bad about the same option.', '**Paragraph 3:** your decision, and one new, important reason. Then “This depends on…”'], E: ['**Paragraph 1:** reasons for, with 3 linked steps.', '**Paragraph 2:** “However…” and reasons against, with 3 linked steps.', '**Paragraph 3:** your decision, and the most important reason. Then “This depends on…”'] };
   G.PPLAN = PLAN;
-  function helpSteps() {
-    const q = Q, L = [];
+  G.hintSteps = q => helpSteps(q, true);
+  function helpSteps(q, over) {
+    const L = [];
     L.push(['The important words in the question', () => { const html = words(q, true), k = ['c', 'm', 't', 'n'].filter(x => html.includes(`h-${x}"`)); return `<div class="slate">${html}</div><div class="hleg">${k.map(x => `<span><mark class="h-${x}">Aa</mark>${{ c: 'what to do', m: 'marks', t: 'business words', n: 'numbers' }[x]}</span>`).join('')}</div>`; }]);
     L.push(['What the question is asking', () => say(q.ask || 'Read the coloured words again.') + (G.qTip ? G.qTip(q.c, q.m) : '')]);
     if (q.steps) q.steps.slice(0, 3).forEach((s, i) => L.push([['Read the title', 'Read both axes', 'Find the point'][i], () => `<div class="xg">${q.html(i + 1)}</div>` + say(s, 'small')]));
     else if (q.figs.length && (q.where || q.figs[0].hi)) L.push(['Where to look', () => q.figs.map(f => figHTML(f, true)).join('') + say(esc(q.where || 'Look at the part in the yellow box.'), 'small')]);
     else if (q.html && q.kind === 'num') L.push(['Which numbers to use', () => pics(q) + say(q.about ? 'Read what each number is. You’ll use these in your sum.' : 'Read what each number is.', 'small')]);
     if (q.cs && q.sent && q.sent.length) L.push(['Useful parts of the case study', () => {
-      const n = q.sent.length; S().lit = S().lit || {}; S().lit[q.id] = 1; keep(); if (book) book.paint();
-      setTimeout(() => { const b = $('[data-a=lit]', el.inn); if (!b || !book) return; b.onclick = () => { G.snd('tick'); book.useful(); }; if (book.on && !cur().hs) { cur().hs = 1; book.useful(); } }, 0);
+      const n = q.sent.length; if (!over) { S().lit = S().lit || {}; S().lit[q.id] = 1; keep(); if (book) book.paint(); }
+      if (!over) setTimeout(() => { const b = $('[data-a=lit]', el.inn); if (!b || !book) return; b.onclick = () => { G.snd('tick'); book.useful(); }; if (book.on && !cur().hs) { cur().hs = 1; book.useful(); } }, 0);
       return say(`**${n} useful sentence${n === 1 ? ' is' : 's are'}** now yellow in the case study.`) + (q.where && !q.figs.length ? `<p class="job">${esc(q.where)}</p>` : '') + `<button type="button" class="btn" data-a="lit">Show me ${n === 1 ? 'it' : 'them'}</button>`;
     }]);
     L.push([q.m >= 6 ? 'Your paragraph plan' : 'Your plan', () => `<ol class="plan big">${PLAN[q.c].map(p => `<li>${T(p)}</li>`).join('')}</ol>`]);
@@ -335,7 +336,7 @@
   }
   const clue = q => { const i = q.opts.findIndex((o, k) => !q.ans.includes('ABCDE'[k])); return say(`The answer is **not** ${'ABCDE'[i]}, “${esc(q.opts[i])}”.`) + `<p class="job">${T(q.why[i] || 'Now choose from the other answers.')}</p>`; };
   function helpView() {
-    const c = cur(), L = helpSteps(), i = Math.min(L.length - 1, c.hp - 1), last = i === L.length - 1, back = () => { delete c.hp; if (!c.ph) c.ph = 'ask'; keep(); view(); };
+    const c = cur(), L = helpSteps(Q), i = Math.min(L.length - 1, c.hp - 1), last = i === L.length - 1, back = () => { delete c.hp; if (!c.ph) c.ph = 'ask'; keep(); view(); };
     frame(`Help ${i + 1} of ${L.length}`, true); $('.bar i', app).style.width = (i + 1) / L.length * 100 + '%'; scene('happy', 'Here’s some help.');
     el.inn.innerHTML = `<p class="kicker">${L[i][0]}</p>` + L[i][1](); zoom(el.inn); const n = Q.r && G.nights[Q.r];
     if (last) { const b = h('<button type="button" class="btn xtr" data-a="tch">Teach me how<small>We do it together, one step at a time</small></button>'); b.onclick = teachMe; el.inn.appendChild(b); }

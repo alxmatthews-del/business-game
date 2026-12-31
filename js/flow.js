@@ -148,10 +148,11 @@
       const w = pickWay(id, n || skillNight(id)); if (w) add({ w });
       add({ q: id, seed: G.seed(), why: e.why === 'retry' ? 'fixed' : 'retry', g: e.why === 'retry' ? 1 : 0 });
       const later = c.q.slice(c.at + 1).some(q => q.q === id && q.why === 'later');
-      c.q.splice(c.at + 1, 0, ...ins);
+      c.q.splice(c.at + 1, 0, ...ins); e.ins = ins.length;
       if (!later && !(x.step.marks >= 6) && c.n !== 'visit' && c.n !== 'mix') { const end = c.q.length - 1; const spot = Math.max(c.at + 1 + ins.length, lastProve(c, n, end)); c.q.splice(spot, 0, { q: id, seed: G.seed(), why: 'later' }); }
       G.save();
     }
+    const L = skill && lesson(x.step, skill, e, n); if (L && !e.hd) { if (G.teach.offer(L.type)) e.of = 1; if (e.of) { const b = h(G.teach.offerHTML); x.inn.appendChild(b); $('.btn', b).onclick = () => teachMe(L, skill, e, c); } }
     x.main(skill && !third ? (ins[0].w ? 'Explain it again' : 'Try another one') : 'Next', x.next);
   }
   /* the comeback question goes just before the final exam-style one, if there is still room */
@@ -160,6 +161,9 @@
 
   function score(skill, good, e, c, from) {
     const d = G.day(), id = skill.as || skill.id, k = G.S.skills[id] = G.S.skills[id] || { r: 0, w: 0 };
+    /* taught first: it doesn't count as right or wrong */
+    if (e.hd) { if (good) { c.earned += 1; G.earn(1, from); } G.save(); return; }
+    const L = lesson(G.now.s, skill, e, null); if (L) G.teach.mark(L.type, good ? 1 : 0, 1);
     k.last = d; k.ok = good ? 1 : 0; let sun = 0;
     if (good) {
       const easy = c.again || c.n === 'mix';
@@ -172,7 +176,7 @@
   G.mark = (id, good) => { const d = G.day(), k = G.S.skills[id] = G.S.skills[id] || { r: 0, w: 0 }; k.last = d; k.ok = good ? 1 : 0; let sun = 0; if (good) { k.r++; if (k.due) k.due = k.due.filter(x => x > d); sun = G.town.fixed(id, 'quest'); } else { k.w++; k.due = [d + 1, d + 3, d + 7]; } G.save(); return sun; };
 
   /* ---------------- another explanation ---------------- */
-  function showWay(w, done, c) {
+  function showWay(w, done, c, teach) {
     const n = G.nights[w[0]], way = n && n.ways[w[1]]; if (!way) return done();
     let i = 0; const key = w.join('#');
     const draw = () => {
@@ -180,13 +184,24 @@
       G.world.view('step', $('.stage', app).getBoundingClientRect().bottom - 20, 900, .42); observe(el);
       $('.ct', app).textContent = `Another way: ${i + 1} of ${way.s.length}`; G.pic(el.stage, s.pic);
       el.inn.innerHTML = (s.sum ? `<div class="slate sum">${T(s.sum)}</div>` : '') + G.sayHTML(s.say);
-      $('[data-a=help]', app).onclick = () => { G.S.ways[key] = (G.S.ways[key] || 0) + 1; const o = pickWay(way.for && way.for[0], n); if (o && o.join('#') !== key) showWay(o, done, c); else { i = 0; draw(); } };
+      $('[data-a=help]', app).onclick = () => { G.S.ways[key] = (G.S.ways[key] || 0) + 1; const o = pickWay(way.for && way.for[0], n); if (o && o.join('#') !== key) showWay(o, done, c); else { i = 0; draw(); } }; if (teach) $('[data-a=help]', app).outerHTML = '<span></span>';
       const r = $('.r', el.foot); r.innerHTML = '<button type="button" class="btn main"></button>'; const b = $('.btn', r); b.textContent = i < way.s.length - 1 ? 'Next' : c ? comingUp(c, G.nights[c.n]) : 'Back to the question'; b.onclick = () => { if (++i >= way.s.length) { G.S.ways[key] = (G.S.ways[key] || 0) + 1; G.save(); done(); } else draw(); };
+      if (teach && i === way.s.length - 1) { const t = h('<button type="button" class="btn xtr" data-a="tch">Teach me how<small>We do it together, one step at a time</small></button>'); t.onclick = teach; el.inn.appendChild(t); }
       requestAnimationFrame(() => G.fitPic(el.stage));
     };
     draw();
   }
-  function help(skill, n, c, s) { const w = pickWay(skill ? (skill.as || skill.id) : s.idea, n || (skill && skillNight(skill.id))); if (!w) return G.toast('Tap any underlined word to see what it means.'); showWay(w, () => G.run(), null); }
+  /* "I don't get it": on a question, choose a hint or a lesson. On anything else, the other explanation */
+  const lesson = (s, skill, e, n) => { try { return G.teach.round(s, skill || { id: 'x:' + (e.k || ''), topic: n && n.topic }, e.seed || 1); } catch (x) { return null; } };
+  function teachMe(L, skill, e, c) {
+    const id = skill && (skill.as || skill.id), learned = () => { e.hd = 1; if (id) { const d = G.day(), k = G.S.skills[id] = G.S.skills[id] || { r: 0, w: 0 }; k.hp = d; k.due = [...new Set((k.due || []).filter(x => x > d).concat(d + 1, d + 4))].sort((a, b) => a - b); } if (e.ins) { c.q.splice(c.at + 1, e.ins); delete e.ins; } G.save(); };
+    return G.teach.open(L, { seed: e.seed || 1, next: 'Carry on', learned, day: id ? undefined : false, back: () => G.run(), done: () => advance() });
+  }
+  function help(skill, n, c, s) {
+    const e = c && c.q && c.q[c.at], L = e && G.teach.can(s.type) ? lesson(s, skill, e, n) : null; if (!L) return hint(skill, n, c, s);
+    G.teach.choose(L.type, () => hint(skill, n, c, s, L), () => teachMe(L, skill, e, c));
+  }
+  function hint(skill, n, c, s, L) { const w = pickWay(skill ? (skill.as || skill.id) : s.idea, n || (skill && skillNight(skill.id))); if (!w) return G.toast('Tap any underlined word to see what it means.'); showWay(w, () => G.run(), null, L && (() => teachMe(L, skill, c.q[c.at], c))); }
 
   /* ---------------- hello, goodbye, payday ---------------- */
   function special(e, c, n) {
