@@ -104,7 +104,7 @@ const FILES = {
   'js/practice.js': '385680cccb62ebfe',
   'js/exam.js': '37658800192ade63',
   'js/plan.js': '8227ff52621b7483',
-  'js/mark.js': '4edf84710e90ce1a',
+  'js/mark.js': 'e0a3df6597d12aba',
   'js/flow.js': 'e5cbc294a00aabc4',
   'js/app.js': 'b2a4551c719c10cd',
   'lib/pdf.min.js': '978fd1b2d134a98e',
@@ -112,7 +112,7 @@ const FILES = {
   'icons/icon-192.png': '477b1dd5f390798e',
   'icons/icon-512.png': 'b2915e979c6a2662'
 };
-const VERSION = 'b8eea31912';
+const VERSION = 'd3d763cd94';
 /* the old name of the game stays here, so an update still finds and clears the old copy */
 const PRE = 'rainy-day-money-', NAME = PRE + VERSION, HERE = self.registration.scope;
 
