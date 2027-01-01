@@ -17,7 +17,7 @@ function inspect() {
   const watch = q => { q.on('pageerror', e => bad.push(at + ': ' + e.message + (process.env.STACK ? e.stack : ''))); }; watch(p);
   const tap = s => p.click(s, { timeout: 9000 }), look = async t => (await p.evaluate(inspect)).forEach(x => bad.push(`${at} [${t}] ${x}`)), sit = () => p.evaluate(() => G.S.past.sits[G.S.past.cur]);
   await p.goto(url); await p.evaluate(async () => { G.S.started = 1; G.S.set.calm = true; G.S.past = null; G.S.prac.log = {}; G.save(); await G.papers.load(); });
-  const info = id => p.evaluate(id => { const q = G.question(id, 0); return { k: q.kind, m: q.m, a: [].concat(q.ans || []), opts: (q.opts || []).length, real: !!q.real }; }, id);
+  const info = id => p.evaluate(id => { const st = (G.S.past.sits || {}).quick, q = G.question(id, id[0] === 'q' && st ? st.sd || 1 : 0); return { k: q.kind, m: q.m, a: [].concat(q.ans || []), opts: (q.opts || []).length, real: !!q.real }; }, id);
   const answer = async (q, k, how) => {
     if (k.k === 'mc') { const pick = how === 'right' ? k.a : 'ABCDE'.slice(0, k.opts).split('').filter(l => !k.a.includes(l)).slice(0, k.a.length); for (const l of pick) await tap(q + `[data-l="${l}"]`); }
     else if (k.k !== 'write') { const ins = await p.$$(q + 'input'); for (let j = 0; j < ins.length; j++) await ins[j].fill(String(how === 'right' ? k.a[j] : 1)); }
