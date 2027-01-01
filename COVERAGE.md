@@ -462,7 +462,7 @@ Averages are practised in Topic Practice.
 | What you need to know | Where it’s taught | Where it’s tested |
 |---|---|---|
 | Hierarchical | “Who’s in charge?” (2.5.1 part 1) step 2, 4 | Hierarchical or flat? (2.5.1a step 3); Which shape suits it? (2.5.1a step 10); Case: what shape is it? (case study step 3) |
-| Flat | “Who’s in charge?” (2.5.1 part 1) step 2, 4 | Hierarchical or flat? (2.5.1a step 3); Which shape suits it? (2.5.1a step 10); Explain: a flat structure (2.5.1a step 13) |
+| Flat | “Who’s in charge?” (2.5.1 part 1) step 2, 4 | Hierarchical or flat? (2.5.1a step 3); Which shape suits it? (2.5.1a step 10); Explain: fewer layers (2.5.1a step 13) |
 | Centralised: when it’s right | “Who’s in charge?” (2.5.1 part 1) step 5, 6, 8 | Who decides? (2.5.1a step 7); Which shape suits it? (2.5.1a step 10); Case: what shape is it? (case study step 3) |
 | Decentralised: when it’s right | “Who’s in charge?” (2.5.1 part 1) step 6, 8 | Who decides? (2.5.1a step 7); Which shape suits it? (2.5.1a step 10) |
 | Too little or too much communication: efficiency and motivation | “Did they get the message?” (2.5.1 part 2) step 5, 7 | Too little or too much? (2.5.1b step 6); Why communication matters (2.5.1b step 9); Explain: too much communication (2.5.1b step 12); Case: state a sign (case study step 5) |
@@ -581,14 +581,14 @@ New questions written for this game, by topic and marks. Graph questions make ne
 
 | Topic | 1 mark | 2 marks | 3 marks | 6 marks | 9 marks | 12 marks | Graphs | Calculations | Averages | Define, Give, Identify | Real, from your papers |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Enterprise and entrepreneurship | 16 | 11 | 5 | 3 | 1 | 1 | 2 | 5 | 1 | 4 | 31 |
-| Spotting a business opportunity | 28 | 12 | 8 | 6 | 1 | 1 | 4 | 4 | 1 | 4 | 51 |
-| Putting a business idea into practice | 25 | 38 | 8 | 5 | 1 | 5 | 5 | 33 | 1 | 5 | 68 |
-| Making the business effective | 25 | 13 | 5 | 5 | 5 | 2 | 2 | 8 | 1 | 4 | 45 |
-| Understanding external influences | 31 | 19 | 9 | 5 | 2 | 1 | 5 | 12 | 1 | 4 | 51 |
-| Growing the business | 25 | 13 | 6 | 6 | 4 | 1 | 3 | 9 | 1 | 4 | 42 |
-| Making marketing decisions | 32 | 17 | 5 | 7 | 3 | 3 | 4 | 11 | 1 | 4 | 49 |
-| Making operational decisions | 27 | 15 | 7 | 6 | 1 | 2 | 3 | 10 | 1 | 4 | 56 |
+| Enterprise and entrepreneurship | 17 | 17 | 10 | 3 | 1 | 1 | 3 | 10 | 1 | 4 | 31 |
+| Spotting a business opportunity | 31 | 24 | 12 | 8 | 2 | 1 | 9 | 14 | 1 | 4 | 51 |
+| Putting a business idea into practice | 27 | 90 | 12 | 8 | 2 | 6 | 16 | 83 | 1 | 5 | 68 |
+| Making the business effective | 26 | 25 | 10 | 7 | 6 | 2 | 3 | 17 | 1 | 4 | 45 |
+| Understanding external influences | 32 | 31 | 16 | 8 | 3 | 1 | 10 | 23 | 1 | 4 | 51 |
+| Growing the business | 27 | 28 | 13 | 9 | 5 | 3 | 6 | 21 | 1 | 4 | 42 |
+| Making marketing decisions | 35 | 31 | 11 | 11 | 5 | 4 | 8 | 22 | 1 | 4 | 49 |
+| Making operational decisions | 29 | 34 | 12 | 10 | 2 | 2 | 9 | 25 | 1 | 4 | 56 |
 | Making financial decisions | 28 | 19 | 6 | 4 | 1 | 1 | 2 | 15 | 1 | 6 | 33 |
 | Making human resource decisions | 32 | 14 | 6 | 6 | 1 | 2 | 2 | 9 | 1 | 6 | 41 |
 
@@ -606,6 +606,61 @@ New questions written for this game, by topic and marks. Graph questions make ne
 | Inflation graph | 1.5 |
 | Interest rate graph | 1.5, 1.3 |
 | Averages | 1.1, 1.2, 1.3, 1.4, 1.5, 2.1, 2.2, 2.4, 2.5, 2.3 |
+
+### BizQuest questions
+
+233 questions made for Theme 1, 2.1, 2.2 and 2.3. 130 are sums, graphs and tables with new numbers every time (36 have a graph), all mixed under **Graphs and calculations**. `node tests/bq.js` makes each one 250 times and checks every sum two ways. Each question is counted once, in its main topic.
+
+| Smaller topic | Easy | Medium | Hard | Catch me out | All |
+|---|---|---|---|---|---|
+| 1.1.1 New business ideas | 1 | 1 | 0 | 1 | 3 |
+| 1.1.2 Risk and reward | 2 | 1 | 1 | 1 | 5 |
+| 1.1.3 What businesses and entrepreneurs do | 2 | 1 | 0 | 1 | 4 |
+| 1.2.1 Customer needs | 2 | 1 | 0 | 0 | 3 |
+| 1.2.2 Market research | 1 | 1 | 2 | 2 | 6 |
+| 1.2.3 Market segments and market maps | 1 | 2 | 0 | 1 | 4 |
+| 1.2.4 Competitors | 1 | 3 | 3 | 2 | 9 |
+| 1.3.1 Aims and objectives | 0 | 1 | 1 | 1 | 3 |
+| 1.3.2 Revenue, costs and profit | 6 | 10 | 13 | 11 | 40 |
+| 1.3.3 Cash and cash flow | 3 | 3 | 5 | 4 | 15 |
+| 1.3.4 Sources of finance | 1 | 2 | 1 | 1 | 5 |
+| 1.4.1 Types of ownership and franchises | 2 | 3 | 2 | 4 | 11 |
+| 1.4.2 Business location | 1 | 1 | 2 | 1 | 5 |
+| 1.4.3 The marketing mix | 3 | 0 | 0 | 0 | 3 |
+| 1.4.4 Business plans | 1 | 1 | 0 | 0 | 2 |
+| 1.5.1 Stakeholders | 1 | 0 | 0 | 1 | 2 |
+| 1.5.2 Technology and business | 2 | 1 | 1 | 0 | 4 |
+| 1.5.3 The law and business | 0 | 2 | 1 | 0 | 3 |
+| 1.5.4 The economy and business | 1 | 4 | 4 | 3 | 12 |
+| 1.5.5 Dealing with outside changes | 1 | 0 | 2 | 0 | 3 |
+| 2.1.1 Business growth | 0 | 4 | 3 | 1 | 8 |
+| 2.1.2 Changing aims and objectives | 1 | 0 | 0 | 2 | 3 |
+| 2.1.3 Globalisation | 2 | 3 | 4 | 3 | 12 |
+| 2.1.4 Ethics and the environment | 2 | 2 | 2 | 1 | 7 |
+| 2.2.1 Product | 4 | 2 | 1 | 3 | 10 |
+| 2.2.2 Price | 1 | 2 | 3 | 2 | 8 |
+| 2.2.3 Promotion | 1 | 1 | 2 | 0 | 4 |
+| 2.2.4 Place | 1 | 3 | 1 | 0 | 5 |
+| 2.2.5 Using the whole marketing mix | 1 | 0 | 1 | 1 | 3 |
+| 2.3.1 Production | 2 | 3 | 4 | 0 | 9 |
+| 2.3.2 Stock and suppliers | 0 | 4 | 4 | 4 | 12 |
+| 2.3.3 Quality | 1 | 1 | 1 | 2 | 5 |
+| 2.3.4 The sales process | 2 | 2 | 0 | 1 | 5 |
+| **All** | 50 | 65 | 64 | 54 | 233 |
+
+| Kind of question | Easy | Medium | Hard | Catch me out | All |
+|---|---|---|---|---|---|
+| Calculate | 22 | 34 | 41 | 24 | 121 |
+| Identify | 2 | 0 | 0 | 5 | 7 |
+| Complete the table | 0 | 1 | 1 | 0 | 2 |
+| Explain | 15 | 10 | 3 | 15 | 43 |
+| Discuss | 0 | 5 | 4 | 3 | 12 |
+| State | 7 | 0 | 0 | 1 | 8 |
+| Outline | 4 | 9 | 0 | 6 | 19 |
+| Analyse | 0 | 6 | 3 | 0 | 9 |
+| Justify | 0 | 0 | 8 | 0 | 8 |
+| Evaluate | 0 | 0 | 4 | 0 | 4 |
+| **All** | 50 | 65 | 64 | 54 | 233 |
 
 ## Past Papers
 

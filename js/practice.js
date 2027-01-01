@@ -34,12 +34,12 @@
   const subsOf = (id, m) => { if (m.us) return m.us; const f = G.PSUB[id]; if (f) return f.split(','); if (id[0] === 'g') return SUBG[id.slice(2)] || G.graph.subs(id.slice(2)); return Array.from(new Set((m.rs || [m.r]).map(r => r.slice(0, 5)))); };
   const tidyMeta = o => Object.keys(o).forEach(id => { const m = o[id]; m.u = subsOf(id, m); m.t = Array.from(new Set(m.t.concat(m.u.map(x => x.slice(0, 3))))); });
   const realMeta = {}, realAdd = p => Object.keys(G.PWHERE[p].qs).forEach(n => { const q = G.PWHERE[p].qs[n], hp = G.PHELP[p][n]; realMeta[`r:${p}:${n}`] = { t: Array.from(new Set(hp[0].split(',').map(x => x.trim().slice(0, 3)))), rs: hp[0].split(',').map(x => x.trim()), c: q.c, m: q.m, g: !!q.g, nb: q.nb, p, n }; }); Object.keys(G.PWHERE).forEach(realAdd);
-  const has = (m, t) => !t || (t.length > 3 ? m.u.includes(t) : m.t.includes(t)); /* t: '1.3' or '1.3.2' */
+  const has = (m, t) => !t || (t.length < 2 ? m.t.some(x => x[0] === t) : t.length > 3 ? m.u.includes(t) : m.t.includes(t)); /* t: '1.3' or '1.3.2', or '1' for all of Theme 1 */
   const meta = id => { build(); return id[0] === 'r' ? realMeta[id] : META[id]; };
   G.qMeta = meta;
   const isReal = id => id[0] === 'r', ready = id => !isReal(id) || (!realMeta[id].nb && P.has(realMeta[id].p) && !!P.cuts[realMeta[id].p].qs[realMeta[id].n]);
   const wantsAvg = id => { if (!isReal(id)) return !!META[id].avg; const m = realMeta[id]; return m.c === 'C' && P.has(m.p) && /\b(average|mean)\b/i.test(P.cuts[m.p].qs[m.n].q); };
-  const FILT = { mix: () => true, graph: m => m.g, mine: (m, id) => /^[qg]/.test(id) || m.q, gc: m => m.g || /[CT]/.test(m.c), calc: m => m.mk ? m.mk.includes(2) : m.c === 'C' || m.c === 'T', dgi: m => /[FGI]/.test(m.c) && m.m === 1 && !m.g, avg: (m, id) => wantsAvg(id) };
+  const FILT = { mix: () => true, graph: m => m.g, gc0: (m, id) => id[0] === 'q', gc1: (m, id) => id[0] === 'q' && level(id) === 1, gc2: (m, id) => id[0] === 'q' && level(id) === 2, gc3: (m, id) => id[0] === 'q' && level(id) === 3, gc4: (m, id) => id[0] === 'q' && level(id) === 4, calc: m => m.mk ? m.mk.includes(2) : m.c === 'C' || m.c === 'T', dgi: m => /[FGI]/.test(m.c) && m.m === 1 && !m.g, avg: (m, id) => wantsAvg(id) };
   const fits = (id, t, f) => { const m = meta(id); if (t ? !has(m, t) : !m.t.some(x => TOP.includes(x))) return false; if (FILT[f]) return !!FILT[f](m, id); return m.mk ? m.mk.includes(+f) : m.m === +f; };
   /* how hard a question is: 1 easy, 2 medium, 3 hard, 4 catch me out. Mine are set by hand, the rest by what they ask me to do */
   const LONG = /^(pro|upc|ip|beg|add|fcb|arr|pfr|ncf)$/, HARDS = /^(profit-exam|interest-exam|t1-profit|place-calc|price-calc|c13-interest|x-dpcalc)$/, XL = {};
@@ -96,7 +96,7 @@
     } else if (kind === 'h') {
       const F = G.SUMS[key], x = G.HSUM[key], g = F.gen(G.rng(seed)), L = F.lines(g.v), z = L[L.length - 1], pc = /%$/.test(z.s), mon = /£/.test(z.s);
       Object.assign(q, { name: 'BizQuest question', kind: 'num', stem: [g.stem], q: g.q, html: g.tab ? () => G.xtable('Information', g.tab, null, 0) : null, ans: z.v, pre: mon ? '£' : '', unit: pc ? '%' : mon ? '' : g.v.it || '', dp: Number.isInteger(z.v) ? 0 : 2, neg: z.v < 0, ask: x.ask, trap: x.trap, sums: [key, g.v], start: `${G.plain(L[0].e)} = …`, work: L.map(l => [`${l.e} = ${l.s}`, l.say]), wrong: F.wrong(g.v).filter(w => isFinite(w[0]) && Math.abs(w[0] - z.v) > .02) });
-    } else if (kind === 'q') { Object.assign(q, G.BQ.make(key, seed)); } else if (kind === 'm') { Object.assign(q, G.MOCK.make(key), { id, name: 'BizQuest question', real: false }); if (q.optsRaw) options(q, q.optsRaw, seed); if (q.bank) { q.start = G.starterOf({ t: q.bank.paras[0][0], k: 0, p: 0 }) + '…'; } }
+    } else if (kind === 'q') { Object.assign(q, G.BQ.make(key, seed), { seed }); } else if (kind === 'm') { Object.assign(q, G.MOCK.make(key), { id, name: 'BizQuest question', real: false }); if (q.optsRaw) options(q, q.optsRaw, seed); if (q.bank) { q.start = G.starterOf({ t: q.bank.paras[0][0], k: 0, p: 0 }) + '…'; } }
     else if (kind === 'g') {
       const f = S().f, tt = S().t || null, t = tt && tt.slice(0, 3), r0 = G.rng(seed), sub = z => (z.keep || z.round).slice(0, 5); let g, i = 0; do g = G.graph.make(key, Math.floor(r0.f() * 4e9), t && G.graph.kinds[key].topics.includes(t) ? t : undefined); while ((/^[12]$/.test(f) && g.marks !== +f || (f === 'calc' && g.marks !== 2) || (t && !g.topics.includes(t)) || (tt && tt.length > 3 && !SUBG[key] && sub(g) !== tt)) && ++i < 600);
       Object.assign(q, { name: 'BizQuest question', stem: g.stem, q: g.q, m: g.marks, c: g.cmd === 'Calculate' ? 'C' : g.cmd === 'Complete' ? 'T' : 'I', t: g.topics, u: SUBG[key] ? m.u.filter(x => g.topics.includes(x.slice(0, 3))) : [sub(g)], r: g.round, kind: g.kind, ans: g.ans, opts: g.opts, pre: g.pre || '', unit: g.unit || '', dp: g.dp || 0, neg: g.neg, wrong: g.wrong, work: g.work, steps: g.steps, html: g.draw, gg: 1, g: g.graph, ask: askGraph(g) });
@@ -137,24 +137,32 @@
   G.zoomPics = zoom;
 
   /* ---------------- choosing ---------------- */
-  const tfull = t => t ? `${t} ${G.topicName(t)}` : 'All topics', topicOf = t => G.TOPICS.find(x => x.id === t);
+  const tfull = t => t && t.length < 2 ? `Theme ${t}` : t ? `${t} ${G.topicName(t)}` : 'All topics', topicOf = t => G.TOPICS.find(x => x.id === t);
   const MK = [['1', '1 mark'], ['2', '2 marks'], ['3', '3 marks'], ['6', '6 marks'], ['9', '9 marks'], ['12', '12 marks']], KIND = [['graph', 'Graphs'], ['calc', 'Calculations'], ['avg', 'Averages'], ['dgi', 'Define, Give, Identify']];
-  const fname = f => f === 'mix' ? 'Mixed marks' : (MK.concat(KIND).find(x => x[0] === f) || ['', ''])[1];
-  const qs = n => `${n}\u00a0question${n === 1 ? '' : 's'}`;
+    const qs = n => `${n}\u00a0question${n === 1 ? '' : 's'}`;
   /* the weakest topic so far, from marks here and answers in the game */
-  G.weakTopic = () => { const L = S().log, score = {}; TOP.forEach(t => { score[t] = [0, 0]; }); Object.keys(L).forEach(id => { const m = meta(id); if (m) m.t.forEach(t => { if (score[t]) { score[t][0] += L[id].got; score[t][1] += L[id].max; } }); }); Object.keys(G.S.skills).forEach(k => { const t = G.skills[k] && G.skills[k].topic, s = G.S.skills[k]; if (score[t]) { score[t][0] += s.r * 2; score[t][1] += (s.r + s.w) * 2; } }); const on = TOP.filter(t => G.S.mock[t] !== false), seen = on.filter(t => score[t][1] >= 4); return (seen.length ? seen : on.length ? on : TOP).sort((a, b) => (score[a][0] + 1) / (score[a][1] + 2) - (score[b][0] + 1) / (score[b][1] + 2))[0]; };
+  G.weakTopic = th => { const L = S().log, score = {}; TOP.forEach(t => { score[t] = [0, 0]; }); Object.keys(L).forEach(id => { const m = meta(id); if (m) m.t.forEach(t => { if (score[t]) { score[t][0] += L[id].got; score[t][1] += L[id].max; } }); }); Object.keys(G.S.skills).forEach(k => { const t = G.skills[k] && G.skills[k].topic, s = G.S.skills[k]; if (score[t]) { score[t][0] += s.r * 2; score[t][1] += (s.r + s.w) * 2; } }); const on = TOP.filter(t => G.S.mock[t] !== false && (!th || t[0] === th)), seen = on.filter(t => score[t][1] >= 4); return (seen.length ? seen : on.length ? on : TOP).sort((a, b) => (score[a][0] + 1) / (score[a][1] + 2) - (score[b][0] + 1) / (score[b][1] + 2))[0]; };
   G.practice = async function () {
     G.ui.stop(); await P.load(); if (P.stale) { G.ui.sheet('Topic practice', '<p class="say">The game has been updated, so it’s sorting your papers again. It only does this once. It can take up to a minute.</p><p class="job pt" aria-live="polite"></p>'); await P.tidy((i, n) => { const e = $('.pt', app); if (e) e.textContent = `Paper ${i + 1} of ${n}`; }); }
     const n = P.count(), c = S().cur, weak = G.weakTopic(), back = dueNow();
-    G.ui.sheet('Topic practice', `<p class="job">There’s no timer, and you can stop at any time. If you’re stuck, tap <b>I don’t get it</b>.</p>` + (c ? `<button type="button" class="btn main xtr" data-a="on">Carry on<small>${tfull(c.t)}</small></button>` : '') + `<button type="button" class="btn ${c ? '' : 'main'} xtr" data-a="pick">Choose a topic for me<small>Your weakest so far: ${tfull(weak)}</small></button>` + (G.tries.count() ? `<button type="button" class="nbtn" data-a="mine"><span>My questions<br><small>Look at old ones and try them again</small></span><span class="d" style="background:var(--price)">${G.tries.count()}</span></button>` : '') + (G.formula ? '<button type="button" class="nbtn" data-a="fc"><span>Formula check<br><small>Learn every formula in 3 minutes</small></span></button>' : '') + (back.length ? `<button type="button" class="nbtn" data-a="back"><span>Try these again: ${qs(back.length)}</span><span class="d" style="background:var(--amber)">Today</span></button>` : '')
+    G.ui.sheet('Topic practice', `<p class="job">There’s no timer, and you can stop at any time. If you’re stuck, tap <b>I don’t get it</b>.</p>` + (c ? `<button type="button" class="btn main xtr" data-a="on">Carry on<small>${tfull(c.t)}</small></button>` : '') + `<button type="button" class="nbtn" data-a="gc"><span>Graphs and calculations<br><small>A mix of both, at the level you choose</small></span></button><button type="button" class="nbtn" data-a="plan"><span>My mock plan<br><small>${G.plan.line()}</small></span></button><button type="button" class="btn ${c ? '' : 'main'} xtr" data-a="pick">Choose a topic for me<small>Your weakest so far: ${tfull(weak)}</small></button>` + (G.tries.count() ? `<button type="button" class="nbtn" data-a="mine"><span>My questions<br><small>Look at old ones and try them again</small></span><span class="d" style="background:var(--price)">${G.tries.count()}</span></button>` : '') + (G.formula ? '<button type="button" class="nbtn" data-a="fc"><span>Formula check<br><small>Learn every formula in 3 minutes</small></span></button>' : '') + (back.length ? `<button type="button" class="nbtn" data-a="back"><span>Try these again: ${qs(back.length)}</span><span class="d" style="background:var(--amber)">Today</span></button>` : '')
       + `<div class="tcard"><div class="h"><b>Choose a topic</b></div>${TOP.map(t => `<button type="button" class="nbtn" data-t="${t}"><span><b>${tfull(t)}</b>: ${qs(pool(t, 'mix', 'all').length)}<br><small>${topicOf(t).about}</small></span></button>`).join('')}<button type="button" class="nbtn" data-t=""><span><b>All topics</b>: ${qs(pool(null, 'mix', 'all').length)}</span></button></div>`
       + `<div class="tcard"><div class="h"><b>My papers</b></div><p class="job">${n ? `${n} paper${n === 1 ? '' : 's'} added. Real questions are mixed in and labelled.` : 'These are all new questions, written like the real exam. Add your past papers to get the real ones too.'}</p><button type="button" class="btn" data-a="add">${n ? 'See my papers' : 'Add my papers'}</button></div>`);
     $$('[data-t]', app).forEach(b => b.onclick = () => b.dataset.t ? smaller(b.dataset.t) : marks(null)); $('[data-a=add]', app).onclick = () => P.page(G.practice);
     if (c) $('[data-a=on]', app).onclick = resume; if (back.length) $('[data-a=back]', app).onclick = () => begin(null, 'back');
+    $('[data-a=gc]', app).onclick = () => gcPage(); $('[data-a=plan]', app).onclick = () => G.plan.page();
     const mq = $('[data-a=mine]', app); if (mq) mq.onclick = () => { S().my = 0; G.tries.page(); };
     const fq = $('[data-a=fc]', app); if (fq) fq.onclick = () => G.formula.page();
     $('[data-a=pick]', app).onclick = () => { G.toast(tfull(weak)); begin(weak, 'mix'); };
   };
+  /* graphs and sums, mixed. One tap on a level starts it. Every one makes new numbers each time */
+  const GL = [[0, 'A mix of every level', ''], [1, 'Easy', 'One step. Everything is clearly given'], [2, 'Medium', 'Normal exam level'], [3, 'Hard', 'Two or three steps'], [4, 'Catch me out', 'Uses a mistake that people often make']];
+  function gcPage() {
+    const t = S().gt || null, seg = [['', 'All'], ['1', 'Theme 1'], ['2', 'Theme 2']];
+    G.ui.sheet('Graphs and calculations', `<p class="job">You get new numbers every time, so you can do them again and again.</p><div class="seg s3" role="group" aria-label="Which theme">${seg.map(x => `<button type="button" data-g="${x[0]}" class="${(t || '') === x[0] ? 'on' : ''}">${x[1]}</button>`).join('')}</div><p class="kicker">Choose a level</p><div class="tcard">${GL.map(x => { const n = pool(t, 'gc' + x[0], 'all').length; return `<button type="button" class="nbtn" data-l="${x[0]}" ${n ? '' : 'disabled'}><span><b>${x[1]}</b>: ${qs(n)}${x[2] ? `<br><small>${x[2]}</small>` : ''}</span></button>`; }).join('')}</div>`, G.practice);
+    $$('[data-g]', app).forEach(b => b.onclick = () => { S().gt = b.dataset.g; G.save(); G.snd('tick'); gcPage(); }); $$('[data-l]', app).forEach(b => b.onclick = () => { S().gl = +b.dataset.l; G.snd('tick'); begin(t, 'gc' + b.dataset.l); });
+  }
+  G.prac.begin = begin;
   /* the parts of one topic, by name */
   function smaller(t) {
     const src = P.count() ? S().src : 'all', n = pool(t, 'mix', src, difs()).length, x = topicOf(t);
@@ -177,14 +185,14 @@
   /* ---------------- which question next ---------------- */
   const dueNow = () => { const d = G.day(), L = S().log; return Object.keys(L).filter(id => (L[id].back || []).some(x => x <= d) && meta(id) && ready(id)); };
   function choose(t, f) {
-    const L = S().log, rec = S().rec || [], src = P.count() ? S().src : 'all'; let A = f === 'back' ? dueNow() : pool(t, f, src, S().dif); if (!A.length && f !== 'back') A = pool(t, f, src); if (!A.length) return null;
+    const L = S().log, rec = S().rec || [], gc = /^gc/.test(f), src = P.count() && !gc ? S().src : 'all'; let A = f === 'back' ? dueNow() : pool(t, f, src, gc ? null : S().dif); if (!A.length && f !== 'back') A = pool(t, f, src); if (!A.length) return null;
     /* questions I haven't done come first. Nothing comes round again until they're all done, except one I got wrong or learned with help that is due back */
     const last = rec[rec.length - 1], lm = last && meta(last), due = new Set(dueNow()), skip = new Set(G.tries.today().map(k => k.replace(/#.*$/, '')).filter(id => !L[id])), n = id => (L[id] ? L[id].n || 1 : 0) + (skip.has(id) ? .5 : 0);
     if (f !== 'back') { const back = A.filter(id => due.has(id) && !rec.slice(-3).includes(id)); if (back.length && Math.random() < .35) A = back; else { const B = A.filter(id => id !== last), low = Math.min(...(B.length ? B : A).map(n)); A = (B.length ? B : A).filter(id => n(id) === low); } }
     const w = A.map(id => { const m = meta(id); let v = Math.random() * 3; if (rec.slice(-8).includes(id)) v -= m.mk ? 2 : 20; if (f === 'mix' && lm && m.c === lm.c) v -= 2; if (lm && m.p && m.p === lm.p) v -= 1.5; if (last && isReal(id) !== isReal(last)) v += .8; if (f === 'mix') v -= m.m >= 9 ? 1.4 : m.m === 6 ? .5 : 0; return [v, id]; }).sort((a, b) => b[0] - a[0]);
     return w[0][1];
   }
-  function begin(t, f) { S().t = t; S().f = f; S().set = 0; delete S().hold; delete S().look; nextQ(t, f); }
+  function begin(t, f, pl) { S().pl = pl || 0; S().t = t; S().f = f; S().set = 0; delete S().hold; delete S().look; nextQ(t, f); }
   function nextQ(t, f) { const id = swap(choose(t, f), t); if (!id) { G.toast('You’ve done all of these for now.'); S().cur = null; G.save(); return G.practice(); } const s = S(); s.t = t; s.f = f; s.cur = { t, f, id, seed: G.seed(), ph: '', a: null }; s.rec = (s.rec || []).concat(id).slice(-12); G.save(); view(); }
   function resume() { if (S().look && G.tries.last(S().look.k)) return lookBack(); const c = S().cur; if (!c) return G.practice(); S().t = c.t; S().f = c.f; if (!meta(c.id) || !ready(c.id)) return nextQ(c.t, c.f); view(); }
 
@@ -236,9 +244,10 @@
   /* pictures of what I wrote with the Pencil on a paper */
   async function hand(t) { const box = $('.hwr', el.inn); try { const L = await G.exam.hand(t); if (!box.isConnected || !L.length) return; box.innerHTML = '<div class="slate wksh"><b>What you wrote</b></div>'; L.forEach(c => { const i = h('<img alt="What you wrote">'); i.src = c.toDataURL('image/png'); box.firstChild.appendChild(i); }); G.ui.refit(el); } catch (e) { /* the paper isn't here any more */ } }
   /* a clean try. The old one is kept */
-  function redo(k, t) { const s = S(), from = s.look && s.look.from, fixed = !/^[sgqh]:/.test(t.id); if (s.cur && !s.cur.again) s.hold = s.cur; old = null; delete s.look; const m = meta(t.id); s.cur = { t: (s.hold || {}).t || m.t[0], f: (s.hold || {}).f || 'mix', id: t.id, seed: fixed && !isReal(t.id) ? G.seed() : t.seed, ph: '', a: null, again: 1, from: from || '', tn: G.tries.of(k).length + 1 }; keep(); G.snd('tick'); view(); }
+  function redo(k, t) { const s = S(), from = s.look && s.look.from, fixed = !/^[sg]:/.test(t.id); if (s.cur && !s.cur.again) s.hold = s.cur; old = null; delete s.look; const m = meta(t.id); s.cur = { t: (s.hold || {}).t || m.t[0], f: (s.hold || {}).f || 'mix', id: t.id, seed: fixed && !isReal(t.id) ? G.seed() : t.seed, ph: '', a: null, again: 1, from: from || '', tn: G.tries.of(k).length + 1 }; keep(); G.snd('tick'); view(); }
   const starBtn = () => { const c = cur(), k = G.tries.key(c.id, c.seed), on = G.tries.star(k); return [on ? '★ I want to redo this' : '☆ I want to redo this', e => { const n = !G.tries.star(k); G.tries.star(k, n); G.snd('tick'); e.currentTarget.textContent = n ? '★ I want to redo this' : '☆ I want to redo this'; }]; };
   const record = (kind, got) => { const c = S().cur; return G.tries.add({ id: c.id, seed: c.seed, k: kind, got: got || 0, max: Q.m, a: c.a === null ? undefined : c.a, w: c.w, pap: c.pap ? 1 : undefined, tn: c.tn }); };
+  const plan1 = () => { const c = S().cur; if (S().pl && !c.again) G.plan.did(S().pl); };
 
   function view() {
     old = null; delete S().look; const c = cur(); G.ui.stop(); Q = G.question(c.id, c.seed); if (!Q) return nextQ(c.t, c.f);
@@ -252,7 +261,7 @@
   const workShot = () => { const on = el.inn; G.ink.shot(wkDoc()).then(c => { if (!c || !on.isConnected) return; const b = h('<div class="slate wksh"><b>Your working out</b><img alt="Your working out"></div>'); $('img', b).src = c.toDataURL('image/png'); on.appendChild(b); G.ui.refit(el); }).catch(() => 0); };
   /* "I don't get it": a hint, or be taught how to do this very question */
   const hint = () => { cur().hp = 1; keep(); helpView(); };
-  const teachMe = () => { const c = cur(), id = c.id; delete c.hp; keep(); if (!G.teach.open(Q, { seed: c.seed, next: 'Next question', learned: () => { G.prac.helped(id); c.hd = 1; keep(); }, back: seen => { if (seen && !c.hd) { G.prac.helped(id); c.hd = 1; keep(); } view(); }, done: () => { if (c.ph !== 'done') record(c.hd ? 'help' : 'skip'); if (!c.again) { S().n = (S().n || 0) + 1; S().set = (S().set || 0) + 1; } onward(); } })) hint(); };
+  const teachMe = () => { const c = cur(), id = c.id; delete c.hp; keep(); if (!G.teach.open(Q, { seed: c.seed, next: 'Next question', learned: () => { G.prac.helped(id); c.hd = 1; keep(); }, back: seen => { if (seen && !c.hd) { G.prac.helped(id); c.hd = 1; keep(); } view(); }, done: () => { if (c.ph !== 'done') record(c.hd ? 'help' : 'skip'); if (!c.again) { S().n = (S().n || 0) + 1; S().set = (S().set || 0) + 1; plan1(); } onward(); } })) hint(); };
   const askHelp = () => G.teach.choose(G.teach.typeOf(Q), hint, teachMe);
   const extras = () => [workBtn(), Q.real && ['See it in the paper', seePaper], starBtn(), skipBtn()];
   async function seePaper() { G.pop('<h3>In your paper</h3><div class="ppic">Opening…</div>' + G.look.btn('btn')); G.look.sync(); const go = async () => { try { const c = await P.crop(meta(Q.id).p, meta(Q.id).n); const d = $('#pop .ppic'); if (d) { d.innerHTML = ''; c.forEach(x => { const b = h('<button type="button" class="xfig" data-zoom="1"><span class="xin"><img alt="This question in your paper"></span><small>Tap to zoom</small></button>'); $('img', b).src = x.toDataURL('image/png'); d.appendChild(b); }); zoom(d); } } catch (e) { const d = $('#pop .ppic'); if (d) d.textContent = 'I couldn’t open that page. Try closing the game and opening it again.'; } }; const d0 = $('#pop .ppic'); if (d0) G.look.live(d0, go); await go(); }
@@ -321,7 +330,7 @@
     let html = '';
     if (q.kind === 'mc') { html += `<div class="opts">${q.opts.map((o, i) => { const l = 'ABCDE'[i], ok = q.ans.includes(l), mine = has1 && c.a.includes(l); return ok || mine ? `<div class="opt ${ok ? 'ok' : 'no'}" style="animation:none"><span class="l">${l}</span><span>${esc(o)}<small class="wy">${ok ? (mine ? 'Right. 1 mark.' : 'This is the right answer.') : `You picked this. ${q.why && q.why[i] ? G.plain(q.why[i]) : 'This answer is wrong.'}`}</small></span></div>` : ''; }).join('')}</div>`; if (q.real) html += scheme(q); if (!full && q.start) html += `<p class="job">${esc(q.start)}</p>`; }
     else {
-      const f = v => (v < 0 ? '−' : '') + (q.pre || '') + (q.dp || (q.pre && !Number.isInteger(v)) ? Math.abs(v).toFixed(2) : G.num(Math.abs(v))) + (q.unit ? (q.unit === '%' ? '%' : ' ' + q.unit) : ''), vals = [].concat(q.ans), names = vals.length > 1 ? ['Gap (i)', 'Gap (ii)'] : ['Answer'];
+      const f = v => (v < 0 ? '−' : '') + (q.pre || '') + (q.dp || (q.pre && !Number.isInteger(v)) ? Math.abs(v).toFixed(2) : G.num(Math.abs(v))) + (q.unit ? (q.unit === '%' ? '%' : ' ' + (v === 1 ? q.unit.replace(/s$/, '') : q.unit)) : ''), vals = [].concat(q.ans), names = vals.length > 1 ? ['Gap (i)', 'Gap (ii)'] : ['Answer'];
       html += vals.map((v, i) => { const mine = has1 ? parse(c.a[i]) : null, ok = has1 && G.numRight(mine, v, q); if (!has1) return `<div class="opt ok" style="animation:none"><span>${names[i]}: ${esc(f(v))}<small class="wy">This is the right answer.</small></span></div>`; return `<div class="opt ${ok ? 'ok' : 'no'}" style="animation:none"><span>${names[i]}: ${esc(f(v))}<small class="wy">${ok ? (vals.length > 1 ? 'Right. 1 mark.' : `Right. ${q.m === 1 ? '1 mark' : `All ${q.m} marks`}.`) : `You wrote ${esc((q.pre || '') + String(c.a[i] || 'nothing').replace(/£/g, '') + (q.unit === '%' ? '%' : ''))}.`}</small></span></div>`; }).join('');
       if (has1 && !full && vals.length === 1) { const m = (q.wrong || []).find(w => G.numRight(parse(c.a[0]), w[0], { tol: .02 })); if (m) html += `<div class="steps"><div class="s"><em>What you did</em><span>${T(m[1])}</span></div><div class="s"><em>What to change</em><span>${T(m[2])}</span></div></div>`; }
       html += work(q) + ((q.gg || q.bq && q.g) && q.html ? `<div class="xg">${q.html(4)}</div>` : '') + (q.real ? scheme(q) : '') + (q.end && full ? `<p class="job">${esc(q.end)}</p>` : '');
@@ -374,7 +383,7 @@
   G.practise = (t, f) => begin(t, f || 'mix');
   function finish(got, how) {
     const c = cur(), s = S(); record(c.hd ? 'help' : 'done', got); const { first, low } = c.hd ? { first: 0, low: false } : G.prac.note(c.id, got, Q.m); if (!c.hd) G.teach.mark(G.teach.typeOf(Q), got, Q.m);
-    const pay = c.hd || c.again ? 1 : got ? (first ? 2 : 1) + Math.ceil(got / 2) : 1; c.ph = 'done'; c.got = got; c.pay = pay; c.low = low; if (!c.again) { s.n = (s.n || 0) + 1; s.set = (s.set || 0) + 1; } G.earn(pay, $('.mdots,.mkv,.mrow', app) || $('.panel', app)); keep(); setTimeout(doneView, how || G.calm() ? 0 : 380);
+    const pay = c.hd || c.again ? 1 : got ? (first ? 2 : 1) + Math.ceil(got / 2) : 1; c.ph = 'done'; c.got = got; c.pay = pay; c.low = low; if (!c.again) { s.n = (s.n || 0) + 1; s.set = (s.set || 0) + 1; plan1(); } G.earn(pay, $('.mdots,.mkv,.mrow', app) || $('.panel', app)); keep(); setTimeout(doneView, how || G.calm() ? 0 : 380);
   }
   function doneView() {
     const c = cur(); if (!c) return; if (c.again) return againDone(); if (!$('.prac', app) && app.children.length && !el) return; const end = (S().set || 0) % 5 === 0 && S().set, n = Q.r && G.nights[Q.r]; S().set = S().set || 0; frame(end ? '5 of 5' : 'Done', false); if (end) $('.bar i', app).style.width = '100%';
@@ -383,6 +392,7 @@
     if (c.low && (c.of || (c.of = G.teach.offer(G.teach.typeOf(Q)) ? 1 : 0))) { const b = h(G.teach.offerHTML); $('.mdots', el.inn).after(b); $('.btn', b).onclick = teachMe; }
     const l = $('[data-a=learn]', app); if (l) l.onclick = () => { S().cur = null; keep(); G.open(Q.r); };
     $('[data-a=help]', app).outerHTML = '<button type="button" class="btn" data-a="stop">Stop here</button>'; $('[data-a=stop]', app).onclick = () => { S().cur = null; keep(); G.home(); };
+    if (end && S().pl) return main('Back to my plan', () => { S().cur = null; keep(); G.plan.page(); });
     main(end ? '5 more questions' : 'Next question', () => { const f = c.f === 'back' && !dueNow().length ? 'mix' : c.f; if (f !== c.f) G.toast('You’ve done them all. Here are some new ones.'); nextQ(c.t, f); });
   }
 
