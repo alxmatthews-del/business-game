@@ -13,7 +13,7 @@
   /* o: title, x, y (axis names with units), xs (names) or xMax + xStep, yMax, yStep, yEach (label every n lines), y0, fy, fx,
         bars, lines, marks (dashed lines with a name), body(X, Y), pen(X, Y) = what you would draw with a ruler */
   function plot(o, st) {
-    const W = 360, L = o.L || 56, R = o.R || 14, T = 50, B = 50, H = o.h || 282, y0 = o.y0 || 0, n = o.xs ? o.xs.length : 0;
+    const W = 360, L = o.L || 56, R = o.R || 14, T = o.T || 50, B = 50, H = o.h || 282, y0 = o.y0 || 0, n = o.xs ? o.xs.length : 0;
     const X = o.xs ? (o.pts ? i => L + 14 + (W - L - R - 28) * i / (n - 1) : i => L + (W - L - R) * (i + .5) / n) : v => L + (W - L - R) * v / o.xMax, Y = v => H - B - (H - B - T) * (v - y0) / (o.yMax - y0);
     const fy = o.fy || num, fx = o.fx || num; let g = '';
     if (st === 1) g += box(W / 2 - Math.min(174, o.title.length * 3.9 + 8), 2, Math.min(348, o.title.length * 7.8 + 16), 21);
@@ -41,7 +41,7 @@
   const pct = (a, b) => { const e = (b - a) / a * 100, whole = Math.abs(M.r2(e) - e) < 1e-9 && Number.isInteger(M.r2(e)); return { v: M.r2(Math.abs(e)), whole }; };
   const BY = { bars: 'top of the bar', line: 'dot' };
 
-  const GR = { kinds: {}, plot }; G.graph = GR;
+  const GR = { kinds: {}, plot, kit: { ln, tx, box, dot, across, down, INK, GY } }; G.graph = GR;
   const add = (id, name, topics, make) => { GR.kinds[id] = { name, topics, make }; };
 
   /* ---------------- break-even chart ---------------- */

@@ -19,6 +19,7 @@
     });
     (b.x || []).forEach(([t, w]) => { cs.l.push({ k: 'h', t }, { k: 't', i: cs.paras.length }); cs.paras.push(w); });
     if (b.table) cs.l.push({ k: 'h', t: b.table.t }, { k: 'html', get: () => G.infoHTML({ info: b.table.get() }), flat: 1 });
+    if (b.fig) cs.l.push({ k: 'html', get: b.fig, flat: 1 });
     cs.from = b.from || 0; return made[key] = cs;
   };
   /* a real one, read from the paper on this device */

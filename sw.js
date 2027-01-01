@@ -2,7 +2,7 @@
    It only looks after the game's own files. Progress and papers are kept somewhere else, and nothing here can reach them.
    The list below is written by: node tests/app-files.js   (run it before every release) */
 const FILES = {
-  'index.html': '5d46972f8847047a',
+  'index.html': 'ed45acd497268c97',
   'manifest.webmanifest': '6173e1881fb1bb40',
   'icons/icon-180.png': '693ed14958ea923b',
   'css/fonts.css': '68f8e478b218bd0d',
@@ -41,13 +41,14 @@ const FILES = {
   'js/calcs.js': '29c8b33b5022d234',
   'js/short.js': '67a3c745fba9bee2',
   'js/answer.js': 'd4c8b35a32085993',
-  'js/graphs.js': '7d1ecb682d4796e3',
+  'js/graphs.js': 'f28daef935830a59',
   'js/reader.js': 'adcdf7d993c2d249',
   'js/sorter.js': 'fc55d7697b20ab36',
-  'js/book.js': 'a80c6dcca87f2273',
+  'js/book.js': 'fd5160feeac545cf',
   'js/ink.js': '762e6168289e07ce',
   'js/sums.js': 'efe4081d8e2344e9',
-  'js/teach.js': 'cbbee85250fd48e2',
+  'js/teach.js': '3d0abda3ace3c3cf',
+  'js/bq.js': '63c81ad761170765',
   'content/topics.js': 'd203acf671f6316d',
   'content/answers.js': '1ecc4da59dee0c15',
   'content/topic-1-1.js': 'a41e28465fd6e0e5',
@@ -71,6 +72,10 @@ const FILES = {
   'content/why.js': '1133278fc8204c4f',
   'content/hard.js': 'a468ddfc31c9f521',
   'content/stories.js': 'da991a29851a1a9d',
+  'content/bq-1.js': 'e62e7d1285f9fc9a',
+  'content/bq-2.js': '732db217949a1156',
+  'content/bq-3.js': '82239b8f7988ff3f',
+  'content/bq-write.js': '9ae5c45953e21706',
   'content/places.js': '9b927ebcef64ecd5',
   'js/town.js': '6da3fc1d4b139517',
   'js/quest.js': 'ffe8dbb178a8f012',
@@ -94,7 +99,7 @@ const FILES = {
   'content/teach-25.js': '716cdd5fc5f2b215',
   'js/again.js': 'ebd4fed1d15639d9',
   'js/formula.js': 'ac29fe305cc15984',
-  'js/practice.js': '355bd761ca4df467',
+  'js/practice.js': 'd96b649bd3b60e19',
   'js/exam.js': 'b837c4098cebee79',
   'js/flow.js': 'e5cbc294a00aabc4',
   'js/app.js': 'b2a4551c719c10cd',
@@ -103,7 +108,7 @@ const FILES = {
   'icons/icon-192.png': '477b1dd5f390798e',
   'icons/icon-512.png': 'b2915e979c6a2662'
 };
-const VERSION = '522b312e0c';
+const VERSION = '50b279fb69';
 /* the old name of the game stays here, so an update still finds and clears the old copy */
 const PRE = 'rainy-day-money-', NAME = PRE + VERSION, HERE = self.registration.scope;
 
