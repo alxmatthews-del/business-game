@@ -1,4 +1,5 @@
 /* "Mark like an examiner" */
+.exbtn[hidden]{display:none}.exr .xink img{display:block;width:100%;border-radius:8px}
 .exr .tin{max-width:920px}.exa{max-width:none}.exa p{margin:0 0 .7em}
 .exnums{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.exnums .btn{min-width:52px;min-height:50px;padding:8px 6px 10px;font-size:20px}.exnums .btn[aria-pressed=true]{background:var(--sun);color:var(--on-sun,#10303B)}
 .exd{display:grid;gap:8px;justify-items:center}.exd b{font-size:25px}.exd span{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}.exd i{width:22px;height:22px;border-radius:50%;background:var(--card);box-shadow:inset 0 0 0 3px var(--line)}.exd i.on{background:var(--l-ok);box-shadow:none}

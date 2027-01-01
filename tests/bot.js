@@ -14,7 +14,7 @@
   /* the same as tests/own.js */
   const own = good => {
     const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], go = () => $('.exr [data-a=go]'); let n = 0;
-    if (!$('.exr')) return 'not open'; $$('.exr [data-m]').slice(good ? -1 : 0)[0].click(); go().click();
+    if (!$('.exr')) return 'not open'; const M = $$('.exr [data-m]').slice(good ? -1 : 0)[0]; if (M) { M.click(); go().click(); }
     while ($('.exr') && n++ < 20) {
       const S = $$('.exr .exs'), V = $$('.exr [data-v]');
       if ($('.exr .three')) $('.exr .three [data-v="0"]').click();
