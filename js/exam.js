@@ -109,7 +109,7 @@
     const w = $('.xta.w', el), t = $('.xta:not(.w)', el); if (w) { w.value = s.w[n] || ''; w.oninput = () => { edit(); s.w[n] = w.value; keep(); grow(w); }; if (w.value) grow(w); } if (t) { t.value = typeof s.a[n] === 'string' ? s.a[n] : ''; t.oninput = () => { edit(); s.a[n] = t.value; keep(); grow(t); }; if (t.value) grow(t); }
     const k = $('[data-a=tick]', el); if (k) k.onclick = () => { s.pap[n] = s.pap[n] === 2 ? 1 : 2; k.setAttribute('aria-pressed', s.pap[n] === 2); keep(1); };
     const y = $('[data-a=way]', el); if (y) y.onclick = () => { edit(); s.pap[n] = s.pap[n] ? 0 : 1; redo(); };
-    $('[data-a=wk]', el).onclick = () => G.ink.pad(wkOf(s, n), `<p>${s.quick ? '' : `<b>${lab(n)}</b> `}${stemOf(x).replace(/<\/?p>/g, ' ')}</p><p>${x.odd ? 'Look at this one in your paper.' : wordsOf(x)} <b>(${x.m})</b></p>`);
+    $('[data-a=wk]', el).onclick = () => G.ink.pad(wkOf(s, n), G.ink.parts(x.odd && x.real ? Object.assign({}, x, { id: `r:${pk(n).p}:${pk(n).k}` }) : x, s.quick ? '' : lab(n)));
     const ck = $('[data-a=chk]', el); if (ck) ck.onclick = () => check(n); const dk = $('[data-a=idk]', el); if (dk) dk.onclick = () => stuck(n);
     const fl = $('[data-a=flag]', el); if (fl) fl.onclick = e => { s.flag[n] = s.flag[n] ? 0 : 1; const b = e.currentTarget; b.setAttribute('aria-pressed', !!s.flag[n]); b.textContent = s.flag[n] ? '⚑ Flagged' : '⚐ Flag'; keep(1); };
     $$('[data-big]', el).forEach(b => b.onclick = () => zoom($('img', b)));

@@ -247,7 +247,7 @@
   }
   const skipBtn = () => cur().again ? ['Go back to where I was', carryOn] : ['Skip this question', () => { G.snd('tick'); const c = cur(); if (c.ph === 'ask') record('skip'); nextQ(c.t, c.f); }];
   /* squared paper beside the question */
-  const wkDoc = () => `p${cur().id}.${cur().seed}${cur().tn ? '.' + cur().tn : ''}`, workBtn = () => ['Working out', () => G.ink.pad(wkDoc(), words(Q))];
+  const wkDoc = () => `p${cur().id}.${cur().seed}${cur().tn ? '.' + cur().tn : ''}`, workBtn = () => ['Working out', () => G.ink.pad(wkDoc(), G.ink.parts(Q))];
   const workShot = () => { const on = el.inn; G.ink.shot(wkDoc()).then(c => { if (!c || !on.isConnected) return; const b = h('<div class="slate wksh"><b>Your working out</b><img alt="Your working out"></div>'); $('img', b).src = c.toDataURL('image/png'); on.appendChild(b); G.ui.refit(el); }).catch(() => 0); };
   /* "I don't get it": a hint, or be taught how to do this very question */
   const hint = () => { cur().hp = 1; keep(); helpView(); };

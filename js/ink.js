@@ -58,7 +58,7 @@
 
     /* where things are */
     const size = () => { rect = host.getBoundingClientRect(); const w = host.clientWidth, hh = host.clientHeight; live.width = w * dpr; live.height = hh * dpr; live.style.width = w + 'px'; live.style.height = hh + 'px'; b = Math.min(w - M * 2, o.max || 1000) / PG[0].p.w; W = PG[0].p.w * b; H = 0; PG.forEach(q => { q.t = H; q.hh = q.p.h * b; H += q.hh + GAP; }); H -= GAP; };
-    const clamp = () => { const w = host.clientWidth, hh = host.clientHeight; z = Math.max(1, Math.min(4, z)); x = W * z + M * 2 <= w ? (w - W * z) / 2 : Math.min(M, Math.max(w - W * z - M, x)); y = Math.min(M, Math.max(Math.min(M, hh - H * z - M), y)); };
+    const clamp = () => { const w = host.clientWidth, hh = host.clientHeight; z = Math.max(1, Math.min(4, z)); x = W * z + M * 2 <= w ? (w - W * z) / 2 : Math.min(M, Math.max(w - W * z - M, x)); y = Math.min(M, Math.max(Math.min(M, hh - H * z - M - (o.foot || 0)), y)); };
     const put = () => { wrap.style.transform = `translate3d(${x}px,${y}px,0) scale(${z})`; };
     let settle = null;
     const paint = quick => { clamp(); put(); show(); clearTimeout(settle); if (!quick) settle = setTimeout(() => { sharpen(); if (o.move) o.move(V.place()); }, 140); };
@@ -139,10 +139,10 @@
     /* the bar */
     const btn = k => `<button type="button" class="ib2" data-k="${k}">${PIC[k]}<span>${NAME[k]}</span></button>`;
     bar.classList.add('inkbar'); bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', 'Pens');
-    const keys = () => { bar.innerHTML = 'kbrhe'.split('').map(btn).join('') + '<i></i>' + btn('u') + btn('y') + (touchy() && !dev.pen ? btn('f') : ''); $$('[data-k]', bar).forEach(e => { const k = e.dataset.k; if ('kbrhe'.includes(k)) e.setAttribute('aria-pressed', pref().t === k); if (k === 'u') e.disabled = !hist.length; if (k === 'y') e.disabled = !redo.length; if (k === 'f') e.setAttribute('aria-pressed', finger); e.onclick = () => { if (k === 'u') return V.undo(); if (k === 'y') return V.redo(); if (k === 'f') { finger = !finger; G.toast(finger ? 'One finger writes. Two fingers move the page.' : 'Fingers move the page. The Pencil writes.'); } else { pref().t = k; G.save(); } keys(); }; }); };
+    const keys = () => { bar.innerHTML = 'kbrhe'.split('').map(btn).join('') + '<i></i>' + btn('u') + btn('y') + (touchy() && !dev.pen ? btn('f') : ''); $$('[data-k]', bar).forEach(e => { const k = e.dataset.k; if ('kbrhe'.includes(k)) e.setAttribute('aria-pressed', pref().t === k); if (k === 'u') e.disabled = !hist.length; if (k === 'y') e.disabled = !redo.length; if (k === 'f') e.setAttribute('aria-pressed', finger); e.onclick = () => { if (k === 'u') return V.undo(); if (k === 'y') return V.redo(); if (k === 'f') { finger = !finger; if (o.turn) o.turn(finger); G.toast(finger ? 'One finger writes. Two fingers move the page.' : 'Fingers move the page. The Pencil writes.'); } else { pref().t = k; G.save(); } keys(); }; }); };
     keys();
 
-    const ro = new ResizeObserver(() => { if (dead || !host.clientWidth || (host.clientWidth * dpr === live.width && host.clientHeight * dpr === live.height)) return; const at0 = ready ? V.place() : null; PG.forEach(q => { if (q.el) { q.el.remove(); q.el = null; q.res = q.pic = 0; } }); size(); if (at0) V.go(at0.n, at0.y); }); ro.observe(host);
+    const ro = new ResizeObserver(() => { if (dead || !host.clientWidth || (host.clientWidth * dpr === live.width && host.clientHeight * dpr === live.height)) return; if (o.slim && ready && Math.round(host.clientWidth * dpr) === live.width) { if (cur) end(); size(); paint(); return; } const at0 = ready ? V.place() : null; PG.forEach(q => { if (q.el) { q.el.remove(); q.el = null; q.res = q.pic = 0; } }); size(); if (at0) V.go(at0.n, at0.y); }); ro.observe(host);
     V.close = () => { if (dead) return; if (cur) end(); dead = true; stop(); clearTimeout(settle); ro.disconnect(); document.removeEventListener('keydown', key); $$('canvas', host).forEach(c => { c.width = c.height = 0; }); };
     size(); V.ready = I.load(o.doc).then(S => { if (dead) return; PG.forEach(q => { q.L = S[q.p.n] || []; }); ready = true; const a = o.at || {}; if (a.n) V.go(a.n, a.y, a.z); else paint(); });
     return V;
@@ -152,17 +152,69 @@
   const edge = e => { if (!e.cancelable) return; const t = (e.touches || [])[0]; if (t && (t.clientX < 24 || t.clientX > innerWidth - 24) && !(e.target.closest && e.target.closest('button'))) e.preventDefault(); };
   let guard = 0; I.guard = on => { document[on ? 'addEventListener' : 'removeEventListener']('touchstart', edge, { passive: false }); if (on && !guard) { guard = 1; try { history.pushState({ ink: 1 }, ''); } catch (e) { /* not allowed here */ } } guard = on ? 1 : 0; }; addEventListener('popstate', () => { if (guard) try { history.pushState({ ink: 1 }, ''); } catch (e) { /* not allowed here */ } });
 
-  /* ---------------- "Working out": squared paper beside a question ---------------- */
+  /* ---------------- "Working out": squared paper beside a question ----------------
+     On an iPad or a laptop the question stays beside the paper. On a phone ("full") the whole question is on top and the paper is under it */
   let pad = null; const shape = () => { const w = innerWidth, hh = innerHeight; return w >= 900 && hh >= 521 ? 'side' : w >= 700 && hh >= 900 ? 'low' : 'full'; };
-  I.shut = () => { if (!pad) return; const p = pad; pad = null; p.v.close(); p.mo.disconnect(); p.el.remove(); document.body.classList.remove('wkside', 'wklow', 'wkfull'); dispatchEvent(new Event('resize')); if (p.by && p.by.isConnected) p.by.focus({ preventScroll: true }); if (!p.held) I.guard(false); };
+  const flat = () => innerWidth > innerHeight && innerHeight < 521, phone = () => touchy() && Math.min(screen.width, screen.height) < 600;
+  I.shut = () => { if (!pad) return; const p = pad; pad = null; if (p.fin !== undefined) finger = p.fin; p.v.close(); p.mo.disconnect(); p.el.remove(); document.body.classList.remove('wkside', 'wklow', 'wkfull'); dispatchEvent(new Event('resize')); if (p.by && p.by.isConnected) p.by.focus({ preventScroll: true }); if (!p.held) I.guard(false); };
   I.sheet = { n: 'w', w: 595, h: 1190, sq: true };
-  /* doc: where it is saved. words: the question, as HTML, for screens where the paper covers it */
-  I.pad = function (doc, words) {
-    if (pad) { const same = pad.doc === doc; I.shut(); if (same) return; } const k = shape(), el = h(`<div class="wkp ${k}" role="dialog" aria-label="Working out"><div class="wkh"><b>Working out</b><button type="button" class="xb sm" data-a="shut">Close working out</button></div>${k === 'full' ? `<div class="wkq">${words}</div>` : ''}<div class="wkb"></div><div class="wks"></div></div>`), by = document.activeElement, held = !!guard;
-    document.body.appendChild(el); document.body.classList.add('wk' + k); $('[data-a=shut]', el).onclick = I.shut; I.guard(true);
-    const v = I.view($('.wks', el), $('.wkb', el), { doc, pages: [I.sheet], max: 760, label: 'Squared paper for working out' }), mo = new MutationObserver(I.shut); mo.observe(app, { childList: true }); pad = { v, el, doc, mo, by, held }; dispatchEvent(new Event('resize')); return v;
+  /* everything a question shows: its words, its table or graph, and the sentences with the numbers in. { html, cs, name, load } */
+  I.parts = function (q, no) {
+    const { words, splitQ } = G.qParts, sen = q.cs && q.kind === 'num' && (q.sent || []).length ? q.cs.paras.flatMap(p => G.sentences(p)) : [], dot = s => G.esc(q.real || q.gg ? s : G.plain(s));
+    const pic = (q.html ? `<div class="wkf"><div class="wki"><div class="xg">${q.html(0)}</div></div></div>` : '') + (q.info ? `<div class="wkt">${G.infoHTML(q)}</div>` : '') + (q.figs || []).map(f => `<div class="wkf" data-w="${Math.round(f.w)}"><div class="wki"><img src="${f.d}" class="cut" style="aspect-ratio:${(f.w / f.h).toFixed(3)}" alt="The table or graph from your paper"></div></div>`).join('');
+    const graph = /<svg/.test(pic) || (q.real && (((G.PWHERE[q.id.split(':')[1]] || {}).qs || {})[q.id.split(':')[2]] || {}).g);
+    return { html: (q.odd ? '<div class="wkodd">Opening your paper…</div>' : `${no ? `<b class="wkn">${no}</b>` : ''}${words(q)}`) + pic + (q.opts ? `<ul class="bko">${q.opts.map((o, i) => `<li><b>${'ABCDE'[i]}</b> ${dot(o)}</li>`).join('')}</ul>` : '') + (sen.length ? `<div class="wkc"><b>From the case study</b>${q.sent.map(i => `<p>${G.esc(sen[i] || '')}</p>`).join('')}</div>` : ''), cs: q.cs, name: pic ? graph ? 'graph' : 'table' : 'question', load: q.odd && (d => G.papers.crop(q.id.split(':')[1], q.id.split(':')[2]).then(L => { d.innerHTML = ''; L.forEach(c => { const f = h('<div class="wkf" data-w="515"><div class="wki"></div></div>'); c.style.cssText = 'width:100%;height:auto;display:block'; f.firstChild.appendChild(c); d.appendChild(f); }); })) };
   };
-  addEventListener('resize', () => { if (pad && !pad.el.classList.contains(shape())) { const { doc, el } = pad, w = ($('.wkq', el) || {}).innerHTML || ''; if (shape() !== 'full' || w) { I.shut(); I.pad(doc, w); } } });
+  /* a table or graph you can slide sideways, and make bigger with two fingers or a tap. It never starts too small to read */
+  function figure(f) {
+    const inn = f.firstElementChild, room = f.clientWidth, pt = +f.dataset.w; if (!room) return; let w = room;
+    if (pt) w = Math.max(Math.min(room, pt * 1.3), pt * 1.1); else { const g = $('svg', inn), vb = g && g.viewBox && g.viewBox.baseVal; if (vb && vb.width) { const s = Math.min(...$$('text', g).map(t => parseFloat(getComputedStyle(t).fontSize) || 14), 14); w = Math.max(room, Math.min(700, 9.8 / s * vb.width + 10)); } else w = Math.max(room, inn.scrollWidth); }
+    let z = 1; const fit = Math.min(1, room / w); inn.style.width = w + 'px'; const hh = () => inn.offsetHeight;
+    const go = (k, cx, cy) => { const q = f.closest('.wkq'), r = f.getBoundingClientRect(), nz = Math.max(fit, Math.min(4, k)), px = (f.scrollLeft + cx - r.left) / z, py = (cy - r.top) / z; z = nz; inn.style.transform = `scale(${z})`; inn.style.marginRight = (w * z - w) + 'px'; f.style.height = Math.ceil(hh() * z) + 'px'; f.scrollLeft = px * z - (cx - r.left); q.scrollTop += py * z - (cy - r.top); f.dataset.z = z.toFixed(2); };
+    f.zoomTo = go; f.zNow = () => z; if (w > room + 2) f.insertAdjacentHTML('beforebegin', '<small class="wkhint">Slide it sideways. Two fingers make it bigger or smaller.</small>');
+  }
+  const pinch = box => {
+    let g = null, tap = null; const two = e => { const [a, b] = e.touches; return { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2 }; }, hard = { passive: false };
+    box.addEventListener('touchstart', e => { if (e.touches.length !== 2) return; e.preventDefault(); const m = two(e), F = $$('.wkf', box).filter(f => f.zoomTo), f = F.find(k => { const r = k.getBoundingClientRect(); return m.y > r.top - 20 && m.y < r.bottom + 20; }) || F[0]; g = f ? { f, d: m.d, z: f.zNow() } : null; tap = null; }, hard);
+    box.addEventListener('touchmove', e => { if (e.touches.length !== 2) return; e.preventDefault(); if (g) { const m = two(e); g.f.zoomTo(g.z * m.d / g.d, m.x, m.y); } }, hard);
+    box.addEventListener('touchend', e => { if (e.touches.length < 2) g = null; }); box.addEventListener('gesturestart', e => e.preventDefault(), hard);
+    box.addEventListener('wheel', e => { const f = e.ctrlKey && e.target.closest('.wkf'); if (f) { e.preventDefault(); f.zoomTo(f.zNow() * Math.exp(-e.deltaY * .01), e.clientX, e.clientY); } }, hard);
+    box.addEventListener('click', e => { const f = e.target.closest('.wkf'); if (!f || e.target.closest('button,.kw,.n')) return; f.zoomTo(f.zNow() > 1.2 ? 1 : 1.8, e.clientX, e.clientY); });
+  };
+  /* the case study, over the paper. Closing it goes straight back to the writing */
+  const spot = {};
+  function story(el, cs) {
+    const k = cs.key, at = spot[k] = spot[k] || { y: 0, pg: cs.bad ? 1 : 0 }, v = h(`<section class="wkbk" role="dialog" aria-label="Case study"><div class="wkh"><b>Case study</b>${cs.real ? '<button type="button" class="xb sm" data-a="pg"></button>' : ''}<button type="button" class="xb sm main" data-a="bk">Back to my working</button></div><div class="bkt" tabindex="0"></div></section>`), t = $('.bkt', v);
+    const fill = () => { const b = $('[data-a=pg]', v); if (b) b.textContent = at.pg ? 'Easy to read' : 'Real page'; t.classList.toggle('pg', !!at.pg); if (at.pg) { G.book.pages(t, cs, 1.35).then(() => { t.scrollTop = at.y; }); return; } const H = ((G.S.prac || {}).hl || {})[k] || []; t.innerHTML = `<div class="bkh"><b>${G.esc(cs.title)}</b><span>${G.esc(cs.real ? cs.say : cs.tag)}</span></div>` + G.book.html(cs, {}); $$('.sen', t).forEach(s => s.classList.toggle('mine', H.includes(+s.dataset.s))); G.zoomPics(t); t.scrollTop = at.y; };
+    el.appendChild(v); fill(); t.onscroll = () => { at.y = t.scrollTop; }; const b = $('[data-a=pg]', v); if (b) b.onclick = () => { at.pg = at.pg ? 0 : 1; at.y = 0; fill(); }; $('[data-a=bk]', v).onclick = () => { v.remove(); const o = $('[data-a=cs]', el); if (o) o.focus({ preventScroll: true }); }; $('[data-a=bk]', v).focus({ preventScroll: true });
+  }
+  /* the phone: question, a bar you can drag, paper */
+  function split(el, q) {
+    const X = el.classList.contains('flat'), top = $('.wkq', el), bar = $('.wkm', el), low = $('.wkl', el), one = X ? 'width' : 'height', room = () => (X ? el.clientWidth - bar.offsetWidth - parseFloat(getComputedStyle(el).paddingLeft) - parseFloat(getComputedStyle(el).paddingRight) : el.clientHeight - parseFloat(getComputedStyle(el).paddingTop) - $('.wkh', el).offsetHeight - bar.offsetHeight), least = X ? 200 : 150;
+    let now = 0; const set = v => { now = Math.round(Math.max(0, Math.min(room() - least, v))); top.style[one] = now + 'px'; top.classList.toggle('shut', now < 12); el.style.setProperty('--wk', now + 'px'); bar.setAttribute('aria-valuenow', Math.round(now / Math.max(1, room()) * 100)); };
+    const figs = () => $$('.wkf', top).forEach(f => { if (!f.zoomTo && f.clientWidth) figure(f); }), full = () => top.scrollHeight + 2;
+    const first = () => { const r = room(), want = (G.S.ink && G.S.ink.sp || (X ? .5 : .46)) * r; if (X) { set(want); figs(); } else { set(want); figs(); set(Math.min(want, full())); } };
+    const see = () => { const r = room(), t = $('.wkf,.wkt,.wkodd', top); if (X) { if (now < r * .5) set(r * .56); } else { set(r * .6); figs(); const need = t && !$('.wkodd', top) ? t.offsetHeight + 26 : full(); set(Math.max(Math.min(r * .66, need), Math.min(r * .4, full()))); } figs(); top.scrollTop = t ? Math.max(0, t.offsetTop - top.offsetTop - 6) : 0; };
+    $('[data-a=see]', el).onclick = () => { G.snd('tick'); see(); }; $('[data-a=more]', el).onclick = () => { G.snd('tick'); set(0); };
+    let d = null; bar.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; e.preventDefault(); d = { id: e.pointerId, at: X ? e.clientX : e.clientY, was: now }; try { bar.setPointerCapture(e.pointerId); } catch (x) { /* it already ended */ } bar.classList.add('on'); });
+    bar.addEventListener('pointermove', e => { if (d && e.pointerId === d.id) set(d.was + (X ? e.clientX : e.clientY) - d.at); });
+    const off = e => { if (!d || e.pointerId !== d.id) return; d = null; bar.classList.remove('on'); figs(); if (now > 60) { pref().sp = +(now / room()).toFixed(3); G.save(); } }; bar.addEventListener('pointerup', off); bar.addEventListener('pointercancel', off); bar.addEventListener('touchstart', e => { if (!e.target.closest('button')) e.preventDefault(); }, { passive: false });
+    bar.onkeydown = e => { const k = { ArrowUp: -40, ArrowLeft: -40, ArrowDown: 40, ArrowRight: 40 }[e.key]; if (k) { e.preventDefault(); set(now + k); figs(); } };
+    pinch(top); first(); if (q.load) q.load($('.wkodd', top)).then(() => { if (top.isConnected) { figs(); first(); } }).catch(() => { $('.wkodd', top).textContent = 'This page didn’t open. Your writing is saved.'; });
+    $$('img', top).forEach(i => { if (!i.complete) i.onload = () => figs(); });
+    return () => { $$('.wkhint', top).forEach(x => x.remove()); $$('.wkf', top).forEach(f => { f.zoomTo = null; f.style.height = ''; f.firstElementChild.style.cssText = ''; }); first(); };
+  }
+  /* doc: where it is saved. q: what I.parts gives back */
+  I.pad = function (doc, q) {
+    if (pad) { const same = pad.doc === doc; I.shut(); if (same) return; } if (typeof q === 'string') q = { html: q, name: 'question' };
+    const k = shape(), full = k === 'full', X = full && flat(), quick = full ? `<button type="button" class="xb sm" data-a="see">Show the ${q.name}</button>${X ? '' : '<i aria-hidden="true"></i>'}<button type="button" class="xb sm" data-a="more">More space to write</button>` : '';
+    const el = h(`<div class="wkp ${k} ${X ? 'flat' : ''}" role="dialog" aria-label="Working out"><div class="wkh ${q.cs ? 'hascs' : ''}"><b>Working out</b>${X ? quick : ''}${full && q.cs ? '<button type="button" class="xb sm" data-a="cs">Open case study</button>' : ''}<button type="button" class="xb sm" data-a="shut">${full ? 'Close' : 'Close working out'}</button></div>${full ? `<div class="wkq" tabindex="0" aria-label="The question">${q.html}</div><div class="wkm" role="separator" tabindex="0" aria-label="Drag to change the sizes" aria-orientation="${X ? 'vertical' : 'horizontal'}">${X ? '<i aria-hidden="true"></i>' : quick}</div><div class="wkl"><div class="wkb"></div><div class="wks"></div></div>` : '<div class="wkb"></div><div class="wks"></div>'}</div>`), by = document.activeElement, held = !!guard;
+    if (by && by.blur && full) by.blur(); document.body.appendChild(el); document.body.classList.add('wk' + k); $('[data-a=shut]', el).onclick = I.shut; I.guard(true); const again = full ? split(el, q) : null, fin = full && phone() ? finger : undefined; if (fin !== undefined) finger = !pref().nf && !dev.pen;
+    if (full && q.cs) $('[data-a=cs]', el).onclick = () => { G.snd('tick'); story(el, q.cs); };
+    const v = I.view($('.wks', el), $('.wkb', el), { doc, pages: [I.sheet], max: 760, label: 'Squared paper for working out', slim: full, foot: full ? parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sb')) || 0 : 0, turn: on => { if (pad && pad.fin !== undefined) pref().nf = on ? 0 : 1; G.save(); } }), mo = new MutationObserver(I.shut); mo.observe(app, { childList: true }); pad = { v, el, doc, mo, by, held, q, fin, again, X, w: innerWidth }; dispatchEvent(new Event('resize'));
+    if (finger && fin !== undefined && !pref().tf) { pref().tf = 1; G.save(); G.toast('Your finger writes. Two fingers move the paper.'); } return v;
+  };
+  addEventListener('resize', () => { if (!pad) return; const { doc, el, q, X, by } = pad, k = shape(); if (!el.classList.contains(k) || (k === 'full' && X !== flat())) { I.shut(); I.pad(doc, q); if (pad) pad.by = by; } else if (pad.again && pad.w !== innerWidth) { pad.w = innerWidth; pad.again(); } });
   /* a picture of the working, for when you mark it. Nothing if you wrote nothing */
   I.shot = async doc => { const L = (await I.load(doc)).w; if (!L || !L.length) return null; const B = I.bounds(L), box = [Math.max(0, B[0] - 14), Math.max(0, B[1] - 14), Math.min(595, B[2] + 14), Math.min(1190, B[3] + 14)], c = document.createElement('canvas'); c.width = (box[2] - box[0]) * 2; c.height = (box[3] - box[1]) * 2; const g = c.getContext('2d'); g.fillStyle = G.look.dk() ? `rgb(${G.look.BG})` : '#fff'; g.fillRect(0, 0, c.width, c.height); g.setTransform(2, 0, 0, 2, -box[0] * 2, -box[1] * 2); I.squares(g, 595, 1190); g.setTransform(1, 0, 0, 1, 0, 0); return I.over(c, L, 2, box); };
 })();

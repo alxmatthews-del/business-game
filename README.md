@@ -86,4 +86,5 @@ These need Node and Playwright.
     node tests/formula.js 390x844        Formula check: right, wrong, saved, missed ones first
     node tests/booklet.js FOLDER ODD     case studies in a separate PDF: added, joined, taken off
     node tests/rounds-after.js 390x844   seeing the questions again after a round has finished
+    node tests/workout.js 390x664 dark   Working out on a phone: whole question, bar, fingers, case study
     node tests/room.js 390x844 dark      the shop planner: move, turn, paint, buy, layouts, customers, and random play
