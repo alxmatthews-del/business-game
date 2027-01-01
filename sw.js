@@ -48,7 +48,7 @@ const FILES = {
   'js/ink.js': '762e6168289e07ce',
   'js/sums.js': 'efe4081d8e2344e9',
   'js/teach.js': '3d0abda3ace3c3cf',
-  'js/bq.js': '077983c8b318a0c7',
+  'js/bq.js': 'fa510ef7cceab87d',
   'content/topics.js': 'd203acf671f6316d',
   'content/answers.js': '1ecc4da59dee0c15',
   'content/topic-1-1.js': 'a41e28465fd6e0e5',
@@ -72,9 +72,9 @@ const FILES = {
   'content/why.js': '1133278fc8204c4f',
   'content/hard.js': 'a468ddfc31c9f521',
   'content/stories.js': 'da991a29851a1a9d',
-  'content/bq-1.js': '50b451e7f7b1188b',
-  'content/bq-2.js': '732db217949a1156',
-  'content/bq-3.js': '82239b8f7988ff3f',
+  'content/bq-1.js': '2004028ca1b1caf7',
+  'content/bq-2.js': 'aad60c13e4b07a7f',
+  'content/bq-3.js': '1dc8f217ff08eecd',
   'content/bq-write.js': '326c32ee9b7e0674',
   'content/places.js': '9b927ebcef64ecd5',
   'js/town.js': '6da3fc1d4b139517',
@@ -109,7 +109,7 @@ const FILES = {
   'icons/icon-192.png': '477b1dd5f390798e',
   'icons/icon-512.png': 'b2915e979c6a2662'
 };
-const VERSION = '48e720f0e5';
+const VERSION = 'a076377f59';
 /* the old name of the game stays here, so an update still finds and clears the old copy */
 const PRE = 'rainy-day-money-', NAME = PRE + VERSION, HERE = self.registration.scope;
 

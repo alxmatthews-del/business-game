@@ -631,14 +631,14 @@ New questions written for this game, by topic and marks. Graph questions make ne
 | 1.5.1 Stakeholders | 1 | 0 | 0 | 1 | 2 |
 | 1.5.2 Technology and business | 2 | 1 | 1 | 0 | 4 |
 | 1.5.3 The law and business | 0 | 2 | 1 | 0 | 3 |
-| 1.5.4 The economy and business | 1 | 4 | 4 | 3 | 12 |
+| 1.5.4 The economy and business | 0 | 5 | 4 | 3 | 12 |
 | 1.5.5 Dealing with outside changes | 1 | 0 | 2 | 0 | 3 |
 | 2.1.1 Business growth | 0 | 4 | 3 | 1 | 8 |
 | 2.1.2 Changing aims and objectives | 1 | 0 | 0 | 2 | 3 |
 | 2.1.3 Globalisation | 2 | 3 | 4 | 3 | 12 |
 | 2.1.4 Ethics and the environment | 2 | 2 | 2 | 1 | 7 |
 | 2.2.1 Product | 4 | 2 | 1 | 3 | 10 |
-| 2.2.2 Price | 1 | 2 | 3 | 2 | 8 |
+| 2.2.2 Price | 0 | 3 | 3 | 2 | 8 |
 | 2.2.3 Promotion | 1 | 1 | 2 | 0 | 4 |
 | 2.2.4 Place | 1 | 3 | 1 | 0 | 5 |
 | 2.2.5 Using the whole marketing mix | 1 | 0 | 1 | 1 | 3 |
@@ -646,11 +646,11 @@ New questions written for this game, by topic and marks. Graph questions make ne
 | 2.3.2 Stock and suppliers | 0 | 4 | 4 | 4 | 12 |
 | 2.3.3 Quality | 1 | 1 | 1 | 2 | 5 |
 | 2.3.4 The sales process | 2 | 2 | 0 | 1 | 5 |
-| **All** | 50 | 65 | 64 | 54 | 233 |
+| **All** | 48 | 67 | 64 | 54 | 233 |
 
 | Kind of question | Easy | Medium | Hard | Catch me out | All |
 |---|---|---|---|---|---|
-| Calculate | 22 | 34 | 41 | 24 | 121 |
+| Calculate | 20 | 36 | 41 | 24 | 121 |
 | Identify | 2 | 0 | 0 | 5 | 7 |
 | Complete the table | 0 | 1 | 1 | 0 | 2 |
 | Explain | 15 | 10 | 3 | 15 | 43 |
@@ -660,7 +660,7 @@ New questions written for this game, by topic and marks. Graph questions make ne
 | Analyse | 0 | 6 | 3 | 0 | 9 |
 | Justify | 0 | 0 | 8 | 0 | 8 |
 | Evaluate | 0 | 0 | 4 | 0 | 4 |
-| **All** | 50 | 65 | 64 | 54 | 233 |
+| **All** | 48 | 67 | 64 | 54 | 233 |
 
 ## Past Papers
 

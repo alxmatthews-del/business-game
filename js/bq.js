@@ -36,7 +36,7 @@
     if (g.opts) { const L = seed ? r.shuffle(g.opts.map((o, i) => [o, i])) : g.opts.map((o, i) => [o, i]); const A = g.keep ? g.opts.map((o, i) => [o, i]) : L; Object.assign(q, { kind: 'mc', opts: A.map(x => x[0][0]), why: A.map(x => x[0][1]), ans: ['ABCDE'[A.findIndex(x => x[1] === g.ok)]] }); }
     else {
       const two = g.two, exact = two ? 0 : S[S.length - 1].v, u = g.u || ''; q.kind = two ? 'two' : 'num'; q.ans = two ? S.map(x => r2(x.v)) : r2(exact); q.pre = P.includes(u) && u ? u : ''; q.unit = q.pre ? '' : u; q.neg = two ? 1 : g.neg || exact < 0; q.tol = .0051;
-      const messy = !two && !H.whole(exact) && !(q.pre && H.pence(exact)); q.dp = messy ? 2 : 0; if (messy) q.q = q.q.replace(/\b([Cc])alculate /, '$1alculate, to 2 decimal places, ');
+      const messy = !two && !H.whole(exact); q.dp = messy ? 2 : 0; if (messy) q.q = q.q.replace(/\b([Cc])alculate /, '$1alculate, to 2 decimal places, ');
       q.help = S.map(x => ({ ask: x.ask, sum: x.e, ans: r2(x.v), exact: x.v, unit: x.u, done: `${x.e} = ${f(x.v, x.u)}`, say: x.say, y: x.y, hint: x.say })); q.work = S.map((x, i) => [two ? `(${i ? 'ii' : 'i'}) ${x.e} = ${f(x.v, x.u)}` : `${x.e} = ${f(x.v, x.u)}`, x.say]);
       q.wrong = (g.w || []).filter(w => isFinite(w[0]) && Math.abs(r2(w[0]) - q.ans) > .005).map(w => [r2(w[0]), w[1], w[2]]); q.start = `${G.plain(S[0].e)} = …`; q.a2 = g.a;
       const last = S[S.length - 1], show = S.length > 1 ? S.slice(-2).map(x => G.plain(x.e)).join(', then ') : G.plain(last.e);
