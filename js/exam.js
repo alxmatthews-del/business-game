@@ -116,9 +116,9 @@
   }
   const wkOf = (s, n) => `x${s.id}.w.${n.replace(/\|/g, '')}`;
   /* the case study: the real pages, or the same words in big text */
-  const story = (p, sec) => isMock(p) ? G.book.story(p + sec) : G.book.real(p, sec);
+  const story = (p, sec) => isBq(p) ? G.book.story(G.book.keyOf(p.slice(2))) : isMock(p) ? G.book.story(p + sec) : G.book.real(p, sec);
   function bookIn(box, p, sec, done) {
-    const cs = story(p, sec), mock = isMock(p), big = mock || (S().big && !cs.bad), text = () => { const b = $('.xbk', box); b.innerHTML = (mock ? `<h2>Extract ${sec === 'B' ? 'A' : 'B'}: ${esc(cs.title)}</h2>` : '') + G.book.html(cs, { exam: 1 }); $$('[data-zoom]', b).forEach(x => { x.onclick = () => zoom($('img', x)); }); };
+    const cs = story(p, sec), mock = isMock(p) || isBq(p), big = mock || (S().big && !cs.bad), text = () => { const b = $('.xbk', box); b.innerHTML = (mock ? `<h2>${isBq(p) ? '' : `Extract ${sec === 'B' ? 'A' : 'B'}: `}${esc(cs.title)}</h2>` : '') + G.book.html(cs, { exam: 1 }); $$('[data-zoom]', b).forEach(x => { x.onclick = () => zoom($('img', x)); }); };
     box.innerHTML = (mock ? '' : `<div class="xsg" role="group" aria-label="How to show it"><button type="button" class="xb sm" data-v="0" aria-pressed="${!big}">Real page</button><button type="button" class="xb sm" data-v="1" aria-pressed="${!!big}">Big text</button></div>`) + `<div class="${big ? 'xbk' : 'xps'}"></div>`;
     if (big) { text(); if (done) done(); } else fill($('.xps', box), p, book(p, sec), 0, done);
     $$('[data-v]', box).forEach(b => b.onclick = () => { S().big = +b.dataset.v; keep(1); bookIn(box, p, sec); });

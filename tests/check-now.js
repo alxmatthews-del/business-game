@@ -77,7 +77,7 @@ function inspect() {
     for (let i = 0; i < L.length; i++) {
       at = `${m} minutes, ${L[i]}`; const k = await info(L[i]); await look('question'); if (await p.$$eval('.xq', x => x.length) !== 1) bad.push(at + ': not one question');
       if (m === 15 && i === 1) { await tap('[data-a=skip]'); continue; }
-      await answer('.xq ', k, mode); if (await p.$('[data-a=book]')) { await tap('[data-a=book]'); await p.waitForTimeout(500); if (await p.evaluate(() => document.querySelector('.xbook').innerText.length + document.querySelectorAll('.xbook img').length * 100) < 100) bad.push(at + ': empty case study'); await tap('[data-a=book]'); }
+      await answer('.xq ', k, mode); if (await p.$('[data-a=book]')) { await tap('[data-a=book]'); await p.waitForTimeout(500); if (await p.evaluate(() => [...document.querySelectorAll('.xbook .xbk')].map(x => x.innerText).join('').length + document.querySelectorAll('.xbook .xps *').length * 300) < 300) bad.push(at + ': empty case study'); await tap('[data-a=book]'); }
       if (i === 1) { await reopen(); if ((await sit()).at !== 1) bad.push(at + ': did not reopen'); } await tap('[data-a=chk2]'); max += k.m; exp += await mark(k, mode); await after(k, mode);
     }
     at = m + ' minutes result'; await look('result'); const t = await p.textContent('.xbig b'); say(L.length === 1 && m === 15 && !max ? /skipped/.test(t) : new RegExp(`^${exp} out of ${max} marks?$`).test(t), `Quick go, ${m} minutes: ${L.length} question${L.length > 1 ? 's' : ''}, ${t}`);
