@@ -1,6 +1,7 @@
 /* "Check now" and "Quick go" in Past Papers, played like a person would.
    Usage: node tests/check-now.js [phone|small|ipad|laptop] [right|wrong] [browser profile with papers] [part/parts]
    Without a profile it uses the practice paper written for this game. */
+const own = require('./own');
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), os = require('os');
 const SIZE = { small: [360, 560], phone: [390, 664], ipad: [820, 1106], laptop: [1366, 700] };
 const [,, size = 'phone', mode = 'right', prof = '', part = '0/1'] = process.argv, [w, h] = SIZE[size], [pi, pn] = part.split('/').map(Number), url = 'file://' + path.join(__dirname, '..', 'index.html');
@@ -21,15 +22,15 @@ function inspect() {
   const answer = async (q, k, how) => {
     if (k.k === 'mc') { const pick = how === 'right' ? k.a : 'ABCDE'.slice(0, k.opts).split('').filter(l => !k.a.includes(l)).slice(0, k.a.length); for (const l of pick) await tap(q + `[data-l="${l}"]`); }
     else if (k.k !== 'write') { const ins = await p.$$(q + 'input'); for (let j = 0; j < ins.length; j++) await ins[j].fill(String(how === 'right' ? k.a[j] : 1)); }
-    else await p.fill(q + '.xta', 'One point. This is because of one thing. As a result, another thing happens.');
+    else await p.fill(q + '.xta', k.m > 3 ? own.LONG : 'One point. This is because of one thing. As a result, another thing happens.');
   };
   /* on the marking card: the verdict, the working, the ticks. Gives back the mark */
   const mark = async (k, how) => {
     await look('check'); const t = await p.evaluate(() => ({ v: (document.querySelector('.xvd') || {}).textContent || '', s: document.querySelector('.sch').innerText.length, tk: document.querySelectorAll('.xtk .xo').length, got: document.querySelector('.xgot').textContent }));
     if (t.s < 4) bad.push(at + ': nothing to check against');
     if (k.k !== 'write') { if (!(how === 'right' ? /^✓ Right/ : /^✗ Not right/).test(t.v)) bad.push(`${at}: says “${t.v}”`); if (k.k === 'num' && !/\d/.test(await p.textContent('.sch'))) bad.push(at + ': no working'); if (k.k === 'num' && how === 'wrong') { await tap('.xtk .xo'); if (!/Partly right.*1 of 2/.test(await p.textContent('.xvd'))) bad.push(at + ': the mark for working did not count'); return 1; } return how === 'right' ? k.m : 0; }
-    if (!t.tk) bad.push(at + ': no tick-list'); if (how === 'right') { for (const b of await p.$$('.xtk .xo')) await b.click(); if (k.m > 3) for (let j = 0; j < 12; j++) await tap('[data-d="1"]'); return k.m; }
-    await tap('[data-a=n]'); if (!/No ticks yet/.test(await p.textContent('.xcard'))) bad.push(at + ': no warning with no ticks'); await tap('.xover [data-a=c]'); return 0;
+    if (k.m > 3 ? !await p.$('[data-a=own]') : !t.tk) bad.push(at + ': no way to mark it'); if (how === 'right') { if (k.m > 3) { await tap('[data-a=own]'); await p.evaluate(own.go, true); } else for (const b of await p.$$('.xtk .xo')) await b.click(); return k.m; }
+    await tap('[data-a=n]'); if (!/No ticks yet|isn’t marked yet/.test(await p.textContent('.xcard'))) bad.push(at + ': no warning with no ticks'); await tap('.xover [data-a=c]'); return 0;
   };
   const after = async (k, how) => { await tap('[data-a=n]'); if (k.k === 'write' && how === 'wrong') await tap('.xover [data-a=f]'); };
   const reopen = async t => { await p.waitForTimeout(450); await p.close(); p = await ctx.newPage(); watch(p); await p.goto(url); await p.evaluate(() => G.pastPapers()); await tap('[data-a=on]'); };
@@ -52,7 +53,7 @@ function inspect() {
       const nx = L[L.indexOf(n) + 1]; if (nx && !(await p.$(`.xq[data-n="${nx}"]`)) && !(await p.$('.xcs'))) bad.push(at + ': next question did not open'); if (!nx && !await p.$('.xover')) bad.push(at + ': no finish at the end');
     }
     at = id + ' finish'; if (!await p.$('.xover')) { await tap('[data-a=all]'); await tap('.xover [data-a=f]'); } const fin = await p.textContent('.xcard'); if (!new RegExp(`${L.length - skip.length} of ${L.length}`).test(fin)) bad.push(at + ': ' + fin); await tap('.xover [data-a=f]');
-    for (const n of late) { at = `${id} marking ${n}`; const k = await info(pre + n); await look('marking'); if (mode === 'right' && k.k === 'write') { for (const b of await p.$$('.xtk .xo')) await b.click(); if (k.m > 3) for (let j = 0; j < 12; j++) await tap('[data-d="1"]'); } if (mode === 'wrong' && k.k === 'num') { await tap('.xtk .xo'); exp++; } if (mode === 'right') exp += k.m; await tap('[data-a=n]'); }
+    for (const n of late) { at = `${id} marking ${n}`; const k = await info(pre + n); await look('marking'); if (mode === 'right' && k.k === 'write') { if (k.m > 3) { await tap('[data-a=own]'); await p.evaluate(own.go, true); } else for (const b of await p.$$('.xtk .xo')) await b.click(); } if (mode === 'wrong' && k.k === 'num') { await tap('.xtk .xo'); exp++; } if (mode === 'right') exp += k.m; await tap('[data-a=n]'); }
     at = id + ' result'; await look('result'); const r = await p.evaluate(pre => ({ t: document.querySelector('.xbig b').textContent, n: Object.keys(G.S.prac.log).filter(x => x.startsWith(pre)).length, twice: Object.keys(G.S.prac.log).filter(x => x.startsWith(pre) && G.S.prac.log[x].n > 1).length }), pre);
     say(r.t === `${exp} out of ${max} marks` && r.n === L.length - skip.length && !r.twice, `${id} in Practice: ${r.t}, ${r.n} answers remembered, ${late.length} marked at the end, ${skip.length} left empty`);
   }

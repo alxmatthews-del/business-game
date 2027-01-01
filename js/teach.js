@@ -342,7 +342,7 @@
     mark(type, got, m) { const k = kind(type); if (got >= m) { k.a = (k.a || 0) + 1; k.w = 0; delete k.o; } else if (got < m * .6) { k.w = (k.w || 0) + 1; k.a = 0; } else k.w = 0; },
     offer(type) { const k = kind(type); if (k.w >= 2 && !k.o) { k.o = 1; G.save(); return true; } return false; },
     offerHTML: '<div class="toffer"><p>This kind is tricky at first. Shall I show you how it works?</p><button type="button" class="btn" data-a="tch">Teach me how</button></div>',
-    ink, paper: paperHTML, CODE, CMD
+    ink, paper: paperHTML, CODE, CMD, why
   };
 
   /* the hints as screens of their own, for the exam pages. The last one offers the lesson */

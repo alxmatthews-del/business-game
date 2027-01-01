@@ -1,5 +1,6 @@
 /* Topic Practice, played by a robot: every new question, right and wrong, at four sizes, with every hint opened.
    Usage: node tests/practice.js [size] [right|wrong] [part/parts] */
+const own = require('./own');
 const { chromium } = require('playwright'), path = require('path');
 const SIZE = { small: [360, 560], phone: [390, 664], ipad: [820, 1106], laptop: [1366, 700] };
 const [,, size = 'phone', mode = 'right', part = '0/1'] = process.argv, [w, h] = SIZE[size], [pi, pn] = part.split('/').map(Number);
@@ -65,10 +66,10 @@ function inspect() {
         await main(); await look('marks');
         const y = await p.$('[data-w="1"]'); if (y) await y.click(); else await main();
       } else {
-        await p.fill('.answ textarea', mode === 'right' ? 'More people can find it. This is because it is online. As a result, sales go up.' : 'dunno');
+        await p.fill('.answ textarea', mode === 'right' ? q.m > 3 ? own.LONG : 'More people can find it. This is because it is online. As a result, sales go up.' : 'dunno');
         await main(); await look('compare'); await main(); await look('mark 1');
         if (q.m <= 3) { for (let i = 0; i < q.m; i++) await p.click('[data-y="' + (mode === 'right' ? 1 : 0) + '"]'); await look('mark end'); await main(); }
-        else { if (mode === 'right') for (const c of await p.$$('.check')) await c.click(); await main(); await look('choose'); await main(); }
+        else { const o = await p.evaluate(own.go, mode === 'right'); if (o !== 'ok') bad.push(id + ': marking ' + o); }
       }
       await p.waitForSelector('[data-a=stop]', { timeout: 12000 }); await look('done');
       const s = await p.evaluate(id => {

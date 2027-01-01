@@ -554,6 +554,8 @@ Each one is built from pieces, watched line by line, done with help, then done a
 
 Opened from the button on the topic map. Every model answer is counted against its own tick-list by `node tests/answers.js`.
 
+**Mark like an examiner** is at the top: guess the mark, which is better, and make it better. It works for every 6, 9 and 12 mark question. Marking my own answer asks me to show where I did each thing. Every sample answer is our own, and `node tests/mark.js` counts each mark two ways.
+
 | Lesson | What it trains | Questions |
 |---|---|---|
 | How the papers work | How the papers work | Exam timing; Which section is it in? |

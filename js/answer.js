@@ -101,7 +101,7 @@
       const ta = $('textarea', ctx.inn); ta.value = st.txt[st.i] || ''; const upd = () => ctx.main(st.i < n.length - 1 ? 'Next sentence' : 'Check my answer', () => { st.i++; keep(); G.snd('drop'); finish(); }, ta.value.trim().length < 6); ta.oninput = () => { st.txt[st.i] = ta.value; keep(); upd(); }; upd(); bind();
       ctx.alt('Show me an example', () => G.pop(`<h3>One way to finish the sentence</h3><p>${ink(b.t)}</p>`));
     };
-    const mineText = () => st.lv === 2 ? s.paras.map((p, pi) => n.map((b, i) => b.p === pi ? (starter(b) + ' ' + (st.txt[i] || '').trim()) : '').filter(Boolean).join(' ')).join('\n\n') : (st.txt[0] || '');
+    const mineText = () => st.lv === 2 ? s.paras.map((p, pi) => n.map((b, i) => b.p === pi ? (starter(b) + ' ' + (st.txt[i] || '').trim()).replace(/([^.!?])$/, '$1.') : '').filter(Boolean).join(' ')).join('\n\n') : (st.txt[0] || '');
 
     /* six words in a row from the question means it has been copied */
     const wds = t => t.toLowerCase().replace(/[^a-z0-9 ]/g, '').split(/\s+/).filter(Boolean), copied = t => { const q = ' ' + wds(s.q).join(' ') + ' ', w = wds(t); for (let i = 0; i + 6 <= w.length; i++) if (q.includes(' ' + w.slice(i, i + 6).join(' ') + ' ')) return true; return false; };
@@ -127,7 +127,13 @@
       ctx.inn.innerHTML = `<div class="slate ansm"><b>Your answer</b><p>${m ? G.esc(m.trim()) : `You didn’t write this paragraph. This answer needs ${N} paragraphs.`}</p></div>` + `<div class="read paper ansm"><b>A good answer. What does it have that yours doesn’t?</b><p>${s.paras[i].map(ink).join(' ')}</p></div>` + legend(s);
       ctx.main(last ? 'Mark my answer' : 'Next paragraph', () => { if (last) { st.mark = 2; st.cmp = 0; } else st.cmp = i + 1; keep(); if (last) ticks(); else compare(); });
     };
+    /* 6, 9 and 12 marks: show where I did each thing. Not finding anything counts as not done */
+    const own = () => {
+      ctx.count('Mark your answer'); st.ow = st.ow || {}; const Q0 = G.question('b:' + s.id, 0), end = mk => { st.mk = mk; keep(); ctx.alt(null); if (!mk && ctx.isQ) return ctx.wrong({ did: 'You couldn’t find any marks this time.', why: 'Long answers take practice.', fix: 'Next time, write your point first. Then start a new sentence with “As a result”.' }); ctx.inn.innerHTML = `<div class="slate">You gave it <b>${mk} out of ${s.marks}</b></div>`; win(mk >= s.marks * .8 ? 'You found almost everything. Well done!' : 'Thanks for being honest. Finding what’s missing helps you get it next time.'); };
+      ctx.inn.innerHTML = say('Now find your marks. Show **where** you did each thing. If you can’t find it, it doesn’t count.'); ctx.alt('See both answers again', () => { st.mark = 1; keep(); compare(); }); ctx.main(st.ow.i ? 'Carry on marking' : 'Find my marks', () => G.exr.own(Q0, paper() ? '' : mineText(), st.ow, keep, end));
+    };
     const ticks = () => {
+      if (s.marks > 3 && G.exr) return own();
       const L = TICK[s.cmd], t = mineText(), k = st.paper && st.lv === 3 ? null : spotted(t); ctx.count('Mark your answer');
       ctx.inn.innerHTML = say('What did **your answer** have? Tick each one that’s true.') + (k === null || one ? '' : `<p class="job">You used <b>${k}</b> joining word${k === 1 ? '' : 's'}. The good answer used <b>${tot.all}</b>.</p>`) + `<div class="opts">${L.map((c, i) => `<button type="button" class="check" role="checkbox" aria-checked="${st.got.includes(i)}"><span class="bx">${G.ICON.tick}</span><span>${T(c)}</span></button>`).join('')}</div>`;
       $$('.check', ctx.inn).forEach((b, i) => b.onclick = () => { const at = st.got.indexOf(i); if (at < 0) st.got.push(i); else st.got.splice(at, 1); b.setAttribute('aria-checked', at < 0); G.snd('tick'); keep(); });
@@ -165,8 +171,8 @@
   /* ---------------- exam training: one kind of question by itself ---------------- */
   G.examMenu = function () {
     const app = document.getElementById('app'), mark = id => G.S.done[id] ? '<span class="d">Done</span>' : (G.S.cur && G.S.cur.n === id) || (G.S.parked && G.S.parked[id]) ? '<span class="d" style="background:var(--amber)">Halfway</span>' : '', row = id => `<button type="button" class="nbtn" data-n="${id}"><span>${G.nights[id].menu || G.nights[id].title}</span>${mark(id)}</button>`;
-    app.innerHTML = `<div class="scr"><div class="sheet"><header><h2>Exam training</h2><button type="button" class="btn" data-a="x" style="padding:9px 18px 11px;min-height:46px">Back</button></header><div class="body">${G.TRAIN.map(t => `<div class="tcard"><div class="h"><b>${t.name}</b>${MARKS[t.cmd] ? `<span class="lvn">Level ${open(t.cmd)} of 3 open</span>` : ''}</div>${t.ids.map(row).join('')}</div>`).join('')}</div></div></div>`;
-    $('[data-a=x]', app).onclick = () => G.map();
+    app.innerHTML = `<div class="scr"><div class="sheet"><header><h2>Exam training</h2><button type="button" class="btn" data-a="x" style="padding:9px 18px 11px;min-height:46px">Back</button></header><div class="body">${G.exr.card()}${G.TRAIN.map(t => `<div class="tcard"><div class="h"><b>${t.name}</b>${MARKS[t.cmd] ? `<span class="lvn">Level ${open(t.cmd)} of 3 open</span>` : ''}</div>${t.ids.map(row).join('')}</div>`).join('')}</div></div></div>`;
+    $('[data-a=x]', app).onclick = () => G.map(); G.exr.wire(app, G.examMenu);
     $$('[data-n]', app).forEach(b => b.onclick = () => G.open(b.dataset.n));
   };
 })();

@@ -1,6 +1,7 @@
 /* Sits whole exam papers the way a person would, then marks them.
    Usage: node tests/exam.js [phone|small|ipad|laptop] [right|wrong] [folder of PDFs] [part/parts]
    Without a folder it sits the practice paper written for this game. PDFs are never part of this project. */
+const own = require('./own');
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), os = require('os');
 const SIZE = { small: [360, 560], phone: [390, 664], ipad: [820, 1106], laptop: [1366, 700] };
 const [,, size = 'phone', mode = 'right', dir = '', part = '0/1'] = process.argv, [w, h] = SIZE[size], [pi, pn] = part.split('/').map(Number), url = 'file://' + path.join(__dirname, '..', 'index.html');
@@ -44,7 +45,7 @@ function inspect(exam) {
         if (k.k === 'mc') { const good = [].concat(k.a), pick = mode === 'right' ? good : 'ABCDE'.slice(0, k.opts).split('').filter(l => !good.includes(l)).slice(0, good.length); for (const l of pick) await tap(q + `[data-l="${l}"]`); if (mode === 'right') exp += k.m; }
         else if (k.k !== 'write') { const v = [].concat(k.a), ins = await p.$$(q + 'input'); for (let j = 0; j < ins.length; j++) await ins[j].fill(String(mode === 'right' ? v[j] : 1)); if (mode === 'right') exp += k.m; if (k.k === 'num') await p.fill(q + '.w', '10 x 2 = 20'); }
         else if (n === '2e') { await tap(q + '[data-a=way]'); await tap(q + '[data-a=tick]'); if (mode === 'right') exp += k.m; }
-        else { await p.fill(q + '.xta', `My answer to ${n}. This is because of one thing.\n\nHowever, there is another side.`); if (mode === 'right') exp += k.m; }
+        else { await p.fill(q + '.xta', `My answer to ${n}. ${own.LONG}`); if (mode === 'right') exp += k.m; }
       }
       /* open the case study: the answer and the place must still be there afterwards */
       if (await p.$('[data-a=book]') && !half) { const was = await p.evaluate(() => { const b = document.querySelector('.xbody'); return [b.scrollTop, Array.from(document.querySelectorAll('.xta')).map(t => t.value).join()]; }); await tap('[data-a=book]'); await p.waitForTimeout(real ? 700 : 60); await look('case study', true); const words = await p.evaluate(() => document.querySelector('.xbook').innerText.length + document.querySelectorAll('.xbook img').length * 100); if (words < 100) bad.push(at + ': empty case study'); await tap('[data-a=book]'); const now = await p.evaluate(() => { const b = document.querySelector('.xbody'); return [b.scrollTop, Array.from(document.querySelectorAll('.xta')).map(t => t.value).join()]; }); if (Math.abs(was[0] - now[0]) > 2 || was[1] !== now[1]) bad.push(at + ': lost the place after the case study'); }
@@ -59,7 +60,7 @@ function inspect(exam) {
     for (let i = 0; i < info.n; i++) {
       const k = info.kinds[i]; at = `${id} marking ${k.n}`; await look('marking', false);
       const sch = await p.evaluate(() => document.querySelector('.sch').innerText.length); if (sch < 20) bad.push(at + ': nothing to mark against');
-      if (mode === 'right' && k.k === 'write') { for (const b of await p.$$('.xtk .xo')) await b.click(); if (k.m > 3) for (let j = 0; j < 12; j++) await tap('[data-d="1"]'); }
+      if (mode === 'right' && k.k === 'write') { if (k.m > 3) { await tap('[data-a=own]'); await p.evaluate(own.go, true); } else for (const b of await p.$$('.xtk .xo')) await b.click(); }
       const got = await p.evaluate(() => { const s = G.S.past.sits[G.S.past.cur], n = G.exam.list(s.p, s.sec)[s.mi]; return s.mk[n]; }); if (got !== (mode === 'right' ? k.m : 0)) bad.push(`${at}: ${got} of ${k.m}`);
       if (mode === 'wrong' && k.k === 'num') { await tap('.xtk .xo'); exp++; }
       if (real && i % 6 === 0) { await tap('[data-a=ms]'); await p.waitForSelector('.sch .xfg img', { timeout: 9000 }).catch(() => bad.push(at + ': mark scheme page did not open')); }

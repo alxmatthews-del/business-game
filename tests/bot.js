@@ -11,6 +11,19 @@
   const look = async (tag) => { await zz(0); bot.screens++; if (bot.onScreen) await bot.onScreen(tag); };
   const press = async (el, what) => { if (!el) { fail('nothing to press: ' + what); throw new Error('stuck: ' + what); } if (el.disabled) { fail('button is off: ' + what); throw new Error('stuck: ' + what); } el.click(); await look(what); };
   const next = async () => press(main(), 'main button');
+  /* the same as tests/own.js */
+  const own = good => {
+    const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], go = () => $('.exr [data-a=go]'); let n = 0;
+    if (!$('.exr')) return 'not open'; $$('.exr [data-m]').slice(good ? -1 : 0)[0].click(); go().click();
+    while ($('.exr') && n++ < 20) {
+      const S = $$('.exr .exs'), V = $$('.exr [data-v]');
+      if ($('.exr .three')) $('.exr .three [data-v="0"]').click();
+      else if (S.length) { if (good) { const one = /However”|new reason|depends/.test($('.exr .tsay').textContent); (one ? S.slice(-1) : S.slice(0, 9)).forEach((x, i) => $$('.exr .exs')[one ? S.length - 1 : i].click()); } go().click(); }
+      else if (V.length) { (good ? V.find(x => x.textContent === 'I can point to it') || V[V.length - 1] : V.find(x => x.dataset.v === '0')).click(); go().click(); }
+      else go().click();
+    }
+    return n < 20 ? 'ok' : 'stuck';
+  };
   const typeNum = async n => { const s = String(n).replace('-', '−'); for (const k of s) { const b = $(`.pad button[data-k="${k}"]`, app()); if (!b) { fail('no key ' + k); throw new Error('no key'); } b.click(); } await look('typed'); };
   const slideTo = async (inp, v) => { inp.value = v; inp.dispatchEvent(new Event('input', { bubbles: true })); await look('slide'); };
   const r2 = M.r2;
@@ -130,7 +143,7 @@
           if (!bad && G.spotted($('textarea', app()).value) < G.countAnswer(s).all) fail(`the game spots ${G.spotted($('textarea', app()).value)} connectives, the model has ${G.countAnswer(s).all}`);
           await next();
         }
-        for (let i = 0; i < s.paras.length; i++) await next(); if (!bad) for (const c of $$('.check', app())) await press(c, 'tick'); await next();
+        for (let i = 0; i < s.paras.length; i++) await next(); if (s.marks > 3) { await next(); const o = own(!bad); if (o !== 'ok') fail('marking my answer: ' + o); await look('my mark'); } else { if (!bad) for (const c of $$('.check', app())) await press(c, 'tick'); await next(); }
       }
     },
     async model(s) { for (let i = 0; i < s.paras.length; i++) await next(); },

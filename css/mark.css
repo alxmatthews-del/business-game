@@ -1,0 +1,10 @@
+/* "Mark like an examiner" */
+.exr .tin{max-width:920px}.exa{max-width:none}.exa p{margin:0 0 .7em}
+.exnums{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.exnums .btn{min-width:52px;min-height:50px;padding:8px 6px 10px;font-size:20px}.exnums .btn[aria-pressed=true]{background:var(--sun);color:var(--on-sun,#10303B)}
+.exd{display:grid;gap:8px;justify-items:center}.exd b{font-size:25px}.exd span{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}.exd i{width:22px;height:22px;border-radius:50%;background:var(--card);box-shadow:inset 0 0 0 3px var(--line)}.exd i.on{background:var(--l-ok);box-shadow:none}
+.exl{display:grid;gap:14px}.exp{display:grid;gap:8px}.ex1{background:var(--card);border-radius:13px;padding:10px 12px;box-shadow:inset 0 0 0 2px var(--line);border-left:6px solid var(--l-ok)}.ex1.z{border-left-color:var(--l-amber)}.ex1 p{margin:0 0 6px;font-size:17px;line-height:1.5}.ex1 small{display:block;font-size:15.5px;line-height:1.45;color:var(--sub-d)}
+.ext,.exu{display:inline-block;border-radius:8px;padding:2px 8px;margin:0 6px 2px 0;font-size:14.5px}.ext{background:var(--wet);color:var(--ink)}.exu{background:var(--okbg);color:var(--ink)}
+.exab{display:grid;gap:13px;align-items:start}.exab>div{display:grid;gap:10px}@media (min-width:700px){.exab{grid-template-columns:1fr 1fr}}
+.exs{font:inherit;color:inherit;background:none;border:0;padding:4px 3px;margin:0;text-align:left;border-radius:6px;cursor:pointer;display:inline;line-height:1.75;box-shadow:inset 0 -2px 0 var(--line)}.exs.on{background:var(--pick);color:var(--ink);box-shadow:inset 0 -3px 0 var(--l-gold2)}.exs.no{opacity:.55}
+.exn{background:var(--okbg);color:var(--ink);border-radius:5px;padding:2px 3px}.exr .opt small{display:block;color:var(--sub-d);font-size:14.5px;margin-bottom:2px}.exr .opt.on{box-shadow:inset 0 0 0 3px var(--l-gold2)}.exr .tnote ul{margin:4px 0 0;padding-left:20px}.exr .tnote>b{display:inline}.exr .tnote li{margin:3px 0}
+.exr .opts.three{display:grid;gap:8px}@media (min-width:560px){.exr .opts.three{grid-template-columns:repeat(3,1fr)}}

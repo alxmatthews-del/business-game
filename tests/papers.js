@@ -1,6 +1,7 @@
 /* Adds a folder of PDFs the way a person would, then checks they stay, sort themselves, and play.
    The PDFs are never part of this project. Usage: node tests/papers.js <folder of PDFs> [phone|ipad|laptop] [part/parts]
    A part of 99/100 only checks the adding, not the playing. */
+const own = require('./own');
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), os = require('os');
 const SIZE = { small: [360, 560], phone: [390, 664], ipad: [820, 1106], laptop: [1366, 700] };
 const [,, dir, size = 'phone', part = '0/6'] = process.argv, [w, h] = SIZE[size], [pi, pn] = part.split('/').map(Number);
@@ -60,7 +61,7 @@ function inspect() {
       await look('ask'); await p.click('[data-a=help]'); await p.click('[data-c=hint]'); for (let i = 0; i < 9; i++) { await look('hint ' + (i + 1)); const t = await label(); await main(); if (/Try the question/.test(t)) break; }
       if (q.kind === 'mc') { for (const l of q.ans) await p.click('.opt[data-l="' + l + '"]'); await main(); await look('marks'); await main(); }
       else if (q.kind !== 'write') { const v = [].concat(q.ans), ins = await p.$$('.numrow input'); for (let i = 0; i < ins.length; i++) await ins[i].fill(String(v[i])); await main(); await look('marks'); await main(); }
-      else { await p.fill('.answ textarea', 'One point. This is because of this. As a result, that.'); await main(); await look('compare'); await main(); if (q.m <= 3) for (let i = 0; i < q.m; i++) await p.click('[data-y="1"]'); else { for (const c of await p.$$('.check')) await c.click(); await main(); } await look('mark'); await main(); }
+      else { await p.fill('.answ textarea', q.m > 3 ? own.LONG : 'One point. This is because of this. As a result, that.'); await main(); await look('compare'); await main(); if (q.m <= 3) { for (let i = 0; i < q.m; i++) await p.click('[data-y="1"]'); await look('mark'); await main(); } else { const o = await p.evaluate(own.go, true); if (o !== 'ok') bad.push(id + ': marking ' + o); } }
       await p.waitForSelector('[data-a=stop]', { timeout: 4000 }); const g = await p.evaluate(id => G.S.prac.log[id], id); if (g.got !== g.max) bad.push(id + `: ${g.got} of ${g.max}`); done++;
     } catch (e) { bad.push(id + ' STUCK ' + e.message.split('\n')[0]); }
   }

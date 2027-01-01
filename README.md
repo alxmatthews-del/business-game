@@ -63,6 +63,10 @@ These need Node and Playwright.
     node tests/answers.js                marks every model answer against its own tick-list
     node tests/graphs.js                 works out every graph question a second way
     node tests/practice.js phone right   Topic Practice, every kind of question
+    node tests/bq.js 250                 makes every new sum 250 times and solves it a second way
+    node tests/plan.js phone light       Graphs and calculations, and My mock plan
+    node tests/mark.js                   every sample answer: its mark counted two ways, and a reason on each line
+    node tests/mark-play.js phone dark   plays Mark like an examiner, and marking my own answer
     node tests/stories.js phone practice    opens every case study: whole, pictures, question in sight
     node tests/stories.js phone rounds      the same in the topic rounds (or: exam, for Past Papers)
     node tests/app-files.js             writes the list of files for offline use (before every release)

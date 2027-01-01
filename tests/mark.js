@@ -1,0 +1,22 @@
+/* "Mark like an examiner": every sample answer's mark, worked out two ways.  Usage: node tests/mark.js  (LIST=1 shows some) */
+const { chromium } = require('playwright'), path = require('path');
+(async () => {
+  const b = await chromium.launch(), p = await b.newPage(); await p.goto('file://' + path.join(__dirname, '..', 'index.html')); await p.waitForFunction(() => window.G && G.exr && G.exam);
+  const r = await p.evaluate(() => {
+    const X = G.exr, bad = [], out = { hand: 0, qs: 0, made: 0, pairs: 0, better: 0, by: {} }, pl = t => G.plain(G.plainAnswer(t));
+    /* the second way: read the sentences only, and count again without the kinds */
+    const again = (c, P) => { const n = P.length, last = P[n - 1].filter(l => l.k !== '0'), all = P.flat().filter(l => l.k !== '0'), JE = /[JE]/.test(c), dec = JE && n > 1 && last[0] && last[0].k === 'd'; const h = JE && all.some(l => /^However|^But|^On the other hand|^Even so|However,/.test(pl(l.t))), x = JE && all.some(l => /depends on/i.test(pl(l.t))); let s = 0; P.forEach(p => { const good = p.filter(l => l.k !== '0' && !(JE && /depends on/i.test(pl(l.t)))); const heads = good.filter((l, i) => /[pdh]/.test(l.k)).length; s += good.length - heads; }); const f = new Set((all.map(l => l.t).join(' ').match(/~[^~]+~/g) || []).map(z => z.toLowerCase())).size, pp = P.filter(p => p.some(l => /[ph]/.test(l.k))).length, nw = dec && last.filter(l => !/depends on/i.test(pl(l.t))).length > 1;
+      if (!JE) { let v = s > 2 ? Math.min(6, s) : s === 2 ? (pp > 1 ? 3 : 2) : s === 1 ? 2 : Math.min(2, pp); return c === 'A' ? Math.min(v, [3, 4, 5, 5, 6][Math.min(4, f)]) : v; }
+      const J = c === 'J'; let v = Math.min(J ? 5 : 8, s); if (h) v++; if (x) v++; if (nw) v++; if (f >= (J ? 3 : 4)) v++; if (!v && all.length) v = 1; if (!f) return Math.min(v, J ? 3 : 4); return h ? v : Math.min(v, J ? 5 : 6); };
+    Object.keys(G.SAMPLE).forEach(k => { const q = G.question('b:' + k, 0); if (!q || !X.has(q)) return bad.push(k + ': no such question'); X.hand(q).forEach(a => { out.hand++; const v = X.markOf(q.c, a.P), w = again(q.c, a.P); if (v !== a.m || w !== a.m) bad.push(`${k}: by hand ${a.m}, counted ${v}, counted again ${w}`); const full = q.cs ? q.cs.paras.join(' ') : ''; a.P.flat().forEach(l => { if (l.k === '0' && !l.w) bad.push(k + ': no reason for 0 marks'); }); }); });
+    const ids = X.pool().concat(...Object.keys(G.PTEACH).map(p => Object.keys(G.PTEACH[p]).filter(n => G.PTEACH[p][n].p && G.PWHERE[p] && G.PWHERE[p].qs[n] && G.PWHERE[p].qs[n].m > 3).map(n => `r:${p}:${n}`)));
+    const real = Object.keys(G.PWHERE).flatMap(p => Object.keys(G.PWHERE[p].qs).filter(n => G.PWHERE[p].qs[n].m > 3).map(n => `r:${p}:${n}`)); out.real = real.length; real.forEach(id => { if (!ids.includes(id)) bad.push(id + ': no sample answers'); });
+    ids.forEach(id => {
+      const m = G.prac.meta(id), x = id.split(':'), q = id[0] === 'b' ? G.question(id, 0) : { id, c: m.c, m: m.m, q: 'x' }; out.qs++; out.by[q.c] = (out.by[q.c] || 0) + 1; const M = X.model(q); if (!M) return bad.push(id + ': no model'); const full = X.markOf(q.c, M); if (full !== q.m || again(q.c, M) !== q.m) bad.push(`${id}: the full answer counts as ${full} / ${again(q.c, M)}, not ${q.m} ` + JSON.stringify(X.count(M)));
+      for (let k = 1; k <= q.m; k++) for (const sd of [1, 2, 3]) { const P = X.make(q, k, sd); if (!P) { bad.push(`${id}: no answer worth ${k}`); break; } out.made++; const a = X.markOf(q.c, P), w = again(q.c, P); if (a !== k || w !== k) bad.push(`${id}: worth ${k}, counted ${a}, again ${w}`); const N = X.notes(q.c, P).flat(), t = N.reduce((s, n) => s + n.up, 0); if (t !== k) bad.push(`${id}: the lines add up to ${t}, not ${k}`); if (N.some(n => !n.why || /undefined|null|@/.test(n.why) || n.up < 0)) bad.push(`${id}: a line with no reason, or a mark taken away (worth ${k})`); }
+      for (let sd = 1; sd < 6; sd++) { const D = X.pair(q, sd); if (!D) { bad.push(id + ': no pair'); break; } out.pairs++; if (again(q.c, D.good) !== D.v || again(q.c, D.weak) !== D.w || D.v <= D.w) bad.push(id + ': pair marks differ'); if (D.good.flat().length !== D.weak.flat().length) bad.push(id + ': pair lengths'); }
+    });
+    return { bad, out };
+  });
+  console.log(JSON.stringify(r.out)); console.log(r.bad.length ? r.bad.length + ' PROBLEMS' : 'ALL GOOD'); r.bad.slice(0, 40).forEach(x => console.log('  ' + x)); await b.close(); process.exit(r.bad.length ? 1 : 0);
+})();

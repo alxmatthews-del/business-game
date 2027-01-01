@@ -349,10 +349,10 @@
   }
   /* written answers: compare, then go through the marks one at a time */
   function selfMark() {
-    const c = cur(), q = Q; c.k = c.k || 0; const mine = c.pap ? 'Your answer is on paper.' : c.a || '';
+    const c = cur(), q = Q; c.k = q.m > 3 ? 0 : c.k || 0; const mine = c.pap ? 'Your answer is on paper.' : c.a || '';
     if (!c.k) {
       frame('Compare', true); scene('ok', 'Compare the two answers.');
-      el.inn.innerHTML = `<p class="qq sm">${esc(q.q)} ${marksTxt(q.m)}</p><div class="cmp"><div class="slate ansm"><b>Your answer</b>${mine.split(/\n+/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('')}</div><div>${scheme(q)}</div></div>` + (q.real && q.ms && q.m <= 3 && q.m > 1 ? '<p class="job">The mark scheme shows a few good answers. Your answer only needs to be like <b>one</b> of them.</p>' : ''); zoom(el.inn); workShot(); main('Mark my answer', () => { c.k = 1; c.tk = []; keep(); selfMark(); }); G.ui.refit(el); return;
+      el.inn.innerHTML = `<p class="qq sm">${esc(q.q)} ${marksTxt(q.m)}</p><div class="cmp"><div class="slate ansm"><b>Your answer</b>${mine.split(/\n+/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('')}</div><div>${scheme(q)}</div></div>` + (q.real && q.ms && q.m <= 3 && q.m > 1 ? '<p class="job">The mark scheme shows a few good answers. Your answer only needs to be like <b>one</b> of them.</p>' : ''); zoom(el.inn); workShot(); main(c.ow && c.ow.i ? 'Carry on marking' : 'Mark my answer', () => { if (q.m > 3) { c.ow = c.ow || {}; return G.exr.own(q, c.pap ? '' : mine, c.ow, keep, mk => { c.mk = mk; finish(mk); }); } c.k = 1; c.tk = []; keep(); selfMark(); }); G.ui.refit(el); return;
     }
     const see = () => row(['See both answers again', () => { c.k = 0; keep(); selfMark(); }]);
     if (q.m <= 3) {
@@ -361,18 +361,7 @@
       $$('[data-y]', el.inn).forEach(b => b.onclick = () => { c.tk.push(+b.dataset.y); keep(); G.snd(+b.dataset.y ? 'ok' : 'tick'); selfMark(); });
       see(); if (i >= L.length) { let n = c.tk.reduce((a, b) => a + b, 0); if (/[XO]/.test(q.c) && !c.tk[0]) n = 0; main('Save my mark', () => finish(n)); } else main(null); G.ui.refit(el); return;
     }
-    const cmd = FULL[q.c], L = G.TICK[cmd]; c.tk = c.tk || [];
-    if (c.k === 1) {
-      frame('Tick-list', true); scene('ok'); const k = c.pap ? null : G.spotted(mine);
-      el.inn.innerHTML = say('What does your answer have? Tick each one that’s true.') + (k === null ? '' : `<p class="job">The game found <b>${k}</b> joining word${k === 1 ? '' : 's'} (like “as a result”).</p>`) + `<div class="opts">${L.map((s, i) => `<button type="button" class="check" role="checkbox" aria-checked="${c.tk.includes(i)}"><span class="bx">${G.ICON.tick}</span><span>${T(s)}</span></button>`).join('')}</div>`;
-      $$('.check', el.inn).forEach((b, i) => b.onclick = () => { const at = c.tk.indexOf(i); if (at < 0) c.tk.push(i); else c.tk.splice(at, 1); b.setAttribute('aria-checked', at < 0); G.snd('tick'); keep(); }); see(); main('Next', () => { c.k = 2; c.mk = G.suggest(q.c, q.m, c.tk).n; keep(); selfMark(); }); G.ui.refit(el); return;
-    }
-    const sg = G.suggest(q.c, q.m, c.tk); frame('Your mark', true); scene('ok');
-    el.inn.innerHTML = say(`From your ticks, your answer gets about **${sg.n} out of ${q.m}** marks.${sg.cap ? ' ' + sg.cap : ''} Use − and + if you think it should be different.`) + `<div class="pick"><button type="button" class="btn" data-d="-1" aria-label="One less">−</button><b class="mkv"></b><button type="button" class="btn" data-d="1" aria-label="One more">+</button></div>` + `<div class="slate lose"><b>How people lose marks on this kind of question</b><p>${T(LOSE[q.c])}</p></div>`;
-    const paint = () => { $('.mkv', el.inn).textContent = `${c.mk} of ${q.m}`; }; $$('[data-d]', el.inn).forEach(b => b.onclick = () => { c.mk = Math.max(0, Math.min(q.m, c.mk + +b.dataset.d)); G.snd('tick'); keep(); paint(); }); paint(); row(['Change my ticks', () => { c.k = 1; keep(); selfMark(); }]); main('Save my mark', () => finish(c.mk)); G.ui.refit(el);
   }
-  /* a fair starting mark from the tick-list, using the teacher's limits */
-  G.suggest = (c, m, tk) => { const L = G.TICK[FULL[c]], n = L.length; let v = Math.round(m * tk.length / n), cap = ''; const has = re => L.some((s, i) => re.test(s) && tk.includes(i)); if (c === 'D' && !has(/linked steps/) && v > 3) { v = 3; cap = 'Without linked steps, the most you can get is 3.'; } if (c === 'A' && !has(/case study/) && v > 3) { v = 3; cap = 'Without case study facts, the most you can get is 3.'; } return { n: v, cap }; };
 
   /* remember a mark. Low marks come back after 1, 3 and 7 days. again: the same answer, marked a second time */
   G.prac.note = (id, got, m, again) => { const s = S(), d = G.day(), L = s.log[id] = s.log[id] || { n: 0, got: 0, max: 0 }, first = !L.n, low = got < m * .6; if (!again || first) L.n++; L.got = got; L.max = m; L.day = d; if (low) L.back = [d + 1, d + 3, d + 7]; else if (L.back) { L.back = L.back.filter(x => x > d); if (!L.back.length || got === m) delete L.back; } return { first, low }; };
@@ -389,6 +378,7 @@
     const c = cur(); if (!c) return; if (c.again) return againDone(); if (!$('.prac', app) && app.children.length && !el) return; const end = (S().set || 0) % 5 === 0 && S().set, n = Q.r && G.nights[Q.r]; S().set = S().set || 0; frame(end ? '5 of 5' : 'Done', false); if (end) $('.bar i', app).style.width = '100%';
     scene(c.low ? 'ok' : 'happy', c.hd ? 'You learned how to do it.' : c.low ? 'You’ll get to try it again.' : end ? 'You’ve done 5 questions!' : 'Well done!');
     el.inn.innerHTML = dots(c.got, Q.m) + say(c.hd ? '**Learned with help.** It isn’t counted as right or wrong. One like it will come back another day.' : c.low ? 'You’ll get this question again on **another day**. Trying again helps you remember it.' : c.got === Q.m ? 'Full marks!' : 'You got most of the marks.', 'center') + `<p class="center">${T(`{g:+${gbp(c.pay)}|into your savings}`)}</p>` + (n ? `<button type="button" class="nbtn" data-a="learn"><span>Learn this topic: ${n.title}<br><small>${G.nightLabel(n)}</small></span><span class="d" style="background:var(--price)">Play</span></button>` : '');
+    if (G.exr.has(Q)) { const b = h(G.exr.btn(Q)); el.inn.appendChild(b); b.onclick = () => G.exr.menu(Q); }
     if (c.low && (c.of || (c.of = G.teach.offer(G.teach.typeOf(Q)) ? 1 : 0))) { const b = h(G.teach.offerHTML); $('.mdots', el.inn).after(b); $('.btn', b).onclick = teachMe; }
     const l = $('[data-a=learn]', app); if (l) l.onclick = () => { S().cur = null; keep(); G.open(Q.r); };
     $('[data-a=help]', app).outerHTML = '<button type="button" class="btn" data-a="stop">Stop here</button>'; $('[data-a=stop]', app).onclick = () => { S().cur = null; keep(); G.home(); };

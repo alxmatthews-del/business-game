@@ -1,5 +1,6 @@
 /* Going back to any question: the row of numbers, looking at an old answer, a clean second try, and My questions.
    Usage: node tests/again.js [phone|small|ipad|laptop] [folder for pictures|-] [dark] [a browser profile that has papers] */
+const own = require('./own');
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), os = require('os');
 const SIZE = { small: [360, 560], phone: [390, 664], ipad: [820, 1106], laptop: [1366, 700] }, [,, size = 'phone', shots = '-', look = '', dir] = process.argv, [w, h] = SIZE[size];
 const url = 'file://' + path.join(__dirname, '..', 'index.html'), bad = [], say = (ok, t) => { console.log((ok ? 'ok   ' : 'BAD  ') + t); if (!ok) bad.push(t); };
@@ -23,7 +24,7 @@ const url = 'file://' + path.join(__dirname, '..', 'index.html'), bad = [], say 
   /* past the marks, to the end of the question */
   const marked = async () => { for (let i = 0; i < 3 && await ev(() => G.S.prac.cur.ph !== 'done'); i++) { await tap('.foot .r .btn.main'); await wait(60); } };
   const ids = await ev(() => { const o = { mc: '', num: '' }; for (const id of G.prac.allIds()) { if (id[0] === 'r' || id[0] === 'g') continue; const q = G.question(id, 5); if (q && q.kind === 'mc' && q.ans.length === 1 && !o.mc) o.mc = id; if (q && q.kind === 'num' && !o.num) o.num = id; } return o; });
-  const finishSelf = async n => { await tap('.foot .r .btn.main'); await wait(60); for (const b of (await p.$$('.check')).slice(0, n)) await b.click(); await marked(); };
+  const finishSelf = async n => { await tap('.foot .r .btn.main'); await wait(60); if (await has('.exr')) await p.evaluate(own.go, n > 1); else for (const b of (await p.$$('.check')).slice(0, n)) await b.click(); await marked(); };
 
   await step('three questions', async () => {
     await prac(ids.mc); await answer(false); await marked();
